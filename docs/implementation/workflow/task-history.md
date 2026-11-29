@@ -16070,3 +16070,195 @@ PostgreSQL used the local development port with per-test schemas. Redis used the
 #### 10. Next step
 
 - Merge review for PR #57. WF-09 has not started.
+
+
+### WF-09.01 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-09.01/attempt-01
+- Task: [WF-09.01](../tasks/WF-09.01.md)
+- Parent / phase: WF-09 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+
+#### 2. Scope and delivered result
+
+- Objective: Select current affected work.
+- Delivered: Indexed open tasks by team and assignee. Selected current workforce, membership, load, task and risk facts and walked successor dependencies.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/automation/affected_work.py | Versioned selector and dependency expansion |
+| src/backend/app/modules/automation/re_evaluation.py | Current policy evaluation and deduplication |
+| src/backend/app/workers/runtime.py and compose.workers.yaml | Register the affected-work worker when DB is configured |
+| src/backend/migrations/versions/0032_affected_work_indexes.py | Team and assignee indexes |
+| src/backend/tests/test_exception_proposals.py | PostgreSQL consumer and effect verification |
+
+#### 4. Acceptance results
+
+| Criterion | Actual | Outcome |
+| --- | --- | --- |
+| Select current affected work | The PostgreSQL scenario selected a blocked successor, excluded unrelated work and skipped an older event after the aggregate version changed. | pass |
+
+#### 5. Verification results
+
+| Directory | Command / operation | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_exception_proposals.py tests/test_automation_policies.py with isolated PostgreSQL DSN | 3 focused tests passed, including after index migration | pass |
+| src/backend | python -m pytest --tb=short --basetemp D:/IT-Operation-Hub/.wf09/.pytest-wf09-full -q | 85 passed, 2 skipped (Linux/Redis opt-in), 1 existing Starlette/httpx warning. Final migration verified in focused run | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| src/backend | Configure ITOH_DATABASE_DSN and inspect Celery registry and Beat schedule | Both outbox tasks and dispatch schedule registered | pass |
+| src/backend | python -m pytest -q tests/test_exception_proposals.py tests/test_automation_policies.py tests/test_outbox_delivery.py with isolated PostgreSQL and Redis DSNs | 7 passed. Beat dispatch task published to Redis and Celery stored the affected-work consumer result in PostgreSQL | pass |
+| downstream | Reminder display and AI review | Downstream scope | not-run |
+
+#### 6. Review
+
+- Codex verified scope and recorded gaps. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- Existing priority changes feed the worker. SLA-risk events in tests are fixtures. Real risk producer, review completion and notification delivery belong to downstream services.
+- This Parent records internal outbox requests. No HTTP or OpenAPI changes.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/wf-09-affected-work based on main f478941.
+- [Task handoff](../tasks/WF-09.01.md#6-evidence-and-handoff).
+
+#### 9. Execution record synchronization
+
+- Task, board, current context and Parent tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- WF-09.02 followed after focused checks.
+
+
+### WF-09.02 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-09.02/attempt-01
+- Task: [WF-09.02](../tasks/WF-09.02.md)
+- Parent / phase: WF-09 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+
+#### 2. Scope and delivered result
+
+- Objective: Re-evaluate affected work within live policy.
+- Delivered: Registered WF-05 consumer for affected work. Reused WF-08 command, eligibility and policy gates to reassign feasible unstarted tasks. Persisted deduplicated requests for exception review or deadline reminders.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/automation/affected_work.py | Versioned selector and dependency expansion |
+| src/backend/app/modules/automation/re_evaluation.py | Current policy evaluation and deduplication |
+| src/backend/app/workers/runtime.py and compose.workers.yaml | Register the affected-work worker when DB is configured |
+| src/backend/migrations/versions/0032_affected_work_indexes.py | Team and assignee indexes |
+| src/backend/tests/test_exception_proposals.py | PostgreSQL consumer and effect verification |
+
+#### 4. Acceptance results
+
+| Criterion | Actual | Outcome |
+| --- | --- | --- |
+| Re-evaluate affected work within live policy | Absence changed the assignee for eligible unstarted work. Locked in-progress work stayed assigned. Duplicate risk produced one review and one reminder intent. Old risk produced no action and SLA remained unchanged. | pass |
+
+#### 5. Verification results
+
+| Directory | Command / operation | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_exception_proposals.py tests/test_automation_policies.py with isolated PostgreSQL DSN | 3 focused tests passed, including after index migration | pass |
+| src/backend | python -m pytest --tb=short --basetemp D:/IT-Operation-Hub/.wf09/.pytest-wf09-full -q | 85 passed, 2 skipped (Linux/Redis opt-in), 1 existing Starlette/httpx warning. Final migration verified in focused run | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| src/backend | Configure ITOH_DATABASE_DSN and inspect Celery registry and Beat schedule | Both outbox tasks and dispatch schedule registered | pass |
+| src/backend | python -m pytest -q tests/test_exception_proposals.py tests/test_automation_policies.py tests/test_outbox_delivery.py with isolated PostgreSQL and Redis DSNs | 7 passed. Beat dispatch task published to Redis and Celery stored the affected-work consumer result in PostgreSQL | pass |
+| downstream | Reminder display and AI review | Downstream scope | not-run |
+
+#### 6. Review
+
+- Codex verified scope and recorded gaps. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- Existing priority changes feed the worker. SLA-risk events in tests are fixtures. Real risk producer, review completion and notification delivery belong to downstream services.
+- This Parent records internal outbox requests. No HTTP or OpenAPI changes.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/wf-09-affected-work based on main f478941.
+- [Task handoff](../tasks/WF-09.02.md#6-evidence-and-handoff).
+
+#### 9. Execution record synchronization
+
+- Task, board, current context and Parent tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- PO joint review. WF-10 has not started.
+
+
+### WF-09 PO acceptance
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-09/po-acceptance-01
+- Parent / phase: WF-09 / B
+- Executor: Codex
+- States before / after: two leaves review / done. Parent EPIC_IN_PROGRESS / EPIC_DONE.
+
+#### 2. Scope and delivered result
+
+- PO accepted both WF-09 leaves and requested Parent closure and PR.
+
+#### 3. Changed files and key symbols
+
+| Paths | Change |
+| --- | --- |
+| Task cards, package tracker, execution board, current context and history | Record acceptance and PR |
+
+#### 4. Acceptance results
+
+| Criterion | Actual | Outcome |
+| --- | --- | --- |
+| WF-09.01 and WF-09.02 | PO accepted both leaves | pass |
+| Parent closure | Both leaves done. No separate UI closure owner | pass |
+
+#### 5. Verification results
+
+| Check | Result |
+| --- | --- |
+| Prior backend regression | 85 passed, 2 skipped |
+| Prior focused PostgreSQL/Redis/Celery checks | 7 passed |
+| PR | Base, branch and description verified on GitHub |
+| Live risk producer to user notification | Downstream scope, not-run |
+
+#### 6. Review
+
+- PO accepted both leaves. Codex checks remain in the original reports.
+
+#### 7. Remaining blockers and decisions
+
+- No outstanding WF-09 closure requirement. Live SLA risk, notification display and exception completion are downstream.
+
+#### 8. Artifacts and evidence
+
+- [PR #58](https://github.com/congminh1705/IT-Operation-Hub/pull/58)
+- [WF-09.01](#wf-0901-attempt-01) and [WF-09.02](#wf-0902-attempt-01)
+
+#### 9. Execution record synchronization
+
+- Both leaves done and Parent EPIC_DONE. Task cards, package tracker, board and current context updated.
+
+#### 10. Next step
+
+- Merge review for PR #58. WF-10 has not started.

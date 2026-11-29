@@ -201,3 +201,11 @@ The supplied handler stages its database effects and returns a safe result insid
 the delivery transaction. Version-aware projections must compare source versions.
 External side effects need a separate durable intent and downstream idempotency.
 Unregistered purposes stay pending for their owning modules.
+
+To register the affected-work consumer, set `ITOH_DATABASE_DSN` to the
+development PostgreSQL database reachable from the Linux workers before starting
+`compose.workers.yaml`. Beat dispatches committed operational events to the
+worker. Re-evaluation uses the existing policy and assignment commands. The
+consumer records deduplicated exception-review and deadline-reminder intents for
+the owning downstream modules to pick up. A priority change requests review,
+and only a versioned SLA-risk fact can request a deadline reminder.

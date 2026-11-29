@@ -1,5 +1,6 @@
 """Read a detached assignment proposal for a deterministic command."""
 
+from collections.abc import Callable
 from typing import Literal
 from uuid import UUID
 
@@ -178,6 +179,8 @@ def execute_assignment(
     intent_id: UUID,
     snapshot: AssignmentSnapshot,
     clock: Clock,
+    *,
+    source_current: Callable[[Session], bool] | None = None,
 ) -> CommandResult:
     """Execute a server-owned, actor-scoped intent or return its committed result."""
 
@@ -195,6 +198,8 @@ def execute_assignment(
         def apply(session: Session) -> None:
             nonlocal result
             session.expire_all()
+            if source_current is not None and not source_current(session):
+                raise TicketCommandRejected(409, "STALE_EXECUTION_SNAPSHOT")
             actor = revalidate_assignment(session, snapshot, lambda: now)
             result = assign_task(
                 session,

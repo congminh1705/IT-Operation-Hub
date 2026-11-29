@@ -22,6 +22,7 @@ from app.infrastructure.models import AuditLog, DomainEvent, OutboxDelivery
 from app.main import create_app
 from app.modules.auth.service import AuthService
 from app.modules.automation import execution
+from app.modules.automation.affected_work import affected_tasks
 from app.modules.automation.execution import (
     execute_assignment,
     prepare_assignment,
@@ -39,14 +40,21 @@ from app.modules.automation.proposals import (
     VersionReference,
     store_exception_snapshot,
 )
+from app.modules.automation.re_evaluation import affected_work_handler
 from app.modules.organization.models import TeamMember
 from app.modules.tickets.assignment import TicketCommandRejected
 from app.modules.tickets.models import Ticket
-from app.modules.work_management.models import PlanVersion, TaskAllocation, WorkTask
+from app.modules.work_management.models import (
+    PlanVersion,
+    TaskAllocation,
+    TaskDependency,
+    WorkTask,
+)
 from app.modules.workforce.calendar import Interval
 from app.modules.workforce.models import (
     CalendarDay,
     TaskSkillRequirement,
+    WorkforceAbsence,
     WorkforceSkills,
 )
 from app.workers.delivery import claim_due, consume, record_failure
@@ -199,6 +207,47 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
             revalidate_assignment(session, prepared, lambda: now)
         ticket_model.version -= 1
         session.get_one(WorkTask, snapshot.task.id).assignment_locked = True
+
+    with database.transaction() as session:
+        temporary = session.begin_nested()
+        source_task = session.get_one(WorkTask, snapshot.task.id)
+        raw = {
+            column.name: getattr(source_task, column.name)
+            for column in WorkTask.__table__.columns
+            if column.name != "id"
+        }
+        blocked = WorkTask(id=uuid4(), **{**raw, "status": "Blocked"})
+        unrelated = WorkTask(id=uuid4(), **raw)
+        session.add_all([blocked, unrelated])
+        session.flush()
+        session.add(
+            TaskDependency(
+                task_id=blocked.id,
+                predecessor_id=source_task.id,
+                plan_version_id=source_task.plan_version_id,
+            )
+        )
+        event_id = enqueue_event(
+            session,
+            actor=Actor("user", admin_id),
+            target=Target("work_task", source_task.id),
+            event_type="task.progressed",
+            schema_version=1,
+            aggregate_version=source_task.version,
+            handlers=("fixture.affected_work",),
+            correlation_id=uuid4(),
+            clock=lambda: now,
+        )
+        event = session.get_one(DomainEvent, event_id)
+        selected = affected_tasks(session, event)
+        assert {item.id for item in selected} == {source_task.id, blocked.id}
+        assert (
+            next(item.status for item in selected if item.id == blocked.id) == "Blocked"
+        )
+        source_task.version += 1
+        session.flush()
+        assert affected_tasks(session, event) == ()
+        temporary.rollback()
 
     with database.session() as session:
         stored = session.get_one(ExceptionProposal, proposal_id)
@@ -523,3 +572,170 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
             executable.model_copy(update={"policy_version": 99}),
             lambda: now,
         )
+
+    with database.transaction() as session:
+        policy = session.get_one(AutomationPolicy, executable.policy_id)
+        policy.scope = {
+            **policy.scope,
+            "actions": ["assign", "reassign", "deadline_reminder"],
+            "assignment_limit": 5,
+            "reminder_limit": 2,
+            "reminder_recipient": "assignee",
+            "reminder_interval_minutes": 30,
+        }
+        task = session.get_one(WorkTask, executable.task_id)
+        task.assignment_locked = True
+        task.status = "In Progress"
+        ticket_model = session.get_one(Ticket, executable.ticket_id)
+        sla_snapshot = ticket_model.sla_snapshot.copy()
+        risk_ids = [
+            enqueue_event(
+                session,
+                actor=Actor("user", admin_id),
+                target=Target("ticket", ticket_model.id),
+                event_type="ticket.sla_risk",
+                schema_version=1,
+                aggregate_version=ticket_model.version,
+                handlers=("automation.affected_work",),
+                correlation_id=uuid4(),
+                clock=lambda: now,
+            )
+            for _ in range(2)
+        ]
+    handle = affected_work_handler(database, lambda: now)
+    with database.session() as session:
+        assert handle(session, session.get_one(DomainEvent, risk_ids[0])) == {
+            "selected": 1,
+            "assigned": 0,
+            "reminders": 1,
+            "exceptions": 1,
+        }
+        assert handle(session, session.get_one(DomainEvent, risk_ids[1])) == {
+            "selected": 1,
+            "assigned": 0,
+            "reminders": 0,
+            "exceptions": 0,
+        }
+    with database.transaction() as session:
+        task = session.get_one(WorkTask, executable.task_id)
+        assert (
+            task.assignee_id == admin_id
+            and task.assignment_locked
+            and task.status == "In Progress"
+        )
+        ticket_model = session.get_one(Ticket, executable.ticket_id)
+        assert ticket_model.sla_snapshot == sla_snapshot
+        ticket_model.version += 1
+    with database.session() as session:
+        assert (
+            handle(session, session.get_one(DomainEvent, risk_ids[0]))["selected"] == 0
+        )
+
+    with TestClient(app, base_url=ORIGIN) as technician:
+        candidate_id, _ = actor(database, technician, "TECHNICIAN")
+    with database.transaction() as session:
+        task = session.get_one(WorkTask, executable.task_id)
+        task.status = "Ready"
+        task.assignment_locked = False
+        session.add(
+            TeamMember(team_id=task.team_id, account_id=candidate_id, active=True)
+        )
+        session.add(WorkforceSkills(account_id=candidate_id, version=1))
+        session.flush()
+        session.add(
+            CalendarDay(
+                account_id=candidate_id,
+                local_date=date(2026, 11, 25),
+                workforce_version=1,
+                holiday=False,
+                budget_minutes=60,
+                intervals=[slot.model_dump(mode="json")],
+            )
+        )
+        profile = session.get_one(WorkforceSkills, admin_id)
+        profile.version += 1
+        session.add(
+            WorkforceAbsence(
+                id=uuid4(),
+                account_id=admin_id,
+                workforce_version=profile.version,
+                starts_at=slot.starts_at,
+                ends_at=slot.ends_at,
+            )
+        )
+        event_id = enqueue_event(
+            session,
+            actor=Actor("user", admin_id),
+            target=Target("workforce", admin_id),
+            event_type="availability.changed",
+            schema_version=1,
+            aggregate_version=profile.version,
+            handlers=("workforce.affected_work",),
+            correlation_id=uuid4(),
+            clock=lambda: now,
+        )
+    with database.session() as session:
+        result = handle(session, session.get_one(DomainEvent, event_id))
+        assert result["assigned"] == 1
+        assert session.get_one(WorkTask, executable.task_id).assignee_id == candidate_id
+        assert handle(session, session.get_one(DomainEvent, event_id))["assigned"] == 0
+
+    import os
+    import time
+
+    from celery import Celery
+    from celery.contrib.testing.worker import start_worker
+
+    from app.workers.runtime import app as runtime
+    from app.workers.transport import Consumer, bind_delivery
+
+    redis_url = os.getenv("ITOH_TEST_REDIS_URL")
+    if redis_url:
+        with database.transaction() as session:
+            ticket = session.get_one(Ticket, executable.ticket_id)
+            transport_event = enqueue_event(
+                session,
+                actor=Actor("user", admin_id),
+                target=Target("ticket", ticket.id),
+                event_type="ticket.priority_changed",
+                schema_version=1,
+                aggregate_version=ticket.version,
+                handlers=("automation.affected_work",),
+                correlation_id=uuid4(),
+                clock=lambda: now,
+            )
+        with Celery("wf09-test", broker=redis_url) as worker:
+            worker.conf.update(
+                task_queues=runtime.conf.task_queues,
+                task_default_queue="sla",
+                task_create_missing_queues=False,
+                task_ignore_result=True,
+                broker_transport_options={"global_keyprefix": f"wf09-{uuid4()}:"},
+            )
+            bind_delivery(
+                worker,
+                lambda: database,
+                {"automation.affected_work": Consumer("sla", handle)},
+            )
+            with start_worker(worker, perform_ping_check=False, queues=["sla"]):
+                worker.tasks["itoh.outbox.dispatch"]()
+                for _ in range(80):
+                    with database.session() as session:
+                        delivery = session.scalars(
+                            select(OutboxDelivery).where(
+                                OutboxDelivery.event_id == transport_event
+                            )
+                        ).one()
+                        if delivery.delivered_at is not None:
+                            assert delivery.effect == {
+                                "selected": 1,
+                                "assigned": 0,
+                                "reminders": 0,
+                                "exceptions": 1,
+                            }
+                            break
+                    time.sleep(0.1)
+                else:
+                    pytest.fail(
+                        "Affected-work consumer did not complete the Redis delivery."
+                    )
