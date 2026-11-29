@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- WF-05.01 in review. Linux Celery worker queue isolation, Redis health, and Beat singleton passed. WF-05.02 and WF-05.03 pending. [Report](task-history.md#wf-0501-attempt-01)
+
 - WF-04 EPIC_DONE after PO acceptance. All three leaves done. Backend 81 and frontend 135 tests passed, plus frontend typecheck, lint and build. [Report](task-history.md#wf-04-po-acceptance)
 
 - WF-03 service tasks done. Policy persistence, live authorization gate and create/read/enable/disable API verified. Scope editing and atomic policy usage verified. Reminder authorization and cadence verified. PO accepted all three leaves. Live provider and browser integration pending. [Report](task-history.md#wf-03-service-acceptance)

@@ -15130,3 +15130,77 @@ Parent registry and leaf states synchronized. Current context links here.
 
 #### 10. Next action
 Deliver the WF-04 PR. Start WF-05 only after separate authorization and verified prerequisites.
+
+
+### WF-05.01 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-05.01/attempt-01
+- Task: [WF-05.01](../tasks/WF-05.01.md)
+- Parent / phase: WF-05 / B
+- Executor: Codex
+- Started at: 2026-11-29T13:32:00+07:00 (approximately)
+- Ended at: 2026-11-29T13:35:49+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none, first implementation
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Linux Celery/Redis runtime with three named queues and one Beat.
+- Delivered this attempt: Docker Compose runtime, isolated Redis, one Beat guarded by a shared lock and explicit routing.
+- Incomplete scope / deviations: Durable claim and outage handling belong to WF-05.02 and WF-05.03.
+
+#### 3. Changed files and key symbols
+
+| Path | Change | Purpose |
+| --- | --- | --- |
+| src/backend/app/workers/runtime.py | Celery application and three routes | Isolate AI, SLA and index routing |
+| src/backend/compose.workers.yaml and Dockerfile.workers | Linux runtime, health gate and Beat lock | Start worker services locally |
+| src/backend/pyproject.toml and uv.lock | Celery Redis dependency | Reproducible dependency install |
+| src/backend/README.md | Smoke commands | Reproduce checks |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Linux runtime | Redis healthy, three distinct queue bindings and one Beat | PONG, ai/sla/index bindings, second lock acquisition exit 1 | pass | Commands below |
+| Business boundary | No business commands exposed by runtime | Source registers no business task handlers | pass | runtime.py |
+| Durable effects and outage | Later leaves exercise database and broker failure | No delivery claim or outage checks run | not-run | WF-05.02 and WF-05.03 |
+
+#### 5. Verification results
+
+Commands ran in WSL Ubuntu with Docker Compose. Prefix for commands below is `docker compose -p itoh-wf05-smoke -f compose.workers.yaml`.
+
+| Directory | Command suffix | Expected | Actual | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | up -d --build | Worker and Beat start after healthy Redis | Images built, services started | pass |
+| src/backend | exec -T redis redis-cli ping | PONG | PONG | pass |
+| src/backend | exec -T worker celery -A app.workers.runtime inspect active_queues | Independent ai/sla/index bindings | One online node, three distinct exchanges and routing keys | pass |
+| src/backend | exec -T beat flock -n /state/beat.lock true | Second lock blocked | Exit 1 | pass |
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review. PO review pending.
+- Findings / resolution: Initial queues shared Celery default exchange and routing key. Explicit per-queue bindings applied and verified in Linux.
+
+#### 7. Remaining blockers and decisions
+
+- PO acceptance for WF-05.01 is pending.
+- Durable outbox and outage verification remain with subsequent leaves.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/WF-05.01.md#6-evidence-and-handoff)
+- Command outputs are summarized above. Runtime is local WSL Docker.
+- Branch: phase-b/wf-05-durable-worker-delivery, based on main e62b9e4.
+
+#### 9. Execution record synchronization
+
+- Task handoff, execution board and current context updated.
+- Parent remains EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- WF-05.02 requires WF-05.01 done. Resume with durable claim and idempotent consumer checks.

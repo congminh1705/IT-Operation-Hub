@@ -172,3 +172,20 @@ version, zero initial usage and clock facts, redacted audit, ticket.created
 event and durable routing/notification intent alongside the retry result.
 No broker call runs in the request transaction. An authorized replay with
 the same request returns the existing ticket; changed content conflicts.
+
+### Linux worker development runtime
+
+Run these commands from this directory on Linux or in WSL with Docker Compose.
+
+```sh
+docker compose -f compose.workers.yaml up -d --build
+docker compose -f compose.workers.yaml exec redis redis-cli ping
+docker compose -f compose.workers.yaml exec worker celery -A app.workers.runtime inspect active_queues
+docker compose -f compose.workers.yaml exec beat sh -c 'flock -n /state/beat.lock true; test "$?" -eq 1'
+docker compose -f compose.workers.yaml down
+```
+
+Expect Redis to answer PONG and the worker to report the ai, sla and index queues.
+The lock probe succeeds when the running Beat holds its project volume lock.
+Redis stays on the Compose network. Business handlers and delivery schedules
+are introduced by their owning tasks.
