@@ -64,6 +64,16 @@ class WorkTask(Base):
     __tablename__ = "work_task"
     __table_args__ = (
         UniqueConstraint("plan_version_id", "id", name="uq_work_task_plan_and_id"),
+        Index(
+            "ix_work_task_affected_assignee",
+            "assignee_id",
+            postgresql_where=text("status NOT IN ('Done', 'Cancelled')"),
+        ),
+        Index(
+            "ix_work_task_affected_team",
+            "team_id",
+            postgresql_where=text("status NOT IN ('Done', 'Cancelled')"),
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(primary_key=True)

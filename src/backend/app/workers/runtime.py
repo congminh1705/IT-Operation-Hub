@@ -23,3 +23,26 @@ app.conf.update(
         "itoh.index.*": {"queue": "index"},
     },
 )
+
+
+database_dsn = os.environ.get("ITOH_DATABASE_DSN")
+if database_dsn:
+    from app.infrastructure.clock import utc_now
+    from app.infrastructure.database import Database, create_database_engine
+    from app.modules.automation.re_evaluation import PURPOSE, affected_work_handler
+    from app.workers.transport import Consumer, bind_delivery
+
+    database = Database(create_database_engine(database_dsn))
+    consumer = Consumer("sla", affected_work_handler(database, utc_now))
+    bind_delivery(
+        app,
+        lambda: database,
+        {
+            purpose: consumer
+            for purpose in (
+                PURPOSE,
+                "workforce.affected_work",
+                "work_management.affected_work",
+            )
+        },
+    )

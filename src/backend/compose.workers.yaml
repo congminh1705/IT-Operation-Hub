@@ -16,6 +16,7 @@ services:
       dockerfile: Dockerfile.workers
     environment:
       ITOH_REDIS_URL: redis://redis:6379/0
+      ITOH_DATABASE_DSN: ${ITOH_DATABASE_DSN:-}
     depends_on:
       redis:
         condition: service_healthy
@@ -27,6 +28,7 @@ services:
       dockerfile: Dockerfile.workers
     environment:
       ITOH_REDIS_URL: redis://redis:6379/0
+      ITOH_DATABASE_DSN: ${ITOH_DATABASE_DSN:-}
     depends_on:
       redis:
         condition: service_healthy

@@ -151,7 +151,7 @@ def change_priority(
         schema_version=1,
         aggregate_version=row.version,
         correlation_id=row.id,
-        handlers=("ticket.priority_notification",),
+        handlers=("ticket.priority_notification", "automation.affected_work"),
         facts=after,
         clock=lambda: now,
     )

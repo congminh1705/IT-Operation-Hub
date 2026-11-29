@@ -48,10 +48,18 @@ def run_assignment_delivery(
     intent_id: UUID,
     snapshot: AssignmentSnapshot,
     clock: Clock,
+    *,
+    source_current: Callable[[Session], bool] | None = None,
 ) -> Effect:
     """Return a safe stored terminal result or raise for a bounded DB retry."""
     try:
-        result = execute_assignment(database, intent_id, snapshot, clock)
+        result = (
+            execute_assignment(database, intent_id, snapshot, clock)
+            if source_current is None
+            else execute_assignment(
+                database, intent_id, snapshot, clock, source_current=source_current
+            )
+        )
     except IdempotencyConflict:
         return {
             "status": "conflict",

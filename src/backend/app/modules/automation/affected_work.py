@@ -48,33 +48,48 @@ class AffectedTask:
     status: str
 
 
-def affected_tasks(db: Session, event: DomainEvent) -> tuple[AffectedTask, ...]:
+def affected_tasks(
+    db: Session, event: DomainEvent, *, lock_source: bool = False
+) -> tuple[AffectedTask, ...]:
     """Reject unsupported or stale facts before reading any affected plan."""
     aggregate = event.aggregate_id
     if event.schema_version != 1:
         return ()
     if event.aggregate_type == "workforce" and event.event_type in WORKFORCE_EVENTS:
-        profile = db.get(WorkforceSkills, aggregate, populate_existing=True)
+        profile = db.get(
+            WorkforceSkills,
+            aggregate,
+            populate_existing=True,
+            with_for_update=lock_source,
+        )
         if profile is None or profile.version != event.aggregate_version:
             return ()
         predicate = WorkTask.assignee_id == aggregate
     elif event.aggregate_type == "account" and event.event_type in MEMBERSHIP_EVENTS:
-        account = db.get(Account, aggregate, populate_existing=True)
+        account = db.get(
+            Account, aggregate, populate_existing=True, with_for_update=lock_source
+        )
         if account is None or account.version != event.aggregate_version:
             return ()
         predicate = WorkTask.assignee_id == aggregate
     elif event.aggregate_type == "team" and event.event_type in MEMBERSHIP_EVENTS:
-        team = db.get(Team, aggregate, populate_existing=True)
+        team = db.get(
+            Team, aggregate, populate_existing=True, with_for_update=lock_source
+        )
         if team is None or team.version != event.aggregate_version:
             return ()
         predicate = WorkTask.team_id == aggregate
     elif event.aggregate_type == "ticket" and event.event_type in RISK_EVENTS:
-        ticket = db.get(Ticket, aggregate, populate_existing=True)
+        ticket = db.get(
+            Ticket, aggregate, populate_existing=True, with_for_update=lock_source
+        )
         if ticket is None or ticket.version != event.aggregate_version:
             return ()
         predicate = Ticket.id == aggregate
     elif event.aggregate_type == "work_task" and event.event_type in TASK_EVENTS:
-        task = db.get(WorkTask, aggregate, populate_existing=True)
+        task = db.get(
+            WorkTask, aggregate, populate_existing=True, with_for_update=lock_source
+        )
         if task is None or task.version != event.aggregate_version:
             return ()
         successors = (
