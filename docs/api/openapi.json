@@ -4273,115 +4273,6 @@
       }
     },
     "/tickets/{id}/plans": {
-      "get": {
-        "tags": [
-          "Administration",
-          "Plans"
-        ],
-        "summary": "Ticket Plans",
-        "operationId": "listTicketPlans",
-        "security": [
-          {
-            "SessionCookie": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "maximum": 1000000,
-              "minimum": 1,
-              "default": 1
-            }
-          },
-          {
-            "name": "page_size",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "maximum": 100,
-              "minimum": 1,
-              "default": 20
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlanViewPage"
-                }
-              }
-            }
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Unauthorized"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Forbidden"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Not Found"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Unprocessable Content"
-          },
-          "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Service Unavailable"
-          }
-        },
-        "description": "Lists the latest version per plan under the current ticket team scope and omits ineligible nested tasks."
-      },
       "post": {
         "tags": [
           "Administration",
@@ -4401,7 +4292,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "format": "uuid",
+              "title": "Id"
             }
           },
           {
@@ -4504,18 +4396,15 @@
             },
             "description": "Service Unavailable"
           }
-        },
-        "description": "Management creates a Draft version and its initial unassigned tasks atomically. Effort requires an explicit reviewed evidence reference and version. Team and ticket version derive from the current parent ticket."
-      }
-    },
-    "/plans/{id}/versions": {
+        }
+      },
       "get": {
         "tags": [
           "Administration",
           "Plans"
         ],
-        "summary": "Plan Versions",
-        "operationId": "listPlanVersions",
+        "summary": "Ticket Plans",
+        "operationId": "listTicketPlans",
         "security": [
           {
             "SessionCookie": []
@@ -4528,7 +4417,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "format": "uuid",
+              "title": "Id"
             }
           },
           {
@@ -4539,7 +4429,8 @@
               "type": "integer",
               "maximum": 1000000,
               "minimum": 1,
-              "default": 1
+              "default": 1,
+              "title": "Page"
             }
           },
           {
@@ -4550,7 +4441,8 @@
               "type": "integer",
               "maximum": 100,
               "minimum": 1,
-              "default": 20
+              "default": 20,
+              "title": "Page Size"
             }
           }
         ],
@@ -4560,7 +4452,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlanViewPage"
+                  "$ref": "#/components/schemas/PlanPage"
                 }
               }
             }
@@ -4615,8 +4507,120 @@
             },
             "description": "Service Unavailable"
           }
-        },
-        "description": "Lists historical versions of an authorized work plan."
+        }
+      }
+    },
+    "/plans/{id}/versions": {
+      "get": {
+        "tags": [
+          "Administration",
+          "Plans"
+        ],
+        "summary": "Plan Versions",
+        "operationId": "listPlanVersions",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
       }
     },
     "/tickets/{id}/plan-proposals": {
@@ -4754,12 +4758,12 @@
     },
     "/plans/{id}/activate": {
       "post": {
-        "operationId": "activatePlan",
-        "summary": "Activate plan",
         "tags": [
+          "Administration",
           "Plans"
         ],
-        "description": "One Effective version; semantic/DAG/source checks. Policy automation uses internal services, not public service login. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "summary": "Activate Ticket Plan",
+        "operationId": "activatePlan",
         "security": [
           {
             "SessionCookie": []
@@ -4772,19 +4776,42 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "format": "uuid",
+              "title": "Id"
             }
           },
           {
-            "$ref": "#/components/parameters/Csrf"
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           },
           {
-            "$ref": "#/components/parameters/Idempotency"
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanActivation"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "Committed successfully.",
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
@@ -4794,95 +4821,66 @@
             }
           },
           "401": {
-            "description": "Missing/expired/revoked session.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Unauthorized"
           },
           "403": {
-            "description": "Function or CSRF/Origin denied.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Forbidden"
           },
           "404": {
-            "description": "Not found or outside scope; identical safe response.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           },
           "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Conflict"
           },
           "422": {
-            "description": "Field/business validation failed; no partial effects.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Unprocessable Content"
           },
           "503": {
-            "description": "Dependency unavailable; no fabricated success.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Service Unavailable"
           }
-        },
-        "x-contract-id": "API05",
-        "x-required-roles": [
-          "IT_MANAGER",
-          "ADMIN"
-        ],
-        "x-data-scope": "One Effective version; semantic/DAG/source checks. Policy automation uses internal services, not public service login.",
-        "x-implementation-status": "not-started",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/VersionCommand"
-              }
-            }
-          }
-        },
-        "x-source-use-cases": "UC-OPS04",
-        "x-business-rules": "BR-14/15/17; one effective version"
+        }
       }
     },
     "/tasks": {
@@ -13514,18 +13512,22 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Id"
           },
           "plan_version_id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Plan Version Id"
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "title": "Title"
           },
           "team_id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Team Id"
           },
           "assignee_id": {
             "anyOf": [
@@ -13536,58 +13538,60 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "title": "Assignee Id"
           },
           "status": {
-            "type": "string",
-            "enum": [
-              "To Do",
-              "Ready",
-              "In Progress",
-              "Blocked",
-              "Done",
-              "Cancelled"
-            ]
+            "$ref": "#/components/schemas/TaskStatus"
           },
           "version": {
-            "type": "integer"
+            "type": "integer",
+            "title": "Version"
           },
           "estimated_minutes": {
-            "type": "integer"
+            "type": "integer",
+            "title": "Estimated Minutes"
           },
           "remaining_minutes": {
-            "type": "integer"
+            "type": "integer",
+            "title": "Remaining Minutes"
           },
           "starts_at": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "title": "Starts At"
           },
           "ends_at": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "title": "Ends At"
           },
           "required_skill_ids": {
             "items": {
               "type": "string",
               "format": "uuid"
             },
-            "type": "array"
+            "type": "array",
+            "title": "Required Skill Ids"
           },
           "predecessor_ids": {
             "items": {
               "type": "string",
               "format": "uuid"
             },
-            "type": "array"
+            "type": "array",
+            "title": "Predecessor Ids"
           },
           "allocations": {
             "items": {
               "$ref": "#/components/schemas/Interval"
             },
-            "type": "array"
+            "type": "array",
+            "title": "Allocations"
           },
           "assignment_locked": {
-            "type": "boolean"
+            "type": "boolean",
+            "title": "Assignment Locked"
           },
           "result": {
             "anyOf": [
@@ -13597,7 +13601,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "title": "Result"
           }
         },
         "additionalProperties": false,
@@ -13619,48 +13624,50 @@
           "allocations",
           "assignment_locked",
           "result"
-        ]
+        ],
+        "title": "TaskView"
       },
       "PlanView": {
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Id"
           },
           "ticket_id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Ticket Id"
           },
           "plan_version_id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Plan Version Id"
           },
           "version": {
-            "type": "integer"
+            "type": "integer",
+            "title": "Version"
           },
           "state": {
-            "type": "string",
-            "enum": [
-              "Draft",
-              "Effective",
-              "Superseded",
-              "Cancelled"
-            ]
+            "$ref": "#/components/schemas/PlanState"
           },
           "goal": {
-            "type": "string"
+            "type": "string",
+            "title": "Goal"
           },
           "tasks": {
             "items": {
               "$ref": "#/components/schemas/TaskView"
             },
-            "type": "array"
+            "type": "array",
+            "title": "Tasks"
           },
           "source_versions": {
             "additionalProperties": {
               "type": "integer"
             },
-            "type": "object"
+            "type": "object",
+            "title": "Source Versions"
           }
         },
         "additionalProperties": false,
@@ -13674,7 +13681,8 @@
           "goal",
           "tasks",
           "source_versions"
-        ]
+        ],
+        "title": "PlanView"
       },
       "ProposalCommand": {
         "type": "object",
@@ -16943,11 +16951,13 @@
         "properties": {
           "starts_at": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "title": "Starts At"
           },
           "ends_at": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "title": "Ends At"
           }
         },
         "additionalProperties": false,
@@ -16955,18 +16965,33 @@
         "required": [
           "starts_at",
           "ends_at"
-        ]
+        ],
+        "title": "Interval"
       },
       "ManualPlanCreate": {
         "properties": {
           "expectedVersion": {
             "type": "integer",
-            "minimum": 1.0
+            "minimum": 1.0,
+            "title": "Expectedversion"
+          },
+          "plan_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan Id"
           },
           "goal": {
             "type": "string",
             "maxLength": 4000,
-            "minLength": 1
+            "minLength": 1,
+            "title": "Goal"
           },
           "tasks": {
             "items": {
@@ -16974,7 +16999,8 @@
             },
             "type": "array",
             "maxItems": 50,
-            "minItems": 1
+            "minItems": 1,
+            "title": "Tasks"
           },
           "dependencies": {
             "items": {
@@ -16991,37 +17017,44 @@
           "expectedVersion",
           "goal",
           "tasks"
-        ]
+        ],
+        "title": "ManualPlanCreate"
       },
       "ManualTaskInput": {
         "properties": {
           "starts_at": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "title": "Starts At"
           },
           "ends_at": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "title": "Ends At"
           },
           "title": {
             "type": "string",
             "maxLength": 180,
-            "minLength": 1
+            "minLength": 1,
+            "title": "Title"
           },
           "estimated_minutes": {
             "type": "integer",
             "maximum": 2147483647.0,
-            "minimum": 1.0
+            "minimum": 1.0,
+            "title": "Estimated Minutes"
           },
           "effort_evidence_ref": {
             "type": "string",
             "maxLength": 120,
-            "minLength": 1
+            "minLength": 1,
+            "title": "Effort Evidence Ref"
           },
           "effort_evidence_version": {
             "type": "integer",
             "maximum": 2147483647.0,
-            "minimum": 1.0
+            "minimum": 1.0,
+            "title": "Effort Evidence Version"
           },
           "required_skill_ids": {
             "items": {
@@ -17029,7 +17062,8 @@
               "format": "uuid"
             },
             "type": "array",
-            "maxItems": 50
+            "maxItems": 50,
+            "title": "Required Skill Ids"
           }
         },
         "additionalProperties": false,
@@ -17042,7 +17076,8 @@
           "effort_evidence_ref",
           "effort_evidence_version",
           "required_skill_ids"
-        ]
+        ],
+        "title": "ManualTaskInput"
       },
       "TaskProgress": {
         "properties": {
@@ -17400,6 +17435,121 @@
           "predecessor_index"
         ],
         "title": "PlanDependencyInput"
+      },
+      "PlanActivation": {
+        "properties": {
+          "plan_version_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Plan Version Id"
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expectedversion"
+          },
+          "expected_effective_version_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Effective Version Id"
+          },
+          "carryover": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewedTask"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Carryover"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "plan_version_id",
+          "expectedVersion",
+          "expected_effective_version_id"
+        ],
+        "title": "PlanActivation"
+      },
+      "ReviewedTask": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expectedversion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "expectedVersion"
+        ],
+        "title": "ReviewedTask"
+      },
+      "TaskStatus": {
+        "type": "string",
+        "enum": [
+          "To Do",
+          "Ready",
+          "In Progress",
+          "Blocked",
+          "Done",
+          "Cancelled"
+        ]
+      },
+      "PlanState": {
+        "type": "string",
+        "enum": [
+          "Draft",
+          "Effective",
+          "Superseded",
+          "Cancelled"
+        ]
+      },
+      "PlanPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PlanView"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "PlanPage",
+        "additionalProperties": false
       }
     }
   },

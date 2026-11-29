@@ -23,6 +23,7 @@ from app.modules.tickets.assignment import (
 from app.modules.tickets.models import Ticket
 from app.modules.tickets.read import ListScope
 from app.modules.work_management.models import (
+    PlanCarryover,
     PlanVersion,
     TaskAllocation,
     TaskDependency,
@@ -54,6 +55,7 @@ class ManualTaskInput(Interval):
             self.estimated_minutes * 60
             > (self.ends_at - self.starts_at).total_seconds()
             or len(set(self.required_skill_ids)) != len(self.required_skill_ids)
+            or not any(character.isalnum() for character in self.effort_evidence_ref)
             or chr(0) in self.effort_evidence_ref
             or chr(0) in self.title
         ):
@@ -97,6 +99,7 @@ class ManualPlanCreate(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
     expectedVersion: int = Field(ge=1, strict=True)
+    plan_id: UUID | None = None
     goal: str = Field(min_length=1, max_length=4000)
     tasks: list[ManualTaskInput] = Field(min_length=1, max_length=50)
     dependencies: list[PlanDependencyInput] = Field(
@@ -153,6 +156,8 @@ class TaskPage(BaseModel):
 
 
 class PlanPage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     items: list[PlanView]
     total: int
     page: int
@@ -242,6 +247,25 @@ def plan_views(
     )
     for task in task_views(db, list(rows)):
         grouped[task.plan_version_id].append(task)
+    carried_rows = list(
+        db.execute(
+            select(PlanCarryover.plan_version_id, WorkTask)
+            .join(WorkTask, WorkTask.id == PlanCarryover.task_id)
+            .where(
+                PlanCarryover.plan_version_id.in_(grouped),
+                WorkTask.id.in_(task_query(db, actor).with_only_columns(WorkTask.id)),
+            )
+            .order_by(PlanCarryover.task_id)
+        )
+    )
+    carried_views = {
+        view.id: view
+        for view in task_views(
+            db, list({row.id: row for _, row in carried_rows}.values())
+        )
+    }
+    for version_id, carried_task in carried_rows:
+        grouped[version_id].append(carried_views[carried_task.id])
     return [
         PlanView(
             id=version.plan_id,
@@ -277,14 +301,24 @@ def create_manual_plan(
     ):
         raise TicketCommandRejected(422, "UNKNOWN_SKILL")
     now = read_utc(clock)
-    plan = WorkPlan(id=uuid4(), ticket_id=ticket_id)
-    db.add(plan)
-    db.flush()
+    plan = db.get(WorkPlan, body.plan_id) if body.plan_id else None
+    if body.plan_id and (plan is None or plan.ticket_id != ticket_id):
+        raise TicketCommandRejected(404, "NOT_FOUND")
+    if plan is None:
+        plan = WorkPlan(id=uuid4(), ticket_id=ticket_id)
+        db.add(plan)
+        db.flush()
+    next_version = (
+        db.scalar(
+            select(func.max(PlanVersion.version)).where(PlanVersion.plan_id == plan.id)
+        )
+        or 0
+    ) + 1
     version = PlanVersion(
         id=uuid4(),
         plan_id=plan.id,
         ticket_id=ticket_id,
-        version=1,
+        version=next_version,
         state="Draft",
         goal=body.goal,
         source_ticket_version=ticket.version,
@@ -328,7 +362,7 @@ def create_manual_plan(
         action="work_plan.manual_create",
         target=Target("work_plan", plan.id),
         before=SafeFacts(),
-        after=SafeFacts(version=1),
+        after=SafeFacts(version=next_version),
         clock=lambda: now,
     )
     return CommandResult(version.id, version.version)

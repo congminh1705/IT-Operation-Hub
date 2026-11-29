@@ -126,6 +126,7 @@ from app.modules.work_management.allocation import (
     update_task_progress,
 )
 from app.modules.work_management.lifecycle import TaskTransition, transition_task
+from app.modules.work_management.plans import PlanActivation, activate_plan
 from app.modules.work_management.service import (
     ManualPlanCreate,
     PlanPage,
@@ -624,6 +625,32 @@ def organization_router(
                 db, authorize(db, request, write=True), result
             ),
             status=201,
+            admin=False,
+        )
+
+    @router.post(
+        "/plans/{id}/activate",
+        operation_id="activatePlan",
+        tags=["Plans"],
+        response_model=PlanView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={
+            status: {"model": Error} for status in (401, 403, 404, 409, 422, 503)
+        },
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def activate_ticket_plan(
+        id: UUID, request: Request, body: PlanActivation
+    ) -> Response:
+        return change(
+            request,
+            "work_plan.activate",
+            {"id": str(id), **body.model_dump(mode="json")},
+            lambda db, actor: activate_plan(db, actor, id, body, configured().clock),
+            lambda db, result: created_plan(
+                db, authorize(db, request, write=True), result
+            ),
+            status=200,
             admin=False,
         )
 
