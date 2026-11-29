@@ -1,5 +1,5 @@
 import os
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
 from unicodedata import normalize
@@ -17,7 +17,10 @@ from app.modules.organization.http import error_response, organization_router
 
 
 def create_app(
-    service: AuthService | None = None, settings: AuthSettings | None = None
+    service: AuthService | None = None,
+    settings: AuthSettings | None = None,
+    *,
+    assistant_readiness: Callable[[], bool] | None = None,
 ) -> FastAPI:
     if settings is None:
         blocklist_path = os.getenv("ITOH_PASSWORD_BLOCKLIST")
@@ -67,6 +70,9 @@ def create_app(
         operation = getattr(request.scope.get("route"), "operation_id", None)
         if operation in {
             "listAudit",
+            "createAutomationPolicy",
+            "getAutomationPolicy",
+            "setAutomationPolicyState",
             "createWorkflowDraft",
             "getWorkflowVersion",
             "publishWorkflowVersion",
@@ -103,7 +109,10 @@ def create_app(
 
     application.include_router(health_router, prefix="/api/v1")
     application.include_router(auth_router(service, settings), prefix="/api/v1")
-    application.include_router(organization_router(service, settings), prefix="/api/v1")
+    application.include_router(
+        organization_router(service, settings, assistant_readiness=assistant_readiness),
+        prefix="/api/v1",
+    )
     return application
 
 
