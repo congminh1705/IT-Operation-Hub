@@ -15392,3 +15392,66 @@ PostgreSQL used the local development port with per-test schemas. Redis used the
 #### 10. Next step
 
 - Verify worker termination and recovery before marking the remaining leaves and Parent done.
+
+
+### WF-05 live worker recovery
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-05/live-worker-recovery-01
+- Tasks: [WF-05.02](../tasks/WF-05.02.md) and [WF-05.03](../tasks/WF-05.03.md)
+- Parent / phase: WF-05 / B
+- Executor: Codex
+- Recorded at: 2026-11-29T13:56:16+07:00
+- States before / after: review / done. Parent EPIC_IN_PROGRESS / EPIC_DONE.
+- Previous: [PO code acceptance and PR](#wf-05-po-code-acceptance-and-pr).
+
+#### 2. Scope and delivered result
+
+- Added an opt-in Linux process check using a fixture consumer, real PostgreSQL and real Redis. The consumer commits the effect and pauses before returning to Celery so its ACK has not run.
+- Killed the first worker and started a replacement. Redis redelivered the same Celery message, which returned the persisted result.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/tests/test_outbox_linux_crash.py | test_worker_sigkill_after_commit_before_ack |
+| Task cards, board, context and package tracker | Record closure and link evidence |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| WF-05.02 post-commit worker loss | Redelivery returns stored result with one effect | First process exited -9. Both workers logged the same Celery message ID. PostgreSQL effect count stayed 1 | pass |
+| WF-05.03 recovery | Broker acknowledges the recovered delivery, with no duplicate claim | Redis unacked count was 1 after kill and 0 after the replacement ACK. Claim attempt stayed 1 | pass |
+
+#### 5. Verification results
+
+| Working directory | Command | Actual | Outcome |
+| --- | --- | --- | --- |
+| Backend checkout mounted at /checkout on WSL Docker | python -m pytest -q -s tests/test_outbox_linux_crash.py tests/test_outbox_delivery.py | 5 passed in 15.93s with PostgreSQL and Redis test DSNs configured. Celery issued a warning because the numeric non-root UID/GID had no account entry in the image | pass |
+| src/backend | ruff check . | All checks passed | pass |
+| src/backend | mypy app | 56 source files checked | pass |
+
+#### 6. Review
+
+- PO previously approved the code. Codex ran and verified the remaining process failure scenario.
+- Production worker runtime code was unchanged by this verification.
+
+#### 7. Remaining blockers and decisions
+
+- No outstanding in-scope WF-05 acceptance case. Application consumer registration remains with the owning modules.
+
+#### 8. Artifacts and evidence
+
+- Observed terminal output: `SIGKILL=-9; Redis unacked 1 -> 0; durable effect count=1, attempt=1`.
+- [PR #53](https://github.com/congminh1705/IT-Operation-Hub/pull/53) open into main.
+
+#### 9. Execution record synchronization
+
+- WF-05.01, WF-05.02 and WF-05.03 are done. Task handoffs, current context and execution board are current. Package tracker records EPIC_DONE.
+
+#### 10. Next step
+
+- Merge review of PR #53. WF-06 has not started.

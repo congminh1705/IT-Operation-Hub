@@ -14,7 +14,7 @@ authority: derived
 
 ## Latest task report
 
-- PO accepted WF-05 code. WF-05.01 done; WF-05.02 and WF-05.03 review pending live worker termination evidence. [PR #53](https://github.com/congminh1705/IT-Operation-Hub/pull/53) open into main. [Acceptance and prior verification](task-history.md#wf-05-po-code-acceptance-and-pr).
+- WF-05 EPIC_DONE. All three leaves done following PO code acceptance and Codex verification. Linux SIGKILL after commit and before ACK passed, with one durable effect after Redis redelivery. [Recovery evidence](task-history.md#wf-05-live-worker-recovery). [PR #53](https://github.com/congminh1705/IT-Operation-Hub/pull/53) open into main.
 
 - WF-04 EPIC_DONE after PO acceptance. All three leaves done. Backend 81 and frontend 135 tests passed, plus frontend typecheck, lint and build. [Report](task-history.md#wf-04-po-acceptance)
 
