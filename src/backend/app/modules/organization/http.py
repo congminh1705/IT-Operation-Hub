@@ -62,6 +62,7 @@ from app.modules.automation.policies import (
     get_policy,
     set_policy_state,
 )
+from app.modules.automation.runs import RunView, RunViewPage, get_run, list_runs
 from app.modules.automation.workflows import (
     WorkflowDraft,
     WorkflowExecutionView,
@@ -634,6 +635,36 @@ def organization_router(
             status=201,
             admin=False,
         )
+
+    @router.get(
+        "/automation/runs",
+        operation_id="listRuns",
+        tags=["Runs"],
+        response_model=RunViewPage,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={status: {"model": Error} for status in (401, 403, 422, 503)},
+    )
+    def automation_runs(
+        request: Request,
+        page: Annotated[int, Query(ge=1, le=10000)] = 1,
+        page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: list_runs(db, actor, page, page_size),
+            admin=False,
+        )
+
+    @router.get(
+        "/automation/runs/{id}",
+        operation_id="getRun",
+        tags=["Runs"],
+        response_model=RunView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={status: {"model": Error} for status in (401, 403, 404, 422, 503)},
+    )
+    def automation_run(id: UUID, request: Request) -> Response:
+        return query(request, lambda db, actor: get_run(db, actor, id), admin=False)
 
     @router.get(
         "/approvals",

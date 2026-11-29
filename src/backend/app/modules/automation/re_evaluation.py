@@ -154,7 +154,13 @@ def enqueue_reminder(
                 correlation_id=event.correlation_id,
                 causation_id=event.id,
                 handlers=("operations.deadline_reminder",),
-                facts=SafeFacts(version=item.version, assignee_id=context.recipient_id),
+                facts=SafeFacts(
+                    version=item.version,
+                    assignee_id=context.recipient_id,
+                    policy_id=context.policy_id,
+                    policy_version=context.policy_version,
+                    grantor_id=context.actor_id,
+                ),
                 clock=clock,
             )
 
@@ -213,7 +219,12 @@ def request_review(
             causation_id=event.id,
             handlers=("automation.exception_review",),
             facts=SafeFacts(
-                version=item.version, active=item.locked, reason_provided=True
+                version=item.version,
+                active=item.locked,
+                reason_provided=True,
+                policy_id=context.policy_id,
+                policy_version=context.policy_version,
+                grantor_id=context.actor_id,
             ),
             clock=clock,
         )
@@ -282,6 +293,7 @@ def affected_work_handler(database: Database, clock: Clock) -> Handler:
                         source_current=partial(
                             source_is_current, event=event, item=item
                         ),
+                        source_event_id=event.id,
                     )
                     if result["status"] == "succeeded":
                         assigned += 1

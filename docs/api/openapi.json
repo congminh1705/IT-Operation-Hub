@@ -7323,7 +7323,7 @@
         "tags": [
           "Runs"
         ],
-        "description": "Scoped/redacted, never arbitrary prompts, secrets or other users chats. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "description": "Scoped/redacted, never arbitrary prompts, secrets or other users chats. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
         "security": [
           {
             "SessionCookie": []
@@ -7425,7 +7425,7 @@
           "ADMIN"
         ],
         "x-data-scope": "Scoped/redacted, never arbitrary prompts, secrets or other users chats.",
-        "x-implementation-status": "not-started",
+        "x-implementation-status": "implemented",
         "x-source-use-cases": "UC-OPS09",
         "x-business-rules": "BR-19/22; retry permission does not bypass deduplication"
       }
@@ -7437,7 +7437,7 @@
         "tags": [
           "Runs"
         ],
-        "description": "Scoped/redacted events/actions/errors/usage. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "description": "Scoped/redacted events/actions/errors/usage. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
         "security": [
           {
             "SessionCookie": []
@@ -7542,7 +7542,7 @@
           "ADMIN"
         ],
         "x-data-scope": "Scoped/redacted events/actions/errors/usage.",
-        "x-implementation-status": "not-started",
+        "x-implementation-status": "implemented",
         "x-source-use-cases": "UC-OPS09",
         "x-business-rules": "BR-19/22; retry permission does not bypass deduplication"
       }
@@ -15045,81 +15045,168 @@
         ],
         "additionalProperties": false
       },
-      "RunView": {
-        "type": "object",
+      "RunAction": {
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Id"
           },
-          "version": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "event_id": {
+          "target_id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Target Id"
           },
-          "status": {
-            "type": "string"
+          "type": {
+            "type": "string",
+            "title": "Type"
           },
-          "source_versions": {
-            "$ref": "#/components/schemas/Snapshot"
+          "execution_status": {
+            "type": "string",
+            "title": "Execution Status"
           },
-          "actions": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                "target_id": {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                "execution_status": {
-                  "type": "string"
-                },
-                "error_code": {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                }
-              },
-              "required": [
-                "id",
-                "execution_status"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "usage_cost_usd": {
+          "error_code": {
             "anyOf": [
               {
-                "type": "number",
-                "minimum": 0
+                "type": "string"
               },
               {
                 "type": "null"
               }
-            ]
+            ],
+            "title": "Error Code"
+          },
+          "policy_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Id"
+          },
+          "policy_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Version"
+          },
+          "grantor_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grantor Id"
           }
         },
+        "type": "object",
+        "required": [
+          "id",
+          "target_id",
+          "type",
+          "execution_status"
+        ],
+        "title": "RunAction"
+      },
+      "RunView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Event Id"
+          },
+          "event_type": {
+            "type": "string",
+            "title": "Event Type"
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Occurred At"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "source_versions": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "format": "uuid"
+            },
+            "type": "object",
+            "title": "Source Versions"
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/RunAction"
+            },
+            "type": "array",
+            "title": "Actions"
+          },
+          "action_count": {
+            "type": "integer",
+            "title": "Action Count"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "usage_cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usage Cost Usd"
+          }
+        },
+        "type": "object",
         "required": [
           "id",
           "version",
+          "event_id",
+          "event_type",
+          "occurred_at",
           "status",
           "source_versions",
-          "actions"
+          "actions",
+          "action_count"
         ],
-        "additionalProperties": false
+        "title": "RunView"
       },
       "ApprovalImpact": {
         "type": "object",
@@ -16369,34 +16456,35 @@
         "additionalProperties": false
       },
       "RunViewPage": {
-        "type": "object",
         "properties": {
           "items": {
-            "type": "array",
             "items": {
               "$ref": "#/components/schemas/RunView"
-            }
-          },
-          "page": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "page_size": {
-            "type": "integer",
-            "minimum": 1
+            },
+            "type": "array",
+            "title": "Items"
           },
           "total": {
             "type": "integer",
-            "minimum": 0
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
           }
         },
+        "type": "object",
         "required": [
           "items",
+          "total",
           "page",
-          "page_size",
-          "total"
+          "page_size"
         ],
-        "additionalProperties": false
+        "title": "RunViewPage"
       },
       "ApprovalViewPage": {
         "type": "object",
