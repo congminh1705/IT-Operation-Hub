@@ -15130,3 +15130,328 @@ Parent registry and leaf states synchronized. Current context links here.
 
 #### 10. Next action
 Deliver the WF-04 PR. Start WF-05 only after separate authorization and verified prerequisites.
+
+
+### WF-05.01 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-05.01/attempt-01
+- Task: [WF-05.01](../tasks/WF-05.01.md)
+- Parent / phase: WF-05 / B
+- Executor: Codex
+- Started at: 2026-11-29T13:32:00+07:00 (approximately)
+- Ended at: 2026-11-29T13:35:49+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none, first implementation
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Linux Celery/Redis runtime with three named queues and one Beat.
+- Delivered this attempt: Docker Compose runtime, isolated Redis, one Beat guarded by a shared lock and explicit routing.
+- Incomplete scope / deviations: Durable claim and outage handling belong to WF-05.02 and WF-05.03.
+
+#### 3. Changed files and key symbols
+
+| Path | Change | Purpose |
+| --- | --- | --- |
+| src/backend/app/workers/runtime.py | Celery application and three routes | Isolate AI, SLA and index routing |
+| src/backend/compose.workers.yaml and Dockerfile.workers | Linux runtime, health gate and Beat lock | Start worker services locally |
+| src/backend/pyproject.toml and uv.lock | Celery Redis dependency | Reproducible dependency install |
+| src/backend/README.md | Smoke commands | Reproduce checks |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Linux runtime | Redis healthy, three distinct queue bindings and one Beat | PONG, ai/sla/index bindings, second lock acquisition exit 1 | pass | Commands below |
+| Business boundary | No business commands exposed by runtime | Source registers no business task handlers | pass | runtime.py |
+| Durable effects and outage | Later leaves exercise database and broker failure | No delivery claim or outage checks run | not-run | WF-05.02 and WF-05.03 |
+
+#### 5. Verification results
+
+Commands ran in WSL Ubuntu with Docker Compose. Prefix for commands below is `docker compose -p itoh-wf05-smoke -f compose.workers.yaml`.
+
+| Directory | Command suffix | Expected | Actual | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | up -d --build | Worker and Beat start after healthy Redis | Images built, services started | pass |
+| src/backend | exec -T redis redis-cli ping | PONG | PONG | pass |
+| src/backend | exec -T worker celery -A app.workers.runtime inspect active_queues | Independent ai/sla/index bindings | One online node, three distinct exchanges and routing keys | pass |
+| src/backend | exec -T beat flock -n /state/beat.lock true | Second lock blocked | Exit 1 | pass |
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review. PO review pending.
+- Findings / resolution: Initial queues shared Celery default exchange and routing key. Explicit per-queue bindings applied and verified in Linux.
+
+#### 7. Remaining blockers and decisions
+
+- PO acceptance for WF-05.01 is pending.
+- Durable outbox and outage verification remain with subsequent leaves.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/WF-05.01.md#6-evidence-and-handoff)
+- Command outputs are summarized above. Runtime is local WSL Docker.
+- Branch: phase-b/wf-05-durable-worker-delivery, based on main e62b9e4.
+
+#### 9. Execution record synchronization
+
+- Task handoff, execution board and current context updated.
+- Parent remains EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- WF-05.02 requires WF-05.01 done. Resume with durable claim and idempotent consumer checks.
+
+
+### WF-05.02 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-05.02/attempt-01
+- Task: [WF-05.02](../tasks/WF-05.02.md)
+- Parent / phase: WF-05 / B
+- Executor: Codex
+- Started at: 2026-11-29 UTC+07, exact start time unavailable
+- Ended at: 2026-11-29T13:45:41+07:00
+- State before / after: pending / review
+- Previous attempt: none
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Lease and replay PostgreSQL-backed intents.
+- Delivered: Commit effect and delivery marker atomically, fence stale leases and return the stored effect on replay.
+- Remaining: joint PO acceptance. Business consumer registration and effects belong to their owning modules.
+
+#### 3. Changed files and key symbols
+
+| Path under src/backend | Change and purpose |
+| --- | --- |
+| app/workers/delivery.py, app/workers/transport.py, migration 0028 | Lease and replay PostgreSQL-backed intents |
+| tests/test_outbox_delivery.py | Database, replay and broker failure evidence |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Lease and replay PostgreSQL-backed intents | Recover without losing pending facts or repeating committed effects | Expired lease reclaimed, stale attempt rejected, pre-commit failure rolled back, replay returned stored result and version-aware projection ignored older facts. | pass | tests/test_outbox_delivery.py |
+
+#### 5. Verification results
+
+| Working directory | Command | Expected | Actual | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python -m pytest tests/test_outbox_delivery.py -q | PostgreSQL replay and recovery assertions pass | Focused PostgreSQL test passed before WF-05.03. | pass |
+
+#### 6. Review
+
+- Codex self-review complete. PO acceptance pending.
+- Restart behavior exercised by lease expiry, transaction failure and replay. An operating-system kill of a Linux worker was not performed.
+
+#### 7. Remaining blockers and decisions
+
+- Await PO acceptance. The smoke consumer is a fixture and does not execute production business work.
+
+#### 8. Artifacts and evidence
+
+- [Task evidence](../tasks/WF-05.02.md#6-evidence-and-handoff)
+- Delivery branch: phase-b/wf-05-durable-worker-delivery.
+
+#### 9. Execution record synchronization
+
+- Card, board and current context updated. Parent is EPIC_IN_PROGRESS pending PO.
+
+#### 10. Next step
+
+- WF-05.03 continued under the requested Parent scope. All leaves await joint PO acceptance.
+
+
+### WF-05.03 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-05.03/attempt-01
+- Task: [WF-05.03](../tasks/WF-05.03.md)
+- Parent / phase: WF-05 / B
+- Executor: Codex
+- Started at: 2026-11-29 UTC+07, exact start time unavailable
+- Ended at: 2026-11-29T13:45:41+07:00
+- State before / after: pending / review
+- Previous attempt: none
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Bound retries, dead-letter and expose worker health.
+- Delivered: Preserve pending facts through broker failure, retry with bounded jitter and persist terminal failure metadata.
+- Remaining: joint PO acceptance. Business consumer registration and effects belong to their owning modules.
+
+#### 3. Changed files and key symbols
+
+| Path under src/backend | Change and purpose |
+| --- | --- |
+| app/workers/delivery.py, app/workers/health.py, migration 0029 | Bound retries, dead-letter and expose worker health |
+| tests/test_outbox_delivery.py | Database, replay and broker failure evidence |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Bound retries, dead-letter and expose worker health | Recover without losing pending facts or repeating committed effects | Unreachable Redis left intent pending, real Redis delivered it after recovery, exhausted attempts persisted a failure code and database readiness remained independent. | pass | tests/test_outbox_delivery.py |
+
+#### 5. Verification results
+
+| Working directory | Command | Expected | Actual | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python -m pytest tests/test_outbox_delivery.py -q | PostgreSQL replay and recovery assertions pass | Focused PostgreSQL and Redis checks, Ruff and Mypy passed. | pass |
+
+| src/backend | python -m pytest --basetemp .venv/pytest-wf05-verified -q | Full backend regression with isolated PostgreSQL schemas and Redis | 85 passed, one existing Starlette/httpx deprecation warning | pass |
+| src/backend | ruff check .; mypy app | Static checks pass | Ruff passed; Mypy checked 56 files | pass |
+
+PostgreSQL used the local development port with per-test schemas. Redis used the isolated WSL Docker instance exposed on loopback. Broker failure used a refused socket and recovery used the real Redis instance.
+
+#### 6. Review
+
+- Codex self-review complete. PO acceptance pending.
+- Restart behavior exercised by lease expiry, transaction failure and replay. An operating-system kill of a Linux worker was not performed.
+
+#### 7. Remaining blockers and decisions
+
+- Await PO acceptance. The smoke consumer is a fixture and does not execute production business work.
+
+#### 8. Artifacts and evidence
+
+- [Task evidence](../tasks/WF-05.03.md#6-evidence-and-handoff)
+- Delivery branch: phase-b/wf-05-durable-worker-delivery.
+
+#### 9. Execution record synchronization
+
+- Card, board and current context updated. Parent is EPIC_IN_PROGRESS pending PO.
+
+#### 10. Next step
+
+- PO joint acceptance of WF-05.01 through WF-05.03.
+
+
+### WF-05 PO code acceptance and PR
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-05/po-code-acceptance-01
+- Parent / phase: WF-05 / B
+- Executor: Codex
+- Recorded at: 2026-11-29T13:50:19+07:00
+- State: EPIC_IN_PROGRESS
+
+#### 2. Scope and delivered result
+
+- PO accepted the code for all three WF-05 leaves and requested a PR.
+- GitHub PR [#53](https://github.com/congminh1705/IT-Operation-Hub/pull/53) opened against main.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| Task cards, execution board and current context | Record PO code acceptance and current verification status |
+
+#### 4. Acceptance results
+
+| Task | Result | Evidence |
+| --- | --- | --- |
+| WF-05.01 | done | Linux smoke checks passed and PO accepted code |
+| WF-05.02 and WF-05.03 | review | PO accepted code. Live worker termination before ACK remains unverified across the recovery path |
+
+#### 5. Verification results
+
+| Check | Result |
+| --- | --- |
+| PR base, head, title and body | pass |
+| Prior PostgreSQL and Redis test suite | 85 passed, recorded in WF-05.03 attempt 01 |
+| Forced worker termination before ACK | not-run |
+
+#### 6. Review
+
+- PO accepted code. Prior technical evidence is retained.
+
+#### 7. Remaining blockers and decisions
+
+- Live worker termination before ACK remains unverified. Replay and lease-expiry tests passed.
+
+#### 8. Artifacts and evidence
+
+- [PR #53](https://github.com/congminh1705/IT-Operation-Hub/pull/53)
+- [WF-05.03 verification report](#wf-0503-attempt-01)
+
+#### 9. Execution record synchronization
+
+- Task cards, execution board and current context updated. Parent remains EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- Verify worker termination and recovery before marking the remaining leaves and Parent done.
+
+
+### WF-05 live worker recovery
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-05/live-worker-recovery-01
+- Tasks: [WF-05.02](../tasks/WF-05.02.md) and [WF-05.03](../tasks/WF-05.03.md)
+- Parent / phase: WF-05 / B
+- Executor: Codex
+- Recorded at: 2026-11-29T13:56:16+07:00
+- States before / after: review / done. Parent EPIC_IN_PROGRESS / EPIC_DONE.
+- Previous: [PO code acceptance and PR](#wf-05-po-code-acceptance-and-pr).
+
+#### 2. Scope and delivered result
+
+- Added an opt-in Linux process check using a fixture consumer, real PostgreSQL and real Redis. The consumer commits the effect and pauses before returning to Celery so its ACK has not run.
+- Killed the first worker and started a replacement. Redis redelivered the same Celery message, which returned the persisted result.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/tests/test_outbox_linux_crash.py | test_worker_sigkill_after_commit_before_ack |
+| Task cards, board, context and package tracker | Record closure and link evidence |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| WF-05.02 post-commit worker loss | Redelivery returns stored result with one effect | First process exited -9. Both workers logged the same Celery message ID. PostgreSQL effect count stayed 1 | pass |
+| WF-05.03 recovery | Broker acknowledges the recovered delivery, with no duplicate claim | Redis unacked count was 1 after kill and 0 after the replacement ACK. Claim attempt stayed 1 | pass |
+
+#### 5. Verification results
+
+| Working directory | Command | Actual | Outcome |
+| --- | --- | --- | --- |
+| Backend checkout mounted at /checkout on WSL Docker | python -m pytest -q -s tests/test_outbox_linux_crash.py tests/test_outbox_delivery.py | 5 passed in 15.93s with PostgreSQL and Redis test DSNs configured. Celery issued a warning because the numeric non-root UID/GID had no account entry in the image | pass |
+| src/backend | ruff check . | All checks passed | pass |
+| src/backend | mypy app | 56 source files checked | pass |
+
+#### 6. Review
+
+- PO previously approved the code. Codex ran and verified the remaining process failure scenario.
+- Production worker runtime code was unchanged by this verification.
+
+#### 7. Remaining blockers and decisions
+
+- No outstanding in-scope WF-05 acceptance case. Application consumer registration remains with the owning modules.
+
+#### 8. Artifacts and evidence
+
+- Observed terminal output: `SIGKILL=-9; Redis unacked 1 -> 0; durable effect count=1, attempt=1`.
+- [PR #53](https://github.com/congminh1705/IT-Operation-Hub/pull/53) open into main.
+
+#### 9. Execution record synchronization
+
+- WF-05.01, WF-05.02 and WF-05.03 are done. Task handoffs, current context and execution board are current. Package tracker records EPIC_DONE.
+
+#### 10. Next step
+
+- Merge review of PR #53. WF-06 has not started.

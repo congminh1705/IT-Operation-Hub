@@ -138,7 +138,7 @@ This **work-package/epic registry** retains all 88 stable scope IDs. The registr
 | [WF-02](02-workflows.md#wf-02) | Publish verified workflow templates | [WF-01](02-workflows.md#wf-01), [PRE-02](00-decisions.md#pre-02) | EPIC_IN_PROGRESS |
 | [WF-03](02-workflows.md#wf-03) | Manage default-deny policies and grants | [WF-02](02-workflows.md#wf-02) | EPIC_IN_PROGRESS |
 | [WF-04](02-workflows.md#wf-04) | Filter candidates and atomically allocate capacity | [WF-01](02-workflows.md#wf-01), [FND-15](01-foundation.md#fnd-15), [PRE-02](00-decisions.md#pre-02) | EPIC_DONE |
-| [WF-05](02-workflows.md#wf-05) | Deliver durable outbox through Linux workers | [FND-02](01-foundation.md#fnd-02), [PRE-02](00-decisions.md#pre-02) | EPIC_READY |
+| [WF-05](02-workflows.md#wf-05) | Deliver durable outbox through Linux workers | [FND-02](01-foundation.md#fnd-02), [PRE-02](00-decisions.md#pre-02) | EPIC_DONE |
 | [WF-06](02-workflows.md#wf-06) | Implement exception proposals and approval decisions | [WF-03](02-workflows.md#wf-03), [WF-04](02-workflows.md#wf-04) | EPIC_READY |
 | [WF-07](02-workflows.md#wf-07) | Respect manual locks, overrides and disable | [WF-06](02-workflows.md#wf-06) | EPIC_READY |
 | [WF-08](02-workflows.md#wf-08) | Execute idempotent service commands from deterministic proposals | [WF-05](02-workflows.md#wf-05), [WF-07](02-workflows.md#wf-07) | EPIC_READY |

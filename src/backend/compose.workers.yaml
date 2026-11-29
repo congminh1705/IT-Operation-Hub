@@ -1,0 +1,39 @@
+services:
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - worker-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.workers
+    environment:
+      ITOH_REDIS_URL: redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: ["celery", "-A", "app.workers.runtime", "worker", "-Q", "ai,sla,index", "--loglevel=INFO"]
+
+  beat:
+    build:
+      context: .
+      dockerfile: Dockerfile.workers
+    environment:
+      ITOH_REDIS_URL: redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - worker-beat:/state
+    command: ["flock", "-n", "/state/beat.lock", "celery", "-A", "app.workers.runtime", "beat", "--pidfile=", "--schedule=/state/celerybeat", "--loglevel=INFO"]
+
+volumes:
+  worker-redis:
+  worker-beat:
