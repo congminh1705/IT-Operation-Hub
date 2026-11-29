@@ -14825,3 +14825,48 @@ Both task cards, board, current-context and history updated. Parent EPIC_IN_PROG
 
 #### 10. Next step
 PO reviews both leaves together before closure and PR delivery.
+
+
+<a id="wf-02-service-acceptance"></a>
+
+### WF-02 service acceptance (2026-11-29)
+
+#### 1. Metadata
+
+Format version: 1. Phase B. Owner PO. WF-02.01 and WF-02.02 review to done.
+
+#### 2. Scope
+
+PO accepted both workflow template service tasks in conversation.
+
+#### 3. Files
+
+Task cards, execution-board, current-context and task-history.
+
+#### 4. Acceptance
+
+Both service tasks done. Parent EPIC_IN_PROGRESS pending INT-03.
+
+#### 5. Checks
+
+Board and task status checked. Prior service verification recorded 12 passing checks. No application rerun for this documentation change.
+
+#### 6. Review
+
+PO confirmed service acceptance. Agent synchronized records.
+
+#### 7. Remaining work
+
+INT-03 UI integration and browser evidence. Migration 0026 has run in test schemas only.
+
+#### 8. Evidence
+
+[Service verification](#wf-02-projection-review), implementation commit 4123255.
+
+#### 9. Records
+
+Both task cards, board and current-context updated.
+
+#### 10. Next step
+
+Deliver the WF-02 PR according to the project workflow. INT-03 owns integration evidence.

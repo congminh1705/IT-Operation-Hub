@@ -152,8 +152,8 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [WF-01.01](../tasks/WF-01.01.md) | [WF-01](../02-workflows.md#wf-01) | Validate sourced same-version plan DAGs | [FND-16.03](../tasks/FND-16.03.md) | PO | done |
 | [WF-01.02](../tasks/WF-01.02.md) | [WF-01](../02-workflows.md#wf-01) | Activate one effective plan version atomically | [WF-01.01](../tasks/WF-01.01.md) | PO | done |
 | [WF-01.03](../tasks/WF-01.03.md) | [WF-01](../02-workflows.md#wf-01) | Revalidate task readiness against effective predecessors | [WF-01.02](../tasks/WF-01.02.md) | PO | done |
-| [WF-02.01](../tasks/WF-02.01.md) | [WF-02](../02-workflows.md#wf-02) | Implement sourced workflow draft/version ownership | [WF-01.03](../tasks/WF-01.03.md) | PO | review |
-| [WF-02.02](../tasks/WF-02.02.md) | [WF-02](../02-workflows.md#wf-02) | Publish immutable verified workflow versions | [WF-02.01](../tasks/WF-02.01.md) | PO | review |
+| [WF-02.01](../tasks/WF-02.01.md) | [WF-02](../02-workflows.md#wf-02) | Implement sourced workflow draft/version ownership | [WF-01.03](../tasks/WF-01.03.md) | PO | done |
+| [WF-02.02](../tasks/WF-02.02.md) | [WF-02](../02-workflows.md#wf-02) | Publish immutable verified workflow versions | [WF-02.01](../tasks/WF-02.01.md) | PO | done |
 | [WF-03.01](../tasks/WF-03.01.md) | [WF-03](../02-workflows.md#wf-03) | Persist bounded policies and service grants | [WF-02.02](../tasks/WF-02.02.md) | PO | pending |
 | [WF-03.02](../tasks/WF-03.02.md) | [WF-03](../02-workflows.md#wf-03) | Evaluate live grant authority and default-deny effects | [WF-03.01](../tasks/WF-03.01.md) | PO | pending |
 | [WF-03.03](../tasks/WF-03.03.md) | [WF-03](../02-workflows.md#wf-03) | Expose policy commands and availability projections | [WF-03.02](../tasks/WF-03.02.md) | PO | pending |
