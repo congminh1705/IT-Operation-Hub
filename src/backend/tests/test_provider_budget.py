@@ -142,3 +142,136 @@ def test_atomic_shared_budget_keeps_unknown_charge(database: Database) -> None:
             ),
             lambda: now,
         )
+
+
+def test_provider_execution_settles_usage_and_preserves_timeout_and_cancel(
+    database: Database,
+) -> None:
+    from datetime import UTC, datetime, timedelta
+    from uuid import uuid4
+
+    from sqlalchemy import select
+    from sqlalchemy.pool import QueuePool
+
+    from app.modules.automation.budget import (
+        BudgetRejected,
+        ProviderReservation,
+        QuotaWindow,
+    )
+    from app.modules.automation.provider import Usage
+    from app.modules.automation.provider_execution import execute_provider_call
+
+    now = datetime.now(UTC)
+    window_id = uuid4()
+    with database.transaction() as db:
+        db.add(
+            QuotaWindow(
+                id=window_id,
+                account_scope=uuid4(),
+                starts_at=now - timedelta(minutes=1),
+                expires_at=now + timedelta(hours=1),
+                verified_until=now + timedelta(hours=1),
+                enabled=True,
+                verified_free=True,
+                model_ids={"generation": ["fixture-gemini"]},
+                request_limit=20,
+                token_limit=12000,
+            )
+        )
+
+    request = ProviderInput(
+        mode="assistant",
+        operation="generation",
+        instruction="Synthetic case",
+        sources=(),
+    )
+    limits = ProviderLimits("fixture-gemini", 800, 100, 0.3)
+    intent = uuid4()
+
+    async def slow(*args):
+        assert isinstance(database.engine.pool, QueuePool)
+        assert database.engine.pool.checkedout() == 0
+        await asyncio.sleep(60)
+
+    async def succeeds(*args):
+        assert isinstance(database.engine.pool, QueuePool)
+        assert database.engine.pool.checkedout() == 0
+        return TransportReply(
+            "fixture-gemini",
+            '{"kind":"clarification","summary":"Need synthetic evidence","source_ids":[]}',
+            Usage(70, 18),
+        )
+
+    async def missing(*args):
+        return TransportReply(
+            "fixture-gemini",
+            '{"kind":"clarification","summary":"Need synthetic evidence","source_ids":[]}',
+        )
+
+    async def scenario():
+        result = await execute_provider_call(
+            database, window_id, intent, 1, slow, request, limits, lambda: now
+        )
+        assert result.status == "timeout"
+        retry = await execute_provider_call(
+            database, window_id, intent, 2, succeeds, request, limits, lambda: now
+        )
+        assert retry.status == "succeeded"
+        with pytest.raises(BudgetRejected, match="INVALID_RESERVATION"):
+            await execute_provider_call(
+                database, window_id, intent, 3, succeeds, request, limits, lambda: now
+            )
+        unknown = await execute_provider_call(
+            database, window_id, missing_id, 1, missing, request, limits, lambda: now
+        )
+        assert unknown.status == "succeeded" and unknown.usage is None
+        started = asyncio.Event()
+
+        async def cancelled(*args):
+            started.set()
+            await asyncio.sleep(60)
+
+        running = asyncio.create_task(
+            execute_provider_call(
+                database,
+                window_id,
+                cancelled_id,
+                1,
+                cancelled,
+                request,
+                limits,
+                lambda: now,
+            )
+        )
+        await started.wait()
+        running.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await running
+
+    missing_id, cancelled_id = uuid4(), uuid4()
+    asyncio.run(scenario())
+    with database.session() as db:
+        rows = {
+            (row.intent_id, row.attempt): row
+            for row in db.scalars(select(ProviderReservation))
+        }
+        assert (
+            rows[(intent, 1)].state == "unknown"
+            and rows[(intent, 1)].cost_microusd is None
+        )
+        known = rows[(intent, 2)]
+        assert (
+            known.state,
+            known.observed_model,
+            known.measured_input,
+            known.measured_output,
+        ) == (
+            "settled",
+            "fixture-gemini",
+            70,
+            18,
+        )
+        assert known.latency_ms is not None and known.cost_microusd == 0
+        assert rows[(missing_id, 1)].state == "unknown"
+        assert rows[(cancelled_id, 1)].outcome == "cancelled"
+        assert rows[(cancelled_id, 1)].state == "unknown"

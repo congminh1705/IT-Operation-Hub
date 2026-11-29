@@ -16838,3 +16838,199 @@ PostgreSQL used the local development port with per-test schemas. Redis used the
 #### 10. Next step
 
 - Merge review for PR #62. AI-03 has not started.
+
+
+### AI-03.01 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-03.01/attempt-01
+- Task: [AI-03.01](../tasks/AI-03.01.md)
+- Parent / phase: AI-03 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+
+#### 2. Scope and delivered result
+
+- Objective: Bounded structured provider adapter.
+- Delivered: Defined a provider-neutral input and output contract, bounded request/response limits and explicit refused, invalid and timeout outcomes. No credentials or domain-write interface is passed to the adapter.
+- D-48 supersedes the historical D-39 paid allowance. AI-03 permits no paid spend or fallback.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/automation/provider.py | Structured transport interface and validation |
+| src/backend/app/modules/automation/budget.py | Quota window and reservations |
+| src/backend/app/modules/automation/provider_execution.py | Async dispatch and settlement |
+| src/backend/migrations/versions/0036_provider_quota.py | Durable ledger tables and uniqueness |
+| src/backend/tests/test_provider_budget.py | Synthetic provider and PostgreSQL evidence |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| Bounded structured provider adapter | Bound data and requests, preserve quota under contention and settle only verified usage | Fixture provider checks passed for invalid response, refusal and timeout. In the final orchestration test, no DB connection was held during provider wait. | pass |
+
+#### 5. Verification results
+
+| Directory | Command / check | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_provider_budget.py with isolated PostgreSQL | 3 final targeted tests passed | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| live provider | Gemini model, account, region, free tier and quota | No live call, SDK selection or eligibility check in this attempt | not-run |
+
+#### 6. Review
+
+- Codex checked the internal service. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- The shipped contract was tested using a synthetic provider. Selecting and verifying a live Gemini profile and wiring consumers remain separate. No API key or account is configured.
+- No HTTP endpoint, OpenAPI change or browser scope. The fixture bounds do not assert live vendor token accounting.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/ai-03-provider-budget based on main 52dc5bc, in the existing worktree.
+- [Task handoff](../tasks/AI-03.01.md#6-evidence-and-handoff)
+
+#### 9. Execution record synchronization
+
+- Task, execution board, current context and package tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- AI-03.02 followed after focused verification.
+
+
+### AI-03.02 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-03.02/attempt-01
+- Task: [AI-03.02](../tasks/AI-03.02.md)
+- Parent / phase: AI-03 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+
+#### 2. Scope and delivered result
+
+- Objective: Atomic shared quota reservations.
+- Delivered: PostgreSQL accounts for confirmed, in-flight and unknown usage in one verified account window across generation, embedding and retry. Configured request and token caps are shared with 60/40 mode sublimits and no borrowing.
+- D-48 supersedes the historical D-39 paid allowance. AI-03 permits no paid spend or fallback.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/automation/provider.py | Structured transport interface and validation |
+| src/backend/app/modules/automation/budget.py | Quota window and reservations |
+| src/backend/app/modules/automation/provider_execution.py | Async dispatch and settlement |
+| src/backend/migrations/versions/0036_provider_quota.py | Durable ledger tables and uniqueness |
+| src/backend/tests/test_provider_budget.py | Synthetic provider and PostgreSQL evidence |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| Atomic shared quota reservations | Bound data and requests, preserve quota under contention and settle only verified usage | Concurrent reservations resulted in one eligible grant. Unknown timeout reservation remained charged. Background embedding used the same window. Unapproved model fallback was rejected. | pass |
+
+#### 5. Verification results
+
+| Directory | Command / check | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_provider_budget.py with isolated PostgreSQL | 3 final targeted tests passed | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| live provider | Gemini model, account, region, free tier and quota | No live call, SDK selection or eligibility check in this attempt | not-run |
+
+#### 6. Review
+
+- Codex checked the internal service. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- The shipped contract was tested using a synthetic provider. Selecting and verifying a live Gemini profile and wiring consumers remain separate. No API key or account is configured.
+- No HTTP endpoint, OpenAPI change or browser scope. The fixture bounds do not assert live vendor token accounting.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/ai-03-provider-budget based on main 52dc5bc, in the existing worktree.
+- [Task handoff](../tasks/AI-03.02.md#6-evidence-and-handoff)
+
+#### 9. Execution record synchronization
+
+- Task, execution board, current context and package tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- AI-03.03 followed after focused PostgreSQL verification.
+
+
+### AI-03.03 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-03.03/attempt-01
+- Task: [AI-03.03](../tasks/AI-03.03.md)
+- Parent / phase: AI-03 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+
+#### 2. Scope and delivered result
+
+- Objective: Usage settlement, cancellation and bounded retries.
+- Delivered: Reserve and settle in separate transactions around the async provider call. Persist measured metadata or unknown. Only timeout/unavailable can reserve a second attempt of the same intent and profile.
+- D-48 supersedes the historical D-39 paid allowance. AI-03 permits no paid spend or fallback.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/automation/provider.py | Structured transport interface and validation |
+| src/backend/app/modules/automation/budget.py | Quota window and reservations |
+| src/backend/app/modules/automation/provider_execution.py | Async dispatch and settlement |
+| src/backend/migrations/versions/0036_provider_quota.py | Durable ledger tables and uniqueness |
+| src/backend/tests/test_provider_budget.py | Synthetic provider and PostgreSQL evidence |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| Usage settlement, cancellation and bounded retries | Bound data and requests, preserve quota under contention and settle only verified usage | Focused PostgreSQL tests passed for unknown usage, measured model/token/latency settlement, async cancellation with retained charge, timeout and separate retry reservation. | pass |
+
+#### 5. Verification results
+
+| Directory | Command / check | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_provider_budget.py with isolated PostgreSQL | 3 final targeted tests passed | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| src/backend | python -m pytest --tb=short --basetemp D:/IT-Operation-Hub/.ai01/.pytest-ai03-full -q | 94 passed, 2 skipped (Linux/Redis opt-in), 1 existing Starlette/httpx warning | pass |
+| live provider | Gemini model, account, region, free tier and quota | No live call, SDK selection or eligibility check in this attempt | not-run |
+
+#### 6. Review
+
+- Codex checked the internal service. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- The shipped contract was tested using a synthetic provider. Selecting and verifying a live Gemini profile and wiring consumers remain separate. No API key or account is configured.
+- No HTTP endpoint, OpenAPI change or browser scope. The fixture bounds do not assert live vendor token accounting.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/ai-03-provider-budget based on main 52dc5bc, in the existing worktree.
+- [Task handoff](../tasks/AI-03.03.md#6-evidence-and-handoff)
+
+#### 9. Execution record synchronization
+
+- Task, execution board, current context and package tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- Joint PO review. AI-04 has not started.

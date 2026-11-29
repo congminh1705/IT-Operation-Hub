@@ -178,9 +178,9 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [AI-01.02](../tasks/AI-01.02.md) | [AI-01](../03-ai-automation.md#ai-01) | Provide live authorized source and citation query | [AI-01.01](../tasks/AI-01.01.md) | PO | done |
 | [AI-02.01](../tasks/AI-02.01.md) | [AI-02](../03-ai-automation.md#ai-02) | Persist minimum planning inventory and restricted reads | [FND-05.02](../tasks/FND-05.02.md), [PRE-03.03](../tasks/PRE-03.03.md) | PO | done |
 | [AI-02.02](../tasks/AI-02.02.md) | [AI-02](../03-ai-automation.md#ai-02) | Implement shortage and adopted reservation lifecycle | [AI-02.01](../tasks/AI-02.01.md) | PO | done |
-| [AI-03.01](../tasks/AI-03.01.md) | [AI-03](../03-ai-automation.md#ai-03) | Implement minimal structured provider adapter | [FND-02.03](../tasks/FND-02.03.md), [PRE-03.03](../tasks/PRE-03.03.md) | PO | pending |
-| [AI-03.02](../tasks/AI-03.02.md) | [AI-03](../03-ai-automation.md#ai-03) | Implement atomic shared budget reservation ledger | [AI-03.01](../tasks/AI-03.01.md) | PO | pending |
-| [AI-03.03](../tasks/AI-03.03.md) | [AI-03](../03-ai-automation.md#ai-03) | Persist sourced usage and bounded retry settlement | [AI-03.02](../tasks/AI-03.02.md) | PO | pending |
+| [AI-03.01](../tasks/AI-03.01.md) | [AI-03](../03-ai-automation.md#ai-03) | Implement minimal structured provider adapter | [FND-02.03](../tasks/FND-02.03.md), [PRE-03.03](../tasks/PRE-03.03.md) | PO | review |
+| [AI-03.02](../tasks/AI-03.02.md) | [AI-03](../03-ai-automation.md#ai-03) | Implement atomic shared budget reservation ledger | [AI-03.01](../tasks/AI-03.01.md) | PO | review |
+| [AI-03.03](../tasks/AI-03.03.md) | [AI-03](../03-ai-automation.md#ai-03) | Persist sourced usage and bounded retry settlement | [AI-03.02](../tasks/AI-03.02.md) | PO | review |
 | [AI-04.01](../tasks/AI-04.01.md) | [AI-04](../03-ai-automation.md#ai-04) | Validate structured intake source completeness | [AI-01.02](../tasks/AI-01.02.md), [AI-02.02](../tasks/AI-02.02.md), [AI-03.03](../tasks/AI-03.03.md), [FND-12.04](../tasks/FND-12.04.md), [WF-02.02](../tasks/WF-02.02.md) | PO | pending |
 | [AI-04.02](../tasks/AI-04.02.md) | [AI-04](../03-ai-automation.md#ai-04) | Persist deduplicated clarification without effective work | [AI-04.01](../tasks/AI-04.01.md) | PO | pending |
 | [AI-05.01](../tasks/AI-05.01.md) | [AI-05](../03-ai-automation.md#ai-05) | Generate and validate sourced plan proposals | [AI-04.02](../tasks/AI-04.02.md), [WF-08.03](../tasks/WF-08.03.md) | PO | pending |
