@@ -14755,3 +14755,38 @@ Board and three cards show done. Current-context links to this entry.
 
 #### 10. Next step
 Parent delivery PR and INT-03 verification follow the project workflow.
+
+
+<a id="wf-02-service-progress"></a>
+
+### WF-02 service progress (2026-11-29)
+
+#### 1. Metadata
+Format version: 1. Phase B. Owner PO. Both leaves in-progress.
+
+#### 2. Scope
+Management can create sourced drafts and publish current versions transactionally. Revisions create new snapshots.
+
+#### 3. Files
+automation/workflows.py, organization/http.py, main.py, migration 0026, OpenAPI and workflow tests.
+
+#### 4. Acceptance
+DAG and effort validation, owner checks, concurrent publication and historical snapshot immutability verified. Technician execution projection incomplete.
+
+#### 5. Checks
+From src/backend, pytest tests/test_workflow_templates.py tests/test_runtime_openapi.py -qx with PostgreSQL local passed 5 tests. Runtime OpenAPI rerun after contract update passed 3. Ruff and Mypy passed on changed backend scope. Browser not run.
+
+#### 6. Review
+Agent verification only. PO acceptance pending.
+
+#### 7. Remaining work
+Technician needs a task-scoped published projection. Existing data has no link from executable tasks to template versions. INT-03 owns browser closure.
+
+#### 8. Git
+Branch phase-b/wf-02-workflow-templates from main fdfe981.
+
+#### 9. Records
+Cards, board, context and Parent registry updated.
+
+#### 10. Next step
+Implement and verify execution projection before Parent review.

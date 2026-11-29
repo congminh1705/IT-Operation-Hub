@@ -67,6 +67,9 @@ def create_app(
         operation = getattr(request.scope.get("route"), "operation_id", None)
         if operation in {
             "listAudit",
+            "createWorkflowDraft",
+            "getWorkflowVersion",
+            "publishWorkflowVersion",
             "getTicket",
             "listTickets",
             "listTicketEvents",
