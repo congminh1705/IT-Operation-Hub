@@ -14978,6 +14978,16 @@
         ],
         "additionalProperties": false
       },
+      "ApprovalImpact": {
+        "type": "object",
+        "properties": {
+          "team_id": {"type": "string", "format": "uuid"},
+          "assignee_id": {"type": ["string", "null"], "format": "uuid"},
+          "minutes": {"type": "integer", "minimum": 0}
+        },
+        "required": ["team_id", "assignee_id", "minutes"],
+        "additionalProperties": false
+      },
       "ApprovalView": {
         "type": "object",
         "properties": {
@@ -14990,16 +15000,28 @@
             "minimum": 1
           },
           "before": {
-            "$ref": "#/components/schemas/TaskView"
+            "$ref": "#/components/schemas/ApprovalImpact"
           },
           "after": {
-            "$ref": "#/components/schemas/TaskView"
+            "$ref": "#/components/schemas/ApprovalImpact"
           },
           "impact": {
             "type": "string"
           },
           "reason": {
             "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string", "format": "uuid"},
+                "version": {"type": "integer", "minimum": 1}
+              },
+              "required": ["id", "version"],
+              "additionalProperties": false
+            }
           },
           "snapshot_versions": {
             "$ref": "#/components/schemas/Snapshot"
@@ -15037,7 +15059,8 @@
           },
           "reason": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "maxLength": 500
           },
           "snapshot_versions": {
             "$ref": "#/components/schemas/Snapshot"

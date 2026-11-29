@@ -192,6 +192,7 @@ def validate_reservation(
     existing: list[TaskAllocation],
     *,
     expected_workforce_version: int | None = None,
+    proposed_team_id: UUID | None = None,
 ) -> dict[date, list[Interval]]:
     if sum(map(minutes, slots)) != remaining:
         raise TicketCommandRejected(422, "INCOMPLETE_ALLOCATION")
@@ -203,7 +204,7 @@ def validate_reservation(
     ):
         raise TicketCommandRejected(409, "STALE_WORKFORCE_VERSION")
 
-    if task.team_id not in effective_team_ids(db, assignee_id):
+    if (proposed_team_id or task.team_id) not in effective_team_ids(db, assignee_id):
         raise TicketCommandRejected(409, "INELIGIBLE_ASSIGNEE")
     if missing_task_skills(db, task.id, assignee_id, now):
         raise TicketCommandRejected(409, "MISSING_VERIFIED_SKILLS")

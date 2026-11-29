@@ -79,6 +79,9 @@ class ExceptionProposal(Base):
     version: Mapped[int]
     decision_status: Mapped[str] = mapped_column(String(20))
     execution_status: Mapped[str] = mapped_column(String(20))
+    decided_by: Mapped[UUID | None] = mapped_column(ForeignKey("auth_account.id"))
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    decision_reason: Mapped[str | None] = mapped_column(String(500))
 
 
 def lock_current_snapshot(
@@ -122,7 +125,12 @@ def lock_current_snapshot(
         raise TicketCommandRejected(409, "STALE_APPROVAL_SNAPSHOT")
     scope = PolicyScope.model_validate(policy.scope)
     teams = {ticket.team_id, task.team_id, snapshot.proposed.team_id}
-    if not teams <= set(scope.team_ids) or not live_grant(session, policy, scope, now):
+    if (
+        not teams <= set(scope.team_ids)
+        or ticket.priority not in scope.priorities
+        or not set(scope.actions) & {"assign", "reassign"}
+        or not live_grant(session, policy, scope, now)
+    ):
         raise TicketCommandRejected(409, "APPROVAL_POLICY_UNAVAILABLE")
     if snapshot.before != Impact(
         assignee_id=task.assignee_id,

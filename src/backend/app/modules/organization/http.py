@@ -46,6 +46,14 @@ from app.modules.auth.service import (
     revoke_account_sessions,
     session_csrf,
 )
+from app.modules.automation.approvals import (
+    ApprovalDecision,
+    ApprovalPage,
+    ApprovalView,
+    decide,
+    get_approval,
+    list_approvals,
+)
 from app.modules.automation.policies import (
     AutomationPolicyView,
     PolicyCreate,
@@ -625,6 +633,69 @@ def organization_router(
             admin=False,
         )
 
+    @router.get(
+        "/approvals",
+        operation_id="listApprovals",
+        tags=["Approvals"],
+        response_model=ApprovalPage,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={status: {"model": Error} for status in (401, 403, 422, 503)},
+    )
+    def approvals(
+        request: Request,
+        page: Annotated[int, Query(ge=1, le=10000)] = 1,
+        page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: list_approvals(db, actor, page, page_size),
+            admin=False,
+        )
+
+    @router.get(
+        "/approvals/{id}",
+        operation_id="getApproval",
+        tags=["Approvals"],
+        response_model=ApprovalView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={status: {"model": Error} for status in (401, 403, 404, 422, 503)},
+    )
+    def approval(id: UUID, request: Request) -> Response:
+        return query(
+            request, lambda db, actor: get_approval(db, actor, id), admin=False
+        )
+
+    @router.post(
+        "/approvals/{id}/decisions",
+        operation_id="decideApproval",
+        tags=["Approvals"],
+        response_model=ApprovalView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={
+            status: {"model": Error} for status in (401, 403, 404, 409, 422, 503)
+        },
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def approval_decision(
+        id: UUID, request: Request, body: ApprovalDecision
+    ) -> Response:
+        response = change(
+            request,
+            "approval.decide",
+            {"id": str(id), **body.model_dump(mode="json")},
+            lambda db, actor: decide(db, actor, id, body, configured().clock),
+            lambda db, result: get_approval(
+                db, authorize(db, request, admin=False, write=True), result.id
+            ),
+            status=200,
+            admin=False,
+        )
+        if isinstance(response, JSONResponse) and response.status_code == 200:
+            state = ApprovalView.model_validate_json(bytes(response.body)).decision_status
+            if state in {"Expired", "Superseded"}:
+                return error_response(409, f"APPROVAL_{state.upper()}")
+        return response
+
     @router.post(
         "/automation/policies",
         operation_id="createAutomationPolicy",
@@ -918,7 +989,9 @@ def organization_router(
         operation_id="listTaskAllocationCandidates",
         response_model=CandidatePage,
         dependencies=[session_cookie_dependency(settings)],
-        responses={status: {"model": Error} for status in (401, 403, 404, 409, 422, 503)},
+        responses={
+            status: {"model": Error} for status in (401, 403, 404, 409, 422, 503)
+        },
     )
     def allocation_candidates(
         id: UUID, request: Request, action: WorkAction

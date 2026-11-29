@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- WF-06 service leaves in review. PostgreSQL snapshot and scoped approvals API verified. Backend regression 85 passed, 2 skipped. Decision and execution remain separate. INT-03 owns browser acceptance. [WF-06.01](task-history.md#wf-0601-attempt-01), [WF-06.02](task-history.md#wf-0602-attempt-01).
+
 - WF-05 EPIC_DONE. All three leaves done following PO code acceptance and Codex verification. Linux SIGKILL after commit and before ACK passed, with one durable effect after Redis redelivery. [Recovery evidence](task-history.md#wf-05-live-worker-recovery). [PR #53](https://github.com/congminh1705/IT-Operation-Hub/pull/53) open into main.
 
 - WF-04 EPIC_DONE after PO acceptance. All three leaves done. Backend 81 and frontend 135 tests passed, plus frontend typecheck, lint and build. [Report](task-history.md#wf-04-po-acceptance)
