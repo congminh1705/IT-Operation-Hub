@@ -87,7 +87,7 @@ purpose: "Trace operationId, routes, principals, and business rules."
 | API09 | POST | `/automation/policies/{id}/disable` | `disablePolicy` | IT_MANAGER, ADMIN | Immediate effect for next action; queued/running proposals revalidate before commit. |
 | API10 | GET | `/automation/runs` | `listRuns` | IT_MANAGER, ADMIN | Scoped/redacted, never arbitrary prompts, secrets or other users chats. |
 | API10 | GET | `/automation/runs/{id}` | `getRun` | IT_MANAGER, ADMIN | Scoped/redacted events/actions/errors/usage. |
-| API10 | POST | `/automation/runs/{id}/retry` | `retryRun` | IT_MANAGER, ADMIN | Does not repeat succeeded intent or reuse stale approval; budget reserves unknown cost conservatively. |
+| API10 | POST | `/automation/runs/{id}/retry` | `retryRun` | IT_MANAGER, ADMIN | Queues one bounded redrive for retryable internal runs; RE_EVALUATE creates a new current-source run. Never repeats succeeded intent or reuses stale approval. |
 | API11 | GET | `/approvals` | `listApprovals` | IT_MANAGER, ADMIN | Only currently authorized approver. |
 | API11 | GET | `/approvals/{id}` | `getApproval` | IT_MANAGER, ADMIN | Before/after/current snapshot scope; no requester. |
 | API11 | POST | `/approvals/{id}/decisions` | `decideApproval` | IT_MANAGER, ADMIN | Decision commits separately from execution. Stale snapshot 409; Approved not Succeeded. |

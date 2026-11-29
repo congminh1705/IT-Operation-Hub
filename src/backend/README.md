@@ -209,3 +209,22 @@ worker. Re-evaluation uses the existing policy and assignment commands. The
 consumer records deduplicated exception-review and deadline-reminder intents for
 the owning downstream modules to pick up. A priority change requests review,
 and only a versioned SLA-risk fact can request a deadline reminder.
+
+### Automation run provenance and recovery
+
+Use the current IT Manager or Admin session to list and read
+`/api/v1/automation/runs` and `/api/v1/automation/runs/{id}`.
+List totals and linked actions are scoped to the current actor. Processing an
+outbox event is reported as `Processed`. Only a committed action is shown as
+`Succeeded`. Review and approval records expose decision and execution separately.
+
+Send `POST /api/v1/automation/runs/{id}/retry` with the current
+`expectedVersion`, the normal CSRF and idempotency headers, and optionally
+`mode`. Default `RETRY` schedules one bounded redrive for an eligible dead-letter
+run. `RE_EVALUATE` queues a new review from the changed source version.
+Both return 202 for the queued request. Delivery state can be checked via GET.
+
+Run the acceptance fixture using `python -m pytest -q tests/test_automation_runs.py`
+with `ITOH_TEST_DATABASE_URL` configured for a disposable PostgreSQL instance.
+It seeds scoped run data, checks visibility and redaction, then covers redrive,
+re-evaluation, replay, and mid-session access loss.

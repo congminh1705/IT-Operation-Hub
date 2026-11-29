@@ -54,7 +54,7 @@ def claim_due(
         )
         claims = []
         for row in rows:
-            if row.attempt >= MAX_ATTEMPTS:
+            if row.attempt >= MAX_ATTEMPTS * (1 + row.redrive_count):
                 dead_letter(row, now, "lease_expired")
                 continue
             row.attempt += 1
@@ -139,12 +139,14 @@ def record_failure(
             or row.lease_until is None
         ):
             return
-        if row.attempt >= MAX_ATTEMPTS:
+        if row.attempt >= MAX_ATTEMPTS * (1 + row.redrive_count):
             dead_letter(row, now, code)
             return
         row.failure_code = code
         row.lease_until = None
-        delay = min(240, 8 * 2 ** (row.attempt - 1))
+        delay = min(
+            240, 8 * 2 ** (max(0, row.attempt - row.redrive_count * MAX_ATTEMPTS - 1))
+        )
         row.available_at = now + timedelta(seconds=delay * uniform(1, 1.25))
 
 

@@ -73,6 +73,7 @@ class OutboxDelivery(Base):
     delivered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     dead_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     failure_code: Mapped[str | None] = mapped_column(String(40))
+    redrive_count: Mapped[int] = mapped_column(default=0, server_default="0")
 
 
 class ConfirmedCommand(Base):

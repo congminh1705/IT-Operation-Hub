@@ -1,4 +1,5 @@
 from collections import defaultdict
+from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from enum import StrEnum
 from uuid import UUID, uuid4
@@ -283,6 +284,14 @@ def replace_slots(
     )
 
 
+@dataclass(frozen=True)
+class AssignmentOrigin:
+    policy_id: UUID
+    policy_version: int
+    grantor_id: UUID
+    event_id: UUID | None = None
+
+
 def record_task_effect(
     db: Session,
     actor: Account,
@@ -296,6 +305,7 @@ def record_task_effect(
     status: StrEnum | None = None,
     approval_id: UUID | None = None,
     compensated_audit_id: UUID | None = None,
+    origin: AssignmentOrigin | None = None,
 ) -> None:
     source, target = Actor("user", actor.id), Target("work_task", task.id)
     after = SafeFacts(
@@ -304,6 +314,9 @@ def record_task_effect(
         reason_provided=reason,
         reason_code=reason_code,
         approval_id=approval_id,
+        policy_id=origin.policy_id if origin else None,
+        policy_version=origin.policy_version if origin else None,
+        grantor_id=origin.grantor_id if origin else None,
         compensated_audit_id=compensated_audit_id,
         status=status,
         previous_status=before.status,
@@ -329,6 +342,7 @@ def record_task_effect(
         schema_version=1,
         aggregate_version=task.version,
         correlation_id=task.id,
+        causation_id=origin.event_id if origin else None,
         handlers=("work_management.affected_work",),
         facts=after,
         clock=lambda: now,
@@ -381,6 +395,7 @@ def assign_task(
     clock: Clock,
     *,
     automated: bool = False,
+    origin: AssignmentOrigin | None = None,
 ) -> CommandResult:
     if actor.role not in MANAGEMENT:
         raise TicketCommandRejected(403, "FORBIDDEN")
@@ -429,6 +444,7 @@ def assign_task(
         reason=True,
         reason_code=body.reason_code,
         approval_id=proposal.id if proposal is not None else None,
+        origin=origin,
     )
     return CommandResult(task.id, task.version)
 

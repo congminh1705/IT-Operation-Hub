@@ -8,7 +8,7 @@ from uuid import UUID
 from celery import Celery  # type: ignore[import-untyped]
 from kombu.exceptions import OperationalError
 
-from app.infrastructure.database import Database
+from app.infrastructure.database import Database, transient_database_error
 from app.workers.delivery import (
     Claim,
     Effect,
@@ -45,10 +45,13 @@ def bind_delivery(
         identifier = UUID(delivery_id)
         try:
             return consume(store, identifier, attempt, handlers, datetime.now(UTC))
-        except Exception:
-            record_failure(
-                store, identifier, attempt, datetime.now(UTC), "consumer_failed"
+        except Exception as exc:
+            code = (
+                "consumer_transient"
+                if transient_database_error(exc)
+                else "consumer_failed"
             )
+            record_failure(store, identifier, attempt, datetime.now(UTC), code)
             raise
 
     application.task(

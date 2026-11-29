@@ -23,7 +23,11 @@ from app.modules.automation.policies import (
 from app.modules.organization.team_scope import lock_team_configuration
 from app.modules.tickets.assignment import MANAGEMENT, TicketCommandRejected
 from app.modules.tickets.models import Ticket
-from app.modules.work_management.allocation import TaskAssignment, assign_task
+from app.modules.work_management.allocation import (
+    AssignmentOrigin,
+    TaskAssignment,
+    assign_task,
+)
 from app.modules.work_management.feasibility import WorkAction, propose_allocation
 from app.modules.work_management.models import PlanCarryover, PlanVersion, WorkTask
 from app.modules.work_management.service import task_query
@@ -181,6 +185,7 @@ def execute_assignment(
     clock: Clock,
     *,
     source_current: Callable[[Session], bool] | None = None,
+    source_event_id: UUID | None = None,
 ) -> CommandResult:
     """Execute a server-owned, actor-scoped intent or return its committed result."""
 
@@ -215,6 +220,12 @@ def execute_assignment(
                 ),
                 lambda: now,
                 automated=True,
+                origin=AssignmentOrigin(
+                    snapshot.policy_id,
+                    snapshot.policy_version,
+                    session.get_one(AutomationPolicy, snapshot.policy_id).grantor_id,
+                    source_event_id,
+                ),
             )
 
         applied = commit_policy_effect(
