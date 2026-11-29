@@ -15090,3 +15090,43 @@ Three cards, board and current-context link to this report. Parent EPIC_IN_PROGR
 
 #### 10. Next action
 PO reviews the three leaves and Parent. Eligible next package after closure is WF-05, subject to its prerequisites.
+
+
+<a id="wf-04-po-acceptance"></a>
+
+### WF-04 service acceptance (2026-11-29)
+
+#### 1. Metadata
+Format version: 1. Phase B. Owner PO. Three leaves review to done; Parent EPIC_DONE.
+
+#### 2. Scope
+PO accepted WF-04 and requested its PR.
+
+#### 3. Files
+Parent registry, three task cards, execution-board, current-context and task-history.
+
+#### 4. Acceptance
+All three service leaves accepted. Package coverage assigns no additional UI closure owner.
+
+#### 5. Verification
+
+| Check | Environment | Result |
+| --- | --- | --- |
+| pytest -qx --tb=short with workspace basetemp .wf04-head-verify | Local PostgreSQL on implementation commit 147f0cc | 81 passed |
+| pnpm.cmd run test, typecheck, lint and build | Frontend on 147f0cc | 135 tests passed; all four commands passed |
+| Browser integration | Phase C | Not run |
+
+#### 6. Review
+Agent verified the checks. PO confirmed acceptance in conversation.
+
+#### 7. Remaining work
+Parent PR merge. Workflow consumers integrate downstream.
+
+#### 8. Evidence
+[Service review](#wf-04-service-review), implementation commit 147f0cc.
+
+#### 9. Records
+Parent registry and leaf states synchronized. Current context links here.
+
+#### 10. Next action
+Deliver the WF-04 PR. Start WF-05 only after separate authorization and verified prerequisites.

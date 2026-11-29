@@ -14,7 +14,7 @@ authority: derived
 
 ## Latest task report
 
-- WF-04 service leaves in review. Candidate-set API, multi-day allocation and concurrent calendar revalidation verified. Backend regression 81 passed; final targeted rerun 5 passed. [Report](task-history.md#wf-04-service-review)
+- WF-04 EPIC_DONE after PO acceptance. All three leaves done. Backend 81 and frontend 135 tests passed, plus frontend typecheck, lint and build. [Report](task-history.md#wf-04-po-acceptance)
 
 - WF-03 service tasks done. Policy persistence, live authorization gate and create/read/enable/disable API verified. Scope editing and atomic policy usage verified. Reminder authorization and cadence verified. PO accepted all three leaves. Live provider and browser integration pending. [Report](task-history.md#wf-03-service-acceptance)
 
