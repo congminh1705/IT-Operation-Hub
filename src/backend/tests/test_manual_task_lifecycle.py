@@ -67,6 +67,18 @@ def test_task_transitions_keep_blocked_load_and_ticket_independent(
     response = command(admin, f"{TICKETS}/{ticket['id']}/plans", admin_headers, plan)
     assert response.status_code == 201, response.text
     dto = response.json()
+    activation = command(
+        admin,
+        f"/api/v1/plans/{dto['id']}/activate",
+        admin_headers,
+        {
+            "plan_version_id": dto["plan_version_id"],
+            "expectedVersion": ticket["version"],
+            "expected_effective_version_id": None,
+        },
+    )
+    assert activation.status_code == 200, activation.text
+    ticket["version"] += 1
     tasks = {row["title"]: row["id"] for row in dto["tasks"]}
     first, second, third = (
         tasks[name] for name in ("Predecessor", "Successor", "Disposable")
@@ -135,6 +147,36 @@ def test_task_transitions_keep_blocked_load_and_ticket_independent(
     assert assign(first).status_code == 200
     assert transition(tech, tech_headers, first, 2, "Ready").status_code == 200
     assert transition(tech, tech_headers, first, 3, "In Progress").status_code == 200
+    before_carry = tech.get(f"{TASKS}/{first}").json()
+    replacement_body = {
+        **plan,
+        "plan_id": dto["id"],
+        "expectedVersion": ticket["version"],
+    }
+    replacement = command(
+        admin, f"{TICKETS}/{ticket['id']}/plans", admin_headers, replacement_body
+    )
+    assert replacement.status_code == 201, replacement.text
+    next_plan = replacement.json()
+    activated = command(
+        admin,
+        f"/api/v1/plans/{dto['id']}/activate",
+        admin_headers,
+        {
+            "plan_version_id": next_plan["plan_version_id"],
+            "expectedVersion": ticket["version"],
+            "expected_effective_version_id": dto["plan_version_id"],
+            "carryover": [
+                {"id": first, "expectedVersion": 4},
+                {"id": second, "expectedVersion": 1},
+                {"id": third, "expectedVersion": 1},
+            ],
+        },
+    )
+    assert activated.status_code == 200, activated.text
+    ticket["version"] += 1
+    assert tech.get(f"{TASKS}/{first}").json() == before_carry
+
     assert (
         transition(tech, tech_headers, first, 4, "Blocked").json()["code"]
         == "REASON_REQUIRED"

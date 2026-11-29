@@ -14647,3 +14647,76 @@ Finish WF-01.01 verification and continue through WF-01.02 and WF-01.03 in order
 WF-01.01 PostgreSQL recovery follow-up (2026-11-29). The healthy container had no published port. Recreated only the local postgres container with docker compose up -d --force-recreate --wait postgres, preserving the named volume. Verified mapping 127.0.0.1:55432->5432. From .wf01/src/backend, pytest tests/test_plan_dag.py tests/test_manual_work.py tests/test_runtime_openapi.py -qx --tb=short with workspace basetemp and ITOH_TEST_DATABASE_URL passed all 11 tests. The previously blocked DAG API persistence test passed. Remaining WF-01 effort-source and activation work is still open. Existing Starlette/httpx deprecation warning persists.
 
 WF-01 PostgreSQL recurrence check (2026-11-29). The timeout recurred after the previous turn. Recreated the container and kept a WSL Docker events observer active during Windows testing. Full backend pytest -qx --tb=short passed 69 tests in 37.71s using workspace basetemp .wf01-full-pg-retry. A separate Windows psycopg select 1 after completion also passed. Documented foreground Compose operation and port-mapping recovery in src/backend/README.md. This verifies the active-session setup; persistence across WSL shutdown or Windows restart has not been verified. WF-01 implementation remains in progress.
+
+<a id="wf-01-parent-service-review"></a>
+
+### WF-01 — Hoàn thiện ba task dịch vụ — 2026-11-29
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-01/service-review-01
+- Task: [WF-01.01](../tasks/WF-01.01.md), [WF-01.02](../tasks/WF-01.02.md), [WF-01.03](../tasks/WF-01.03.md).
+- Parent / phase: WF-01 / Phase B. Owner PO.
+- Agent thực hiện và tự kiểm tra. Ngày hoàn tất kiểm tra 2026-11-29.
+- State before / after: WF-01.01 in-progress và hai task pending → cả ba review.
+- Tiếp tục từ [báo cáo DAG ban đầu](#task-wf-01-01-dag-start) và các kết quả phục hồi PostgreSQL ở trên.
+
+#### 2. Scope and delivered result
+
+Đã hoàn thiện dịch vụ kiểm tra DAG, tạo nhiều phiên bản của một kế hoạch, kích hoạt một phiên bản hiệu lực trong giao dịch và kiểm tra phiên bản hiệu lực trước Ready/In Progress. Kế hoạch thủ công dùng bằng chứng công sức do Manager/Admin xác nhận theo D-40, lưu nguồn, phiên bản, người và thời điểm xác nhận phía server. Các trường xác nhận giả mạo từ client, bằng chứng rỗng, số phút không hợp lệ và cửa sổ không đủ đều bị từ chối.
+
+PO duyệt quy tắc giữ công việc đang chạy/đang khóa trong hội thoại. Triển khai dùng bản ghi thành viên PlanCarryover, giữ nguyên ID công việc, người phụ trách, trạng thái, lịch phân bổ và lịch sử. Tôi mở rộng cùng cơ chế giữ nguyên cho công việc Blocked hoặc đã có phân bổ đang hiệu lực để bảo toàn tải nguồn lực. Danh sách mang sang phải gồm các tiền nhiệm và phiên bản công việc đã được người quản lý xác nhận. Kế hoạch cũ được giữ ở trạng thái Superseded. Công việc mang sang vẫn dùng ID và plan_version_id gốc, xuất hiện trong kế hoạch mới qua thành viên đã xác nhận.
+
+#### 3. Changed files and key symbols
+
+| File | Thay đổi | Mục đích |
+| --- | --- | --- |
+| src/backend/app/modules/work_management/service.py | ordered_plan_nodes, create_manual_plan, plan_views | Kiểm tra và lưu DAG, tạo phiên bản tiếp theo, đọc thành viên mang sang |
+| src/backend/app/modules/work_management/plans.py | PlanActivation, activate_plan, validate_persisted_dag | Khóa ticket, đối chiếu nguồn và phiên bản hiệu lực, kích hoạt nguyên tử |
+| src/backend/app/modules/work_management/models.py và migrations/versions/0025_plan_carryover.py | PlanCarryover | Giữ ID công việc và bằng chứng xác nhận qua phiên bản |
+| src/backend/app/modules/work_management/allocation.py và lifecycle.py | lock_work_task, transition_task | Đọc lại quyền và phiên bản hiệu lực trước tiến triển công việc |
+| src/backend/app/modules/organization/http.py | POST /plans/{id}/activate | Dùng chung CSRF, quyền, idempotency và giao dịch |
+| docs/api/openapi.json, generate_frontend_contract.py, contract.generated.ts | Hợp đồng tạo/đọc/kích hoạt kế hoạch | Đồng bộ runtime và kiểu dữ liệu frontend |
+| tests/test_plan_dag.py, test_plan_activation.py, test_manual_work.py, test_manual_task_lifecycle.py | Kiểm tra DAG, giao dịch và vòng đời | Bằng chứng API/PostgreSQL và hồi quy |
+
+#### 4. Acceptance results
+
+| Tiêu chí | Kỳ vọng | Thực tế | Kết quả | Bằng chứng |
+| --- | --- | --- | --- | --- |
+| WF-01.01 | Từ chối chu trình, cạnh tự/trùng/không tồn tại, khác phiên bản, nguồn thiếu xác nhận | Kiểm tra trước lưu và ràng buộc PostgreSQL từ chối cạnh khác phiên bản; metadata xác nhận do server ghi | pass | test_plan_dag.py, test_manual_work.py, test_plan_activation.py |
+| WF-01.02 | Một Effective, rollback đầy đủ, retry an toàn và giữ công việc được xác nhận | Hai kích hoạt cạnh tranh trả một 200 và một 409; lỗi audit rollback; retry cùng khóa trả kết quả cũ; giữ ID và phân bổ | pass | test_plan_activation.py, test_manual_task_lifecycle.py |
+| WF-01.03 | Chỉ Ready/start trên phiên bản hiệu lực; tiền nhiệm Cancelled không đạt; đọc lại sau thay đổi cạnh tranh | Draft và Superseded bị chặn; tiền nhiệm Cancelled bị chặn; start đang chờ khóa thấy kế hoạch đã bị thay thế | pass | test_plan_activation.py, test_manual_task_lifecycle.py |
+| Tích hợp giao diện | Trình duyệt dùng API kế hoạch thật | Thuộc INT-03, chưa chạy trong lượt Phase B | not-run | package-task-coverage.md#wf-01 |
+
+#### 5. Verification results
+
+| Thư mục | Lệnh | Kỳ vọng | Thực tế | Kết quả |
+| --- | --- | --- | --- | --- |
+| .wf01/src/backend | D:/IT-Operation-Hub/src/backend/.venv/Scripts/python.exe -m pytest -qx --tb=short --basetemp=D:/IT-Operation-Hub/.wf01-final-verification | Hồi quy trên PostgreSQL local 55432 với ITOH_TEST_DATABASE_URL | 75 passed, 56.81 giây | pass |
+| .wf01/src/backend | pytest tests/test_plan_activation.py -qx --tb=short với basetemp .wf01-concurrency-final | Các ca kích hoạt và cạnh tranh | 6 passed | pass |
+| .wf01 | Python cùng môi trường -m ruff check src/backend; -m mypy src/backend/app src/backend/tests | Lint và kiểu dữ liệu | Ruff đạt, Mypy đạt 73 file | pass |
+| .wf01/src/backend | Python cùng môi trường ../../docs/api/generate_frontend_contract.py --check | Hợp đồng đã sinh đúng | 13 operation khớp | pass |
+| .wf01/src/frontend | pnpm.cmd test; pnpm.cmd typecheck; pnpm.cmd lint; pnpm.cmd build | Hồi quy và build | 135 test đạt, types/lint/build đạt | pass |
+
+Lượt đầu phát hiện lỗi kiểu dữ liệu, schema PlanPage chưa đóng và chưa bổ sung đầy đủ schema tham chiếu. Đã sửa và chạy lại thành công. PostgreSQL chạy với phiên Compose foreground để giữ WSL hoạt động. Cảnh báo Starlette/httpx deprecation vẫn hiện.
+
+#### 6. Review
+
+Agent tự rà soát và chạy kiểm tra. PO đã duyệt quy tắc mang công việc sang, nghiệm thu kết quả triển khai còn chờ. Khi đọc dữ liệu mang sang vẫn áp dụng phạm vi tài khoản hiện tại. Giới hạn danh sách xác nhận là 1000 công việc mỗi lần kích hoạt, bản nháp mới tối đa 50 công việc theo hợp đồng hiện có.
+
+#### 7. Remaining blockers and decisions
+
+Phạm vi dịch vụ của ba task đã đủ bằng chứng để review. INT-03 còn nối màn hình và kiểm thử trình duyệt thực. Migration 0025 mới chạy trong schema test cô lập, chưa triển khai môi trường sử dụng. Môi trường PostgreSQL local cần giữ phiên WSL hoạt động như backend README.
+
+#### 8. Artifacts and evidence
+
+Worktree D:/IT-Operation-Hub/.wf01, nhánh phase-b/wf-01-versioned-plan-dag từ main 8ebb2ae. Bằng chứng nằm trong các test nêu trên và báo cáo này. Chưa tạo preview hoặc tài khoản DEMO mới cho tính năng kế hoạch. PO có thể kiểm tra các request tạo phiên bản, kích hoạt, carryover thiếu/sai phiên bản và lệnh start lỗi thời trong test_plan_activation.py.
+
+#### 9. Execution record synchronization
+
+Đã cập nhật ba task card, execution-board sang review, current-context và tiêu chí carryover tại 02-workflows.md. Parent giữ EPIC_IN_PROGRESS theo yêu cầu closure INT-03. Báo cáo cũ được giữ làm lịch sử.
+
+#### 10. Next action
+
+PO nghiệm thu chung ba task dịch vụ WF-01. Sau đó chốt trạng thái và PR theo workflow. WF-02 chỉ bắt đầu khi có chỉ định tiếp theo và đủ dependency. INT-03 sở hữu nghiệm thu giao diện nối API thật.
