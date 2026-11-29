@@ -3,6 +3,7 @@ from contextlib import contextmanager
 
 from sqlalchemy import URL, create_engine, make_url
 from sqlalchemy.engine import Engine
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session, sessionmaker
 
 
@@ -34,3 +35,14 @@ class Database:
         """Own commit/rollback and close the session at the command boundary."""
         with self._sessions.begin() as session:
             yield session
+
+
+def transient_database_error(exc: Exception) -> bool:
+    if not isinstance(exc, DBAPIError):
+        return False
+    sqlstate = getattr(exc.orig, "sqlstate", None)
+    return bool(
+        exc.connection_invalidated
+        or sqlstate in {"40001", "40P01", "55P03", "57P01"}
+        or (isinstance(sqlstate, str) and sqlstate.startswith("08"))
+    )

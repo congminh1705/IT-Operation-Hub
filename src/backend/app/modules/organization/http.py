@@ -62,6 +62,7 @@ from app.modules.automation.policies import (
     get_policy,
     set_policy_state,
 )
+from app.modules.automation.run_recovery import RunAccepted, RunRecovery, recover_run
 from app.modules.automation.runs import RunView, RunViewPage, get_run, list_runs
 from app.modules.automation.workflows import (
     WorkflowDraft,
@@ -665,6 +666,34 @@ def organization_router(
     )
     def automation_run(id: UUID, request: Request) -> Response:
         return query(request, lambda db, actor: get_run(db, actor, id), admin=False)
+
+    @router.post(
+        "/automation/runs/{id}/retry",
+        operation_id="retryRun",
+        tags=["Runs"],
+        response_model=RunAccepted,
+        status_code=202,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={
+            status: {"model": Error} for status in (401, 403, 404, 409, 422, 503)
+        },
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def retry_automation_run(id: UUID, request: Request, body: RunRecovery) -> Response:
+        def project(db: Session, result: CommandResult) -> RunAccepted:
+            actor = authorize(db, request, admin=False, write=True)
+            get_run(db, actor, result.id)
+            return RunAccepted(run_id=result.id, request_id=str(uuid4()))
+
+        return change(
+            request,
+            "automation.run_recovery",
+            {"id": str(id), **body.model_dump(mode="json")},
+            lambda db, actor: recover_run(db, actor, id, body, configured().clock),
+            project,
+            status=202,
+            admin=False,
+        )
 
     @router.get(
         "/approvals",

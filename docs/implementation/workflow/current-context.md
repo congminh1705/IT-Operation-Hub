@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- WF-10.01 and WF-10.02 in PO review. Scoped run provenance and audited recovery verified. Final PostgreSQL/Redis regression: 88 passed, 1 skipped. INT-03 owns Activity UI closure. [WF-10.01](task-history.md#wf-1001-attempt-01), [WF-10.02](task-history.md#wf-1002-attempt-01).
+
 - WF-09 EPIC_DONE after PO accepted both leaves. Backend 85 passed and 2 skipped, focused PostgreSQL/Redis/Celery 7 passed. [Acceptance](task-history.md#wf-09-po-acceptance). [PR #58](https://github.com/congminh1705/IT-Operation-Hub/pull/58) open into main.
 
 - WF-08 EPIC_DONE after joint PO acceptance. WF-08.01 through WF-08.03 done. Backend regression 85 passed and 2 skipped. [Acceptance](task-history.md#wf-08-po-acceptance). [PR #57](https://github.com/congminh1705/IT-Operation-Hub/pull/57) open into main.

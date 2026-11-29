@@ -10,6 +10,8 @@ from sqlalchemy.sql.elements import ColumnElement
 
 from app.infrastructure.models import DomainEvent, OutboxDelivery
 from app.modules.auth.models import Account
+from app.modules.automation.approvals import visible as approval_visible
+from app.modules.automation.proposals import ExceptionProposal, ExceptionSnapshot
 from app.modules.organization.models import Team, TeamMember
 from app.modules.organization.team_scope import effective_team_ids
 from app.modules.tickets.assignment import MANAGEMENT, TicketCommandRejected
@@ -26,7 +28,12 @@ ACTION_STATES = {
     "automation.deadline_reminder_requested": "Queued",
     "automation.exception_review_requested": "AwaitingApproval",
 }
-SAFE_ERRORS = {"broker_unavailable", "lease_expired", "consumer_failed"}
+SAFE_ERRORS = {
+    "broker_unavailable",
+    "lease_expired",
+    "consumer_failed",
+    "consumer_transient",
+}
 
 
 class RunAction(BaseModel):
@@ -40,6 +47,12 @@ class RunAction(BaseModel):
     grantor_id: UUID | None = None
 
 
+class RunApproval(BaseModel):
+    id: UUID
+    decision_status: str
+    execution_status: str
+
+
 class RunView(BaseModel):
     id: UUID
     version: int
@@ -49,6 +62,7 @@ class RunView(BaseModel):
     status: str
     source_versions: dict[UUID, int]
     actions: list[RunAction]
+    approvals: list[RunApproval]
     action_count: int
     error_code: str | None = None
     usage_cost_usd: float | None = None
@@ -111,7 +125,7 @@ def run_version(row: OutboxDelivery) -> int:
         if row.lease_until
         else 2
     )
-    return 1 + row.attempt * 4 + phase
+    return 1 + row.attempt * 4 + row.redrive_count * 4 + phase
 
 
 def projection(
@@ -134,6 +148,24 @@ def projection(
             .limit(100)
         )
     ]
+    approvals: list[RunApproval] = []
+    linked = db.scalars(
+        select(ExceptionProposal)
+        .where(ExceptionProposal.snapshot["sources"].contains([{"id": str(event.id)}]))
+        .order_by(ExceptionProposal.created_at, ExceptionProposal.id)
+    )
+    for proposal in linked:
+        snapshot = ExceptionSnapshot.model_validate(proposal.snapshot)
+        if approval_visible(db, actor, snapshot):
+            approvals.append(
+                RunApproval(
+                    id=proposal.id,
+                    decision_status=proposal.decision_status,
+                    execution_status=proposal.execution_status,
+                )
+            )
+        if len(approvals) >= 100:
+            break
     status = "Queued"
     if row.delivered_at is not None:
         status = "Processed"
@@ -152,6 +184,7 @@ def projection(
         status=status,
         source_versions={event.aggregate_id: event.aggregate_version},
         actions=actions,
+        approvals=approvals,
         action_count=action_count,
         error_code=row.failure_code
         if status != "Processed" and row.failure_code in SAFE_ERRORS

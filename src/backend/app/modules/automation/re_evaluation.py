@@ -16,6 +16,7 @@ from app.infrastructure.events import Actor, SafeFacts, Target, enqueue_event
 from app.infrastructure.models import DomainEvent
 from app.modules.auth.models import Account
 from app.modules.automation.affected_work import (
+    RE_EVALUATION_EVENT,
     RISK_EVENTS,
     AffectedTask,
     affected_tasks,
@@ -250,7 +251,7 @@ def source_is_current(db: Session, *, event: DomainEvent, item: AffectedTask) ->
 def affected_work_handler(database: Database, clock: Clock) -> Handler:
     def evaluate(db: Session, event: DomainEvent) -> Effect:
         items = affected_tasks(db, event)
-        risk = event.event_type in RISK_EVENTS
+        risk = event.event_type in (RISK_EVENTS | {RE_EVALUATION_EVENT})
         assigned = reminders = exceptions = 0
         for item in items:
             try:
@@ -264,7 +265,7 @@ def affected_work_handler(database: Database, clock: Clock) -> Handler:
                     continue
                 if (
                     risk
-                    and event.event_type != "ticket.priority_changed"
+                    and event.event_type in {"ticket.sla_risk", "ticket.risk_changed"}
                     and context.recipient_id is not None
                 ):
                     reminders += enqueue_reminder(database, event, item, context, clock)

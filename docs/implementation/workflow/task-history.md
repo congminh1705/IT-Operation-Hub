@@ -16262,3 +16262,141 @@ PostgreSQL used the local development port with per-test schemas. Redis used the
 #### 10. Next step
 
 - Merge review for PR #58. WF-10 has not started.
+
+
+### WF-10.01 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-10.01/attempt-01
+- Task: [WF-10.01](../tasks/WF-10.01.md)
+- Parent / phase: WF-10 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+- Previous attempt: none.
+
+#### 2. Scope and delivered result
+
+- Objective: Scoped run and action provenance.
+- Delivered: GET list/detail expose current team-scoped counts, safe event and source versions, policy provenance where recorded and separate committed/queued/approval states.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/automation/runs.py | Scope and provenance projection |
+| src/backend/app/modules/automation/run_recovery.py | Retry and new evaluation |
+| src/backend/app/modules/organization/http.py and docs/api/openapi.json | Three operations and their contracts |
+| src/backend/migrations/versions/0033_automation_run_redrive.py | Bounded redrive generation |
+| src/backend/tests/test_automation_runs.py | PostgreSQL API acceptance fixture |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| Scoped run and action provenance | Enforce current scope, distinguish approved or queued from executed, preserve intent and audit | Requester denied, manager isolated to one team, out-of-scope detail 404, hidden linked action excluded from counts, no private payload leak, Approved projected with execution Pending. | pass |
+
+#### 5. Verification results
+
+| Working directory | Command or operation | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_automation_runs.py with isolated PostgreSQL DSN | Two focused API tests passed on final scope | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| src/backend | Compare generated create_app().openapi() to docs/api/openapi.json | Three operation IDs and five schemas matched | pass |
+| src/backend | python -m pytest --tb=short --basetemp D:/IT-Operation-Hub/.wf10/.pytest-wf10-final -q with isolated PostgreSQL and Redis | 88 passed, 1 skipped (Linux-only SIGKILL on Windows), 1 existing Starlette/httpx warning | pass |
+| frontend and browser | Real Activity screen and recovery controls | INT-03 owns this verification | not-run |
+
+#### 6. Review
+
+- Codex checked backend and API. PO review pending.
+
+#### 7. Remaining blockers and decisions
+
+- No model/provider call or user-visible screen wiring in this Parent. Tool and cost facts unavailable from these internal runs.
+- Earlier records without causal/policy metadata are shown without those links.
+- Full Parent closure awaits INT-03 browser evidence.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/wf-10-run-provenance from main 719258a.
+- [Task handoff](../tasks/WF-10.01.md#6-evidence-and-handoff).
+- Verification fixture and steps in src/backend/tests/test_automation_runs.py and src/backend/README.md.
+
+#### 9. Execution record synchronization
+
+- Task cards, board, current context and Parent tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- WF-10.02 proceeded after focused PostgreSQL verification.
+
+
+### WF-10.02 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-10.02/attempt-01
+- Task: [WF-10.02](../tasks/WF-10.02.md)
+- Parent / phase: WF-10 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+- Previous attempt: none.
+
+#### 2. Scope and delivered result
+
+- Objective: Audited retry and current-source re-evaluation.
+- Delivered: POST recovery validates actor scope, run version, state and source. One bounded redrive preserves the existing delivery identity and fencing token. Changed source can queue a new review run.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/automation/runs.py | Scope and provenance projection |
+| src/backend/app/modules/automation/run_recovery.py | Retry and new evaluation |
+| src/backend/app/modules/organization/http.py and docs/api/openapi.json | Three operations and their contracts |
+| src/backend/migrations/versions/0033_automation_run_redrive.py | Bounded redrive generation |
+| src/backend/tests/test_automation_runs.py | PostgreSQL API acceptance fixture |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| Audited retry and current-source re-evaluation | Enforce current scope, distinguish approved or queued from executed, preserve intent and audit | Failed retry returned 202 and reused the original run, completed run returned 409, old source required RE_EVALUATE, duplicate requests preserved identity, audit logged once and access loss denied replay. | pass |
+
+#### 5. Verification results
+
+| Working directory | Command or operation | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_automation_runs.py with isolated PostgreSQL DSN | Two focused API tests passed on final scope | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| src/backend | Compare generated create_app().openapi() to docs/api/openapi.json | Three operation IDs and five schemas matched | pass |
+| src/backend | python -m pytest --tb=short --basetemp D:/IT-Operation-Hub/.wf10/.pytest-wf10-final -q with isolated PostgreSQL and Redis | 88 passed, 1 skipped (Linux-only SIGKILL on Windows), 1 existing Starlette/httpx warning | pass |
+| frontend and browser | Real Activity screen and recovery controls | INT-03 owns this verification | not-run |
+
+#### 6. Review
+
+- Codex checked backend and API. PO review pending.
+
+#### 7. Remaining blockers and decisions
+
+- No model/provider call or user-visible screen wiring in this Parent. Tool and cost facts unavailable from these internal runs.
+- Earlier records without causal/policy metadata are shown without those links.
+- Full Parent closure awaits INT-03 browser evidence.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/wf-10-run-provenance from main 719258a.
+- [Task handoff](../tasks/WF-10.02.md#6-evidence-and-handoff).
+- Verification fixture and steps in src/backend/tests/test_automation_runs.py and src/backend/README.md.
+
+#### 9. Execution record synchronization
+
+- Task cards, board, current context and Parent tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- Joint PO review. INT-03 owns real browser acceptance. WF-11 has not started.

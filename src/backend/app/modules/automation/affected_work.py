@@ -48,6 +48,30 @@ class AffectedTask:
     status: str
 
 
+RE_EVALUATION_EVENT = "automation.re_evaluation_requested"
+
+
+def current_source_version(db: Session, event: DomainEvent) -> int | None:
+    sources = {
+        "workforce": WorkforceSkills,
+        "account": Account,
+        "team": Team,
+        "ticket": Ticket,
+        "work_task": WorkTask,
+    }
+    model = sources.get(event.aggregate_type)
+    if model is None:
+        return None
+    row = db.get(
+        model, event.aggregate_id, populate_existing=True, with_for_update=True
+    )
+    return (
+        row.version
+        if isinstance(row, (WorkforceSkills, Account, Team, Ticket, WorkTask))
+        else None
+    )
+
+
 def affected_tasks(
     db: Session, event: DomainEvent, *, lock_source: bool = False
 ) -> tuple[AffectedTask, ...]:
@@ -55,7 +79,9 @@ def affected_tasks(
     aggregate = event.aggregate_id
     if event.schema_version != 1:
         return ()
-    if event.aggregate_type == "workforce" and event.event_type in WORKFORCE_EVENTS:
+    if event.aggregate_type == "workforce" and event.event_type in (
+        WORKFORCE_EVENTS | {RE_EVALUATION_EVENT}
+    ):
         profile = db.get(
             WorkforceSkills,
             aggregate,
@@ -65,28 +91,36 @@ def affected_tasks(
         if profile is None or profile.version != event.aggregate_version:
             return ()
         predicate = WorkTask.assignee_id == aggregate
-    elif event.aggregate_type == "account" and event.event_type in MEMBERSHIP_EVENTS:
+    elif event.aggregate_type == "account" and event.event_type in (
+        MEMBERSHIP_EVENTS | {RE_EVALUATION_EVENT}
+    ):
         account = db.get(
             Account, aggregate, populate_existing=True, with_for_update=lock_source
         )
         if account is None or account.version != event.aggregate_version:
             return ()
         predicate = WorkTask.assignee_id == aggregate
-    elif event.aggregate_type == "team" and event.event_type in MEMBERSHIP_EVENTS:
+    elif event.aggregate_type == "team" and event.event_type in (
+        MEMBERSHIP_EVENTS | {RE_EVALUATION_EVENT}
+    ):
         team = db.get(
             Team, aggregate, populate_existing=True, with_for_update=lock_source
         )
         if team is None or team.version != event.aggregate_version:
             return ()
         predicate = WorkTask.team_id == aggregate
-    elif event.aggregate_type == "ticket" and event.event_type in RISK_EVENTS:
+    elif event.aggregate_type == "ticket" and event.event_type in (
+        RISK_EVENTS | {RE_EVALUATION_EVENT}
+    ):
         ticket = db.get(
             Ticket, aggregate, populate_existing=True, with_for_update=lock_source
         )
         if ticket is None or ticket.version != event.aggregate_version:
             return ()
         predicate = Ticket.id == aggregate
-    elif event.aggregate_type == "work_task" and event.event_type in TASK_EVENTS:
+    elif event.aggregate_type == "work_task" and event.event_type in (
+        TASK_EVENTS | {RE_EVALUATION_EVENT}
+    ):
         task = db.get(
             WorkTask, aggregate, populate_existing=True, with_for_update=lock_source
         )

@@ -7554,7 +7554,7 @@
         "tags": [
           "Runs"
         ],
-        "description": "Does not repeat succeeded intent or reuse stale approval; budget reserves unknown cost conservatively. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "description": "Does not repeat succeeded intent or reuse stale approval; recovery is scoped to internal outbox runs. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
         "security": [
           {
             "SessionCookie": []
@@ -7664,14 +7664,14 @@
           "IT_MANAGER",
           "ADMIN"
         ],
-        "x-data-scope": "Does not repeat succeeded intent or reuse stale approval; budget reserves unknown cost conservatively.",
-        "x-implementation-status": "not-started",
+        "x-data-scope": "Does not repeat succeeded intent or reuse stale approval; recovery is scoped to internal outbox runs.",
+        "x-implementation-status": "implemented",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/VersionCommand"
+                "$ref": "#/components/schemas/RunRecovery"
               }
             }
           }
@@ -15045,6 +15045,30 @@
         ],
         "additionalProperties": false
       },
+      "RunRecovery": {
+        "properties": {
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expectedversion"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "RETRY",
+              "RE_EVALUATE"
+            ],
+            "title": "Mode",
+            "default": "RETRY"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expectedVersion"
+        ],
+        "title": "RunRecovery"
+      },
       "RunAction": {
         "properties": {
           "id": {
@@ -15121,6 +15145,30 @@
         ],
         "title": "RunAction"
       },
+      "RunApproval": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "decision_status": {
+            "type": "string",
+            "title": "Decision Status"
+          },
+          "execution_status": {
+            "type": "string",
+            "title": "Execution Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "decision_status",
+          "execution_status"
+        ],
+        "title": "RunApproval"
+      },
       "RunView": {
         "properties": {
           "id": {
@@ -15167,6 +15215,13 @@
             "type": "array",
             "title": "Actions"
           },
+          "approvals": {
+            "items": {
+              "$ref": "#/components/schemas/RunApproval"
+            },
+            "type": "array",
+            "title": "Approvals"
+          },
           "action_count": {
             "type": "integer",
             "title": "Action Count"
@@ -15204,6 +15259,7 @@
           "status",
           "source_versions",
           "actions",
+          "approvals",
           "action_count"
         ],
         "title": "RunView"
