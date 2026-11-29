@@ -1,7 +1,11 @@
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
-from uuid import UUID
+from uuid import UUID, uuid4
 
+import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
 from test_organization import ORIGIN, SETTINGS, actor
 from test_ticket_intake import prepare_catalog
 from test_ticket_lifecycle import command
@@ -11,7 +15,7 @@ from app.infrastructure.database import Database
 from app.main import create_app
 from app.modules.auth.models import Account
 from app.modules.auth.service import AuthService
-from app.modules.automation.policies import allow_effect
+from app.modules.automation.policies import allow_effect, commit_policy_effect
 
 
 def test_policy_requires_live_grant(database: Database) -> None:
@@ -67,16 +71,78 @@ def test_policy_requires_live_grant(database: Database) -> None:
         assert response.status_code == 200 and response.json()["available"], (
             response.text
         )
+        assert response.json()["assistant_available"] is False
+        intent = uuid4()
+
+        def apply(db: Session) -> None:
+            assert db.in_transaction()
+
+        def fail(db: Session) -> None:
+            raise RuntimeError("Synthetic rollback")
+
+        def use(key: UUID, callback: Callable[[Session], None]) -> bool:
+            with database.transaction() as db:
+                return commit_policy_effect(
+                    db,
+                    UUID(row["id"]),
+                    key,
+                    2,
+                    UUID(draft["id"]),
+                    UUID(team),
+                    "P2",
+                    "assign",
+                    lambda: now,
+                    callback,
+                )
+
+        with pytest.raises(RuntimeError):
+            use(intent, fail)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            assert sorted(pool.map(lambda key: use(key, apply), [intent, uuid4()])) == [
+                False,
+                True,
+            ]
+        assert not use(intent, apply)
+        narrowed = {
+            "team_ids": [team],
+            "priorities": ["P3"],
+            "actions": ["assign"],
+            "assignment_limit": 1,
+        }
+        stale = admin.patch(
+            f"{url}/{row['id']}",
+            headers={**headers, "Idempotency-Key": "stale-edit"},
+            json={"expectedVersion": 1, "enabled": True, "scope": narrowed},
+        )
+        assert stale.status_code == 409
+        outside = admin.patch(
+            f"{url}/{row['id']}",
+            headers={**headers, "Idempotency-Key": "outside-edit"},
+            json={
+                "expectedVersion": 2,
+                "enabled": False,
+                "scope": {**narrowed, "team_ids": [str(uuid4())]},
+            },
+        )
+        assert outside.status_code == 403
+        edited = admin.patch(
+            f"{url}/{row['id']}",
+            headers={**headers, "Idempotency-Key": "edit-policy"},
+            json={"expectedVersion": 2, "enabled": True, "scope": narrowed},
+        )
+        assert edited.status_code == 200 and edited.json()["scope"]["priorities"] == [
+            "P3"
+        ]
         with database.transaction() as db:
-            args = (db, UUID(row["id"]), 2, UUID(draft["id"]), UUID(team))
-            assert allow_effect(*args, "P2", "assign", 0, lambda: now)
-            assert not allow_effect(*args, "P2", "assign", 1, lambda: now)
+            args = (db, UUID(row["id"]), 3, UUID(draft["id"]), UUID(team))
+            assert allow_effect(*args, "P3", "assign", 0, lambda: now)
+            assert not allow_effect(*args, "P3", "assign", 1, lambda: now)
             assert not allow_effect(*args, "P1", "assign", 0, lambda: now)
             assert not allow_effect(
-                *args, "P2", "assign", 0, lambda: now + timedelta(hours=2)
+                *args, "P3", "assign", 0, lambda: now + timedelta(hours=2)
             )
             grantor = db.get(Account, admin_id)
             assert grantor
             grantor.active = False
             db.flush()
-            assert not allow_effect(*args, "P2", "assign", 0, lambda: now)
+            assert not allow_effect(*args, "P3", "assign", 0, lambda: now)

@@ -1,9 +1,10 @@
+from collections.abc import Callable
 from datetime import datetime
 from typing import Literal
 from uuid import UUID, uuid4
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
-from sqlalchemy import DateTime, ForeignKey, select
+from sqlalchemy import DateTime, ForeignKey, func, select
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
@@ -14,7 +15,10 @@ from app.infrastructure.models import Base
 from app.modules.auth.models import Account
 from app.modules.automation.workflows import WorkflowVersion
 from app.modules.organization.models import Team
-from app.modules.organization.team_scope import effective_team_ids
+from app.modules.organization.team_scope import (
+    effective_team_ids,
+    lock_team_configuration,
+)
 from app.modules.tickets.assignment import MANAGEMENT, TicketCommandRejected
 
 type PolicyAction = Literal["assign", "reassign", "deadline_reminder"]
@@ -34,6 +38,16 @@ class AutomationPolicy(Base):
     starts_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     scope: Mapped[dict[str, object]] = mapped_column(JSONB)
+
+
+class PolicyEffect(Base):
+    __tablename__ = "automation_policy_effect"
+
+    policy_id: Mapped[UUID] = mapped_column(
+        ForeignKey("automation_policy.id"), primary_key=True
+    )
+    intent_id: Mapped[UUID] = mapped_column(primary_key=True)
+    allowance: Mapped[str]
 
 
 class PolicyScope(BaseModel):
@@ -80,6 +94,7 @@ class PolicyState(BaseModel):
 
     expectedVersion: int = Field(gt=0, strict=True)
     enabled: bool = Field(strict=True)
+    scope: PolicyScope | None = None
 
 
 class AutomationPolicyView(BaseModel):
@@ -94,6 +109,7 @@ class AutomationPolicyView(BaseModel):
     enabled: bool
     workflow_published: bool
     available: bool
+    assistant_available: bool
     scope: PolicyScope
 
 
@@ -156,6 +172,49 @@ def allow_effect(
         and 0 <= committed_count < limit
         and live_grant(db, row, scope, read_utc(clock))
     )
+
+
+def commit_policy_effect(
+    db: Session,
+    policy_id: UUID,
+    intent_id: UUID,
+    version: int,
+    workflow_id: UUID,
+    team_id: UUID,
+    priority: Priority,
+    action: PolicyAction,
+    clock: Clock,
+    apply: Callable[[Session], None],
+) -> bool:
+    """Apply one internal domain effect and its usage record in the same transaction."""
+    lock_team_configuration(db)
+    row = db.get(
+        AutomationPolicy, policy_id, with_for_update=True, populate_existing=True
+    )
+    if row is None or db.get(PolicyEffect, (policy_id, intent_id)) is not None:
+        return False
+    allowance = "reminder" if action == "deadline_reminder" else "assignment"
+    count = (
+        db.scalar(
+            select(func.count())
+            .select_from(PolicyEffect)
+            .where(
+                PolicyEffect.policy_id == policy_id, PolicyEffect.allowance == allowance
+            )
+        )
+        or 0
+    )
+    if not allow_effect(
+        db, policy_id, version, workflow_id, team_id, priority, action, count, clock
+    ):
+        return False
+    with db.begin_nested():
+        db.add(
+            PolicyEffect(policy_id=policy_id, intent_id=intent_id, allowance=allowance)
+        )
+        db.flush()
+        apply(db)
+    return True
 
 
 def audit_policy(
@@ -222,6 +281,15 @@ def set_policy_state(
         raise TicketCommandRejected(409, "STALE_VERSION")
     grantor = db.get(Account, row.grantor_id, populate_existing=True)
     scope = PolicyScope.model_validate(row.scope)
+    if body.scope is not None:
+        if (
+            not authority(db, actor, body.scope.team_ids)
+            or grantor is None
+            or not authority(db, grantor, body.scope.team_ids)
+        ):
+            raise TicketCommandRejected(403, "FORBIDDEN")
+        scope = body.scope
+        row.scope = scope.model_dump(mode="json")
     if body.enabled and (
         grantor is None
         or not authority(db, grantor, scope.team_ids)
@@ -255,6 +323,7 @@ def get_policy(
         expires_at=row.expires_at,
         enabled=row.enabled,
         workflow_published=published(db, row.workflow_version_id),
+        assistant_available=False,
         available=ready and live_grant(db, row, scope, read_utc(clock)),
         scope=scope,
     )

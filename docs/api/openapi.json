@@ -18312,6 +18312,10 @@
             "type": "boolean",
             "title": "Available"
           },
+          "assistant_available": {
+            "type": "boolean",
+            "title": "Assistant Available"
+          },
           "scope": {
             "$ref": "#/components/schemas/PolicyScope"
           }
@@ -18328,6 +18332,7 @@
           "enabled",
           "workflow_published",
           "available",
+          "assistant_available",
           "scope"
         ],
         "title": "AutomationPolicyView"
@@ -18424,6 +18429,16 @@
           "enabled": {
             "type": "boolean",
             "title": "Enabled"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PolicyScope"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,

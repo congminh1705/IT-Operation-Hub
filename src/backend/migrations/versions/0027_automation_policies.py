@@ -28,7 +28,19 @@ def upgrade() -> None:
         sa.Column("scope", JSONB(), nullable=False),
         sa.CheckConstraint("starts_at < expires_at"),
     )
+    op.create_table(
+        "automation_policy_effect",
+        sa.Column(
+            "policy_id",
+            sa.Uuid(),
+            sa.ForeignKey("automation_policy.id"),
+            primary_key=True,
+        ),
+        sa.Column("intent_id", sa.Uuid(), primary_key=True),
+        sa.Column("allowance", sa.String(), nullable=False),
+    )
 
 
 def downgrade() -> None:
+    op.drop_table("automation_policy_effect")
     op.drop_table("automation_policy")

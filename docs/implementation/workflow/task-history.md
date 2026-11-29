@@ -14905,3 +14905,38 @@ Three cards, execution-board, current-context and Parent registry updated.
 
 #### 10. Next step
 Finish remaining service criteria before transitioning the leaves to review.
+
+
+<a id="wf-03-policy-followup"></a>
+
+### WF-03 policy follow-up (2026-11-29)
+
+#### 1. Metadata
+Format version: 1. Phase B. Owner PO. Parent EPIC_IN_PROGRESS.
+
+#### 2. Scope
+Versioned scope edits, separate assistant availability field and atomic effect usage.
+
+#### 3. Files
+automation/policies.py, migration 0027, test_automation_policies.py, OpenAPI and generated contract.
+
+#### 4. Acceptance
+PostgreSQL verified unauthorized scope rejection, stale edits, rollback, intent replay and competing usage at a one-effect limit.
+
+#### 5. Checks
+From src/backend, pytest -qx --tb=short with PostgreSQL local and basetemp .wf03-regression passed 79. Ruff and Mypy (51 files) passed. Contract check matched 20 operations.
+
+#### 6. Review
+Agent verification. Assistant availability returns false until a live provider is connected. Policy availability describes grant readiness; committed usage and authority are checked again in the write transaction.
+
+#### 7. Remaining
+Actual reminder cadence and recipient checks at dispatch and live provider availability are not yet verified. INT-03 browser evidence not run. Migration only verified in test schemas.
+
+#### 8. Git
+Branch phase-b/wf-03-automation-policy.
+
+#### 9. Records
+Cards and current-context link here; board still in-progress.
+
+#### 10. Next action
+Close remaining acceptance gaps before requesting Parent review.
