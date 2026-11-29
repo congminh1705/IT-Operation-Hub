@@ -15455,3 +15455,184 @@ PostgreSQL used the local development port with per-test schemas. Redis used the
 #### 10. Next step
 
 - Merge review of PR #53. WF-06 has not started.
+
+
+### WF-06.01 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-06.01/attempt-01
+- Task: [WF-06.01](../tasks/WF-06.01.md)
+- Parent / phase: WF-06 / B
+- Executor: Codex
+- Session date: 2026-11-29 (UTC+07)
+- State before / after: pending / review
+- Previous attempt: none
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Persist sourced exception proposal snapshots.
+- Delivered: PostgreSQL stores structured before/proposed impacts, reason, source references and current ticket, plan, task, policy and workforce versions.
+- Parent browser acceptance belongs to INT-03.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| app/modules/automation/proposals.py and migration 0030 | Persist sourced exception proposal snapshots |
+| src/backend/tests/test_exception_proposals.py | PostgreSQL snapshot and API decision evidence |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Persist sourced exception proposal snapshots | Maintain current sourced evidence and separate decision from application | Versions checked against PostgreSQL. Stale task snapshot rejected. Requester ticket text excluded. Expiry bounded by the pilot maximum and live policy. | pass | src/backend/tests/test_exception_proposals.py |
+
+#### 5. Verification results
+
+| Working directory | Command | Actual | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest tests/test_exception_proposals.py -q with ITOH_TEST_DATABASE_URL configured | 5 focused PostgreSQL tests passed before starting WF-06.02. | pass |
+| src/backend | ruff check .; mypy app | Passed | pass |
+| frontend and browser | Real approval integration | Assigned to INT-03 | not-run |
+
+#### 6. Review
+
+- Codex verified backend behavior. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- Service handoff awaits PO. INT-03 owns real browser acceptance. Execution and domain effects follow their owning downstream tasks.
+
+#### 8. Artifacts and evidence
+
+- Branch: phase-b/wf-06-exception-proposals from main 2bc359a.
+- [Task handoff](../tasks/WF-06.01.md#6-evidence-and-handoff).
+
+#### 9. Execution record synchronization
+
+- Task card, execution board, current context and Parent registry updated.
+
+#### 10. Next step
+
+- Continue with WF-06.02 under the Parent assignment and submit both leaves for PO review.
+
+
+### WF-06.02 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-06.02/attempt-01
+- Task: [WF-06.02](../tasks/WF-06.02.md)
+- Parent / phase: WF-06 / B
+- Executor: Codex
+- Session date: 2026-11-29 (UTC+07)
+- State before / after: pending / review
+- Previous attempt: none
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Implement authorized approval decisions.
+- Delivered: Scoped list/detail/decisions APIs. Approval commits only decision and audit. Stale, revoked and infeasible proposals are superseded, expired proposals recorded as expired.
+- Parent browser acceptance belongs to INT-03.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| app/modules/automation/approvals.py, organization/http.py, allocation.py, migration 0031 and docs/api/openapi.json | Implement authorized approval decisions |
+| src/backend/tests/test_exception_proposals.py | PostgreSQL snapshot and API decision evidence |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Implement authorized approval decisions | Maintain current sourced evidence and separate decision from application | Requester denied. Approve and reject passed, approval kept execution Pending and left task assignment untouched. Expired, infeasible and revoked-policy decisions returned 409. | pass | src/backend/tests/test_exception_proposals.py |
+
+#### 5. Verification results
+
+| Working directory | Command | Actual | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest tests/test_exception_proposals.py -q with ITOH_TEST_DATABASE_URL configured | Focused API/DB test passed and checked the three runtime OpenAPI operation IDs. | pass |
+| src/backend | ruff check .; mypy app | Passed | pass |
+| src/backend | python -m pytest --basetemp D:/IT-Operation-Hub/.wf06/.pytest-wf06-full -q | 85 passed, 2 skipped (Linux SIGKILL and Redis opt-in), 1 existing Starlette/httpx warning | pass |
+| frontend and browser | Real approval integration | Assigned to INT-03 | not-run |
+
+#### 6. Review
+
+- Codex verified backend behavior. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- Service handoff awaits PO. INT-03 owns real browser acceptance. Execution and domain effects follow their owning downstream tasks.
+
+#### 8. Artifacts and evidence
+
+- Branch: phase-b/wf-06-exception-proposals from main 2bc359a.
+- [Task handoff](../tasks/WF-06.02.md#6-evidence-and-handoff).
+
+#### 9. Execution record synchronization
+
+- Task card, execution board, current context and Parent registry updated.
+
+#### 10. Next step
+
+- Await PO review of both leaves. INT-03 owns browser integration.
+
+
+### WF-06 PO backend acceptance
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-06/po-backend-acceptance-01
+- Executor: Codex
+- Parent / phase: WF-06 / B
+- State before / after: both service leaves review / done. Parent remains EPIC_IN_PROGRESS.
+
+#### 2. Scope and delivered result
+
+- PO accepted both backend tasks and requested a Parent PR.
+
+#### 3. Changed files and key symbols
+
+| Paths | Change |
+| --- | --- |
+| Both task cards, execution board, current context and this history | Record acceptance and delivery |
+
+#### 4. Acceptance results
+
+| Criterion | Actual | Outcome |
+| --- | --- | --- |
+| WF-06.01 and WF-06.02 service acceptance | PO accepted | pass |
+| Parent browser integration | INT-03 owns this evidence | not-run |
+
+#### 5. Verification results
+
+| Check | Result |
+| --- | --- |
+| Backend regression | Prior run preserved, 85 passed and 2 skipped |
+| GitHub PR | Base main, expected branch and API description verified |
+
+#### 6. Review
+
+- PO accepted both backend leaves. Prior Codex checks are recorded in each leaf report.
+
+#### 7. Remaining blockers and decisions
+
+- INT-03 real browser acceptance remains required for full Parent closure.
+
+#### 8. Artifacts and evidence
+
+- [PR #55](https://github.com/congminh1705/IT-Operation-Hub/pull/55)
+- [WF-06.01](#wf-0601-attempt-01) and [WF-06.02](#wf-0602-attempt-01)
+
+#### 9. Execution record synchronization
+
+- Both service tasks done. Parent EPIC_IN_PROGRESS. Task cards, execution board and current context updated.
+
+#### 10. Next step
+
+- PR merge review. WF-07 has not started.

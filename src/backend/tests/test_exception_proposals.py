@@ -1,0 +1,237 @@
+from datetime import UTC, date, datetime, timedelta
+from uuid import UUID, uuid4
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import delete, select
+from test_manual_work import manual_input
+from test_organization import ORIGIN, SETTINGS, actor
+from test_ticket_intake import prepare_catalog
+from test_ticket_lifecycle import command
+from test_ticket_reads import TICKETS, create_ticket
+from test_workflow_templates import URL, draft_body
+
+from app.infrastructure.database import Database
+from app.main import create_app
+from app.modules.auth.service import AuthService
+from app.modules.automation.policies import AutomationPolicy
+from app.modules.automation.proposals import (
+    ExceptionProposal,
+    ExceptionSnapshot,
+    Impact,
+    VersionReference,
+    store_exception_snapshot,
+)
+from app.modules.organization.models import TeamMember
+from app.modules.tickets.assignment import TicketCommandRejected
+from app.modules.tickets.models import Ticket
+from app.modules.work_management.models import PlanVersion, WorkTask
+from app.modules.workforce.calendar import Interval
+from app.modules.workforce.models import (
+    CalendarDay,
+    TaskSkillRequirement,
+    WorkforceSkills,
+)
+
+
+def test_exception_snapshot_persists_only_structured_current_evidence(
+    database: Database,
+) -> None:
+    category, team = prepare_catalog(database)
+    now = datetime.now(UTC)
+    app = create_app(AuthService(database, clock=lambda: now), SETTINGS)
+    with (
+        TestClient(app, base_url=ORIGIN) as client,
+        TestClient(app, base_url=ORIGIN) as requester,
+    ):
+        admin_id, headers = actor(database, client, "ADMIN")
+        _, requester_headers = actor(database, requester, "REQUESTER")
+        ticket = create_ticket(
+            requester, requester_headers, category, "Private requester content"
+        )
+        skill = command(
+            client, "/api/v1/workforce/skills", headers, {"name": "Proposal skill"}
+        ).json()["id"]
+        plan_response = command(
+            client, f"{TICKETS}/{ticket['id']}/plans", headers, manual_input(skill)
+        )
+        assert plan_response.status_code == 201, plan_response.text
+        workflow_id = command(client, URL, headers, draft_body()).json()["id"]
+        assert (
+            command(
+                client,
+                f"{URL}/versions/{workflow_id}/publish",
+                headers,
+                {"expectedVersion": 1},
+            ).status_code
+            == 200
+        )
+
+    with database.transaction() as session:
+        plan = session.scalars(select(PlanVersion)).one()
+        task = session.scalars(select(WorkTask)).one()
+        ticket_row = session.scalars(select(Ticket)).one()
+        plan.workflow_version_id = UUID(workflow_id)
+        plan.state = "Effective"
+        policy = AutomationPolicy(
+            id=uuid4(),
+            workflow_version_id=UUID(workflow_id),
+            grantor_id=admin_id,
+            version=1,
+            enabled=True,
+            starts_at=now - timedelta(minutes=1),
+            expires_at=now + timedelta(hours=1),
+            scope={
+                "team_ids": [team],
+                "priorities": [ticket_row.priority],
+                "actions": ["assign"],
+                "assignment_limit": 1,
+            },
+        )
+        session.add(policy)
+        session.flush()
+        session.add(WorkforceSkills(account_id=admin_id, version=1))
+        session.flush()
+        session.add(TeamMember(team_id=UUID(team), account_id=admin_id, active=True))
+        session.execute(
+            delete(TaskSkillRequirement).where(TaskSkillRequirement.task_id == task.id)
+        )
+        end = task.starts_at + timedelta(minutes=task.remaining_minutes)
+        slot = Interval(starts_at=task.starts_at, ends_at=end)
+        session.add(
+            CalendarDay(
+                account_id=admin_id,
+                local_date=date(2026, 11, 25),
+                workforce_version=1,
+                holiday=False,
+                budget_minutes=60,
+                intervals=[slot.model_dump(mode="json")],
+            )
+        )
+        snapshot = ExceptionSnapshot(
+            ticket=VersionReference(id=ticket_row.id, version=ticket_row.version),
+            plan=VersionReference(id=plan.id, version=plan.version),
+            task=VersionReference(id=task.id, version=task.version),
+            policy=VersionReference(id=policy.id, version=1),
+            workforce=(VersionReference(id=admin_id, version=1),),
+            sources=(VersionReference(id=task.id, version=task.version),),
+            before=Impact(
+                assignee_id=task.assignee_id,
+                minutes=task.remaining_minutes,
+                team_id=task.team_id,
+            ),
+            proposed=Impact(
+                assignee_id=admin_id,
+                minutes=task.remaining_minutes,
+                team_id=task.team_id,
+            ),
+            proposed_slots=(slot,),
+            reason="capacity",
+            impact_summary="Capacity exception",
+        )
+        proposal = store_exception_snapshot(
+            session, snapshot, now + timedelta(hours=2), clock=lambda: now
+        )
+        assert proposal.expires_at == policy.expires_at
+        proposal_id = proposal.id
+        expired = store_exception_snapshot(
+            session,
+            snapshot,
+            now + timedelta(seconds=1),
+            clock=lambda: now - timedelta(seconds=30),
+        )
+        expired.expires_at = now - timedelta(seconds=1)
+        expired_id = expired.id
+        stale = store_exception_snapshot(
+            session, snapshot, now + timedelta(hours=1), clock=lambda: now
+        )
+        stale_id = stale.id
+        rejected_id = store_exception_snapshot(
+            session, snapshot, now + timedelta(hours=1), clock=lambda: now
+        ).id
+        infeasible_id = store_exception_snapshot(
+            session,
+            snapshot.model_copy(update={"proposed_slots": ()}),
+            now + timedelta(hours=1),
+            clock=lambda: now,
+        ).id
+
+    with database.session() as session:
+        stored = session.get_one(ExceptionProposal, proposal_id)
+        assert stored.snapshot == snapshot.model_dump(mode="json")
+        assert "Private requester content" not in str(stored.snapshot)
+        assert stored.decision_status == stored.execution_status == "Pending"
+
+    with (
+        TestClient(app, base_url=ORIGIN) as admin,
+        TestClient(app, base_url=ORIGIN) as requester,
+    ):
+        _, headers = actor(database, admin, "ADMIN")
+        actor(database, requester, "REQUESTER")
+        operations = app.openapi()["paths"]
+        assert operations["/api/v1/approvals"]["get"]["operationId"] == "listApprovals"
+        assert (
+            operations["/api/v1/approvals/{id}"]["get"]["operationId"] == "getApproval"
+        )
+        assert (
+            operations["/api/v1/approvals/{id}/decisions"]["post"]["operationId"]
+            == "decideApproval"
+        )
+        endpoint = f"/api/v1/approvals/{proposal_id}"
+        assert requester.get(endpoint).status_code == 403
+        assert len(admin.get("/api/v1/approvals").json()["items"]) == 5
+        approval = admin.get(endpoint).json()
+        body = {
+            "expectedVersion": 1,
+            "decision": "APPROVE",
+            "reason": "Checked allocation feasibility",
+            "snapshot_versions": approval["snapshot_versions"],
+        }
+        approved = command(admin, endpoint + "/decisions", headers, body)
+        assert approved.status_code == 200, approved.text
+        assert approved.json()["decision_status"] == "Approved"
+        assert approved.json()["execution_status"] == "Pending"
+        refused = command(
+            admin,
+            f"/api/v1/approvals/{infeasible_id}/decisions",
+            headers,
+            body,
+        )
+        assert (
+            refused.status_code == 409
+            and refused.json()["code"] == "APPROVAL_SUPERSEDED"
+        )
+        rejected = command(
+            admin,
+            f"/api/v1/approvals/{rejected_id}/decisions",
+            headers,
+            {**body, "decision": "REJECT"},
+        )
+        assert (
+            rejected.status_code == 200
+            and rejected.json()["decision_status"] == "Rejected"
+        )
+        expired = command(
+            admin, f"/api/v1/approvals/{expired_id}/decisions", headers, body
+        )
+        assert (
+            expired.status_code == 409 and expired.json()["code"] == "APPROVAL_EXPIRED"
+        )
+        with database.transaction() as session:
+            session.get_one(AutomationPolicy, snapshot.policy.id).enabled = False
+            assert session.get_one(WorkTask, snapshot.task.id).assignee_id is None
+        stale = command(admin, f"/api/v1/approvals/{stale_id}/decisions", headers, body)
+        assert (
+            stale.status_code == 409 and stale.json()["code"] == "APPROVAL_SUPERSEDED"
+        )
+
+    with (
+        pytest.raises(TicketCommandRejected, match="STALE_APPROVAL_SNAPSHOT"),
+        database.transaction() as session,
+    ):
+        task = session.scalars(select(WorkTask)).one()
+        task.version += 1
+        session.flush()
+        store_exception_snapshot(
+            session, snapshot, now + timedelta(hours=1), clock=lambda: now
+        )
