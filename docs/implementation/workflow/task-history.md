@@ -15020,3 +15020,113 @@ All three task cards and the board show done. Current-context links here.
 #### 10. Next action
 
 Deliver the WF-03 PR into main. INT-03 owns browser integration evidence.
+
+
+<a id="wf-04-capacity-progress"></a>
+
+### WF-04 capacity progress (2026-11-29)
+
+#### 1. Metadata
+Format version: 1. Phase B. Owner PO. All leaves in-progress.
+
+#### 2. Scope
+Read-only single-candidate eligibility and concrete allocation proposal, plus optional workforce snapshot checking under existing assignment locks.
+
+#### 3. Files
+work_management/feasibility.py and allocation.py, OpenAPI and test_manual_allocation.py.
+
+#### 4. Acceptance
+Verified technician exclusion for account provisioning, proposed effort sum, stale workforce rejection, competing reservations, Blocked load and unallocated work risk.
+
+#### 5. Checks
+From src/backend, pytest tests/test_manual_allocation.py tests/test_workforce_calendar.py tests/test_plan_activation.py tests/test_runtime_openapi.py -qx --tb=short on local PostgreSQL passed 13. Manual allocation rerun after blocked-load assertions passed 1. Ruff and Mypy passed for changed backend scope. Browser not run.
+
+#### 6. Review
+Agent verification only. PO acceptance pending.
+
+#### 7. Remaining
+Finish candidate-set consumption and verify multi-day allocation and concurrent schedule edits specifically. Current proposal refuses incomplete predecessors and uncertain overlapping load.
+
+#### 8. Git
+Branch phase-b/wf-04-capacity-allocation from bb91b33.
+
+#### 9. Records
+Cards, execution-board, current-context and Parent registry updated.
+
+#### 10. Next action
+Finish remaining service checks before moving the Parent to review.
+
+
+<a id="wf-04-service-review"></a>
+
+### WF-04 service review (2026-11-29)
+
+#### 1. Metadata
+Format version: 1. Phase B. Owner PO. Three leaves moved to review.
+
+#### 2. Scope
+Management can preview feasible assignees and explicit slots. The API takes the action class explicitly, uses current team and verified skills, returns candidate snapshots and groups rejection reasons. Account-creation previews restrict candidates to Admin. Preview is advisory; manual assignment rechecks slots, capacity and an optional workforce version under the existing locks.
+
+#### 3. Files
+work_management/feasibility.py and allocation.py, organization/http.py, main.py, OpenAPI, generated contract and test_manual_allocation.py.
+
+#### 4. Acceptance
+Verified authorized candidate preview with a Technician excluded from account creation, 60 minutes across two 30-minute days, Blocked usage, unallocated load risk, competing allocations, and stale workforce rejection after concurrent calendar editing. The rejected write left no allocation.
+
+#### 5. Checks
+From src/backend, pytest -qx --tb=short --basetemp=D:/IT-Operation-Hub/.wf04-parent-regression on local PostgreSQL passed 81. After final preview guards/schema changes, pytest tests/test_manual_allocation.py tests/test_runtime_openapi.py -qx --tb=short with basetemp .wf04-final-focused passed 5. Ruff and Mypy passed for changed backend scope. Contract generation check matched 21 operations before the final guard change; runtime OpenAPI passed after regeneration. No browser or frontend suite rerun.
+
+#### 6. Review
+Agent verification complete. PO acceptance pending. Existing manual assignment callers may omit the workforce snapshot version; reservation checks still run.
+
+#### 7. Remaining work
+PO acceptance and delivery PR. No additional UI closure owner for WF-04. Workflow consumers and automatic assignments are downstream; this package exposes feasibility and atomic allocation checks.
+
+#### 8. Git
+Branch phase-b/wf-04-capacity-allocation.
+
+#### 9. Records
+Three cards, board and current-context link to this report. Parent EPIC_IN_PROGRESS pending PO acceptance.
+
+#### 10. Next action
+PO reviews the three leaves and Parent. Eligible next package after closure is WF-05, subject to its prerequisites.
+
+
+<a id="wf-04-po-acceptance"></a>
+
+### WF-04 service acceptance (2026-11-29)
+
+#### 1. Metadata
+Format version: 1. Phase B. Owner PO. Three leaves review to done; Parent EPIC_DONE.
+
+#### 2. Scope
+PO accepted WF-04 and requested its PR.
+
+#### 3. Files
+Parent registry, three task cards, execution-board, current-context and task-history.
+
+#### 4. Acceptance
+All three service leaves accepted. Package coverage assigns no additional UI closure owner.
+
+#### 5. Verification
+
+| Check | Environment | Result |
+| --- | --- | --- |
+| pytest -qx --tb=short with workspace basetemp .wf04-head-verify | Local PostgreSQL on implementation commit 147f0cc | 81 passed |
+| pnpm.cmd run test, typecheck, lint and build | Frontend on 147f0cc | 135 tests passed; all four commands passed |
+| Browser integration | Phase C | Not run |
+
+#### 6. Review
+Agent verified the checks. PO confirmed acceptance in conversation.
+
+#### 7. Remaining work
+Parent PR merge. Workflow consumers integrate downstream.
+
+#### 8. Evidence
+[Service review](#wf-04-service-review), implementation commit 147f0cc.
+
+#### 9. Records
+Parent registry and leaf states synchronized. Current context links here.
+
+#### 10. Next action
+Deliver the WF-04 PR. Start WF-05 only after separate authorization and verified prerequisites.

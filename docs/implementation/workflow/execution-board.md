@@ -157,9 +157,9 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [WF-03.01](../tasks/WF-03.01.md) | [WF-03](../02-workflows.md#wf-03) | Persist bounded policies and service grants | [WF-02.02](../tasks/WF-02.02.md) | PO | done |
 | [WF-03.02](../tasks/WF-03.02.md) | [WF-03](../02-workflows.md#wf-03) | Evaluate live grant authority and default-deny effects | [WF-03.01](../tasks/WF-03.01.md) | PO | done |
 | [WF-03.03](../tasks/WF-03.03.md) | [WF-03](../02-workflows.md#wf-03) | Expose policy commands and availability projections | [WF-03.02](../tasks/WF-03.02.md) | PO | done |
-| [WF-04.01](../tasks/WF-04.01.md) | [WF-04](../02-workflows.md#wf-04) | Filter eligible candidate evidence | [WF-01.03](../tasks/WF-01.03.md) | PO | pending |
-| [WF-04.02](../tasks/WF-04.02.md) | [WF-04](../02-workflows.md#wf-04) | Compute period allocations and feasibility | [WF-04.01](../tasks/WF-04.01.md) | PO | pending |
-| [WF-04.03](../tasks/WF-04.03.md) | [WF-04](../02-workflows.md#wf-04) | Commit competing allocations under one lock protocol | [WF-04.02](../tasks/WF-04.02.md) | PO | pending |
+| [WF-04.01](../tasks/WF-04.01.md) | [WF-04](../02-workflows.md#wf-04) | Filter eligible candidate evidence | [WF-01.03](../tasks/WF-01.03.md) | PO | done |
+| [WF-04.02](../tasks/WF-04.02.md) | [WF-04](../02-workflows.md#wf-04) | Compute period allocations and feasibility | [WF-04.01](../tasks/WF-04.01.md) | PO | done |
+| [WF-04.03](../tasks/WF-04.03.md) | [WF-04](../02-workflows.md#wf-04) | Commit competing allocations under one lock protocol | [WF-04.02](../tasks/WF-04.02.md) | PO | done |
 | [WF-05.01](../tasks/WF-05.01.md) | [WF-05](../02-workflows.md#wf-05) | Configure Linux worker queues and one scheduler | [FND-02.03](../tasks/FND-02.03.md), [PRE-02.03](../tasks/PRE-02.03.md) | PO | pending |
 | [WF-05.02](../tasks/WF-05.02.md) | [WF-05](../02-workflows.md#wf-05) | Implement durable delivery claims and idempotent consumers | [WF-05.01](../tasks/WF-05.01.md) | PO | pending |
 | [WF-05.03](../tasks/WF-05.03.md) | [WF-05](../02-workflows.md#wf-05) | Implement bounded retry, dead-letter and outage visibility | [WF-05.02](../tasks/WF-05.02.md) | PO | pending |

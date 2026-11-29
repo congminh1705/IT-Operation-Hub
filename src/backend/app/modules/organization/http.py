@@ -143,6 +143,11 @@ from app.modules.work_management.allocation import (
     set_assignment_lock,
     update_task_progress,
 )
+from app.modules.work_management.feasibility import (
+    CandidatePage,
+    WorkAction,
+    task_candidates,
+)
 from app.modules.work_management.lifecycle import TaskTransition, transition_task
 from app.modules.work_management.plans import PlanActivation, activate_plan
 from app.modules.work_management.service import (
@@ -905,6 +910,24 @@ def organization_router(
                 db, authorize(db, request, write=True), result.id
             ),
             status=200,
+            admin=False,
+        )
+
+    @router.get(
+        "/tasks/{id}/allocation-candidates",
+        operation_id="listTaskAllocationCandidates",
+        response_model=CandidatePage,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={status: {"model": Error} for status in (401, 403, 404, 409, 422, 503)},
+    )
+    def allocation_candidates(
+        id: UUID, request: Request, action: WorkAction
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: task_candidates(
+                db, actor, id, action, read_utc(configured().clock)
+            ),
             admin=False,
         )
 

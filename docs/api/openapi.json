@@ -12937,6 +12937,117 @@
           }
         }
       }
+    },
+    "/tasks/{id}/allocation-candidates": {
+      "get": {
+        "tags": [
+          "Administration"
+        ],
+        "summary": "Allocation Candidates",
+        "operationId": "listTaskAllocationCandidates",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "general",
+                "account_creation"
+              ],
+              "type": "string",
+              "title": "Action"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CandidatePage"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -14300,6 +14411,18 @@
                 "type": "null"
               }
             ]
+          },
+          "expected_workforce_version": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Workforce Version"
           }
         },
         "additionalProperties": false,
@@ -18465,6 +18588,64 @@
           "reassign",
           "deadline_reminder"
         ]
+      },
+      "CandidatePage": {
+        "properties": {
+          "task_version": {
+            "type": "integer",
+            "title": "Task Version"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateAllocation"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "infeasible": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Infeasible"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "task_version",
+          "candidates",
+          "infeasible"
+        ],
+        "title": "CandidatePage"
+      },
+      "CandidateAllocation": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Account Id"
+          },
+          "workforce_version": {
+            "type": "integer",
+            "title": "Workforce Version"
+          },
+          "allocations": {
+            "items": {
+              "$ref": "#/components/schemas/Interval"
+            },
+            "type": "array",
+            "title": "Allocations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "account_id",
+          "workforce_version",
+          "allocations"
+        ],
+        "title": "CandidateAllocation"
       }
     }
   },

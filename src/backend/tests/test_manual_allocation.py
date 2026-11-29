@@ -1,9 +1,11 @@
 from collections.abc import Mapping
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from threading import Barrier
 from typing import cast
 from uuid import UUID, uuid4
 
+import pytest
 from fastapi.testclient import TestClient
 from httpx import Response
 from sqlalchemy import select
@@ -15,8 +17,15 @@ from test_ticket_reads import TICKETS, create_ticket
 
 from app.infrastructure.database import Database
 from app.main import create_app
+from app.modules.auth.models import Account
 from app.modules.auth.service import AuthService
 from app.modules.organization.models import TeamMember
+from app.modules.tickets.assignment import TicketCommandRejected
+from app.modules.work_management.allocation import minutes
+from app.modules.work_management.feasibility import (
+    eligible_candidate,
+    propose_allocation,
+)
 from app.modules.work_management.models import TaskAllocation, WorkTask
 
 
@@ -42,7 +51,12 @@ def test_manual_capacity_concurrency_and_progress_revalidation(
     database: Database,
 ) -> None:
     category, team = prepare_catalog(database)
-    app = create_app(AuthService(database), SETTINGS)
+    app = create_app(
+        AuthService(
+            database, clock=lambda: datetime.fromisoformat("2026-11-25T08:00:00+07:00")
+        ),
+        SETTINGS,
+    )
     admin, manager, tech, requester = [
         TestClient(app, base_url=ORIGIN) for _ in range(4)
     ]
@@ -126,6 +140,33 @@ def test_manual_capacity_concurrency_and_progress_revalidation(
         ).json()["code"]
         == "INCOMPLETE_ALLOCATION"
     )
+    assert (
+        assign(admin, admin_headers, ids[0], expected_workforce_version=2).json()[
+            "code"
+        ]
+        == "STALE_WORKFORCE_VERSION"
+    )
+    with database.session() as db:
+        candidate = db.get(Account, tech_id)
+        work = db.get(WorkTask, UUID(ids[0]))
+        assert candidate and work
+        now = work.starts_at
+        assert not eligible_candidate(db, work, candidate, "account_creation", now)
+        proposal = propose_allocation(db, work, candidate, "general", now)
+        assert proposal.workforce_version == 3
+        assert sum(map(minutes, proposal.allocations)) == work.remaining_minutes
+    candidate_url = f"{TASKS}/{ids[0]}/allocation-candidates"
+    candidates = admin.get(candidate_url, params={"action": "general"})
+    assert candidates.status_code == 200, candidates.text
+    assert candidates.json()["candidates"] == [proposal.model_dump(mode="json")]
+    assert (
+        admin.get(candidate_url, params={"action": "account_creation"}).json()[
+            "candidates"
+        ]
+        == []
+    )
+    assert tech.get(candidate_url, params={"action": "general"}).status_code == 403
+    request["expected_workforce_version"] = proposal.workforce_version
     ready = Barrier(2, timeout=10)
 
     def compete(data: tuple[TestClient, dict[str, str], str]) -> Response:
@@ -177,6 +218,17 @@ def test_manual_capacity_concurrency_and_progress_revalidation(
         row = db.get(WorkTask, UUID(winner))
         assert row is not None
         row.status = "Blocked"
+    with database.session() as db:
+        candidate = db.get(Account, tech_id)
+        other = db.get(WorkTask, UUID(loser))
+        blocked = db.get(WorkTask, UUID(winner))
+        assert candidate and other and blocked
+        with pytest.raises(TicketCommandRejected, match="INSUFFICIENT_CAPACITY"):
+            propose_allocation(db, other, candidate, "general", other.starts_at)
+        blocked.remaining_minutes += 1
+        db.flush()
+        with pytest.raises(TicketCommandRejected, match="UNALLOCATED_WORK"):
+            propose_allocation(db, other, candidate, "general", other.starts_at)
     progress = f"{TASKS}/{winner}/progress"
     assert (
         command(
@@ -246,3 +298,106 @@ def test_manual_capacity_concurrency_and_progress_revalidation(
             len(history) == 3
             and len([row for row in history if row.released_at is None]) == 1
         )
+
+
+def test_multiday_preview_and_concurrent_calendar_edit(database: Database) -> None:
+    from threading import Event
+
+    from app.modules.workforce.availability import CalendarUpdate, update_calendar
+
+    category, team = prepare_catalog(database)
+    now = datetime.fromisoformat("2026-11-25T08:00:00+07:00")
+    app = create_app(AuthService(database, clock=lambda: now), SETTINGS)
+    admin, tech, requester = [TestClient(app, base_url=ORIGIN) for _ in range(3)]
+    admin_id, headers = actor(database, admin, "ADMIN")
+    tech_id, _ = actor(database, tech, "TECHNICIAN")
+    _, owner_headers = actor(database, requester, "REQUESTER")
+    ticket = create_ticket(requester, owner_headers, category, "Two-day capacity")
+    with database.transaction() as db:
+        db.add(TeamMember(team_id=UUID(team), account_id=tech_id, active=True))
+    days = [
+        {
+            "local_date": day,
+            "holiday": False,
+            "budget_minutes": 30,
+            "working_intervals": [
+                {
+                    "starts_at": f"{day}T08:00:00+07:00",
+                    "ends_at": f"{day}T09:00:00+07:00",
+                }
+            ],
+        }
+        for day in ("2026-11-25", "2026-11-26")
+    ]
+    assert (
+        patch(
+            admin,
+            headers,
+            f"/api/v1/workforce/{tech_id}",
+            {"expectedVersion": 1, "reason": "Verified two days", "days": days},
+        ).status_code
+        == 200
+    )
+    plan = manual_input("")
+    plan["tasks"][0].update(
+        required_skill_ids=[], ends_at="2026-11-26T09:00:00+07:00", estimated_minutes=60
+    )
+    created = command(admin, f"{TICKETS}/{ticket['id']}/plans", headers, plan)
+    assert created.status_code == 201, created.text
+    task_id = created.json()["tasks"][0]["id"]
+    preview = admin.get(
+        f"{TASKS}/{task_id}/allocation-candidates", params={"action": "general"}
+    )
+    assert preview.status_code == 200, preview.text
+    candidate = preview.json()["candidates"][0]
+    assert candidate["allocations"] == [
+        {"starts_at": f"{day}T01:00:00Z", "ends_at": f"{day}T01:30:00Z"}
+        for day in ("2026-11-25", "2026-11-26")
+    ]
+    request = {
+        "expectedVersion": 1,
+        "assignee_id": str(tech_id),
+        "team_id": team,
+        "reason": "Reviewed multi-day allocation",
+        "allocations": candidate["allocations"],
+        "expected_workforce_version": candidate["workforce_version"],
+    }
+    started = Event()
+
+    def assign_after_edit() -> Response:
+        with TestClient(app, base_url=ORIGIN) as client:
+            client.cookies.update(admin.cookies)
+            started.set()
+            return command(client, f"{TASKS}/{task_id}/assignment", headers, request)
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        with database.transaction() as db:
+            actor_row = db.get(Account, admin_id)
+            assert actor_row
+            update_calendar(
+                db,
+                actor_row,
+                tech_id,
+                CalendarUpdate.model_validate(
+                    {
+                        "expectedVersion": 2,
+                        "reason": "Reduced approved availability",
+                        "days": [{**days[1], "budget_minutes": 15}],
+                    }
+                ),
+                lambda: now,
+            )
+            future = pool.submit(assign_after_edit)
+            assert started.wait(5)
+        result = future.result(timeout=10)
+    assert (
+        result.status_code == 409 and result.json()["code"] == "STALE_WORKFORCE_VERSION"
+    )
+    assert admin.get(f"{TASKS}/{task_id}").json()["allocations"] == []
+    unavailable = admin.get(
+        f"{TASKS}/{task_id}/allocation-candidates", params={"action": "general"}
+    ).json()
+    assert (
+        unavailable["candidates"] == []
+        and unavailable["infeasible"]["INSUFFICIENT_CAPACITY"] == 1
+    )
