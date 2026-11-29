@@ -143,6 +143,7 @@ Every Parent PR must include a complete delivery report before handoff. Review t
 
 - Explain the operational problem and resulting behavior in Vietnamese. Map every child task to its user-visible or service outcome, status, and a concrete way to verify it.
 - Identify the main files, API or UI entry points, contract changes, and migration or deployment implications where applicable.
+- If the Parent adds, changes, removes or integrates an API, include a Vietnamese section titled `API v? h?p ??ng t?ch h?p`. For each affected operation, state the HTTP method and path or operation ID, the behavior change, authorized roles or scopes, relevant request and response changes, and important status/error codes. Note compatibility or consumer impact, link the contract or OpenAPI diff, and report actual API, runtime OpenAPI and frontend integration checks where applicable, including any not-run results. Use synthetic examples and omit credentials or sensitive payloads.
 - Give each relevant check's command or manual steps, environment, actual pass/fail/not-run outcome, and a direct evidence link. Include regression coverage, and identify synthetic data, mocked dependencies, or checks inherited from an earlier run.
 - Record agent verification and explicit PO acceptance separately. State the actual Parent and child states, remaining defects or limitations, and any integration or deployment evidence still required.
 - Include source branch, base, commit, and links to the board and task history. Re-read the GitHub PR after publishing and check that the report describes the submitted diff and that the links resolve.
@@ -158,6 +159,9 @@ Use the following description template:
 
 ## C?c file ch?nh
 {???ng d?n v? vai tr? c?a c?c file gi?p reviewer hi?u thay ??i.}
+
+## API v? h?p ??ng t?ch h?p
+{Khi c? thay ??i ho?c t?ch h?p API, li?t k? endpoint, thay ??i h?p ??ng, quy?n truy c?p, m? tr?ng th?i/l?i, ?nh h??ng t??ng th?ch v? li?n k?t b?ng ch?ng ki?m tra.}
 
 ## Ki?m tra v? b?ng ch?ng
 | Ki?m tra | K?t qu? th?c t? | B?ng ch?ng |
