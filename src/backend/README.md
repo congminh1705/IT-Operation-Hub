@@ -228,3 +228,22 @@ Run the acceptance fixture using `python -m pytest -q tests/test_automation_runs
 with `ITOH_TEST_DATABASE_URL` configured for a disposable PostgreSQL instance.
 It seeds scoped run data, checks visibility and redaction, then covers redrive,
 re-evaluation, replay, and mid-session access loss.
+
+### Internal provider execution and quota
+
+Server-side callers supply a synthetic, scoped `ProviderInput` and a transport
+to `execute_provider_call`. This package does not configure a live transport.
+One verified free-tier quota window supplies the shared request and token
+ceilings for its approved model IDs. Use a ceiling conservative enough for all
+quota dimensions covered by the window. Paid or unverified profiles are refused.
+
+Each intent has up to two separately reserved attempts. Only timeout or
+temporary unavailability allows a second attempt of the same request and
+profile. Missing metering or in-flight cancellation retains the reservation
+within the current window. The database transaction closes before the provider
+wait and no raw request or response is saved in the quota tables.
+
+Run `python -m pytest -q tests/test_provider_budget.py` with a disposable
+PostgreSQL DSN in `ITOH_TEST_DATABASE_URL`. The transport in these tests uses
+synthetic replies. Live Gemini model, account, region, quotas, token limits and
+data-use eligibility need separate verification under D-48.

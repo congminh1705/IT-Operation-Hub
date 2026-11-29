@@ -7,7 +7,10 @@ from app.infrastructure.database import create_database_engine
 from app.infrastructure.models import Base
 from app.modules.assets import inventory  # noqa: F401
 from app.modules.auth import models as auth_models  # noqa: F401
-from app.modules.automation import proposals  # noqa: F401
+from app.modules.automation import (
+    budget,  # noqa: F401
+    proposals,  # noqa: F401
+)
 from app.modules.knowledge import sources as knowledge_sources  # noqa: F401
 from app.modules.organization import models as organization_models  # noqa: F401
 from app.modules.sla import policy as sla_policy  # noqa: F401
