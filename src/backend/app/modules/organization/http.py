@@ -46,6 +46,16 @@ from app.modules.auth.service import (
     revoke_account_sessions,
     session_csrf,
 )
+from app.modules.automation.workflows import (
+    WorkflowDraft,
+    WorkflowExecutionView,
+    WorkflowPublish,
+    WorkflowVersionView,
+    create_draft,
+    get_version,
+    publish_version,
+    task_workflow,
+)
 from app.modules.organization.access import (
     UserUpdate,
     update_account,
@@ -597,6 +607,75 @@ def organization_router(
             ),
             status=201,
             admin=False,
+        )
+
+    @router.post(
+        "/automation/workflows",
+        operation_id="createWorkflowDraft",
+        response_model=WorkflowVersionView,
+        status_code=201,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={
+            status: {"model": Error} for status in (401, 403, 404, 409, 422, 503)
+        },
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def workflow_draft(request: Request, body: WorkflowDraft) -> Response:
+        return change(
+            request,
+            "workflow.draft_create",
+            body.model_dump(mode="json"),
+            lambda db, actor: create_draft(db, actor, body, configured().clock),
+            lambda db, result: get_version(
+                db, authorize(db, request, admin=False, write=True), result.id
+            ),
+            status=201,
+            admin=False,
+        )
+
+    @router.get(
+        "/automation/workflows/versions/{id}",
+        operation_id="getWorkflowVersion",
+        response_model=WorkflowVersionView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={status: {"model": Error} for status in (401, 403, 404, 422, 503)},
+    )
+    def workflow_version(id: UUID, request: Request) -> Response:
+        return query(request, lambda db, actor: get_version(db, actor, id), admin=False)
+
+    @router.post(
+        "/automation/workflows/versions/{id}/publish",
+        operation_id="publishWorkflowVersion",
+        response_model=WorkflowVersionView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={
+            status: {"model": Error} for status in (401, 403, 404, 409, 422, 503)
+        },
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def workflow_publish(id: UUID, request: Request, body: WorkflowPublish) -> Response:
+        return change(
+            request,
+            "workflow.publish",
+            {"id": str(id), **body.model_dump(mode="json")},
+            lambda db, actor: publish_version(db, actor, id, body, configured().clock),
+            lambda db, result: get_version(
+                db, authorize(db, request, admin=False, write=True), result.id
+            ),
+            status=200,
+            admin=False,
+        )
+
+    @router.get(
+        "/tasks/{id}/workflow",
+        operation_id="getTaskWorkflow",
+        response_model=WorkflowExecutionView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={status: {"model": Error} for status in (401, 403, 404, 422, 503)},
+    )
+    def workflow_for_task(id: UUID, request: Request) -> Response:
+        return query(
+            request, lambda db, actor: task_workflow(db, actor, id), admin=False
         )
 
     @router.post(

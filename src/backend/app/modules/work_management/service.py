@@ -100,6 +100,7 @@ class ManualPlanCreate(BaseModel):
 
     expectedVersion: int = Field(ge=1, strict=True)
     plan_id: UUID | None = None
+    workflow_version_id: UUID | None = None
     goal: str = Field(min_length=1, max_length=4000)
     tasks: list[ManualTaskInput] = Field(min_length=1, max_length=50)
     dependencies: list[PlanDependencyInput] = Field(
@@ -293,6 +294,11 @@ def create_manual_plan(
     if ticket.status in ("Closed", "Cancelled") or team is None or not team.active:
         raise TicketCommandRejected(409, "PLAN_UNAVAILABLE")
     ordered_plan_nodes(len(body.tasks), body.dependencies)
+    if body.workflow_version_id is not None:
+        from app.modules.automation.workflows import validate_plan_template
+
+        validate_plan_template(db, actor, body)
+
     skills = {skill for item in body.tasks for skill in item.required_skill_ids}
     if skills and skills != set(
         db.scalars(
@@ -322,6 +328,7 @@ def create_manual_plan(
         state="Draft",
         goal=body.goal,
         source_ticket_version=ticket.version,
+        workflow_version_id=body.workflow_version_id,
     )
     db.add(version)
     db.flush()
