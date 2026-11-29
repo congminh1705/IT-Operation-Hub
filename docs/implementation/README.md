@@ -146,7 +146,7 @@ This **work-package/epic registry** retains all 88 stable scope IDs. The registr
 | [WF-10](02-workflows.md#wf-10) | Expose run traces and controlled recovery | [WF-08](02-workflows.md#wf-08), [FND-18](01-foundation.md#fnd-18) | EPIC_IN_PROGRESS |
 | [AI-01](03-ai-automation.md#ai-01) | Persist minimum versioned knowledge and ACL sources | [FND-04](01-foundation.md#fnd-04), [PRE-03](00-decisions.md#pre-03) | EPIC_DONE |
 | [AI-02](03-ai-automation.md#ai-02) | Persist minimum inventory for planning evidence | [FND-05](01-foundation.md#fnd-05), [PRE-03](00-decisions.md#pre-03) | EPIC_DONE |
-| [AI-03](03-ai-automation.md#ai-03) | Build provider adapter and shared usage budget ledger | [FND-02](01-foundation.md#fnd-02), [PRE-03](00-decisions.md#pre-03) | EPIC_IN_PROGRESS |
+| [AI-03](03-ai-automation.md#ai-03) | Build provider adapter and shared usage budget ledger | [FND-02](01-foundation.md#fnd-02), [PRE-03](00-decisions.md#pre-03) | EPIC_DONE |
 | [AI-04](03-ai-automation.md#ai-04) | Clarify missing request information | [AI-01](03-ai-automation.md#ai-01), [AI-02](03-ai-automation.md#ai-02), [AI-03](03-ai-automation.md#ai-03), [FND-12](01-foundation.md#fnd-12), [WF-02](02-workflows.md#wf-02) | EPIC_READY |
 | [AI-05](03-ai-automation.md#ai-05) | Generate and commit valid sourced AI plans | [AI-04](03-ai-automation.md#ai-04), [WF-08](02-workflows.md#wf-08) | EPIC_READY |
 | [AI-06](03-ai-automation.md#ai-06) | Rank eligible candidates and assign through services | [AI-05](03-ai-automation.md#ai-05), [WF-04](02-workflows.md#wf-04) | EPIC_READY |
