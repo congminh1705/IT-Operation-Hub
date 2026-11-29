@@ -144,10 +144,12 @@ from app.modules.users.provisioning import (
     UserCreate,
 )
 from app.modules.work_management.allocation import (
+    AssignmentCompensation,
     LockCommand,
     TaskAssignment,
     TaskProgress,
     assign_task,
+    compensate_assignment,
     set_assignment_lock,
     update_task_progress,
 )
@@ -691,7 +693,9 @@ def organization_router(
             admin=False,
         )
         if isinstance(response, JSONResponse) and response.status_code == 200:
-            state = ApprovalView.model_validate_json(bytes(response.body)).decision_status
+            state = ApprovalView.model_validate_json(
+                bytes(response.body)
+            ).decision_status
             if state in {"Expired", "Superseded"}:
                 return error_response(409, f"APPROVAL_{state.upper()}")
         return response
@@ -1024,6 +1028,32 @@ def organization_router(
             "task.assigned",
             body,
             lambda db, actor: assign_task(db, actor, id, body, configured().clock),
+        )
+
+    @router.post(
+        "/tasks/{id}/assignment-compensations",
+        operation_id="compensateTaskAssignment",
+        tags=["Tasks"],
+        response_model=TaskView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={
+            status: {"model": Error} for status in (401, 403, 404, 409, 422, 503)
+        },
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def work_task_compensation(
+        id: UUID,
+        request: Request,
+        body: AssignmentCompensation,
+    ) -> Response:
+        return task_change(
+            request,
+            id,
+            "task.assignment_compensated",
+            body,
+            lambda db, actor: compensate_assignment(
+                db, actor, id, body, configured().clock
+            ),
         )
 
     @router.post(

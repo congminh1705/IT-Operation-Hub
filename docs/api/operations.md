@@ -69,6 +69,7 @@ purpose: "Trace operationId, routes, principals, and business rules."
 | API06 | POST | `/tasks/{id}/progress` | `updateTaskProgress` | TECHNICIAN, IT_MANAGER, ADMIN | Assignee or authorized M/A. Increased remaining effort requires a replacement reservation. Progress alone leaves the task state unchanged. |
 | API06 | POST | `/tasks/{id}/assignment` | `assignTask` | IT_MANAGER, ADMIN | M/A only. Explicit UTC slots must total remaining minutes and fit verified skills, calendar and capacity. Existing manual locks apply. |
 | API06 | POST | `/tasks/{id}/assignment-lock` | `lockTaskAssignment` | IT_MANAGER, ADMIN | Manual lock/unlock requires reason; does not bypass in-progress/approval rules. |
+| API06 | POST | `/tasks/{id}/assignment-compensations` | `compensateTaskAssignment` | IT_MANAGER, ADMIN | Current-version compensation from the latest assignment audit, with capacity revalidation and append-only history. |
 | API07 | GET | `/workforce` | `listWorkforce` | TECHNICIAN, IT_MANAGER, ADMIN | T self/minimal task lookup; M/A managed IT scope; no global private calendar for T. |
 | API07 | GET | `/workforce/{id}` | `getWorkforce` | TECHNICIAN, IT_MANAGER, ADMIN | T self/minimal scoped projection; M/A managed scope. |
 | API07 | PATCH | `/workforce/{id}` | `updateWorkforce` | IT_MANAGER, ADMIN | Versioned skill verification or revocation with evidence and reason. Current scope, no self-verification. Also accepts a versioned local-day calendar update from authorized management. |

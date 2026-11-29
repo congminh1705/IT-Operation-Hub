@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from test_organization import ORIGIN, SETTINGS, actor
 from test_ticket_intake import prepare_catalog
 from test_ticket_lifecycle import command
+from test_ticket_reads import TICKETS, create_ticket
 from test_workflow_templates import URL, draft_body
 
 from app.infrastructure.database import Database
@@ -16,10 +17,12 @@ from app.main import create_app
 from app.modules.auth.models import Account
 from app.modules.auth.service import AuthService
 from app.modules.automation.policies import allow_effect, commit_policy_effect
+from app.modules.tickets.models import Ticket
+from app.modules.work_management.models import WorkTask
 
 
 def test_policy_requires_live_grant(database: Database) -> None:
-    _, team = prepare_catalog(database)
+    category, team = prepare_catalog(database)
     now = datetime.now(UTC)
     provider_ready = False
     app = create_app(
@@ -28,6 +31,7 @@ def test_policy_requires_live_grant(database: Database) -> None:
     with (
         TestClient(app, base_url=ORIGIN) as admin,
         TestClient(app, base_url=ORIGIN) as manager,
+        TestClient(app, base_url=ORIGIN) as requester,
     ):
         admin_id, headers = actor(database, admin, "ADMIN")
         _, manager_headers = actor(database, manager, "IT_MANAGER")
@@ -41,6 +45,46 @@ def test_policy_requires_live_grant(database: Database) -> None:
             ).status_code
             == 200
         )
+        _, requester_headers = actor(database, requester, "REQUESTER")
+        ticket = create_ticket(
+            requester, requester_headers, category, "Policy task scope"
+        )
+        plan_response = command(
+            admin,
+            f"{TICKETS}/{ticket['id']}/plans",
+            headers,
+            {
+                "expectedVersion": 1,
+                "goal": "Resolve ticket",
+                "workflow_version_id": draft["id"],
+                "tasks": [
+                    {
+                        **draft_body()["steps"][0],
+                        "starts_at": "2026-11-25T08:00:00+07:00",
+                        "ends_at": "2026-11-25T09:00:00+07:00",
+                    }
+                ],
+            },
+        )
+        assert plan_response.status_code == 201, plan_response.text
+        plan = plan_response.json()
+        assert (
+            command(
+                admin,
+                f"/api/v1/plans/{plan['id']}/activate",
+                headers,
+                {
+                    "plan_version_id": plan["plan_version_id"],
+                    "expectedVersion": 1,
+                    "expected_effective_version_id": None,
+                },
+            ).status_code
+            == 200
+        )
+        task_id = UUID(plan["tasks"][0]["id"])
+        with database.transaction() as db:
+            db.get_one(Ticket, UUID(ticket["id"])).priority = "P2"
+            task_version = db.get_one(WorkTask, task_id).version
         url = "/api/v1/automation/policies"
         body = {
             "workflow_version_id": draft["id"],
@@ -100,8 +144,19 @@ def test_policy_requires_live_grant(database: Database) -> None:
                     "assign",
                     lambda: now,
                     callback,
+                    task_id=task_id,
+                    expected_task_version=task_version,
                 )
 
+        with database.transaction() as db:
+            db.get_one(WorkTask, task_id).assignment_locked = True
+        assert not use(uuid4(), apply)
+        with database.transaction() as db:
+            task = db.get_one(WorkTask, task_id)
+            task.assignment_locked = False
+            task.version += 1
+        assert not use(uuid4(), fail)
+        task_version += 1
         with pytest.raises(RuntimeError):
             use(intent, fail)
         with ThreadPoolExecutor(max_workers=2) as pool:
@@ -140,8 +195,40 @@ def test_policy_requires_live_grant(database: Database) -> None:
         assert edited.status_code == 200 and edited.json()["scope"]["priorities"] == [
             "P3"
         ]
+        disabled = admin.patch(
+            f"{url}/{row['id']}",
+            headers={**headers, "Idempotency-Key": "disable-policy"},
+            json={
+                "expectedVersion": 3,
+                "enabled": False,
+                "scope": {**narrowed, "assignment_limit": 3},
+            },
+        )
+        assert disabled.status_code == 200
         with database.transaction() as db:
-            args = (db, UUID(row["id"]), 3, UUID(draft["id"]), UUID(team))
+            db.get_one(Ticket, UUID(ticket["id"])).priority = "P3"
+            assert not commit_policy_effect(
+                db,
+                UUID(row["id"]),
+                uuid4(),
+                4,
+                UUID(draft["id"]),
+                UUID(team),
+                "P3",
+                "assign",
+                lambda: now,
+                fail,
+                task_id=task_id,
+                expected_task_version=task_version,
+            )
+        enabled = admin.patch(
+            f"{url}/{row['id']}",
+            headers={**headers, "Idempotency-Key": "enable-again"},
+            json={"expectedVersion": 4, "enabled": True, "scope": narrowed},
+        )
+        assert enabled.status_code == 200
+        with database.transaction() as db:
+            args = (db, UUID(row["id"]), 5, UUID(draft["id"]), UUID(team))
             assert allow_effect(*args, "P3", "assign", 0, lambda: now)
             assert not allow_effect(*args, "P3", "assign", 1, lambda: now)
             assert not allow_effect(*args, "P1", "assign", 0, lambda: now)

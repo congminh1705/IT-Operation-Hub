@@ -12,6 +12,7 @@ from test_ticket_reads import TICKETS, create_ticket
 from test_workflow_templates import URL, draft_body
 
 from app.infrastructure.database import Database
+from app.infrastructure.models import AuditLog
 from app.main import create_app
 from app.modules.auth.service import AuthService
 from app.modules.automation.policies import AutomationPolicy
@@ -273,6 +274,47 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
                 session.get_one(ExceptionProposal, proposal_id).execution_status
                 == "Succeeded"
             )
+
+        with database.transaction() as session:
+            task = session.get_one(WorkTask, snapshot.task.id)
+            task.assignment_locked = False
+            version = task.version
+        next_assignment = command(
+            admin, assignment, headers, {**data, "expectedVersion": version}
+        )
+        assert next_assignment.status_code == 200, next_assignment.text
+        endpoint = assignment + "-compensations"
+        with database.transaction() as session:
+            task = session.get_one(WorkTask, snapshot.task.id)
+            audit = session.scalars(
+                select(AuditLog).where(
+                    AuditLog.target_id == task.id, AuditLog.action == "task.assigned"
+                )
+            ).one()
+            compensation = {
+                "expectedVersion": task.version,
+                "assignment_audit_id": str(audit.id),
+                "reason": "Restore the prior allocation",
+            }
+            task.status = "Done"
+        denied = command(admin, endpoint, headers, compensation)
+        assert (
+            denied.status_code == 409
+            and denied.json()["code"] == "COMPENSATION_UNAVAILABLE"
+        )
+        with database.transaction() as session:
+            session.get_one(WorkTask, snapshot.task.id).status = "Ready"
+        restored = command(admin, endpoint, headers, compensation)
+        assert restored.status_code == 200, restored.text
+        with database.session() as session:
+            audit_rows = session.scalars(
+                select(AuditLog).where(AuditLog.target_id == snapshot.task.id)
+            ).all()
+            history = {row.action: row for row in audit_rows}
+            assert history["task.assignment_compensated"].before_after_redacted[
+                "after"
+            ]["compensated_audit_id"] == str(history["task.assigned"].id)
+        assert command(admin, endpoint, headers, compensation).status_code == 409
 
     with (
         pytest.raises(TicketCommandRejected, match="STALE_APPROVAL_SNAPSHOT"),

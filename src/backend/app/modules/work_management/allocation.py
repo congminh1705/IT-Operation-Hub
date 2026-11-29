@@ -17,6 +17,7 @@ from app.infrastructure.events import (
     enqueue_event,
     write_audit,
 )
+from app.infrastructure.models import AuditLog
 from app.modules.auth.models import Account
 from app.modules.automation.policies import authority
 from app.modules.automation.proposals import (
@@ -65,6 +66,12 @@ class TaskAssignment(VersionedTaskCommand):
     expected_workforce_version: int | None = Field(default=None, ge=1, strict=True)
     allocations: list[Interval] = Field(max_length=366)
     approval_id: UUID | None = None
+
+
+class AssignmentCompensation(VersionedTaskCommand):
+    assignment_audit_id: UUID
+    reason: str = Field(min_length=10, max_length=10000)
+    reason_code: AuditReason | None = None
 
 
 class LockCommand(VersionedTaskCommand):
@@ -287,6 +294,8 @@ def record_task_effect(
     reason: bool = False,
     reason_code: AuditReason | None = None,
     status: StrEnum | None = None,
+    approval_id: UUID | None = None,
+    compensated_audit_id: UUID | None = None,
 ) -> None:
     source, target = Actor("user", actor.id), Target("work_task", task.id)
     after = SafeFacts(
@@ -294,6 +303,8 @@ def record_task_effect(
         assignee_id=task.assignee_id,
         reason_provided=reason,
         reason_code=reason_code,
+        approval_id=approval_id,
+        compensated_audit_id=compensated_audit_id,
         status=status,
         previous_status=before.status,
         active=task.assignment_locked if before.active is not None else None,
@@ -404,6 +415,92 @@ def assign_task(
         "task.assignment_overridden" if proposal is not None else "task.assigned",
         reason=True,
         reason_code=body.reason_code,
+        approval_id=proposal.id if proposal is not None else None,
+    )
+    return CommandResult(task.id, task.version)
+
+
+def compensate_assignment(
+    db: Session,
+    actor: Account,
+    task_id: UUID,
+    body: AssignmentCompensation,
+    clock: Clock,
+) -> CommandResult:
+    if actor.role not in MANAGEMENT:
+        raise TicketCommandRejected(403, "FORBIDDEN")
+    if chr(0) in body.reason:
+        raise TicketCommandRejected(422, "INVALID_COMPENSATION")
+    task, _ = lock_work_task(db, actor, task_id, body.expectedVersion)
+    if task.assignment_locked or task.status not in {"To Do", "Ready"}:
+        raise TicketCommandRejected(409, "COMPENSATION_UNAVAILABLE")
+    source = db.get(AuditLog, body.assignment_audit_id)
+    if (
+        source is None
+        or source.target_type != "work_task"
+        or source.target_id != task.id
+        or source.action
+        not in {
+            "task.assigned",
+            "task.assignment_overridden",
+            "task.assignment_automated",
+        }
+        or source.before_after_redacted["after"].get("version") != task.version
+    ):
+        raise TicketCommandRejected(409, "COMPENSATION_SOURCE_STALE")
+    before_assignee = source.before_after_redacted["before"].get("assignee_id")
+    previous = UUID(before_assignee) if isinstance(before_assignee, str) else None
+    now = read_utc(clock)
+    existing = active_slots(db, task)
+    if previous is None:
+        if task.assignee_id is None:
+            raise TicketCommandRejected(409, "COMPENSATION_SOURCE_UNAVAILABLE")
+        lock_allocation_rows(db, task.assignee_id, {}, existing)
+    else:
+        released = db.scalars(
+            select(TaskAllocation)
+            .where(
+                TaskAllocation.task_id == task.id,
+                TaskAllocation.account_id == previous,
+                TaskAllocation.released_at == source.occurred_at,
+                TaskAllocation.task_version < task.version,
+            )
+            .order_by(TaskAllocation.starts_at, TaskAllocation.id)
+        ).all()
+        if not released:
+            raise TicketCommandRejected(409, "COMPENSATION_SOURCE_UNAVAILABLE")
+        restored_version = max(slot.task_version for slot in released)
+        grouped = validate_reservation(
+            db,
+            task,
+            previous,
+            [
+                Interval(starts_at=slot.starts_at, ends_at=slot.ends_at)
+                for slot in released
+                if slot.task_version == restored_version
+            ],
+            task.remaining_minutes,
+            now,
+            existing,
+        )
+    before = SafeFacts(version=task.version, assignee_id=task.assignee_id)
+    task.assignee_id = previous
+    task.version += 1
+    if previous is None:
+        for slot in existing:
+            slot.released_at = now
+    else:
+        replace_slots(db, task, previous, grouped, existing, now)
+    record_task_effect(
+        db,
+        actor,
+        task,
+        before,
+        now,
+        "task.assignment_compensated",
+        reason=True,
+        reason_code=body.reason_code,
+        compensated_audit_id=source.id,
     )
     return CommandResult(task.id, task.version)
 

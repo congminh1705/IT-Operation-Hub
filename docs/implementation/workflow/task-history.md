@@ -15636,3 +15636,130 @@ PostgreSQL used the local development port with per-test schemas. Redis used the
 #### 10. Next step
 
 - PR merge review. WF-07 has not started.
+
+
+### WF-07.01 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-07.01/attempt-01
+- Task: [WF-07.01](../tasks/WF-07.01.md)
+- Parent / phase: WF-07 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+- Previous attempt: none.
+
+#### 2. Scope and delivered result
+
+- Objective: Reasoned assignment locks and approved override.
+- Delivered: Existing lock command remains versioned and audited. A protected assignment requires a current approval tied to the target, version, assignee, team and slots. Consuming approval preserves the lock.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/work_management/allocation.py | Approved override, manual lock guard and compensation |
+| src/backend/app/modules/automation/policies.py | Transactional policy effect guard |
+| src/backend/app/modules/organization/http.py and docs/api/openapi.json | Assignment and compensation API contracts |
+| src/backend/tests/test_exception_proposals.py and test_automation_policies.py | PostgreSQL and command regression evidence |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| Reasoned assignment locks and approved override | Reject stale, unauthorized or invalid writes and preserve audit history | 3 focused PostgreSQL tests passed. Unauthorized lock, locked normal assignment, stale override, successful approved override and prevention of approval reuse were checked. | pass |
+
+#### 5. Verification results
+
+| Working directory | Command | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_exception_proposals.py tests/test_manual_allocation.py  with a local PostgreSQL test DSN | 3 focused PostgreSQL tests passed. Unauthorized lock, locked normal assignment, stale override, successful approved override and prevention of approval reuse were checked. | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| frontend and browser | Real manual controls flow | Assigned to INT-03 | not-run |
+
+#### 6. Review
+
+- Codex technical verification complete. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- INT-03 owns browser integration. The automated command executor is downstream WF-08.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/wf-07-manual-controls based on main 71332cb.
+- [Task handoff](../tasks/WF-07.01.md#6-evidence-and-handoff).
+
+#### 9. Execution record synchronization
+
+- Cards, board, current context and Parent tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- WF-07.02 proceeded in dependency order after technical checks.
+
+
+### WF-07.02 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-07.02/attempt-01
+- Task: [WF-07.02](../tasks/WF-07.02.md)
+- Parent / phase: WF-07 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+- Previous attempt: none.
+
+#### 2. Scope and delivered result
+
+- Objective: Live automation disable and audited compensation.
+- Delivered: The policy gate checks current version, policy, ticket, effective plan, task and manual protection before writing. Compensation references a current assignment audit and appends a new version, audit and event.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/work_management/allocation.py | Approved override, manual lock guard and compensation |
+| src/backend/app/modules/automation/policies.py | Transactional policy effect guard |
+| src/backend/app/modules/organization/http.py and docs/api/openapi.json | Assignment and compensation API contracts |
+| src/backend/tests/test_exception_proposals.py and test_automation_policies.py | PostgreSQL and command regression evidence |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| Live automation disable and audited compensation | Reject stale, unauthorized or invalid writes and preserve audit history | 5 focused PostgreSQL tests passed. Live disable, locked task, rollback/idempotency, compensation success, stale compensation and Done rejection were checked. Runtime OpenAPI operation and fields verified. | pass |
+
+#### 5. Verification results
+
+| Working directory | Command | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_exception_proposals.py tests/test_manual_allocation.py tests/test_automation_policies.py with a local PostgreSQL test DSN | 5 focused PostgreSQL tests passed. Live disable, locked task, rollback/idempotency, compensation success, stale compensation and Done rejection were checked. Runtime OpenAPI operation and fields verified. | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| src/backend | python -m pytest --basetemp D:/IT-Operation-Hub/.wf07/.pytest-wf07-full -q | 85 passed, 2 skipped (WF-05 Linux and Redis cases), 1 existing Starlette/httpx warning. Focused checks rerun after final guard and test refinements | pass |
+| frontend and browser | Real manual controls flow | Assigned to INT-03 | not-run |
+
+#### 6. Review
+
+- Codex technical verification complete. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- INT-03 owns browser integration. The automated command executor is downstream WF-08.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/wf-07-manual-controls based on main 71332cb.
+- [Task handoff](../tasks/WF-07.02.md#6-evidence-and-handoff).
+
+#### 9. Execution record synchronization
+
+- Cards, board, current context and Parent tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- Await joint PO backend review. INT-03 owns browser integration.

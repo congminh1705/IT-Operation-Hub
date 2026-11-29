@@ -11,9 +11,10 @@ from sqlalchemy.orm import Mapped, Session, mapped_column
 from app.infrastructure.clock import Clock, read_utc
 from app.infrastructure.commands import CommandResult
 from app.infrastructure.events import Actor, SafeFacts, Target, write_audit
-from app.infrastructure.models import Base
+from app.infrastructure.models import AuditLog, Base
 from app.modules.auth.models import Account
 from app.modules.automation.workflows import WorkflowVersion
+from app.modules.organization.containment import work_is_held
 from app.modules.organization.models import Team
 from app.modules.organization.team_scope import (
     effective_team_ids,
@@ -241,6 +242,77 @@ def reminder_allowed(
     )
 
 
+def assignment_allowed(
+    db: Session,
+    policy: AutomationPolicy,
+    task_id: UUID,
+    expected: int,
+    team_id: UUID,
+    priority: Priority,
+    action: PolicyAction,
+) -> bool:
+    task = db.get(WorkTask, task_id)
+    origin = db.get(PlanVersion, task.plan_version_id) if task else None
+    if origin is None:
+        return False
+    ticket = db.get(
+        Ticket, origin.ticket_id, with_for_update=True, populate_existing=True
+    )
+    effective = db.scalar(
+        select(PlanVersion)
+        .where(
+            PlanVersion.ticket_id == origin.ticket_id, PlanVersion.state == "Effective"
+        )
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
+    task = db.get(WorkTask, task_id, with_for_update=True, populate_existing=True)
+    if (
+        ticket is None
+        or ticket.team_id != team_id
+        or ticket.priority != priority
+        or ticket.status in {"Closed", "Cancelled"}
+        or effective is None
+        or effective.workflow_version_id != policy.workflow_version_id
+        or task is None
+        or task.version != expected
+        or task.team_id != team_id
+        or task.assignment_locked
+        or work_is_held(db, "task", task.id)
+        or task.status not in {"To Do", "Ready"}
+        or (
+            effective.id != task.plan_version_id
+            and db.get(PlanCarryover, (effective.id, task.id)) is None
+        )
+    ):
+        return False
+    if action == "assign":
+        return task.assignee_id is None
+    if task.assignee_id is None:
+        return False
+    last_assignment = db.scalar(
+        select(AuditLog.action)
+        .where(
+            AuditLog.target_type == "work_task",
+            AuditLog.target_id == task.id,
+            AuditLog.action.in_(
+                (
+                    "task.assigned",
+                    "task.assignment_overridden",
+                    "task.assignment_compensated",
+                    "task.assignment_automated",
+                )
+            ),
+        )
+        .order_by(
+            AuditLog.before_after_redacted["after"]["version"].as_integer().desc(),
+            AuditLog.id.desc(),
+        )
+        .limit(1)
+    )
+    return last_assignment == "task.assignment_automated"
+
+
 def commit_policy_effect(
     db: Session,
     policy_id: UUID,
@@ -255,6 +327,7 @@ def commit_policy_effect(
     *,
     task_id: UUID | None = None,
     recipient_id: UUID | None = None,
+    expected_task_version: int | None = None,
 ) -> bool:
     """Apply one internal domain effect and its usage record in the same transaction."""
     lock_team_configuration(db)
@@ -291,6 +364,14 @@ def commit_policy_effect(
         task_id is None
         or recipient_id is None
         or not reminder_allowed(db, row, task_id, recipient_id, team_id, priority, now)
+    ):
+        return False
+    if action != "deadline_reminder" and (
+        task_id is None
+        or expected_task_version is None
+        or not assignment_allowed(
+            db, row, task_id, expected_task_version, team_id, priority, action
+        )
     ):
         return False
     with db.begin_nested():
