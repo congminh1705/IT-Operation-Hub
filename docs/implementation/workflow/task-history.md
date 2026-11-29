@@ -16399,4 +16399,4 @@ PostgreSQL used the local development port with per-test schemas. Redis used the
 
 #### 10. Next step
 
-- Joint PO review. INT-03 owns real browser acceptance. WF-11 has not started.
+- Joint PO review. INT-03 owns real browser acceptance. AI-01 is next in the roadmap and has not started.
