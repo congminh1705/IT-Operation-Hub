@@ -4,7 +4,7 @@ from uuid import UUID, uuid4
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import delete, select
-from test_manual_work import manual_input
+from test_manual_work import TASKS, manual_input
 from test_organization import ORIGIN, SETTINGS, actor
 from test_ticket_intake import prepare_catalog
 from test_ticket_lifecycle import command
@@ -73,6 +73,7 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
         ticket_row = session.scalars(select(Ticket)).one()
         plan.workflow_version_id = UUID(workflow_id)
         plan.state = "Effective"
+        task.assignment_locked = True
         policy = AutomationPolicy(
             id=uuid4(),
             workflow_version_id=UUID(workflow_id),
@@ -224,6 +225,54 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
         assert (
             stale.status_code == 409 and stale.json()["code"] == "APPROVAL_SUPERSEDED"
         )
+
+        with database.transaction() as session:
+            session.get_one(AutomationPolicy, snapshot.policy.id).enabled = True
+        assignment = f"{TASKS}/{snapshot.task.id}/assignment"
+        data = {
+            "expectedVersion": snapshot.task.version,
+            "assignee_id": str(snapshot.proposed.assignee_id),
+            "team_id": str(snapshot.proposed.team_id),
+            "reason": "Execute reviewed assignment exception",
+            "allocations": [slot.model_dump(mode="json")],
+        }
+        assert (
+            command(admin, assignment, headers, data).json()["code"]
+            == "ASSIGNMENT_UNAVAILABLE"
+        )
+        assert (
+            command(
+                admin,
+                assignment,
+                headers,
+                {
+                    **data,
+                    "approval_id": str(proposal_id),
+                    "expectedVersion": snapshot.task.version + 1,
+                },
+            ).json()["code"]
+            == "ASSIGNMENT_APPROVAL_MISMATCH"
+        )
+        assert (
+            command(
+                admin, assignment, headers, {**data, "approval_id": str(proposal_id)}
+            ).status_code
+            == 200
+        )
+        assert (
+            command(
+                admin, assignment, headers, {**data, "approval_id": str(proposal_id)}
+            ).json()["code"]
+            == "ASSIGNMENT_APPROVAL_REQUIRED"
+        )
+        with database.session() as session:
+            task = session.get_one(WorkTask, snapshot.task.id)
+            assert task.assignment_locked
+            assert task.assignee_id == snapshot.proposed.assignee_id
+            assert (
+                session.get_one(ExceptionProposal, proposal_id).execution_status
+                == "Succeeded"
+            )
 
     with (
         pytest.raises(TicketCommandRejected, match="STALE_APPROVAL_SNAPSHOT"),

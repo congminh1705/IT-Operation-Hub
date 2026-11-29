@@ -14378,6 +14378,11 @@
       },
       "TaskAssignment": {
         "properties": {
+          "approval_id": {
+            "type": ["string", "null"],
+            "format": "uuid",
+            "description": "Approved and current exception proposal for a protected assignment. Applying it preserves the existing lock and consumes the approval."
+          },
           "expectedVersion": {
             "type": "integer",
             "minimum": 1.0
