@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.infrastructure.clock import Clock, read_utc
+from app.infrastructure.commands import CommandResult, run_idempotent
 from app.infrastructure.database import Database
 from app.modules.auth.models import Account
 from app.modules.automation.policies import (
@@ -15,10 +16,13 @@ from app.modules.automation.policies import (
     PolicyScope,
     Priority,
     authority,
+    commit_policy_effect,
     live_grant,
 )
+from app.modules.organization.team_scope import lock_team_configuration
 from app.modules.tickets.assignment import MANAGEMENT, TicketCommandRejected
 from app.modules.tickets.models import Ticket
+from app.modules.work_management.allocation import TaskAssignment, assign_task
 from app.modules.work_management.feasibility import WorkAction, propose_allocation
 from app.modules.work_management.models import PlanCarryover, PlanVersion, WorkTask
 from app.modules.work_management.service import task_query
@@ -164,3 +168,72 @@ def revalidate_assignment(
     if current != snapshot:
         raise TicketCommandRejected(409, "STALE_EXECUTION_SNAPSHOT")
     return scoped_actor(db, snapshot.actor_id, snapshot.task_id)[0]
+
+
+def execute_assignment(
+    database: Database,
+    intent_id: UUID,
+    snapshot: AssignmentSnapshot,
+    clock: Clock,
+) -> CommandResult:
+    """Execute a server-owned, actor-scoped intent or return its committed result."""
+
+    def authorize(db: Session, replay: CommandResult | None) -> None:
+        lock_team_configuration(db)
+        if replay is not None and replay.id != snapshot.task_id:
+            raise TicketCommandRejected(403, "FORBIDDEN")
+        scoped_actor(db, snapshot.actor_id, snapshot.task_id)
+
+    def execute(db: Session) -> CommandResult:
+        now = read_utc(clock)
+        revalidate_assignment(db, snapshot, lambda: now)
+        result: CommandResult | None = None
+
+        def apply(session: Session) -> None:
+            nonlocal result
+            session.expire_all()
+            actor = revalidate_assignment(session, snapshot, lambda: now)
+            result = assign_task(
+                session,
+                actor,
+                snapshot.task_id,
+                TaskAssignment(
+                    expectedVersion=snapshot.task_version,
+                    assignee_id=snapshot.candidate_id,
+                    team_id=snapshot.team_id,
+                    expected_workforce_version=snapshot.workforce_version,
+                    reason="Validated automation allocation",
+                    allocations=list(snapshot.slots),
+                ),
+                lambda: now,
+                automated=True,
+            )
+
+        applied = commit_policy_effect(
+            db,
+            snapshot.policy_id,
+            intent_id,
+            snapshot.policy_version,
+            snapshot.workflow_id,
+            snapshot.team_id,
+            snapshot.priority,
+            snapshot.action,
+            lambda: now,
+            apply,
+            task_id=snapshot.task_id,
+            expected_task_version=snapshot.task_version,
+        )
+        if not applied or result is None:
+            raise TicketCommandRejected(409, "EXECUTION_POLICY_CONFLICT")
+        return result
+
+    return run_idempotent(
+        database,
+        actor_id=snapshot.actor_id,
+        operation="automation.assignment",
+        key=str(intent_id),
+        payload=snapshot.model_dump(mode="json"),
+        authorize=authorize,
+        execute=execute,
+        clock=clock,
+    )

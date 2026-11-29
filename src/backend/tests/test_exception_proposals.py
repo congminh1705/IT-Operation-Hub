@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from uuid import UUID, uuid4
 
@@ -11,12 +12,18 @@ from test_ticket_lifecycle import command
 from test_ticket_reads import TICKETS, create_ticket
 from test_workflow_templates import URL, draft_body
 
+from app.infrastructure.commands import IdempotencyConflict
 from app.infrastructure.database import Database
-from app.infrastructure.models import AuditLog
+from app.infrastructure.models import AuditLog, DomainEvent, OutboxDelivery
 from app.main import create_app
 from app.modules.auth.service import AuthService
-from app.modules.automation.execution import prepare_assignment, revalidate_assignment
-from app.modules.automation.policies import AutomationPolicy
+from app.modules.automation import execution
+from app.modules.automation.execution import (
+    execute_assignment,
+    prepare_assignment,
+    revalidate_assignment,
+)
+from app.modules.automation.policies import AutomationPolicy, PolicyEffect
 from app.modules.automation.proposals import (
     ExceptionProposal,
     ExceptionSnapshot,
@@ -27,7 +34,7 @@ from app.modules.automation.proposals import (
 from app.modules.organization.models import TeamMember
 from app.modules.tickets.assignment import TicketCommandRejected
 from app.modules.tickets.models import Ticket
-from app.modules.work_management.models import PlanVersion, WorkTask
+from app.modules.work_management.models import PlanVersion, TaskAllocation, WorkTask
 from app.modules.workforce.calendar import Interval
 from app.modules.workforce.models import (
     CalendarDay,
@@ -38,6 +45,7 @@ from app.modules.workforce.models import (
 
 def test_exception_snapshot_persists_only_structured_current_evidence(
     database: Database,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     category, team = prepare_catalog(database)
     now = datetime(2026, 11, 25, 1, tzinfo=UTC)
@@ -348,4 +356,80 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
         session.flush()
         store_exception_snapshot(
             session, snapshot, now + timedelta(hours=1), clock=lambda: now
+        )
+
+    with database.transaction() as session:
+        task = session.get_one(WorkTask, snapshot.task.id)
+        task.assignee_id = None
+        for allocation in session.scalars(
+            select(TaskAllocation).where(
+                TaskAllocation.task_id == task.id, TaskAllocation.released_at.is_(None)
+            )
+        ):
+            allocation.released_at = now
+    executable = prepare_assignment(
+        database,
+        actor_id=admin_id,
+        task_id=snapshot.task.id,
+        policy_id=snapshot.policy.id,
+        candidate_id=admin_id,
+        work_kind="general",
+        clock=lambda: now,
+    )
+    intent = uuid4()
+
+    def commit():
+        return execute_assignment(database, intent, executable, lambda: now)
+
+    real_assign = execution.assign_task
+
+    def fail_after_assignment(*args, **kwargs):
+        real_assign(*args, **kwargs)
+        raise RuntimeError("Injected failure after domain write")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(execution, "assign_task", fail_after_assignment)
+        with pytest.raises(RuntimeError, match="Injected failure"):
+            commit()
+    with database.session() as session:
+        assert session.get_one(WorkTask, executable.task_id).assignee_id is None
+        assert session.get(PolicyEffect, (executable.policy_id, intent)) is None
+        assert (
+            session.scalar(
+                select(DomainEvent).where(
+                    DomainEvent.event_type == "task.assignment_automated"
+                )
+            )
+            is None
+        )
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first, replay = list(pool.map(lambda _: commit(), range(2)))
+    assert first == replay
+    assert first.version == executable.task_version + 1
+    assert commit() == first
+    with pytest.raises(IdempotencyConflict):
+        execute_assignment(
+            database,
+            intent,
+            executable.model_copy(
+                update={"ticket_version": executable.ticket_version + 1}
+            ),
+            lambda: now,
+        )
+    with database.session() as session:
+        event = session.scalars(
+            select(DomainEvent).where(
+                DomainEvent.event_type == "task.assignment_automated"
+            )
+        ).one()
+        assert session.scalars(
+            select(OutboxDelivery).where(OutboxDelivery.event_id == event.id)
+        ).one()
+        assert session.scalars(
+            select(AuditLog).where(AuditLog.action == "task.assignment_automated")
+        ).one()
+        assert (
+            session.get_one(WorkTask, executable.task_id).assignee_id
+            == executable.candidate_id
         )
