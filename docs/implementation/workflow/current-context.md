@@ -14,7 +14,7 @@ authority: derived
 
 ## Latest task report
 
-- WF-05.01 in review. Linux Celery worker queue isolation, Redis health, and Beat singleton passed. WF-05.02 and WF-05.03 pending. [Report](task-history.md#wf-0501-attempt-01)
+- WF-05.01 through WF-05.03 in joint PO review. Linux queue isolation and singleton Beat passed. 85 backend tests passed with PostgreSQL and Redis, plus Ruff and Mypy. [WF-05.01](task-history.md#wf-0501-attempt-01), [WF-05.02](task-history.md#wf-0502-attempt-01), [WF-05.03](task-history.md#wf-0503-attempt-01).
 
 - WF-04 EPIC_DONE after PO acceptance. All three leaves done. Backend 81 and frontend 135 tests passed, plus frontend typecheck, lint and build. [Report](task-history.md#wf-04-po-acceptance)
 

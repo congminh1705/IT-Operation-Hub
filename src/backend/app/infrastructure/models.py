@@ -71,6 +71,8 @@ class OutboxDelivery(Base):
     lease_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     effect: Mapped[dict[str, Scalar] | None] = mapped_column(JSONB)
     delivered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    dead_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    failure_code: Mapped[str | None] = mapped_column(String(40))
 
 
 class ConfirmedCommand(Base):

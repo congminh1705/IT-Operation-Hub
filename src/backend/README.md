@@ -189,3 +189,15 @@ Expect Redis to answer PONG and the worker to report the ai, sla and index queue
 The lock probe succeeds when the running Beat holds its project volume lock.
 Redis stays on the Compose network. Business handlers and delivery schedules
 are introduced by their owning tasks.
+
+To inspect worker health and outbox lag, run `python -m app.workers.health`
+with development `ITOH_DATABASE_DSN` and `ITOH_REDIS_URL`.
+The command prints database and broker readiness, pending and dead counts, and
+age in seconds of the oldest pending event. It returns nonzero if either dependency
+is unavailable. Core API readiness still depends on PostgreSQL.
+
+Consumers register explicit purpose-to-queue bindings through `bind_delivery`.
+The supplied handler stages its database effects and returns a safe result inside
+the delivery transaction. Version-aware projections must compare source versions.
+External side effects need a separate durable intent and downstream idempotency.
+Unregistered purposes stay pending for their owning modules.

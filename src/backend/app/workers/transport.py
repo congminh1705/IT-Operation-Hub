@@ -6,9 +6,17 @@ from datetime import UTC, datetime
 from uuid import UUID
 
 from celery import Celery  # type: ignore[import-untyped]
+from kombu.exceptions import OperationalError
 
 from app.infrastructure.database import Database
-from app.workers.delivery import Claim, Effect, Handler, consume, publish_due
+from app.workers.delivery import (
+    Claim,
+    Effect,
+    Handler,
+    consume,
+    publish_due,
+    record_failure,
+)
 
 
 @dataclass(frozen=True)
@@ -33,20 +41,38 @@ def bind_delivery(
     task_name = "itoh.outbox.consume"
 
     def deliver(delivery_id: str, attempt: int) -> Effect | None:
-        return consume(database(), UUID(delivery_id), attempt, handlers, datetime.now(UTC))
+        store = database()
+        identifier = UUID(delivery_id)
+        try:
+            return consume(store, identifier, attempt, handlers, datetime.now(UTC))
+        except Exception:
+            record_failure(
+                store, identifier, attempt, datetime.now(UTC), "consumer_failed"
+            )
+            raise
 
-    application.task(name=task_name, acks_late=True, reject_on_worker_lost=True)(deliver)
+    application.task(
+        name=task_name, acks_late=True, reject_on_worker_lost=True, shared=False
+    )(deliver)
 
     def dispatch() -> None:
         def publish(queue: str, claim: Claim) -> None:
             application.send_task(
-                task_name, args=[str(claim.delivery_id), claim.attempt], queue=queue,
+                task_name,
+                args=[str(claim.delivery_id), claim.attempt],
+                queue=queue,
                 retry=False,
             )
 
-        publish_due(database(), routes, publish, datetime.now(UTC))
+        publish_due(
+            database(),
+            routes,
+            publish,
+            datetime.now(UTC),
+            broker_errors=(OperationalError,),
+        )
 
-    application.task(name="itoh.outbox.dispatch")(dispatch)
+    application.task(name="itoh.outbox.dispatch", shared=False)(dispatch)
 
     application.conf.beat_schedule = {
         **(application.conf.beat_schedule or {}),

@@ -15204,3 +15204,132 @@ Commands ran in WSL Ubuntu with Docker Compose. Prefix for commands below is `do
 #### 10. Next step
 
 - WF-05.02 requires WF-05.01 done. Resume with durable claim and idempotent consumer checks.
+
+
+### WF-05.02 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-05.02/attempt-01
+- Task: [WF-05.02](../tasks/WF-05.02.md)
+- Parent / phase: WF-05 / B
+- Executor: Codex
+- Started at: 2026-11-29 UTC+07, exact start time unavailable
+- Ended at: 2026-11-29T13:45:41+07:00
+- State before / after: pending / review
+- Previous attempt: none
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Lease and replay PostgreSQL-backed intents.
+- Delivered: Commit effect and delivery marker atomically, fence stale leases and return the stored effect on replay.
+- Remaining: joint PO acceptance. Business consumer registration and effects belong to their owning modules.
+
+#### 3. Changed files and key symbols
+
+| Path under src/backend | Change and purpose |
+| --- | --- |
+| app/workers/delivery.py, app/workers/transport.py, migration 0028 | Lease and replay PostgreSQL-backed intents |
+| tests/test_outbox_delivery.py | Database, replay and broker failure evidence |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Lease and replay PostgreSQL-backed intents | Recover without losing pending facts or repeating committed effects | Expired lease reclaimed, stale attempt rejected, pre-commit failure rolled back, replay returned stored result and version-aware projection ignored older facts. | pass | tests/test_outbox_delivery.py |
+
+#### 5. Verification results
+
+| Working directory | Command | Expected | Actual | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python -m pytest tests/test_outbox_delivery.py -q | PostgreSQL replay and recovery assertions pass | Focused PostgreSQL test passed before WF-05.03. | pass |
+
+#### 6. Review
+
+- Codex self-review complete. PO acceptance pending.
+- Restart behavior exercised by lease expiry, transaction failure and replay. An operating-system kill of a Linux worker was not performed.
+
+#### 7. Remaining blockers and decisions
+
+- Await PO acceptance. The smoke consumer is a fixture and does not execute production business work.
+
+#### 8. Artifacts and evidence
+
+- [Task evidence](../tasks/WF-05.02.md#6-evidence-and-handoff)
+- Delivery branch: phase-b/wf-05-durable-worker-delivery.
+
+#### 9. Execution record synchronization
+
+- Card, board and current context updated. Parent is EPIC_IN_PROGRESS pending PO.
+
+#### 10. Next step
+
+- WF-05.03 continued under the requested Parent scope. All leaves await joint PO acceptance.
+
+
+### WF-05.03 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-05.03/attempt-01
+- Task: [WF-05.03](../tasks/WF-05.03.md)
+- Parent / phase: WF-05 / B
+- Executor: Codex
+- Started at: 2026-11-29 UTC+07, exact start time unavailable
+- Ended at: 2026-11-29T13:45:41+07:00
+- State before / after: pending / review
+- Previous attempt: none
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Bound retries, dead-letter and expose worker health.
+- Delivered: Preserve pending facts through broker failure, retry with bounded jitter and persist terminal failure metadata.
+- Remaining: joint PO acceptance. Business consumer registration and effects belong to their owning modules.
+
+#### 3. Changed files and key symbols
+
+| Path under src/backend | Change and purpose |
+| --- | --- |
+| app/workers/delivery.py, app/workers/health.py, migration 0029 | Bound retries, dead-letter and expose worker health |
+| tests/test_outbox_delivery.py | Database, replay and broker failure evidence |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Bound retries, dead-letter and expose worker health | Recover without losing pending facts or repeating committed effects | Unreachable Redis left intent pending, real Redis delivered it after recovery, exhausted attempts persisted a failure code and database readiness remained independent. | pass | tests/test_outbox_delivery.py |
+
+#### 5. Verification results
+
+| Working directory | Command | Expected | Actual | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python -m pytest tests/test_outbox_delivery.py -q | PostgreSQL replay and recovery assertions pass | Focused PostgreSQL and Redis checks, Ruff and Mypy passed. | pass |
+
+| src/backend | python -m pytest --basetemp .venv/pytest-wf05-verified -q | Full backend regression with isolated PostgreSQL schemas and Redis | 85 passed, one existing Starlette/httpx deprecation warning | pass |
+| src/backend | ruff check .; mypy app | Static checks pass | Ruff passed; Mypy checked 56 files | pass |
+
+PostgreSQL used the local development port with per-test schemas. Redis used the isolated WSL Docker instance exposed on loopback. Broker failure used a refused socket and recovery used the real Redis instance.
+
+#### 6. Review
+
+- Codex self-review complete. PO acceptance pending.
+- Restart behavior exercised by lease expiry, transaction failure and replay. An operating-system kill of a Linux worker was not performed.
+
+#### 7. Remaining blockers and decisions
+
+- Await PO acceptance. The smoke consumer is a fixture and does not execute production business work.
+
+#### 8. Artifacts and evidence
+
+- [Task evidence](../tasks/WF-05.03.md#6-evidence-and-handoff)
+- Delivery branch: phase-b/wf-05-durable-worker-delivery.
+
+#### 9. Execution record synchronization
+
+- Card, board and current context updated. Parent is EPIC_IN_PROGRESS pending PO.
+
+#### 10. Next step
+
+- PO joint acceptance of WF-05.01 through WF-05.03.
