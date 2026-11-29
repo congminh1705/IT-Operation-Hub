@@ -22,6 +22,7 @@ from app.infrastructure.models import AuditLog, DomainEvent, OutboxDelivery
 from app.main import create_app
 from app.modules.auth.service import AuthService
 from app.modules.automation import execution
+from app.modules.automation.affected_work import affected_tasks
 from app.modules.automation.execution import (
     execute_assignment,
     prepare_assignment,
@@ -42,7 +43,12 @@ from app.modules.automation.proposals import (
 from app.modules.organization.models import TeamMember
 from app.modules.tickets.assignment import TicketCommandRejected
 from app.modules.tickets.models import Ticket
-from app.modules.work_management.models import PlanVersion, TaskAllocation, WorkTask
+from app.modules.work_management.models import (
+    PlanVersion,
+    TaskAllocation,
+    TaskDependency,
+    WorkTask,
+)
 from app.modules.workforce.calendar import Interval
 from app.modules.workforce.models import (
     CalendarDay,
@@ -199,6 +205,47 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
             revalidate_assignment(session, prepared, lambda: now)
         ticket_model.version -= 1
         session.get_one(WorkTask, snapshot.task.id).assignment_locked = True
+
+    with database.transaction() as session:
+        temporary = session.begin_nested()
+        source_task = session.get_one(WorkTask, snapshot.task.id)
+        raw = {
+            column.name: getattr(source_task, column.name)
+            for column in WorkTask.__table__.columns
+            if column.name != "id"
+        }
+        blocked = WorkTask(id=uuid4(), **{**raw, "status": "Blocked"})
+        unrelated = WorkTask(id=uuid4(), **raw)
+        session.add_all([blocked, unrelated])
+        session.flush()
+        session.add(
+            TaskDependency(
+                task_id=blocked.id,
+                predecessor_id=source_task.id,
+                plan_version_id=source_task.plan_version_id,
+            )
+        )
+        event_id = enqueue_event(
+            session,
+            actor=Actor("user", admin_id),
+            target=Target("work_task", source_task.id),
+            event_type="task.progressed",
+            schema_version=1,
+            aggregate_version=source_task.version,
+            handlers=("fixture.affected_work",),
+            correlation_id=uuid4(),
+            clock=lambda: now,
+        )
+        event = session.get_one(DomainEvent, event_id)
+        selected = affected_tasks(session, event)
+        assert {item.id for item in selected} == {source_task.id, blocked.id}
+        assert (
+            next(item.status for item in selected if item.id == blocked.id) == "Blocked"
+        )
+        source_task.version += 1
+        session.flush()
+        assert affected_tasks(session, event) == ()
+        temporary.rollback()
 
     with database.session() as session:
         stored = session.get_one(ExceptionProposal, proposal_id)
