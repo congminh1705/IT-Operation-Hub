@@ -34,6 +34,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 2. Activate only one Effective version atomically while preserving older versions and active/locked tasks.
 3. Recheck predecessors before task start; Cancelled predecessor is not Done; stale/invalid activation creates no partial tasks.
 
+PO approved the carryover rule on 2026-11-29. Activation requires explicit task IDs and reviewed task versions for protected work. Preserve its identity, assignee, state, allocations and history through a version membership record. In-progress, blocked, locked and allocated work must be carried with its predecessor closure. Changes to that work use the existing task commands before a new activation attempt. Manual effort remains a management-verified, traceable estimate under D-40, with source reference/version and server-recorded verifier/time. Missing evidence and client-supplied verification metadata are rejected. Browser integration belongs to INT-03.
+
 **Child tasks:** [WF-01.01](tasks/WF-01.01.md), [WF-01.02](tasks/WF-01.02.md), [WF-01.03](tasks/WF-01.03.md).
 
 **Handoff:** Verified outputs feed [WF-02](02-workflows.md#wf-02), [WF-04](02-workflows.md#wf-04), [OPS-13](04-operations-assistant.md#ops-13) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-03](07-integration.md#int-03). [Criterion owners and closure](package-task-coverage.md#wf-01).

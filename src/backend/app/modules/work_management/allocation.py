@@ -25,7 +25,12 @@ from app.modules.tickets.assignment import (
     TicketCommandRejected,
     lock_ticket,
 )
-from app.modules.work_management.models import PlanVersion, TaskAllocation, WorkTask
+from app.modules.work_management.models import (
+    PlanCarryover,
+    PlanVersion,
+    TaskAllocation,
+    WorkTask,
+)
 from app.modules.work_management.service import task_query
 from app.modules.workforce.availability import lock_capacity_periods
 from app.modules.workforce.calendar import (
@@ -90,6 +95,17 @@ def lock_work_task(
         raise TicketCommandRejected(409, "HANDOVER_PENDING")
     if task.version != expected:
         raise TicketCommandRejected(409, "STALE_VERSION")
+    carried_plan = db.scalar(
+        select(PlanVersion)
+        .join(PlanCarryover, PlanCarryover.plan_version_id == PlanVersion.id)
+        .where(
+            PlanCarryover.task_id == task.id,
+            PlanVersion.state == "Effective",
+            PlanVersion.ticket_id == ticket.id,
+        )
+    )
+    if carried_plan is not None:
+        plan = carried_plan
     if plan.state in ("Superseded", "Cancelled") or ticket.status in (
         "Closed",
         "Cancelled",

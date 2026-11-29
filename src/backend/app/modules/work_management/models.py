@@ -46,6 +46,17 @@ class PlanVersion(Base):
     source_ticket_version: Mapped[int]
 
 
+class PlanCarryover(Base):
+    __tablename__ = "work_plan_carryover"
+
+    plan_version_id: Mapped[UUID] = mapped_column(
+        ForeignKey("work_plan_version.id"), primary_key=True
+    )
+    task_id: Mapped[UUID] = mapped_column(ForeignKey("work_task.id"), primary_key=True)
+    reviewed_task_version: Mapped[int]
+    reviewed_by: Mapped[UUID] = mapped_column(ForeignKey("auth_account.id"))
+
+
 class WorkTask(Base):
     __tablename__ = "work_task"
     __table_args__ = (

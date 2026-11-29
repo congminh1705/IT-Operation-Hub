@@ -96,7 +96,7 @@ def valid_human_result(value: str | None) -> bool:
 def transition_task(
     db: Session, actor: Account, task_id: UUID, body: TaskTransition, clock: Clock
 ) -> CommandResult:
-    task, _ = lock_work_task(db, actor, task_id, body.expectedVersion)
+    task, plan = lock_work_task(db, actor, task_id, body.expectedVersion)
     source, target = TaskState(task.status), body.target_status
     action = EVENTS.get((source, target))
     if action is None:
@@ -119,6 +119,8 @@ def transition_task(
     now = read_utc(clock)
     existing = active_slots(db, task)
     if target in (TaskState.READY, TaskState.IN_PROGRESS):
+        if plan.state != "Effective":
+            raise TicketCommandRejected(409, "PLAN_NOT_EFFECTIVE")
         assert_dependencies_done(db, task)
         if task.assignee_id is None or task.remaining_minutes <= 0 or not existing:
             raise TicketCommandRejected(409, "ALLOCATION_REQUIRED")

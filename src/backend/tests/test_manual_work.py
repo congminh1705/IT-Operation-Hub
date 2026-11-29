@@ -159,6 +159,8 @@ def test_manual_plan_requires_explicit_effort_evidence_and_window() -> None:
         {"estimated_minutes": 0},
         {"estimated_minutes": 61},
         {"effort_evidence_ref": "  "},
+        {"effort_evidence_ref": "???"},
+        {"effort_verified_at": "2026-11-25T01:00:00Z"},
         {"effort_evidence_version": 0},
         {"starts_at": "2026-11-25T08:00:00"},
         {"effort_verified_by": str(uuid4())},
