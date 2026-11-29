@@ -74,6 +74,7 @@ from app.modules.automation.workflows import (
     publish_version,
     task_workflow,
 )
+from app.modules.knowledge import sources as knowledge
 from app.modules.organization.access import (
     UserUpdate,
     update_account,
@@ -634,6 +635,124 @@ def organization_router(
                 db, authorize(db, request, write=True), id, result
             ),
             status=201,
+            admin=False,
+        )
+
+    @router.post(
+        "/knowledge",
+        operation_id="createKnowledgeArticle",
+        tags=["Knowledge"],
+        response_model=knowledge.KnowledgeView,
+        status_code=201,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 404, 409, 422, 503)},
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def knowledge_create(request: Request, body: knowledge.KnowledgeCreate) -> Response:
+        clock = configured().clock
+        return change(
+            request,
+            "knowledge_create",
+            body.model_dump(mode="json"),
+            lambda db, actor: knowledge.create_article(db, actor, body, clock),
+            lambda db, result: knowledge.project_write(
+                db,
+                authorize(db, request, admin=False, write=True),
+                result.id,
+                "author",
+                clock,
+            ),
+            status=201,
+            admin=False,
+        )
+
+    @router.post(
+        "/knowledge/{id}/versions",
+        operation_id="createKnowledgeVersion",
+        tags=["Knowledge"],
+        response_model=knowledge.KnowledgeView,
+        status_code=201,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 404, 409, 422, 503)},
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def knowledge_version_create(
+        id: UUID, request: Request, body: knowledge.KnowledgeVersionCreate
+    ) -> Response:
+        clock = configured().clock
+        return change(
+            request,
+            "knowledge_version_create",
+            {"id": str(id), **body.model_dump(mode="json")},
+            lambda db, actor: knowledge.create_version(db, actor, id, body, clock),
+            lambda db, result: knowledge.project_write(
+                db,
+                authorize(db, request, admin=False, write=True),
+                result.id,
+                "author",
+                clock,
+            ),
+            status=201,
+            admin=False,
+        )
+
+    @router.post(
+        "/knowledge/{id}/publish",
+        operation_id="publishKnowledge",
+        tags=["Knowledge"],
+        response_model=knowledge.KnowledgeView,
+        status_code=200,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 404, 409, 422, 503)},
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def knowledge_publish(
+        id: UUID, request: Request, body: knowledge.KnowledgePublish
+    ) -> Response:
+        clock = configured().clock
+        return change(
+            request,
+            "knowledge_publish",
+            {"id": str(id), **body.model_dump(mode="json")},
+            lambda db, actor: knowledge.publish(db, actor, id, body, clock),
+            lambda db, result: knowledge.project_write(
+                db,
+                authorize(db, request, admin=False, write=True),
+                result.id,
+                "publish",
+                clock,
+            ),
+            status=200,
+            admin=False,
+        )
+
+    @router.post(
+        "/knowledge/{id}/access",
+        operation_id="changeKnowledgeAccess",
+        tags=["Knowledge"],
+        response_model=knowledge.KnowledgeView,
+        status_code=200,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 404, 409, 422, 503)},
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def knowledge_access(
+        id: UUID, request: Request, body: knowledge.KnowledgeACLCommand
+    ) -> Response:
+        clock = configured().clock
+        return change(
+            request,
+            "knowledge_access",
+            {"id": str(id), **body.model_dump(mode="json")},
+            lambda db, actor: knowledge.change_access(db, actor, id, body, clock),
+            lambda db, result: knowledge.project_write(
+                db,
+                authorize(db, request, admin=False, write=True),
+                result.id,
+                "access",
+                clock,
+            ),
+            status=200,
             admin=False,
         )
 
