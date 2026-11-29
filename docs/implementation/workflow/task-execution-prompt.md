@@ -88,7 +88,9 @@ Git delivery is part of this assignment:
 - Record branch, implementation commit/link and actual push result in task
   section 6, task-history section 8, current-context and the final report.
 - At verified Parent completion, create/update that Parent PR into main using the
-  workflow's required English PR title and Vietnamese description; report the actual PR URL.
+  workflow's required English PR title and complete Vietnamese Parent report. Verify every child
+  task's outcome, review steps, actual check results and evidence, PO acceptance, remaining
+  integration, and Git delivery against the PR description checklist. Report the actual PR URL.
 - Do not merge automatically, push main, force-push or include unrelated changes.
 - Report Git access/push/PR failures explicitly; do not claim successful delivery.
 
@@ -233,7 +235,9 @@ Git delivery is part of this assignment:
 - Record branch, implementation commit/link and actual push result in task
   section 6, task-history section 8, current-context and the final report.
 - At verified Parent completion, create/update that Parent PR into main using the
-  workflow's required English PR title and Vietnamese description; report the actual PR URL.
+  workflow's required English PR title and complete Vietnamese Parent report. Verify every child
+  task's outcome, review steps, actual check results and evidence, PO acceptance, remaining
+  integration, and Git delivery against the PR description checklist. Report the actual PR URL.
 - Do not merge automatically, push main, force-push or include unrelated changes.
 - Report Git access/push/PR failures explicitly; do not claim successful delivery.
 

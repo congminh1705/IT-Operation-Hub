@@ -139,7 +139,15 @@ Use title `<type>(<scope>): <PARENT_ID> <specific delivered outcome>` in concise
 - `feat(audit): Phase B | FND-18 | Expose scoped audit search`
 - `feat(tickets): Phase C | INT-02 | Connect ticket workflows`
 
-Describe the actual final diff for a reviewer who has not read the chat. Use this description template:
+Every Parent PR must include a complete delivery report before handoff. Review the actual diff and task-history evidence and verify the published description against these requirements:
+
+- Explain the operational problem and resulting behavior in Vietnamese. Map every child task to its user-visible or service outcome, status, and a concrete way to verify it.
+- Identify the main files, API or UI entry points, contract changes, and migration or deployment implications where applicable.
+- Give each relevant check's command or manual steps, environment, actual pass/fail/not-run outcome, and a direct evidence link. Include regression coverage, and identify synthetic data, mocked dependencies, or checks inherited from an earlier run.
+- Record agent verification and explicit PO acceptance separately. State the actual Parent and child states, remaining defects or limitations, and any integration or deployment evidence still required.
+- Include source branch, base, commit, and links to the board and task history. Re-read the GitHub PR after publishing and check that the report describes the submitted diff and that the links resolve.
+
+Use the following description template:
 
 ```markdown
 ## K?t qu? b?n giao
