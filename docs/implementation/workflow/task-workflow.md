@@ -141,6 +141,7 @@ Use title `<type>(<scope>): <PARENT_ID> <specific delivered outcome>` in concise
 
 Every Parent PR must include a complete delivery report before handoff. Review the actual diff and task-history evidence and verify the published description against these requirements:
 
+- Lead both the Vietnamese final report and Parent PR delivery summary with the Parent's purpose and the reviewer decision. For a Parent, use one concise row per child and a separate Parent row. For a single-task handoff, report that task and its Parent. Each row states the actual status, what behavior was delivered, and any outstanding condition. Distinguish verified service delivery from Parent closure, PO acceptance and PR merge. If something is outstanding, identify the missing check or dependency, the responsible task or owner, and what must pass to close it. Keep commands and detailed evidence in the existing Format version 1 history. Link them from the report and summarize each result once.
 - Explain the operational problem and resulting behavior in Vietnamese. Map every child task to its user-visible or service outcome, status, and a concrete way to verify it.
 - Identify the main files, API or UI entry points, contract changes, and migration or deployment implications where applicable.
 - If the Parent adds, changes, removes or integrates an API, include a Vietnamese section titled `API v? h?p ??ng t?ch h?p`. For each affected operation, state the HTTP method and path or operation ID, the behavior change, authorized roles or scopes, relevant request and response changes, and important status/error codes. Note compatibility or consumer impact, link the contract or OpenAPI diff, and report actual API, runtime OpenAPI and frontend integration checks where applicable, including any not-run results. Use synthetic examples and omit credentials or sensitive payloads.
@@ -152,7 +153,12 @@ Use the following description template:
 
 ```markdown
 ## K?t qu? b?n giao
-{Gi?i th?ch v?n ??, ch?c n?ng v? h?nh vi sau thay ??i b?ng ti?ng Vi?t.}
+{T?m t?t Parent gi?i quy?t vi?c g? v? reviewer c?n quy?t ??nh g?.}
+
+| H?ng m?c | Ch?c n?ng ?? b?n giao | Tr?ng th?i v? ?i?u ki?n c?n l?i |
+| --- | --- | --- |
+| {M?i task con m?t d?ng} | {H?nh vi ho?c k?t qu? ki?m ch?ng ???c} | {Tr?ng th?i th?c t?, ?i?u ki?n c?n thi?u n?u c?} |
+| {Parent} | {K?t qu? t?ng th?} | {Tr?ng th?i Parent, ?i?m v??ng v? owner n?u c?} |
 
 ## Ch?c n?ng v? ph?m vi
 {M? t? thao t?c ng??i d?ng, k?t qu? v? m?t v? d? khi c?n. Sau ?? ?nh x? Parent, phase v? c?c task con v?o ch?c n?ng t??ng ?ng.}
