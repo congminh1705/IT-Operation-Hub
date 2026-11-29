@@ -50,6 +50,7 @@ class SafeFacts:
     previous_status: StrEnum | None = None
     verification_id: UUID | None = None
     approval_id: UUID | None = None
+    compensated_audit_id: UUID | None = None
     team_id: UUID | None = None
     previous_team_id: UUID | None = None
     previous_assignee_id: UUID | None = None
@@ -71,6 +72,8 @@ class SafeFacts:
             result["verification_id"] = str(self.verification_id)
         if self.approval_id is not None:
             result["approval_id"] = str(self.approval_id)
+        if self.compensated_audit_id is not None:
+            result["compensated_audit_id"] = str(self.compensated_audit_id)
         if self.team_id is not None:
             result["team_id"] = str(self.team_id)
         if self.previous_team_id is not None:

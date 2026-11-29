@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- WF-07.01 and WF-07.02 done after PO backend acceptance. Parent EPIC_IN_PROGRESS pending INT-03 browser evidence. [PR #56](https://github.com/congminh1705/IT-Operation-Hub/pull/56) open into main. [Acceptance report](task-history.md#wf-07-po-backend-acceptance).
+
 - WF-06.01 and WF-06.02 done after PO backend acceptance. Parent EPIC_IN_PROGRESS pending INT-03 browser evidence. [PR #55](https://github.com/congminh1705/IT-Operation-Hub/pull/55) open into main. [Acceptance report](task-history.md#wf-06-po-backend-acceptance).
 
 - WF-05 EPIC_DONE. All three leaves done following PO code acceptance and Codex verification. Linux SIGKILL after commit and before ACK passed, with one durable effect after Redis redelivery. [Recovery evidence](task-history.md#wf-05-live-worker-recovery). [PR #53](https://github.com/congminh1705/IT-Operation-Hub/pull/53) open into main.
