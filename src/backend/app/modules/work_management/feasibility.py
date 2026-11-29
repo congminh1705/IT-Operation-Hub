@@ -7,10 +7,20 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.modules.auth.models import Account
+from app.modules.organization.containment import work_is_held
+from app.modules.organization.models import TeamMember
 from app.modules.organization.team_scope import effective_team_ids
-from app.modules.tickets.assignment import TicketCommandRejected
+from app.modules.tickets.assignment import MANAGEMENT, TicketCommandRejected
+from app.modules.tickets.models import Ticket
 from app.modules.work_management.allocation import TERMINAL, minutes
-from app.modules.work_management.models import TaskAllocation, TaskDependency, WorkTask
+from app.modules.work_management.models import (
+    PlanCarryover,
+    PlanVersion,
+    TaskAllocation,
+    TaskDependency,
+    WorkTask,
+)
+from app.modules.work_management.service import task_query
 from app.modules.workforce.calendar import (
     BUSINESS_ZONE,
     Interval,
@@ -151,4 +161,68 @@ def propose_allocation(
                 )
     raise TicketCommandRejected(
         409, "UNKNOWN_CAPACITY" if unknown else "INSUFFICIENT_CAPACITY"
+    )
+
+
+class CandidatePage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    task_version: int
+    candidates: list[CandidateAllocation]
+    infeasible: dict[str, int]
+
+
+def task_candidates(
+    db: Session,
+    actor: Account,
+    task_id: UUID,
+    action: WorkAction,
+    now: datetime,
+) -> CandidatePage:
+    if actor.role not in MANAGEMENT:
+        raise TicketCommandRejected(403, "FORBIDDEN")
+    task = db.scalar(task_query(db, actor).where(WorkTask.id == task_id))
+    if task is None:
+        raise TicketCommandRejected(404, "NOT_FOUND")
+    plan = db.get(PlanVersion, task.plan_version_id)
+    assert plan is not None
+    ticket = db.get(Ticket, plan.ticket_id)
+    assert ticket is not None
+    effective = db.scalar(
+        select(PlanVersion.id).where(
+            PlanVersion.ticket_id == ticket.id, PlanVersion.state == "Effective"
+        )
+    )
+    carried = (
+        effective is not None
+        and db.get(PlanCarryover, (effective, task.id)) is not None
+    )
+    if (
+        ticket.status in ("Closed", "Cancelled")
+        or task.team_id != ticket.team_id
+        or work_is_held(db, "task", task.id)
+        or work_is_held(db, "ticket", ticket.id)
+        or (plan.state in ("Superseded", "Cancelled") and not carried)
+    ):
+        raise TicketCommandRejected(409, "ASSIGNMENT_UNAVAILABLE")
+    accounts = db.scalars(
+        select(Account)
+        .join(TeamMember, TeamMember.account_id == Account.id)
+        .where(
+            TeamMember.team_id == task.team_id,
+            TeamMember.active.is_(True),
+            Account.active.is_(True),
+            Account.role.in_(IT_ROLES),
+        )
+        .order_by(Account.id)
+    )
+    candidates = []
+    failures: dict[str, int] = {}
+    for account in accounts:
+        try:
+            candidates.append(propose_allocation(db, task, account, action, now))
+        except TicketCommandRejected as exc:
+            failures[exc.code] = failures.get(exc.code, 0) + 1
+    return CandidatePage(
+        task_version=task.version, candidates=candidates, infeasible=failures
     )

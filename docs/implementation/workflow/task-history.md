@@ -15055,3 +15055,38 @@ Cards, execution-board, current-context and Parent registry updated.
 
 #### 10. Next action
 Finish remaining service checks before moving the Parent to review.
+
+
+<a id="wf-04-service-review"></a>
+
+### WF-04 service review (2026-11-29)
+
+#### 1. Metadata
+Format version: 1. Phase B. Owner PO. Three leaves moved to review.
+
+#### 2. Scope
+Management can preview feasible assignees and explicit slots. The API takes the action class explicitly, uses current team and verified skills, returns candidate snapshots and groups rejection reasons. Account-creation previews restrict candidates to Admin. Preview is advisory; manual assignment rechecks slots, capacity and an optional workforce version under the existing locks.
+
+#### 3. Files
+work_management/feasibility.py and allocation.py, organization/http.py, main.py, OpenAPI, generated contract and test_manual_allocation.py.
+
+#### 4. Acceptance
+Verified authorized candidate preview with a Technician excluded from account creation, 60 minutes across two 30-minute days, Blocked usage, unallocated load risk, competing allocations, and stale workforce rejection after concurrent calendar editing. The rejected write left no allocation.
+
+#### 5. Checks
+From src/backend, pytest -qx --tb=short --basetemp=D:/IT-Operation-Hub/.wf04-parent-regression on local PostgreSQL passed 81. After final preview guards/schema changes, pytest tests/test_manual_allocation.py tests/test_runtime_openapi.py -qx --tb=short with basetemp .wf04-final-focused passed 5. Ruff and Mypy passed for changed backend scope. Contract generation check matched 21 operations before the final guard change; runtime OpenAPI passed after regeneration. No browser or frontend suite rerun.
+
+#### 6. Review
+Agent verification complete. PO acceptance pending. Existing manual assignment callers may omit the workforce snapshot version; reservation checks still run.
+
+#### 7. Remaining work
+PO acceptance and delivery PR. No additional UI closure owner for WF-04. Workflow consumers and automatic assignments are downstream; this package exposes feasibility and atomic allocation checks.
+
+#### 8. Git
+Branch phase-b/wf-04-capacity-allocation.
+
+#### 9. Records
+Three cards, board and current-context link to this report. Parent EPIC_IN_PROGRESS pending PO acceptance.
+
+#### 10. Next action
+PO reviews the three leaves and Parent. Eligible next package after closure is WF-05, subject to its prerequisites.
