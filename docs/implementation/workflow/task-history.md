@@ -14720,3 +14720,38 @@ Worktree D:/IT-Operation-Hub/.wf01, nhánh phase-b/wf-01-versioned-plan-dag từ
 #### 10. Next action
 
 PO nghiệm thu chung ba task dịch vụ WF-01. Sau đó chốt trạng thái và PR theo workflow. WF-02 chỉ bắt đầu khi có chỉ định tiếp theo và đủ dependency. INT-03 sở hữu nghiệm thu giao diện nối API thật.
+
+
+<a id="wf-01-service-acceptance"></a>
+
+### WF-01 service acceptance (2026-11-29)
+
+#### 1. Metadata
+Format version: 1. Phase B. Owner PO. WF-01.01 through WF-01.03 review to done.
+
+#### 2. Scope
+PO confirmed acceptance of the three service tasks in conversation.
+
+#### 3. Files
+Three task cards, execution-board, current-context and this history.
+
+#### 4. Acceptance
+Service tasks done. Parent EPIC_IN_PROGRESS pending INT-03 evidence.
+
+#### 5. Checks
+Documentation state checked. The prior service report records 75 backend and 135 frontend tests passed. Application tests were not rerun for this documentation update.
+
+#### 6. Review
+PO accepted the service scope. Agent synchronized documentation.
+
+#### 7. Remaining work
+INT-03 browser integration and migration deployment remain open.
+
+#### 8. Evidence
+[Service verification](#wf-01-parent-service-review). Branch phase-b/wf-01-versioned-plan-dag.
+
+#### 9. Records
+Board and three cards show done. Current-context links to this entry.
+
+#### 10. Next step
+Parent delivery PR and INT-03 verification follow the project workflow.
