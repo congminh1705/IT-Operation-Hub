@@ -8934,7 +8934,7 @@
         "tags": [
           "Knowledge"
         ],
-        "description": "Published and current ACL for reader; no source means no invented citation. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "description": "Published and current ACL for reader; no source means no invented citation. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
         "security": [
           {
             "SessionCookie": []
@@ -9038,7 +9038,7 @@
           "ADMIN"
         ],
         "x-data-scope": "Published and current ACL for reader; no source means no invented citation.",
-        "x-implementation-status": "not-started",
+        "x-implementation-status": "implemented",
         "x-source-use-cases": "UC-OPS10, UC-AI01",
         "x-business-rules": "BR-21; author rights remain D-40"
       },
@@ -9048,7 +9048,7 @@
         "tags": [
           "Knowledge"
         ],
-        "description": "Requires separately granted author permission; D-40 default deny until publisher/author policy approved. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "description": "Requires separately granted author permission; Explicit grants are required. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
         "security": [
           {
             "SessionCookie": []
@@ -9149,8 +9149,8 @@
           "IT_MANAGER",
           "ADMIN"
         ],
-        "x-data-scope": "Requires separately granted author permission; D-40 default deny until publisher/author policy approved.",
-        "x-implementation-status": "not-started",
+        "x-data-scope": "Requires separately granted author permission; Explicit grants are required.",
+        "x-implementation-status": "implemented",
         "requestBody": {
           "required": true,
           "content": {
@@ -9172,7 +9172,7 @@
         "tags": [
           "Knowledge"
         ],
-        "description": "Published version AND current article ACL; old citation does not retain revoked access. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "description": "Published version AND current article ACL; old citation does not retain revoked access. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
         "security": [
           {
             "SessionCookie": []
@@ -9288,7 +9288,7 @@
           "ADMIN"
         ],
         "x-data-scope": "Published version AND current article ACL; old citation does not retain revoked access.",
-        "x-implementation-status": "not-started",
+        "x-implementation-status": "implemented",
         "x-source-use-cases": "UC-OPS10, UC-AI01",
         "x-business-rules": "BR-21; author rights remain D-40"
       }
@@ -9300,7 +9300,7 @@
         "tags": [
           "Knowledge"
         ],
-        "description": "Explicit author/owner permission; no editing immutable Published version. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "description": "Explicit author/owner permission; no editing immutable Published version. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
         "security": [
           {
             "SessionCookie": []
@@ -9411,7 +9411,7 @@
           "ADMIN"
         ],
         "x-data-scope": "Explicit author/owner permission; no editing immutable Published version.",
-        "x-implementation-status": "not-started",
+        "x-implementation-status": "implemented",
         "requestBody": {
           "required": true,
           "content": {
@@ -9433,7 +9433,7 @@
         "tags": [
           "Knowledge"
         ],
-        "description": "Separate publisher/ACL authority pending D-40. MA role alone not sufficient; revoke immediately, index async. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "description": "Separate scoped publisher/ACL capability required. MA role alone not sufficient; revoke immediately, index async. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
         "security": [
           {
             "SessionCookie": []
@@ -9543,14 +9543,14 @@
           "IT_MANAGER",
           "ADMIN"
         ],
-        "x-data-scope": "Separate publisher/ACL authority pending D-40. MA role alone not sufficient; revoke immediately, index async.",
-        "x-implementation-status": "not-started",
+        "x-data-scope": "Separate scoped publisher/ACL capability required. MA role alone not sufficient; revoke immediately, index async.",
+        "x-implementation-status": "implemented",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/VersionCommand"
+                "$ref": "#/components/schemas/KnowledgePublish"
               }
             }
           }
@@ -9566,7 +9566,7 @@
         "tags": [
           "Knowledge"
         ],
-        "description": "Separate publisher/ACL authority pending D-40. MA role alone not sufficient; revoke immediately, index async. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "description": "Separate scoped publisher/ACL capability required. MA role alone not sufficient; revoke immediately, index async. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
         "security": [
           {
             "SessionCookie": []
@@ -9676,8 +9676,8 @@
           "IT_MANAGER",
           "ADMIN"
         ],
-        "x-data-scope": "Separate publisher/ACL authority pending D-40. MA role alone not sufficient; revoke immediately, index async.",
-        "x-implementation-status": "not-started",
+        "x-data-scope": "Separate scoped publisher/ACL capability required. MA role alone not sufficient; revoke immediately, index async.",
+        "x-implementation-status": "implemented",
         "requestBody": {
           "required": true,
           "content": {
@@ -15569,75 +15569,113 @@
         ],
         "additionalProperties": false
       },
-      "KnowledgeCreate": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "additionalProperties": false
-      },
-      "KnowledgeVersionCreate": {
-        "type": "object",
+      "KnowledgePublish": {
         "properties": {
           "expectedVersion": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1.0,
+            "title": "Expectedversion"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expectedVersion",
+          "version"
+        ],
+        "title": "KnowledgePublish"
+      },
+      "KnowledgeCreate": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "collection_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Collection Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "collection_id"
+        ],
+        "title": "KnowledgeCreate"
+      },
+      "KnowledgeVersionCreate": {
+        "properties": {
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expectedversion"
           },
           "content": {
             "type": "string",
-            "minLength": 1
+            "maxLength": 100000,
+            "minLength": 1,
+            "title": "Content"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "expectedVersion",
           "content"
         ],
-        "additionalProperties": false
+        "title": "KnowledgeVersionCreate"
       },
       "KnowledgeACLCommand": {
-        "type": "object",
         "properties": {
           "expectedVersion": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1.0,
+            "title": "Expectedversion"
           },
           "reader_user_ids": {
-            "type": "array",
             "items": {
               "type": "string",
               "format": "uuid"
-            }
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Reader User Ids"
           },
           "reader_team_ids": {
-            "type": "array",
             "items": {
               "type": "string",
               "format": "uuid"
-            }
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Reader Team Ids"
           },
           "reader_roles": {
-            "type": "array",
             "items": {
-              "type": "string",
-              "enum": [
-                "REQUESTER",
-                "TECHNICIAN",
-                "IT_MANAGER",
-                "ADMIN"
-              ]
-            }
+              "$ref": "#/components/schemas/ReaderRole"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "title": "Reader Roles"
           },
           "reason": {
             "type": "string",
-            "minLength": 10
+            "maxLength": 500,
+            "minLength": 10,
+            "title": "Reason"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "expectedVersion",
           "reader_user_ids",
@@ -15645,18 +15683,22 @@
           "reader_roles",
           "reason"
         ],
-        "additionalProperties": false
+        "title": "KnowledgeACLCommand"
       },
       "KnowledgeView": {
-        "type": "object",
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Id"
           },
           "revision": {
             "type": "integer",
-            "minimum": 1
+            "title": "Revision"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
           },
           "state": {
             "type": "string",
@@ -15664,29 +15706,63 @@
               "Draft",
               "Published",
               "Retired"
-            ]
+            ],
+            "title": "State"
           },
-          "title": {
-            "type": "string"
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
           },
           "content": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content"
           },
-          "citations": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Citation"
-            }
+          "digest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Digest"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
           }
         },
+        "type": "object",
         "required": [
           "id",
           "revision",
-          "state",
           "title",
-          "content"
+          "state"
         ],
-        "additionalProperties": false
+        "title": "KnowledgeView"
       },
       "AssetCreate": {
         "type": "object",
@@ -16573,34 +16649,35 @@
         "additionalProperties": false
       },
       "KnowledgeViewPage": {
-        "type": "object",
         "properties": {
           "items": {
-            "type": "array",
             "items": {
               "$ref": "#/components/schemas/KnowledgeView"
-            }
-          },
-          "page": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "page_size": {
-            "type": "integer",
-            "minimum": 1
+            },
+            "type": "array",
+            "title": "Items"
           },
           "total": {
             "type": "integer",
-            "minimum": 0
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
           }
         },
+        "type": "object",
         "required": [
           "items",
+          "total",
           "page",
-          "page_size",
-          "total"
+          "page_size"
         ],
-        "additionalProperties": false
+        "title": "KnowledgeViewPage"
       },
       "AssetViewPage": {
         "type": "object",

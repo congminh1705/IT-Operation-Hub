@@ -74,6 +74,7 @@ from app.modules.automation.workflows import (
     publish_version,
     task_workflow,
 )
+from app.modules.knowledge import retrieval
 from app.modules.knowledge import sources as knowledge
 from app.modules.organization.access import (
     UserUpdate,
@@ -635,6 +636,47 @@ def organization_router(
                 db, authorize(db, request, write=True), id, result
             ),
             status=201,
+            admin=False,
+        )
+
+    @router.get(
+        "/knowledge",
+        operation_id="searchKnowledge",
+        tags=["Knowledge"],
+        response_model=retrieval.KnowledgeViewPage,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 422, 503)},
+    )
+    def knowledge_search(
+        request: Request,
+        q: Annotated[
+            str | None, Query(min_length=1, max_length=200, pattern=r"^[^\x00]+$")
+        ] = None,
+        page: Annotated[int, Query(ge=1, le=10000)] = 1,
+        page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: retrieval.search_knowledge(
+                db, actor.id, q, page, page_size
+            ),
+            admin=False,
+        )
+
+    @router.get(
+        "/knowledge/{id}/versions/{version}",
+        operation_id="getKnowledgeVersion",
+        tags=["Knowledge"],
+        response_model=knowledge.KnowledgeView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 404, 422, 503)},
+    )
+    def knowledge_version(id: UUID, version: int, request: Request) -> Response:
+        return query(
+            request,
+            lambda db, actor: retrieval.get_knowledge_version(
+                db, actor.id, id, version
+            ),
             admin=False,
         )
 

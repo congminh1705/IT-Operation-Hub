@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- AI-01.01 and AI-01.02 in PO review. Immutable publication, explicit grants and live ACL/citation verified with PostgreSQL. Backend 89 passed, 2 skipped. [AI-01.01](task-history.md#ai-0101-attempt-01), [AI-01.02](task-history.md#ai-0102-attempt-01).
+
 - WF-10.01 and WF-10.02 done after PO backend acceptance. Parent EPIC_IN_PROGRESS pending INT-03 Activity and recovery browser evidence. [Acceptance](task-history.md#wf-10-po-backend-acceptance). [PR #59](https://github.com/congminh1705/IT-Operation-Hub/pull/59) open into main.
 
 - WF-09 EPIC_DONE after PO accepted both leaves. Backend 85 passed and 2 skipped, focused PostgreSQL/Redis/Celery 7 passed. [Acceptance](task-history.md#wf-09-po-acceptance). [PR #58](https://github.com/congminh1705/IT-Operation-Hub/pull/58) open into main.
