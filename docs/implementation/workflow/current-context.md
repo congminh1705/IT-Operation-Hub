@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- WF-08.01 to WF-08.03 in joint PO review. Scoped snapshot, atomic idempotent assignment and bounded delivery failure handling verified with PostgreSQL. [WF-08.01](task-history.md#wf-0801-attempt-01), [WF-08.02](task-history.md#wf-0802-attempt-01), [WF-08.03](task-history.md#wf-0803-attempt-01).
+
 - WF-07.01 and WF-07.02 done after PO backend acceptance. Parent EPIC_IN_PROGRESS pending INT-03 browser evidence. [PR #56](https://github.com/congminh1705/IT-Operation-Hub/pull/56) open into main. [Acceptance report](task-history.md#wf-07-po-backend-acceptance).
 
 - WF-06.01 and WF-06.02 done after PO backend acceptance. Parent EPIC_IN_PROGRESS pending INT-03 browser evidence. [PR #55](https://github.com/congminh1705/IT-Operation-Hub/pull/55) open into main. [Acceptance report](task-history.md#wf-06-po-backend-acceptance).

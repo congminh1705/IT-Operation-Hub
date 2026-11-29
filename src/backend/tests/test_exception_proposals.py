@@ -4,7 +4,10 @@ from uuid import UUID, uuid4
 
 import pytest
 from fastapi.testclient import TestClient
+from psycopg.errors import SerializationFailure
 from sqlalchemy import delete, select
+from sqlalchemy.exc import OperationalError
+from sqlalchemy.pool import QueuePool
 from test_manual_work import TASKS, manual_input
 from test_organization import ORIGIN, SETTINGS, actor
 from test_ticket_intake import prepare_catalog
@@ -14,6 +17,7 @@ from test_workflow_templates import URL, draft_body
 
 from app.infrastructure.commands import IdempotencyConflict
 from app.infrastructure.database import Database
+from app.infrastructure.events import Actor, Target, enqueue_event
 from app.infrastructure.models import AuditLog, DomainEvent, OutboxDelivery
 from app.main import create_app
 from app.modules.auth.service import AuthService
@@ -22,6 +26,10 @@ from app.modules.automation.execution import (
     execute_assignment,
     prepare_assignment,
     revalidate_assignment,
+)
+from app.modules.automation.execution_delivery import (
+    assignment_delivery_handler,
+    run_assignment_delivery,
 )
 from app.modules.automation.policies import AutomationPolicy, PolicyEffect
 from app.modules.automation.proposals import (
@@ -41,6 +49,7 @@ from app.modules.workforce.models import (
     TaskSkillRequirement,
     WorkforceSkills,
 )
+from app.workers.delivery import claim_due, consume, record_failure
 
 
 def test_exception_snapshot_persists_only_structured_current_evidence(
@@ -179,6 +188,8 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
         clock=lambda: now,
     )
     assert prepared.slots == (slot,)
+    pool = database.engine.pool
+    assert isinstance(pool, QueuePool) and pool.checkedout() == 0
     with database.transaction() as session:
         assert revalidate_assignment(session, prepared, lambda: now).id == admin_id
         ticket_model = session.get_one(Ticket, snapshot.ticket.id)
@@ -376,6 +387,32 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
         work_kind="general",
         clock=lambda: now,
     )
+    assert (
+        run_assignment_delivery(
+            database,
+            uuid4(),
+            executable.model_copy(update={"task_version": 999}),
+            lambda: now,
+        )["status"]
+        == "stale"
+    )
+    assert (
+        run_assignment_delivery(
+            database,
+            uuid4(),
+            executable.model_copy(update={"candidate_id": uuid4()}),
+            lambda: now,
+        )["status"]
+        == "infeasible"
+    )
+    with database.transaction() as session:
+        session.get_one(AutomationPolicy, executable.policy_id).enabled = False
+    assert (
+        run_assignment_delivery(database, uuid4(), executable, lambda: now)["status"]
+        == "denied"
+    )
+    with database.transaction() as session:
+        session.get_one(AutomationPolicy, executable.policy_id).enabled = True
     intent = uuid4()
 
     def commit():
@@ -432,4 +469,57 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
         assert (
             session.get_one(WorkTask, executable.task_id).assignee_id
             == executable.candidate_id
+        )
+
+    purpose = "fixture.automation_assignment"
+    with database.transaction() as session:
+        enqueue_event(
+            session,
+            actor=Actor("user", admin_id),
+            target=Target("work_task", executable.task_id),
+            event_type="fixture.assignment_delivery",
+            schema_version=1,
+            aggregate_version=first.version,
+            handlers=(purpose,),
+            correlation_id=uuid4(),
+            clock=lambda: now,
+        )
+    claim = claim_due(database, (purpose,), now)[0]
+    handler = assignment_delivery_handler(
+        database, lambda session, event: (intent, executable), lambda: now
+    )
+
+    def temporarily_unavailable(*args, **kwargs):
+        raise OperationalError(None, None, SerializationFailure("synthetic"), False)
+
+    with monkeypatch.context() as patch:
+        # Before the command can read its saved result, a DB transaction may fail.
+        import app.modules.automation.execution_delivery as delivery_module
+
+        patch.setattr(delivery_module, "execute_assignment", temporarily_unavailable)
+        with pytest.raises(OperationalError):
+            consume(database, claim.delivery_id, claim.attempt, {purpose: handler}, now)
+    record_failure(database, claim.delivery_id, claim.attempt, now, "consumer_failed")
+    assert claim_due(database, (purpose,), now) == []
+    later = now + timedelta(minutes=1)
+    retry = claim_due(database, (purpose,), later)[0]
+    assert retry.attempt == 2
+    saved = consume(
+        database, retry.delivery_id, retry.attempt, {purpose: handler}, later
+    )
+    assert saved == {
+        "status": "succeeded",
+        "task_id": str(first.id),
+        "version": first.version,
+    }
+    with database.session() as session:
+        assert session.scalars(
+            select(AuditLog).where(AuditLog.action == "task.assignment_automated")
+        ).one()
+    with pytest.raises(IdempotencyConflict):
+        execute_assignment(
+            database,
+            intent,
+            executable.model_copy(update={"policy_version": 99}),
+            lambda: now,
         )

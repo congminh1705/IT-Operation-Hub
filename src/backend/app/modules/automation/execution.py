@@ -156,6 +156,9 @@ def revalidate_assignment(
     snapshot: AssignmentSnapshot,
     clock: Clock,
 ) -> Account:
+    actor, task = scoped_actor(db, snapshot.actor_id, snapshot.task_id)
+    if snapshot.task_version != task.version:
+        raise TicketCommandRejected(409, "STALE_EXECUTION_SNAPSHOT")
     current = read_snapshot(
         db,
         actor_id=snapshot.actor_id,
@@ -167,7 +170,7 @@ def revalidate_assignment(
     )
     if current != snapshot:
         raise TicketCommandRejected(409, "STALE_EXECUTION_SNAPSHOT")
-    return scoped_actor(db, snapshot.actor_id, snapshot.task_id)[0]
+    return actor
 
 
 def execute_assignment(

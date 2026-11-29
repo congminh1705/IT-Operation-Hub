@@ -15819,3 +15819,196 @@ PostgreSQL used the local development port with per-test schemas. Redis used the
 #### 10. Next step
 
 - Merge review for PR #56. WF-08 has not started.
+
+
+### WF-08.01 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-08.01/attempt-01
+- Task: [WF-08.01](../tasks/WF-08.01.md)
+- Parent / phase: WF-08 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+- Previous attempt: none.
+
+#### 2. Scope and delivered result
+
+- Objective: Prepare and revalidate a scoped assignment snapshot.
+- Delivered: Build a detached snapshot of ticket, plan, task, policy, workforce and eligible allocation evidence. Re-read it inside the effect transaction.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/automation/execution.py | Scoped snapshot and deterministic effect boundary |
+| src/backend/app/modules/automation/execution_delivery.py | Safe failure classifications and outbox handler adapter |
+| src/backend/app/modules/work_management/allocation.py | Reuse assignment command and emit automated assignment audit |
+| src/backend/tests/test_exception_proposals.py | Real PostgreSQL scenarios |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| Prepare and revalidate a scoped assignment snapshot | Current scope and atomic, non-duplicating outcomes | PostgreSQL snapshot test passed. A changed ticket version was rejected before any effect. The final focused run also checked that the PostgreSQL connection returned to the pool after preparation. | pass |
+
+#### 5. Verification results
+
+| Directory | Command | Actual | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_exception_proposals.py with ITOH_TEST_DATABASE_URL configured | PostgreSQL snapshot test passed. A changed ticket version was rejected before any effect. The final focused run also checked that the PostgreSQL connection returned to the pool after preparation. | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| model or browser | Model and consumer integration | Downstream Parents | not-run |
+
+#### 6. Review
+
+- Codex technical verification. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- Server-owned reviewed intents are required. Upstream event and proposal producers supply them in their owning Parents.
+- No public HTTP endpoint or OpenAPI contract changes in WF-08.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/wf-08-deterministic-execution from main bc2430f.
+- [Task handoff](../tasks/WF-08.01.md#6-evidence-and-handoff).
+
+#### 9. Execution record synchronization
+
+- Task, board, current context and package tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- Continue in child dependency order after technical checks; PO acceptance is grouped.
+
+
+### WF-08.02 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-08.02/attempt-01
+- Task: [WF-08.02](../tasks/WF-08.02.md)
+- Parent / phase: WF-08 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+- Previous attempt: none.
+
+#### 2. Scope and delivered result
+
+- Objective: Commit the assignment and saved outcome atomically.
+- Delivered: Reuse the actor-scoped confirmed-command ledger, policy usage gate and domain assignment service. Assignment, allocations, audit, event and outbox share the effect transaction.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/automation/execution.py | Scoped snapshot and deterministic effect boundary |
+| src/backend/app/modules/automation/execution_delivery.py | Safe failure classifications and outbox handler adapter |
+| src/backend/app/modules/work_management/allocation.py | Reuse assignment command and emit automated assignment audit |
+| src/backend/tests/test_exception_proposals.py | Real PostgreSQL scenarios |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| Commit the assignment and saved outcome atomically | Current scope and atomic, non-duplicating outcomes | 4 PostgreSQL tests passed. Two concurrent runs returned the same result. Changed digest failed. Injected failure after domain writes rolled back the effect and ledger. | pass |
+
+#### 5. Verification results
+
+| Directory | Command | Actual | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_exception_proposals.py tests/test_commands.py with ITOH_TEST_DATABASE_URL configured | 4 PostgreSQL tests passed. Two concurrent runs returned the same result. Changed digest failed. Injected failure after domain writes rolled back the effect and ledger. | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| model or browser | Model and consumer integration | Downstream Parents | not-run |
+
+#### 6. Review
+
+- Codex technical verification. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- Server-owned reviewed intents are required. Upstream event and proposal producers supply them in their owning Parents.
+- No public HTTP endpoint or OpenAPI contract changes in WF-08.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/wf-08-deterministic-execution from main bc2430f.
+- [Task handoff](../tasks/WF-08.02.md#6-evidence-and-handoff).
+
+#### 9. Execution record synchronization
+
+- Task, board, current context and package tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- Continue in child dependency order after technical checks; PO acceptance is grouped.
+
+
+### WF-08.03 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: WF-08.03/attempt-01
+- Task: [WF-08.03](../tasks/WF-08.03.md)
+- Parent / phase: WF-08 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+- Previous attempt: none.
+
+#### 2. Scope and delivered result
+
+- Objective: Classify outcomes and use bounded delivery retry.
+- Delivered: Scope/policy denial and digest conflict escalate. Stale and infeasible inputs return safe re-evaluation outcomes. Transient database failures propagate to the existing bounded delivery mechanism.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/automation/execution.py | Scoped snapshot and deterministic effect boundary |
+| src/backend/app/modules/automation/execution_delivery.py | Safe failure classifications and outbox handler adapter |
+| src/backend/app/modules/work_management/allocation.py | Reuse assignment command and emit automated assignment audit |
+| src/backend/tests/test_exception_proposals.py | Real PostgreSQL scenarios |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| Classify outcomes and use bounded delivery retry | Current scope and atomic, non-duplicating outcomes | 7 PostgreSQL tests passed, 1 Redis opt-in check skipped. Denied, stale and infeasible outcomes verified. Injected serialization failure entered backoff and retried a previously committed intent without duplicating the effect. | pass |
+
+#### 5. Verification results
+
+| Directory | Command | Actual | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_exception_proposals.py tests/test_outbox_delivery.py tests/test_commands.py with ITOH_TEST_DATABASE_URL configured | 7 PostgreSQL tests passed, 1 Redis opt-in check skipped. Denied, stale and infeasible outcomes verified. Injected serialization failure entered backoff and retried a previously committed intent without duplicating the effect. | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| src/backend | python -m pytest --basetemp D:/IT-Operation-Hub/.wf08/.pytest-wf08-full -q | 85 passed, 2 skipped (Linux/Redis opt-in), 1 existing Starlette/httpx warning | pass |
+| model or browser | Model and consumer integration | Downstream Parents | not-run |
+
+#### 6. Review
+
+- Codex technical verification. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- Server-owned reviewed intents are required. Upstream event and proposal producers supply them in their owning Parents.
+- No public HTTP endpoint or OpenAPI contract changes in WF-08.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/wf-08-deterministic-execution from main bc2430f.
+- [Task handoff](../tasks/WF-08.03.md#6-evidence-and-handoff).
+
+#### 9. Execution record synchronization
+
+- Task, board, current context and package tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- Joint PO review. WF-09 has not started.
