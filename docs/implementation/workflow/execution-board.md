@@ -170,8 +170,8 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [WF-08.01](../tasks/WF-08.01.md) | [WF-08](../02-workflows.md#wf-08) | Build scoped snapshot-to-command execution boundary | [WF-05.03](../tasks/WF-05.03.md), [WF-07.02](../tasks/WF-07.02.md) | PO | done |
 | [WF-08.02](../tasks/WF-08.02.md) | [WF-08](../02-workflows.md#wf-08) | Commit idempotent actions with all domain facts | [WF-08.01](../tasks/WF-08.01.md) | PO | done |
 | [WF-08.03](../tasks/WF-08.03.md) | [WF-08](../02-workflows.md#wf-08) | Classify transient, stale, denied and infeasible failures | [WF-08.02](../tasks/WF-08.02.md) | PO | done |
-| [WF-09.01](../tasks/WF-09.01.md) | [WF-09](../02-workflows.md#wf-09) | Select affected work from operational event versions | [WF-08.03](../tasks/WF-08.03.md) | PO | review |
-| [WF-09.02](../tasks/WF-09.02.md) | [WF-09](../02-workflows.md#wf-09) | Apply deterministic bounded re-evaluation and reminders | [WF-09.01](../tasks/WF-09.01.md) | PO | review |
+| [WF-09.01](../tasks/WF-09.01.md) | [WF-09](../02-workflows.md#wf-09) | Select affected work from operational event versions | [WF-08.03](../tasks/WF-08.03.md) | PO | done |
+| [WF-09.02](../tasks/WF-09.02.md) | [WF-09](../02-workflows.md#wf-09) | Apply deterministic bounded re-evaluation and reminders | [WF-09.01](../tasks/WF-09.01.md) | PO | done |
 | [WF-10.01](../tasks/WF-10.01.md) | [WF-10](../02-workflows.md#wf-10) | Expose scoped redacted run and action provenance | [WF-08.03](../tasks/WF-08.03.md), [FND-18.02](../tasks/FND-18.02.md) | PO | pending |
 | [WF-10.02](../tasks/WF-10.02.md) | [WF-10](../02-workflows.md#wf-10) | Implement audited retry and re-evaluation commands | [WF-10.01](../tasks/WF-10.01.md) | PO | pending |
 | [AI-01.01](../tasks/AI-01.01.md) | [AI-01](../03-ai-automation.md#ai-01) | Persist minimum approved knowledge sources and ACL | [FND-04.02](../tasks/FND-04.02.md), [PRE-03.03](../tasks/PRE-03.03.md) | PO | pending |

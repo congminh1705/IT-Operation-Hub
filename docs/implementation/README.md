@@ -142,7 +142,7 @@ This **work-package/epic registry** retains all 88 stable scope IDs. The registr
 | [WF-06](02-workflows.md#wf-06) | Implement exception proposals and approval decisions | [WF-03](02-workflows.md#wf-03), [WF-04](02-workflows.md#wf-04) | EPIC_IN_PROGRESS |
 | [WF-07](02-workflows.md#wf-07) | Respect manual locks, overrides and disable | [WF-06](02-workflows.md#wf-06) | EPIC_IN_PROGRESS |
 | [WF-08](02-workflows.md#wf-08) | Execute idempotent service commands from deterministic proposals | [WF-05](02-workflows.md#wf-05), [WF-07](02-workflows.md#wf-07) | EPIC_DONE |
-| [WF-09](02-workflows.md#wf-09) | Evaluate affected work after operational changes | [WF-08](02-workflows.md#wf-08) | EPIC_IN_PROGRESS |
+| [WF-09](02-workflows.md#wf-09) | Evaluate affected work after operational changes | [WF-08](02-workflows.md#wf-08) | EPIC_DONE |
 | [WF-10](02-workflows.md#wf-10) | Expose run traces and controlled recovery | [WF-08](02-workflows.md#wf-08), [FND-18](01-foundation.md#fnd-18) | EPIC_READY |
 | [AI-01](03-ai-automation.md#ai-01) | Persist minimum versioned knowledge and ACL sources | [FND-04](01-foundation.md#fnd-04), [PRE-03](00-decisions.md#pre-03) | EPIC_READY |
 | [AI-02](03-ai-automation.md#ai-02) | Persist minimum inventory for planning evidence | [FND-05](01-foundation.md#fnd-05), [PRE-03](00-decisions.md#pre-03) | EPIC_READY |

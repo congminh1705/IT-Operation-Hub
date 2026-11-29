@@ -14,7 +14,7 @@ authority: derived
 
 ## Latest task report
 
-- WF-09.01 and WF-09.02 in review. Current affected-work selection, reassignment and deduplicated exception/reminder intents verified with PostgreSQL. Backend 85 passed, 2 skipped. [WF-09.01](task-history.md#wf-0901-attempt-01), [WF-09.02](task-history.md#wf-0902-attempt-01).
+- WF-09 EPIC_DONE after PO accepted both leaves. Backend 85 passed and 2 skipped, focused PostgreSQL/Redis/Celery 7 passed. [Acceptance](task-history.md#wf-09-po-acceptance). [PR #58](https://github.com/congminh1705/IT-Operation-Hub/pull/58) open into main.
 
 - WF-08 EPIC_DONE after joint PO acceptance. WF-08.01 through WF-08.03 done. Backend regression 85 passed and 2 skipped. [Acceptance](task-history.md#wf-08-po-acceptance). [PR #57](https://github.com/congminh1705/IT-Operation-Hub/pull/57) open into main.
 
