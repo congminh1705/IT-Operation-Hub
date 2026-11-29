@@ -1,5 +1,8 @@
 import asyncio
 
+import pytest
+
+from app.infrastructure.database import Database
 from app.modules.automation.provider import (
     ProviderInput,
     ProviderLimits,
@@ -32,3 +35,110 @@ def test_provider_rejects_invalid_refusal_and_timeout() -> None:
     assert asyncio.run(call_provider(invalid, request, limits)).status == "invalid"
     assert asyncio.run(call_provider(refused, request, limits)).status == "refused"
     assert asyncio.run(call_provider(timeout, request, limits)).status == "timeout"
+
+
+def test_atomic_shared_budget_keeps_unknown_charge(database: Database) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import UTC, datetime, timedelta
+    from uuid import uuid4
+
+    from app.modules.automation.budget import (
+        BudgetRejected,
+        ProviderReservation,
+        QuotaWindow,
+        ReservationRequest,
+        reserve,
+    )
+
+    now = datetime.now(UTC)
+    window_id = uuid4()
+    with database.transaction() as db:
+        db.add(
+            QuotaWindow(
+                id=window_id,
+                account_scope=uuid4(),
+                starts_at=now - timedelta(minutes=1),
+                expires_at=now + timedelta(hours=1),
+                verified_until=now + timedelta(hours=1),
+                enabled=True,
+                verified_free=True,
+                model_ids={
+                    "generation": ["fixture-gemini"],
+                    "embedding": ["fixture-embed"],
+                },
+                request_limit=10,
+                token_limit=1000,
+            )
+        )
+
+    def attempt(_):
+        try:
+            return reserve(
+                database,
+                ReservationRequest(
+                    window_id,
+                    uuid4(),
+                    1,
+                    "assistant",
+                    "generation",
+                    "fixture-gemini",
+                    "a" * 64,
+                    400,
+                ),
+                lambda: now,
+            )
+        except BudgetRejected as exc:
+            assert str(exc) == "QUOTA_EXHAUSTED"
+            return None
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        reserved = [value for value in pool.map(attempt, range(2)) if value is not None]
+    assert len(reserved) == 1
+    with database.transaction() as db:
+        row = db.get_one(ProviderReservation, reserved[0])
+        row.state = "unknown"
+        row.outcome = "timeout"
+    reserve(
+        database,
+        ReservationRequest(
+            window_id,
+            uuid4(),
+            1,
+            "background",
+            "embedding",
+            "fixture-embed",
+            "b" * 64,
+            390,
+        ),
+        lambda: now,
+    )
+    with pytest.raises(BudgetRejected, match="QUOTA_EXHAUSTED"):
+        reserve(
+            database,
+            ReservationRequest(
+                window_id,
+                uuid4(),
+                1,
+                "assistant",
+                "generation",
+                "fixture-gemini",
+                "c" * 64,
+                201,
+            ),
+            lambda: now,
+        )
+    with pytest.raises(BudgetRejected, match="PROVIDER_UNVERIFIED"):
+        reserve(
+            database,
+            ReservationRequest(
+                window_id,
+                uuid4(),
+                1,
+                "assistant",
+                "generation",
+                "paid-fallback",
+                "d" * 64,
+                1,
+            ),
+            lambda: now,
+        )
