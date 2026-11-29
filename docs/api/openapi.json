@@ -14300,6 +14300,18 @@
                 "type": "null"
               }
             ]
+          },
+          "expected_workforce_version": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Workforce Version"
           }
         },
         "additionalProperties": false,

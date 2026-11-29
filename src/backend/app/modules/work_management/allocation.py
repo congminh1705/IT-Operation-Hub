@@ -56,6 +56,7 @@ class TaskAssignment(VersionedTaskCommand):
     team_id: UUID
     reason: str = Field(min_length=10, max_length=10000)
     reason_code: AuditReason | None = None
+    expected_workforce_version: int | None = Field(default=None, ge=1, strict=True)
     allocations: list[Interval] = Field(max_length=366)
 
 
@@ -189,11 +190,19 @@ def validate_reservation(
     remaining: int,
     now: datetime,
     existing: list[TaskAllocation],
+    *,
+    expected_workforce_version: int | None = None,
 ) -> dict[date, list[Interval]]:
     if sum(map(minutes, slots)) != remaining:
         raise TicketCommandRejected(422, "INCOMPLETE_ALLOCATION")
     grouped = grouped_days(slots, task)
     aggregate = lock_allocation_rows(db, assignee_id, grouped, existing)
+    if (
+        expected_workforce_version is not None
+        and aggregate.version != expected_workforce_version
+    ):
+        raise TicketCommandRejected(409, "STALE_WORKFORCE_VERSION")
+
     if task.team_id not in effective_team_ids(db, assignee_id):
         raise TicketCommandRejected(409, "INELIGIBLE_ASSIGNEE")
     if missing_task_skills(db, task.id, assignee_id, now):
@@ -327,6 +336,7 @@ def assign_task(
         task.remaining_minutes,
         now,
         existing,
+        expected_workforce_version=body.expected_workforce_version,
     )
     before = SafeFacts(version=task.version, assignee_id=task.assignee_id)
     task.assignee_id = body.assignee_id

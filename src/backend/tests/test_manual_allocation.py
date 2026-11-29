@@ -1,9 +1,11 @@
 from collections.abc import Mapping
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from threading import Barrier
 from typing import cast
 from uuid import UUID, uuid4
 
+import pytest
 from fastapi.testclient import TestClient
 from httpx import Response
 from sqlalchemy import select
@@ -15,8 +17,15 @@ from test_ticket_reads import TICKETS, create_ticket
 
 from app.infrastructure.database import Database
 from app.main import create_app
+from app.modules.auth.models import Account
 from app.modules.auth.service import AuthService
 from app.modules.organization.models import TeamMember
+from app.modules.tickets.assignment import TicketCommandRejected
+from app.modules.work_management.allocation import minutes
+from app.modules.work_management.feasibility import (
+    eligible_candidate,
+    propose_allocation,
+)
 from app.modules.work_management.models import TaskAllocation, WorkTask
 
 
@@ -42,7 +51,12 @@ def test_manual_capacity_concurrency_and_progress_revalidation(
     database: Database,
 ) -> None:
     category, team = prepare_catalog(database)
-    app = create_app(AuthService(database), SETTINGS)
+    app = create_app(
+        AuthService(
+            database, clock=lambda: datetime.fromisoformat("2026-11-25T08:00:00+07:00")
+        ),
+        SETTINGS,
+    )
     admin, manager, tech, requester = [
         TestClient(app, base_url=ORIGIN) for _ in range(4)
     ]
@@ -126,6 +140,22 @@ def test_manual_capacity_concurrency_and_progress_revalidation(
         ).json()["code"]
         == "INCOMPLETE_ALLOCATION"
     )
+    assert (
+        assign(admin, admin_headers, ids[0], expected_workforce_version=2).json()[
+            "code"
+        ]
+        == "STALE_WORKFORCE_VERSION"
+    )
+    with database.session() as db:
+        candidate = db.get(Account, tech_id)
+        work = db.get(WorkTask, UUID(ids[0]))
+        assert candidate and work
+        now = work.starts_at
+        assert not eligible_candidate(db, work, candidate, "account_creation", now)
+        proposal = propose_allocation(db, work, candidate, "general", now)
+        assert proposal.workforce_version == 3
+        assert sum(map(minutes, proposal.allocations)) == work.remaining_minutes
+    request["expected_workforce_version"] = proposal.workforce_version
     ready = Barrier(2, timeout=10)
 
     def compete(data: tuple[TestClient, dict[str, str], str]) -> Response:
@@ -177,6 +207,17 @@ def test_manual_capacity_concurrency_and_progress_revalidation(
         row = db.get(WorkTask, UUID(winner))
         assert row is not None
         row.status = "Blocked"
+    with database.session() as db:
+        candidate = db.get(Account, tech_id)
+        other = db.get(WorkTask, UUID(loser))
+        blocked = db.get(WorkTask, UUID(winner))
+        assert candidate and other and blocked
+        with pytest.raises(TicketCommandRejected, match="INSUFFICIENT_CAPACITY"):
+            propose_allocation(db, other, candidate, "general", other.starts_at)
+        blocked.remaining_minutes += 1
+        db.flush()
+        with pytest.raises(TicketCommandRejected, match="UNALLOCATED_WORK"):
+            propose_allocation(db, other, candidate, "general", other.starts_at)
     progress = f"{TASKS}/{winner}/progress"
     assert (
         command(

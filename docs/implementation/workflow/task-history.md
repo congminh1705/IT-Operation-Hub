@@ -15020,3 +15020,38 @@ All three task cards and the board show done. Current-context links here.
 #### 10. Next action
 
 Deliver the WF-03 PR into main. INT-03 owns browser integration evidence.
+
+
+<a id="wf-04-capacity-progress"></a>
+
+### WF-04 capacity progress (2026-11-29)
+
+#### 1. Metadata
+Format version: 1. Phase B. Owner PO. All leaves in-progress.
+
+#### 2. Scope
+Read-only single-candidate eligibility and concrete allocation proposal, plus optional workforce snapshot checking under existing assignment locks.
+
+#### 3. Files
+work_management/feasibility.py and allocation.py, OpenAPI and test_manual_allocation.py.
+
+#### 4. Acceptance
+Verified technician exclusion for account provisioning, proposed effort sum, stale workforce rejection, competing reservations, Blocked load and unallocated work risk.
+
+#### 5. Checks
+From src/backend, pytest tests/test_manual_allocation.py tests/test_workforce_calendar.py tests/test_plan_activation.py tests/test_runtime_openapi.py -qx --tb=short on local PostgreSQL passed 13. Manual allocation rerun after blocked-load assertions passed 1. Ruff and Mypy passed for changed backend scope. Browser not run.
+
+#### 6. Review
+Agent verification only. PO acceptance pending.
+
+#### 7. Remaining
+Finish candidate-set consumption and verify multi-day allocation and concurrent schedule edits specifically. Current proposal refuses incomplete predecessors and uncertain overlapping load.
+
+#### 8. Git
+Branch phase-b/wf-04-capacity-allocation from bb91b33.
+
+#### 9. Records
+Cards, execution-board, current-context and Parent registry updated.
+
+#### 10. Next action
+Finish remaining service checks before moving the Parent to review.

@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- WF-04 in progress. Candidate feasibility and workforce snapshot checks implemented. Targeted PostgreSQL regression passed 13. [Report](task-history.md#wf-04-capacity-progress)
+
 - WF-03 service tasks done. Policy persistence, live authorization gate and create/read/enable/disable API verified. Scope editing and atomic policy usage verified. Reminder authorization and cadence verified. PO accepted all three leaves. Live provider and browser integration pending. [Report](task-history.md#wf-03-service-acceptance)
 
 - WF-02 draft and publication APIs implemented. PostgreSQL draft/ownership and concurrent publication tests plus runtime OpenAPI passed. Technician execution projection verified. Both leaves done after PO acceptance. [Report](task-history.md#wf-02-service-acceptance)
