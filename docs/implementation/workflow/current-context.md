@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- WF-08 EPIC_DONE after joint PO acceptance. WF-08.01 through WF-08.03 done. Backend regression 85 passed and 2 skipped. [Acceptance](task-history.md#wf-08-po-acceptance). [PR #57](https://github.com/congminh1705/IT-Operation-Hub/pull/57) open into main.
+
 - WF-07.01 and WF-07.02 done after PO backend acceptance. Parent EPIC_IN_PROGRESS pending INT-03 browser evidence. [PR #56](https://github.com/congminh1705/IT-Operation-Hub/pull/56) open into main. [Acceptance report](task-history.md#wf-07-po-backend-acceptance).
 
 - WF-06.01 and WF-06.02 done after PO backend acceptance. Parent EPIC_IN_PROGRESS pending INT-03 browser evidence. [PR #55](https://github.com/congminh1705/IT-Operation-Hub/pull/55) open into main. [Acceptance report](task-history.md#wf-06-po-backend-acceptance).

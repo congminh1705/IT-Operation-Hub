@@ -374,10 +374,18 @@ def approved_assignment(
 
 
 def assign_task(
-    db: Session, actor: Account, task_id: UUID, body: TaskAssignment, clock: Clock
+    db: Session,
+    actor: Account,
+    task_id: UUID,
+    body: TaskAssignment,
+    clock: Clock,
+    *,
+    automated: bool = False,
 ) -> CommandResult:
     if actor.role not in MANAGEMENT:
         raise TicketCommandRejected(403, "FORBIDDEN")
+    if automated and body.approval_id is not None:
+        raise TicketCommandRejected(409, "ASSIGNMENT_UNAVAILABLE")
     now = read_utc(clock)
     proposal = (
         approved_assignment(db, actor, task_id, body, now) if body.approval_id else None
@@ -406,13 +414,18 @@ def assign_task(
         proposal.execution_status = "Succeeded"
         proposal.version += 1
     replace_slots(db, task, body.assignee_id, grouped, existing, now)
+    action = "task.assigned"
+    if proposal is not None:
+        action = "task.assignment_overridden"
+    elif automated:
+        action = "task.assignment_automated"
     record_task_effect(
         db,
         actor,
         task,
         before,
         now,
-        "task.assignment_overridden" if proposal is not None else "task.assigned",
+        action,
         reason=True,
         reason_code=body.reason_code,
         approval_id=proposal.id if proposal is not None else None,
