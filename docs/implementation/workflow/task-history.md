@@ -14870,3 +14870,38 @@ Both task cards, board and current-context updated.
 #### 10. Next step
 
 Deliver the WF-02 PR according to the project workflow. INT-03 owns integration evidence.
+
+
+<a id="wf-03-policy-progress"></a>
+
+### WF-03 policy progress (2026-11-29)
+
+#### 1. Metadata
+Format version: 1. Phase B. Owner PO. Parent EPIC_IN_PROGRESS.
+
+#### 2. Scope
+Persist disabled-by-default versioned policies for published templates, validate authority and scope, and expose create/read/enable/disable APIs.
+
+#### 3. Files
+automation/policies.py, organization/http.py, main.py, migration 0027, OpenAPI and test_automation_policies.py.
+
+#### 4. Acceptance
+PostgreSQL test verified out-of-scope manager rejection, forged grantor rejection, action allowlist, default-disabled state, expiration, exhausted limit and live grantor revocation.
+
+#### 5. Checks
+From src/backend: pytest tests/test_automation_policies.py -qx passed 1. Runtime OpenAPI rerun passed 3 after resolving missing schema references. Generator --check matched 20 operations. Ruff and Mypy passed on changed backend scope.
+
+#### 6. Review
+Agent verification only. PO acceptance pending.
+
+#### 7. Remaining
+Complete scope editing, explicit assistant availability, and commit-boundary limit enforcement evidence. INT-03 browser integration not run.
+
+#### 8. Git
+Branch phase-b/wf-03-automation-policy from main 69c03bb.
+
+#### 9. Records
+Three cards, execution-board, current-context and Parent registry updated.
+
+#### 10. Next step
+Finish remaining service criteria before transitioning the leaves to review.

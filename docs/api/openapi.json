@@ -6740,114 +6740,16 @@
         "x-business-rules": "BR-17/18; grantor and default deny"
       },
       "post": {
-        "operationId": "createPolicy",
-        "summary": "Grant policy",
         "tags": [
-          "Automation policies"
+          "Administration"
         ],
-        "description": "M/A only, grantor from current session. Enabled defaults false; enabled=true requires explicit current authority, validated policy scope/limits and service grant. No self-grant by AI. Design-draft, not implemented.",
+        "summary": "Policy Create",
+        "operationId": "createAutomationPolicy",
         "security": [
           {
             "SessionCookie": []
           }
         ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/Csrf"
-          },
-          {
-            "$ref": "#/components/parameters/Idempotency"
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": "Committed successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PolicyView"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing/expired/revoked session.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Function or CSRF/Origin denied.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found or outside scope; identical safe response.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Field/business validation failed; no partial effects.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Dependency unavailable; no fabricated success.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "x-contract-id": "API09",
-        "x-required-roles": [
-          "IT_MANAGER",
-          "ADMIN"
-        ],
-        "x-data-scope": "Grantor derived from session, cannot exceed own authority. Default disabled/deny pending explicit grant.",
-        "x-implementation-status": "not-started",
         "requestBody": {
           "required": true,
           "content": {
@@ -6858,18 +6760,97 @@
             }
           }
         },
-        "x-source-use-cases": "UC-OPS02/07",
-        "x-business-rules": "BR-17/18; grantor and default deny"
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationPolicyView"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ]
       }
     },
     "/automation/policies/{id}": {
       "patch": {
-        "operationId": "updatePolicy",
-        "summary": "Update policy/version",
         "tags": [
-          "Automation policies"
+          "Administration"
         ],
-        "description": "Versioned rules, no self-grant by AI. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "summary": "Policy State",
+        "operationId": "setAutomationPolicyState",
         "security": [
           {
             "SessionCookie": []
@@ -6882,117 +6863,197 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "format": "uuid",
+              "title": "Id"
             }
           },
           {
-            "$ref": "#/components/parameters/Csrf"
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           },
           {
-            "$ref": "#/components/parameters/Idempotency"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Committed successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PolicyView"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing/expired/revoked session.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Function or CSRF/Origin denied.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found or outside scope; identical safe response.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Field/business validation failed; no partial effects.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Dependency unavailable; no fabricated success.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
             }
           }
-        },
-        "x-contract-id": "API09",
-        "x-required-roles": [
-          "IT_MANAGER",
-          "ADMIN"
         ],
-        "x-data-scope": "Versioned rules, no self-grant by AI.",
-        "x-implementation-status": "not-started",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PolicyUpdate"
+                "$ref": "#/components/schemas/PolicyState"
               }
             }
           }
         },
-        "x-source-use-cases": "UC-OPS02/07",
-        "x-business-rules": "BR-17/18; grantor and default deny"
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationPolicyView"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Administration"
+        ],
+        "summary": "Policy Read",
+        "operationId": "getAutomationPolicy",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationPolicyView"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
       }
     },
     "/automation/policies/{id}/disable": {
@@ -14493,84 +14554,104 @@
         "additionalProperties": false
       },
       "PolicyCreate": {
-        "type": "object",
         "properties": {
-          "workflow_types": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
           "team_ids": {
-            "type": "array",
             "items": {
               "type": "string",
               "format": "uuid"
-            }
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Team Ids"
           },
           "priorities": {
-            "type": "array",
             "items": {
-              "type": "string",
-              "enum": [
-                "P1",
-                "P2",
-                "P3",
-                "P4"
-              ]
-            }
+              "$ref": "#/components/schemas/Priority"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Priorities"
           },
           "actions": {
-            "type": "array",
             "items": {
-              "type": "string",
-              "enum": [
-                "PROPOSE_PLAN",
-                "ACTIVATE_PLAN",
-                "ASSIGN_TASK",
-                "REASSIGN_UNSTARTED_TASK",
-                "REMIND"
-              ]
-            }
+              "$ref": "#/components/schemas/PolicyAction"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 1,
+            "title": "Actions"
+          },
+          "assignment_limit": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Assignment Limit",
+            "default": 0
+          },
+          "reminder_limit": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Reminder Limit",
+            "default": 0
+          },
+          "reminder_interval_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reminder Interval Minutes"
+          },
+          "reminder_recipient": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "assignee",
+                  "manager"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reminder Recipient"
+          },
+          "workflow_version_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Workflow Version Id"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Starts At"
           },
           "expires_at": {
             "type": "string",
-            "description": "ISO8601 UTC, offset required.",
-            "format": "date-time"
-          },
-          "limits": {
-            "type": "object",
-            "properties": {
-              "max_reassignments_per_task": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "reminder_interval_minutes": {
-                "type": "integer",
-                "minimum": 1
-              }
-            },
-            "required": [
-              "max_reassignments_per_task",
-              "reminder_interval_minutes"
-            ],
-            "additionalProperties": false
-          },
-          "enabled": {
-            "type": "boolean",
-            "default": false,
-            "description": "Explicit MA enablement only after current authority, scope, limits and grant validation. Default deny."
+            "format": "date-time",
+            "title": "Expires At"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
-          "workflow_types",
           "team_ids",
           "priorities",
           "actions",
-          "expires_at",
-          "limits"
+          "workflow_version_id",
+          "starts_at",
+          "expires_at"
         ],
-        "additionalProperties": false
+        "title": "PolicyCreate"
       },
       "PolicyUpdate": {
         "type": "object",
@@ -18187,6 +18268,188 @@
           "title"
         ],
         "title": "WorkflowExecutionView"
+      },
+      "AutomationPolicyView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "workflow_version_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Workflow Version Id"
+          },
+          "grantor_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Grantor Id"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Starts At"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "workflow_published": {
+            "type": "boolean",
+            "title": "Workflow Published"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/PolicyScope"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "workflow_version_id",
+          "grantor_id",
+          "starts_at",
+          "expires_at",
+          "enabled",
+          "workflow_published",
+          "available",
+          "scope"
+        ],
+        "title": "AutomationPolicyView"
+      },
+      "PolicyScope": {
+        "properties": {
+          "team_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Team Ids"
+          },
+          "priorities": {
+            "items": {
+              "$ref": "#/components/schemas/Priority"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Priorities"
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/PolicyAction"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 1,
+            "title": "Actions"
+          },
+          "assignment_limit": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Assignment Limit",
+            "default": 0
+          },
+          "reminder_limit": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Reminder Limit",
+            "default": 0
+          },
+          "reminder_interval_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reminder Interval Minutes"
+          },
+          "reminder_recipient": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "assignee",
+                  "manager"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reminder Recipient"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "team_ids",
+          "priorities",
+          "actions"
+        ],
+        "title": "PolicyScope"
+      },
+      "PolicyState": {
+        "properties": {
+          "expectedVersion": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Expectedversion"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expectedVersion",
+          "enabled"
+        ],
+        "title": "PolicyState"
+      },
+      "Priority": {
+        "type": "string",
+        "enum": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      },
+      "PolicyAction": {
+        "type": "string",
+        "enum": [
+          "assign",
+          "reassign",
+          "deadline_reminder"
+        ]
       }
     }
   },

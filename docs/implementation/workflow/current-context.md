@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- WF-03 in progress. Policy persistence, live authorization gate and create/read/enable/disable API verified. Scope editing and assistant availability remain open. [Report](task-history.md#wf-03-policy-progress)
+
 - WF-02 draft and publication APIs implemented. PostgreSQL draft/ownership and concurrent publication tests plus runtime OpenAPI passed. Technician execution projection verified. Both leaves done after PO acceptance. [Report](task-history.md#wf-02-service-acceptance)
 
 - WF-01.01, WF-01.02 and WF-01.03 done after PO acceptance. Backend 75 tests and frontend 135 tests passed; Ruff, Mypy, types, lint, build and runtime contract checks passed. PO accepted all three service tasks. Parent awaits INT-03. [Report](task-history.md#wf-01-service-acceptance).

@@ -46,6 +46,14 @@ from app.modules.auth.service import (
     revoke_account_sessions,
     session_csrf,
 )
+from app.modules.automation.policies import (
+    AutomationPolicyView,
+    PolicyCreate,
+    PolicyState,
+    create_policy,
+    get_policy,
+    set_policy_state,
+)
 from app.modules.automation.workflows import (
     WorkflowDraft,
     WorkflowExecutionView,
@@ -606,6 +614,67 @@ def organization_router(
                 db, authorize(db, request, write=True), id, result
             ),
             status=201,
+            admin=False,
+        )
+
+    @router.post(
+        "/automation/policies",
+        operation_id="createAutomationPolicy",
+        response_model=AutomationPolicyView,
+        status_code=201,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={status: {"model": Error} for status in (401, 403, 409, 422, 503)},
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def policy_create(request: Request, body: PolicyCreate) -> Response:
+        clock = configured().clock
+        return change(
+            request,
+            "policy.create",
+            body.model_dump(mode="json"),
+            lambda db, actor: create_policy(db, actor, body, clock),
+            lambda db, result: get_policy(
+                db, authorize(db, request, admin=False, write=True), result.id, clock
+            ),
+            status=201,
+            admin=False,
+        )
+
+    @router.get(
+        "/automation/policies/{id}",
+        operation_id="getAutomationPolicy",
+        response_model=AutomationPolicyView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={status: {"model": Error} for status in (401, 403, 404, 422, 503)},
+    )
+    def policy_read(id: UUID, request: Request) -> Response:
+        return query(
+            request,
+            lambda db, actor: get_policy(db, actor, id, configured().clock),
+            admin=False,
+        )
+
+    @router.patch(
+        "/automation/policies/{id}",
+        operation_id="setAutomationPolicyState",
+        response_model=AutomationPolicyView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={
+            status: {"model": Error} for status in (401, 403, 404, 409, 422, 503)
+        },
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def policy_state(id: UUID, request: Request, body: PolicyState) -> Response:
+        clock = configured().clock
+        return change(
+            request,
+            "policy.set_state",
+            {"id": str(id), **body.model_dump(mode="json")},
+            lambda db, actor: set_policy_state(db, actor, id, body, clock),
+            lambda db, result: get_policy(
+                db, authorize(db, request, admin=False, write=True), result.id, clock
+            ),
+            status=200,
             admin=False,
         )
 
