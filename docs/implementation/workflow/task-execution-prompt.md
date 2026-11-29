@@ -336,3 +336,5 @@ PR publication rule: publish one Parent PR with the required title/description d
 
 
 PR titles must be in English with format `<type>(<scope>): Phase <A|B|C|D> | <PARENT_ID> | <specific outcome>`. PR descriptions, including headings, must be in Vietnamese. Preserve commands, identifiers and paths. Explain functional behavior before task IDs. Report actual checks, evidence, PO acceptance and remaining integration work. Verify rendered Markdown after publishing.
+
+If a Parent adds, changes, removes or integrates an API, include the Vietnamese section `API v? h?p ??ng t?ch h?p` in the PR description and follow the endpoint, contract, access, compatibility and verification checklist in task-workflow.md.
