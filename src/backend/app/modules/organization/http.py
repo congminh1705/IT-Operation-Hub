@@ -29,6 +29,17 @@ from app.infrastructure.events import (
     enqueue_event,
     write_audit,
 )
+from app.modules.assets.inventory import (
+    InventoryAssetView,
+    InventoryCreate,
+    create_inventory_asset,
+    inventory_asset_view,
+)
+from app.modules.assets.planning import (
+    PlanningInventoryRequest,
+    PlanningInventoryView,
+    preview_inventory,
+)
 from app.modules.audit import AuditViewPage, search_audit
 from app.modules.auth.http import (
     COMMAND_HEADERS,
@@ -634,6 +645,49 @@ def organization_router(
             lambda db, actor: record_absence(db, actor, id, body, configured().clock),
             lambda db, result: absence_reference(
                 db, authorize(db, request, write=True), id, result
+            ),
+            status=201,
+            admin=False,
+        )
+
+    @router.post(
+        "/assets/availability-preview",
+        operation_id="previewPlanningInventory",
+        tags=["Assets"],
+        response_model=PlanningInventoryView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 422, 503)},
+    )
+    def inventory_preview(request: Request, body: PlanningInventoryRequest) -> Response:
+        clock = configured().clock
+        return query(
+            request,
+            lambda db, actor: preview_inventory(db, actor, body, clock),
+            admin=False,
+        )
+
+    @router.post(
+        "/assets/planning-inventory",
+        operation_id="createPlanningInventoryAsset",
+        tags=["Assets"],
+        status_code=201,
+        response_model=InventoryAssetView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 409, 422, 503)},
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def inventory_create(request: Request, body: InventoryCreate) -> Response:
+        return change(
+            request,
+            "inventory.create_asset",
+            body.model_dump(mode="json"),
+            lambda db, actor: create_inventory_asset(
+                db, actor, body, configured().clock
+            ),
+            lambda db, result: inventory_asset_view(
+                db,
+                authorize(db, request, admin=False, write=True),
+                result.id,
             ),
             status=201,
             admin=False,

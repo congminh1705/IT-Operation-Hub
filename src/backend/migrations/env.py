@@ -5,6 +5,7 @@ from sqlalchemy.engine import Connection
 
 from app.infrastructure.database import create_database_engine
 from app.infrastructure.models import Base
+from app.modules.assets import inventory  # noqa: F401
 from app.modules.auth import models as auth_models  # noqa: F401
 from app.modules.automation import proposals  # noqa: F401
 from app.modules.knowledge import sources as knowledge_sources  # noqa: F401

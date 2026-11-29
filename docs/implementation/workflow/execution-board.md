@@ -176,8 +176,8 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [WF-10.02](../tasks/WF-10.02.md) | [WF-10](../02-workflows.md#wf-10) | Implement audited retry and re-evaluation commands | [WF-10.01](../tasks/WF-10.01.md) | PO | done |
 | [AI-01.01](../tasks/AI-01.01.md) | [AI-01](../03-ai-automation.md#ai-01) | Persist minimum approved knowledge sources and ACL | [FND-04.02](../tasks/FND-04.02.md), [PRE-03.03](../tasks/PRE-03.03.md) | PO | done |
 | [AI-01.02](../tasks/AI-01.02.md) | [AI-01](../03-ai-automation.md#ai-01) | Provide live authorized source and citation query | [AI-01.01](../tasks/AI-01.01.md) | PO | done |
-| [AI-02.01](../tasks/AI-02.01.md) | [AI-02](../03-ai-automation.md#ai-02) | Persist minimum planning inventory and restricted reads | [FND-05.02](../tasks/FND-05.02.md), [PRE-03.03](../tasks/PRE-03.03.md) | PO | pending |
-| [AI-02.02](../tasks/AI-02.02.md) | [AI-02](../03-ai-automation.md#ai-02) | Implement shortage and adopted reservation lifecycle | [AI-02.01](../tasks/AI-02.01.md) | PO | pending |
+| [AI-02.01](../tasks/AI-02.01.md) | [AI-02](../03-ai-automation.md#ai-02) | Persist minimum planning inventory and restricted reads | [FND-05.02](../tasks/FND-05.02.md), [PRE-03.03](../tasks/PRE-03.03.md) | PO | done |
+| [AI-02.02](../tasks/AI-02.02.md) | [AI-02](../03-ai-automation.md#ai-02) | Implement shortage and adopted reservation lifecycle | [AI-02.01](../tasks/AI-02.01.md) | PO | done |
 | [AI-03.01](../tasks/AI-03.01.md) | [AI-03](../03-ai-automation.md#ai-03) | Implement minimal structured provider adapter | [FND-02.03](../tasks/FND-02.03.md), [PRE-03.03](../tasks/PRE-03.03.md) | PO | pending |
 | [AI-03.02](../tasks/AI-03.02.md) | [AI-03](../03-ai-automation.md#ai-03) | Implement atomic shared budget reservation ledger | [AI-03.01](../tasks/AI-03.01.md) | PO | pending |
 | [AI-03.03](../tasks/AI-03.03.md) | [AI-03](../03-ai-automation.md#ai-03) | Persist sourced usage and bounded retry settlement | [AI-03.02](../tasks/AI-03.02.md) | PO | pending |

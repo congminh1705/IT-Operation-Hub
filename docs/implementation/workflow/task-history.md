@@ -16648,3 +16648,193 @@ PostgreSQL used the local development port with per-test schemas. Redis used the
 #### 10. Next step
 
 - Merge review for PR #61. AI-02 has not started.
+
+
+### AI-02.01 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-02.01/attempt-01
+- Task: [AI-02.01](../tasks/AI-02.01.md)
+- Parent / phase: AI-02 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+- Previous attempt: none.
+
+#### 2. Scope and delivered result
+
+- Objective: Persist minimum inventory and restrict setup/read scope.
+- Delivered: PostgreSQL stores one synthetic asset per identifier with unique code/serial, team, setup state and source provenance. Current Manager/Admin scope is required.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/assets/inventory.py | Asset persistence, live scope and planned provenance |
+| src/backend/app/modules/assets/planning.py | Read-only preview and clarification outcomes |
+| src/backend/migrations/versions/0035_planning_inventory.py | Constraints and inventory indexes |
+| src/backend/app/modules/organization/http.py and docs/api/openapi.json | Management setup and preview API |
+| src/backend/tests/test_planning_inventory.py | Real PostgreSQL acceptance fixture |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| Persist minimum inventory and restrict setup/read scope | Authorized, persisted availability with approved no-hold behavior | Focused PostgreSQL checks passed for eligible setup, scoped access, duplicate code/serial and rejection of In Use setup without assignment. | pass |
+
+#### 5. Verification results
+
+| Directory | Command / check | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_planning_inventory.py with disposable PostgreSQL | 2 focused tests passed | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| src/backend | Compare runtime OpenAPI to docs/api/openapi.json | Two operations and five schemas matched | pass |
+| browser, model and confirmed issue | Check integration owners' later flows | Downstream scope | not-run |
+
+#### 6. Review
+
+- Codex verified backend. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- No holds, fulfillment, or issue in AI-02. Confirmed issue is an independent OPS-02 service action.
+- Test assets and principals are synthetic. No production inventory imported.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/ai-02-planning-inventory from main 38aa6ea, reusing existing worktree.
+- [Task handoff](../tasks/AI-02.01.md#6-evidence-and-handoff)
+
+#### 9. Execution record synchronization
+
+- Task, execution board, current context and package tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- AI-02.02 proceeded after focused verification.
+
+
+### AI-02.02 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-02.02/attempt-01
+- Task: [AI-02.02](../tasks/AI-02.02.md)
+- Parent / phase: AI-02 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+- Previous attempt: none.
+
+#### 2. Scope and delivered result
+
+- Objective: Report current availability or shortage and reject reservations.
+- Delivered: Preview returns authorized demand, supply, shortage, observation time and a source snapshot. Unknown and stale states request clarification. PRE-03.03 excludes durable holds.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/assets/inventory.py | Asset persistence, live scope and planned provenance |
+| src/backend/app/modules/assets/planning.py | Read-only preview and clarification outcomes |
+| src/backend/migrations/versions/0035_planning_inventory.py | Constraints and inventory indexes |
+| src/backend/app/modules/organization/http.py and docs/api/openapi.json | Management setup and preview API |
+| src/backend/tests/test_planning_inventory.py | Real PostgreSQL acceptance fixture |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| Report current availability or shortage and reject reservations | Authorized, persisted availability with approved no-hold behavior | Focused checks passed for shortage, unknown, stale, repeated preview, unsupported reserve without stock mutation, no serial exposure, and current team revocation. | pass |
+
+#### 5. Verification results
+
+| Directory | Command / check | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_planning_inventory.py with disposable PostgreSQL | 2 focused tests passed | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| src/backend | Compare runtime OpenAPI to docs/api/openapi.json | Two operations and five schemas matched | pass |
+| src/backend | python -m pytest --tb=short --basetemp D:/IT-Operation-Hub/.ai01/.pytest-ai02-full -q | 91 passed, 2 skipped (WF-05 opt-in Linux and Redis), 1 existing Starlette/httpx warning | pass |
+| browser, model and confirmed issue | Check integration owners' later flows | Downstream scope | not-run |
+
+#### 6. Review
+
+- Codex verified backend. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- No holds, fulfillment, or issue in AI-02. Confirmed issue is an independent OPS-02 service action.
+- Test assets and principals are synthetic. No production inventory imported.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/ai-02-planning-inventory from main 38aa6ea, reusing existing worktree.
+- [Task handoff](../tasks/AI-02.02.md#6-evidence-and-handoff)
+
+#### 9. Execution record synchronization
+
+- Task, execution board, current context and package tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- Joint PO review. AI-03 has not started.
+
+
+### AI-02 PO acceptance
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-02/po-acceptance-01
+- Parent / phase: AI-02 / B
+- Executor: Codex
+- State before / after: both leaves review / done. Parent EPIC_IN_PROGRESS / EPIC_DONE.
+
+#### 2. Scope and delivered result
+
+- PO accepted and closed AI-02 and requested its Parent PR.
+
+#### 3. Changed files and key symbols
+
+| Paths | Change |
+| --- | --- |
+| Task cards, package tracker, execution board, current context and history | Record acceptance, closure and PR |
+
+#### 4. Acceptance results
+
+| Criterion | Actual | Outcome |
+| --- | --- | --- |
+| AI-02.01 and AI-02.02 | PO accepted both leaves | pass |
+| Parent closure | Both leaves done. No separate UI closure owner | pass |
+
+#### 5. Verification results
+
+| Check | Result |
+| --- | --- |
+| Prior PostgreSQL tests | 91 passed, 2 opt-in cases skipped |
+| Prior Ruff, Mypy and runtime OpenAPI | Passed |
+| GitHub PR | Title, body, head and base verified |
+
+#### 6. Review
+
+- PO accepted both leaves. Technical results remain in their original task reports.
+
+#### 7. Remaining blockers and decisions
+
+- No outstanding AI-02 closure requirement. Confirmed issue belongs to OPS-02.
+
+#### 8. Artifacts and evidence
+
+- [PR #62](https://github.com/congminh1705/IT-Operation-Hub/pull/62)
+- [AI-02.01](#ai-0201-attempt-01) and [AI-02.02](#ai-0202-attempt-01)
+
+#### 9. Execution record synchronization
+
+- Both leaves done. Parent EPIC_DONE. Task cards, tracker, execution board and context updated.
+
+#### 10. Next step
+
+- Merge review for PR #62. AI-03 has not started.

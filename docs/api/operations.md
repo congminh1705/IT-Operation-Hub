@@ -98,6 +98,8 @@ purpose: "Trace operationId, routes, principals, and business rules."
 | API12 | GET | `/assistant/conversations/{id}/messages` | `listConversationMessages` | REQUESTER, TECHNICIAN, IT_MANAGER, ADMIN | Owner only; source ACL/current visibility redacted again when reading history. No other users chats. |
 | API13 | POST | `/assistant/ticket-drafts` | `createTicketDraft` | REQUESTER, TECHNICIAN, IT_MANAGER, ADMIN | Owner preview only, no ticket/SLA created yet. |
 | API13 | POST | `/assistant/ticket-drafts/{id}/confirm` | `confirmTicketDraft` | REQUESTER, TECHNICIAN, IT_MANAGER, ADMIN | Owner digest/version/TTL confirmed; same Ticket service and idempotency, requester from session. |
+| AI-02 | POST | `/assets/planning-inventory` | `createPlanningInventoryAsset` | IT_MANAGER, ADMIN | Record one synthetic asset in current management scope; identifier duplicates conflict. |
+| AI-02 | POST | `/assets/availability-preview` | `previewPlanningInventory` | IT_MANAGER, ADMIN | Read current quantities and source snapshot. RESERVE is unsupported under PRE-03.03. |
 | API14 | GET | `/knowledge` | `searchKnowledge` | REQUESTER, TECHNICIAN, IT_MANAGER, ADMIN | Published and current ACL for reader; no source means no invented citation. |
 | API14 | POST | `/knowledge` | `createKnowledgeArticle` | IT_MANAGER, ADMIN | Requires an active scoped author grant. The request names collection_id. |
 | API14 | GET | `/knowledge/{id}/versions/{version}` | `getKnowledgeVersion` | REQUESTER, TECHNICIAN, IT_MANAGER, ADMIN | Published version AND current article ACL; old citation does not retain revoked access. |
