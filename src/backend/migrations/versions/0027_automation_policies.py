@@ -38,6 +38,9 @@ def upgrade() -> None:
         ),
         sa.Column("intent_id", sa.Uuid(), primary_key=True),
         sa.Column("allowance", sa.String(), nullable=False),
+        sa.Column("task_id", sa.Uuid()),
+        sa.Column("recipient_id", sa.Uuid()),
+        sa.Column("committed_at", sa.DateTime(timezone=True)),
     )
 
 

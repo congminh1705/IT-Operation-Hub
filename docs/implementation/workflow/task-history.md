@@ -14940,3 +14940,38 @@ Cards and current-context link here; board still in-progress.
 
 #### 10. Next action
 Close remaining acceptance gaps before requesting Parent review.
+
+
+<a id="wf-03-service-review"></a>
+
+### WF-03 service review (2026-11-29)
+
+#### 1. Metadata
+Format version: 1. Phase B. Owner PO. Three service leaves in review.
+
+#### 2. Scope
+Reminder gate checks current task, effective plan membership, workflow, team, ticket priority, recipient and cadence in the usage transaction. Assignee mode checks current assignment and team membership. Manager mode targets the currently authorized policy grantor. A server-provided assistant readiness source is independent of policy enablement and defaults to unavailable.
+
+#### 3. Files
+automation/policies.py, main.py, organization/http.py, migration 0027 and test_automation_policies.py.
+
+#### 4. Acceptance
+PostgreSQL verifies wrong recipient and inactive account denial, 29-minute denial and 30-minute allowance, transaction usage limits and provider-state independence with injected readiness.
+
+#### 5. Checks
+From src/backend, pytest -qx --tb=short on local PostgreSQL passed 80 after the reminder changes. After readiness wiring, pytest tests/test_automation_policies.py tests/test_runtime_openapi.py -qx --tb=short passed 5. Ruff and Mypy passed (51 files). No live provider call or browser run.
+
+#### 6. Review
+Agent verified service behavior. PO acceptance pending.
+
+#### 7. Remaining
+Live assistant readiness source, real reminder delivery and INT-03 browser integration remain external. Migration verified in isolated test schemas only.
+
+#### 8. Git
+Branch phase-b/wf-03-automation-policy.
+
+#### 9. Records
+Three task cards, execution-board and current-context updated. Parent remains EPIC_IN_PROGRESS.
+
+#### 10. Next action
+PO reviews the service leaves together. INT-03 owns browser integration evidence.

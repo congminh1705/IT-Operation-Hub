@@ -303,7 +303,10 @@ def error_response(status: int, code: str) -> JSONResponse:
 
 
 def organization_router(
-    service: AuthService | None, settings: AuthSettings
+    service: AuthService | None,
+    settings: AuthSettings,
+    *,
+    assistant_readiness: Callable[[], bool] | None = None,
 ) -> APIRouter:
     router = APIRouter(tags=["Administration"])
 
@@ -650,7 +653,15 @@ def organization_router(
     def policy_read(id: UUID, request: Request) -> Response:
         return query(
             request,
-            lambda db, actor: get_policy(db, actor, id, configured().clock),
+            lambda db, actor: get_policy(
+                db,
+                actor,
+                id,
+                configured().clock,
+                assistant_available=assistant_readiness()
+                if assistant_readiness
+                else False,
+            ),
             admin=False,
         )
 

@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Literal
 from uuid import UUID, uuid4
 
@@ -20,6 +20,8 @@ from app.modules.organization.team_scope import (
     lock_team_configuration,
 )
 from app.modules.tickets.assignment import MANAGEMENT, TicketCommandRejected
+from app.modules.tickets.models import Ticket
+from app.modules.work_management.models import PlanCarryover, PlanVersion, WorkTask
 
 type PolicyAction = Literal["assign", "reassign", "deadline_reminder"]
 type Priority = Literal["P1", "P2", "P3", "P4"]
@@ -48,6 +50,9 @@ class PolicyEffect(Base):
     )
     intent_id: Mapped[UUID] = mapped_column(primary_key=True)
     allowance: Mapped[str]
+    task_id: Mapped[UUID | None]
+    recipient_id: Mapped[UUID | None]
+    committed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class PolicyScope(BaseModel):
@@ -174,6 +179,68 @@ def allow_effect(
     )
 
 
+def reminder_allowed(
+    db: Session,
+    policy: AutomationPolicy,
+    task_id: UUID,
+    recipient_id: UUID,
+    team_id: UUID,
+    priority: Priority,
+    now: datetime,
+) -> bool:
+    scope = PolicyScope.model_validate(policy.scope)
+    task = db.get(WorkTask, task_id, populate_existing=True)
+    if task is None or task.team_id != team_id or task.status in ("Done", "Cancelled"):
+        return False
+    origin = db.get(PlanVersion, task.plan_version_id)
+    if origin is None or origin.workflow_version_id != policy.workflow_version_id:
+        return False
+    ticket = db.get(Ticket, origin.ticket_id, populate_existing=True)
+    if (
+        ticket is None
+        or ticket.team_id != team_id
+        or ticket.priority != priority
+        or ticket.status in ("Closed", "Cancelled")
+    ):
+        return False
+    effective = db.scalar(
+        select(PlanVersion.id).where(
+            PlanVersion.ticket_id == ticket.id, PlanVersion.state == "Effective"
+        )
+    )
+    if effective is None or (
+        effective != origin.id and db.get(PlanCarryover, (effective, task.id)) is None
+    ):
+        return False
+    recipient = db.get(Account, recipient_id, populate_existing=True)
+    if recipient is None or not recipient.active:
+        return False
+    if scope.reminder_recipient == "assignee":
+        if task.assignee_id != recipient_id or team_id not in effective_team_ids(
+            db, recipient_id
+        ):
+            return False
+    elif (
+        scope.reminder_recipient != "manager"
+        or recipient_id != policy.grantor_id
+        or not authority(db, recipient, [team_id])
+    ):
+        return False
+    if scope.reminder_interval_minutes is None:
+        return False
+    last = db.scalar(
+        select(func.max(PolicyEffect.committed_at)).where(
+            PolicyEffect.policy_id == policy.id,
+            PolicyEffect.allowance == "reminder",
+            PolicyEffect.task_id == task_id,
+            PolicyEffect.recipient_id == recipient_id,
+        )
+    )
+    return last is None or now - last >= timedelta(
+        minutes=scope.reminder_interval_minutes
+    )
+
+
 def commit_policy_effect(
     db: Session,
     policy_id: UUID,
@@ -185,6 +252,9 @@ def commit_policy_effect(
     action: PolicyAction,
     clock: Clock,
     apply: Callable[[Session], None],
+    *,
+    task_id: UUID | None = None,
+    recipient_id: UUID | None = None,
 ) -> bool:
     """Apply one internal domain effect and its usage record in the same transaction."""
     lock_team_configuration(db)
@@ -204,13 +274,35 @@ def commit_policy_effect(
         )
         or 0
     )
+    now = read_utc(clock)
     if not allow_effect(
-        db, policy_id, version, workflow_id, team_id, priority, action, count, clock
+        db,
+        policy_id,
+        version,
+        workflow_id,
+        team_id,
+        priority,
+        action,
+        count,
+        lambda: now,
+    ):
+        return False
+    if action == "deadline_reminder" and (
+        task_id is None
+        or recipient_id is None
+        or not reminder_allowed(db, row, task_id, recipient_id, team_id, priority, now)
     ):
         return False
     with db.begin_nested():
         db.add(
-            PolicyEffect(policy_id=policy_id, intent_id=intent_id, allowance=allowance)
+            PolicyEffect(
+                policy_id=policy_id,
+                intent_id=intent_id,
+                allowance=allowance,
+                task_id=task_id,
+                recipient_id=recipient_id,
+                committed_at=now,
+            )
         )
         db.flush()
         apply(db)
@@ -304,7 +396,12 @@ def set_policy_state(
 
 
 def get_policy(
-    db: Session, actor: Account, policy_id: UUID, clock: Clock
+    db: Session,
+    actor: Account,
+    policy_id: UUID,
+    clock: Clock,
+    *,
+    assistant_available: bool = False,
 ) -> AutomationPolicyView:
     row = scoped_policy(db, actor, policy_id)
     scope = PolicyScope.model_validate(row.scope)
@@ -323,7 +420,7 @@ def get_policy(
         expires_at=row.expires_at,
         enabled=row.enabled,
         workflow_published=published(db, row.workflow_version_id),
-        assistant_available=False,
+        assistant_available=assistant_available,
         available=ready and live_grant(db, row, scope, read_utc(clock)),
         scope=scope,
     )

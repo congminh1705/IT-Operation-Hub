@@ -21,7 +21,10 @@ from app.modules.automation.policies import allow_effect, commit_policy_effect
 def test_policy_requires_live_grant(database: Database) -> None:
     _, team = prepare_catalog(database)
     now = datetime.now(UTC)
-    app = create_app(AuthService(database), SETTINGS)
+    provider_ready = False
+    app = create_app(
+        AuthService(database), SETTINGS, assistant_readiness=lambda: provider_ready
+    )
     with (
         TestClient(app, base_url=ORIGIN) as admin,
         TestClient(app, base_url=ORIGIN) as manager,
@@ -72,6 +75,10 @@ def test_policy_requires_live_grant(database: Database) -> None:
             response.text
         )
         assert response.json()["assistant_available"] is False
+        provider_ready = True
+        projection = admin.get(f"{url}/{row['id']}").json()
+        assert projection["assistant_available"] and projection["available"]
+        provider_ready = False
         intent = uuid4()
 
         def apply(db: Session) -> None:
@@ -146,3 +153,118 @@ def test_policy_requires_live_grant(database: Database) -> None:
             grantor.active = False
             db.flush()
             assert not allow_effect(*args, "P3", "assign", 0, lambda: now)
+
+
+def test_reminder_rechecks_recipient_and_cadence(database: Database) -> None:
+    from test_ticket_reads import TICKETS, create_ticket
+
+    from app.modules.organization.models import TeamMember
+    from app.modules.work_management.models import WorkTask
+
+    category, team = prepare_catalog(database)
+    now = datetime.now(UTC)
+    app = create_app(AuthService(database), SETTINGS)
+    admin, requester, technician = [TestClient(app, base_url=ORIGIN) for _ in range(3)]
+    _, headers = actor(database, admin, "ADMIN")
+    _, requester_headers = actor(database, requester, "REQUESTER")
+    tech_id, _ = actor(database, technician, "TECHNICIAN")
+    ticket = create_ticket(requester, requester_headers, category, "Reminder scope")
+    template = draft_body()
+    draft = command(admin, URL, headers, template).json()
+    assert (
+        command(
+            admin,
+            f"{URL}/versions/{draft['id']}/publish",
+            headers,
+            {"expectedVersion": 1},
+        ).status_code
+        == 200
+    )
+    plan = command(
+        admin,
+        f"{TICKETS}/{ticket['id']}/plans",
+        headers,
+        {
+            "expectedVersion": 1,
+            "goal": "Resolve ticket",
+            "workflow_version_id": draft["id"],
+            "tasks": [
+                {
+                    **template["steps"][0],
+                    "starts_at": "2026-11-25T08:00:00+07:00",
+                    "ends_at": "2026-11-25T09:00:00+07:00",
+                }
+            ],
+        },
+    ).json()
+    assert (
+        command(
+            admin,
+            f"/api/v1/plans/{plan['id']}/activate",
+            headers,
+            {
+                "plan_version_id": plan["plan_version_id"],
+                "expectedVersion": 1,
+                "expected_effective_version_id": None,
+            },
+        ).status_code
+        == 200
+    )
+    task_id = UUID(plan["tasks"][0]["id"])
+    with database.transaction() as db:
+        db.add(TeamMember(team_id=UUID(team), account_id=tech_id, active=True))
+        task = db.get(WorkTask, task_id)
+        assert task
+        task.assignee_id = tech_id
+    url = "/api/v1/automation/policies"
+    policy = command(
+        admin,
+        url,
+        headers,
+        {
+            "workflow_version_id": draft["id"],
+            "team_ids": [team],
+            "priorities": [ticket["priority"]],
+            "actions": ["deadline_reminder"],
+            "reminder_limit": 3,
+            "reminder_interval_minutes": 30,
+            "reminder_recipient": "assignee",
+            "starts_at": (now - timedelta(minutes=1)).isoformat(),
+            "expires_at": (now + timedelta(hours=4)).isoformat(),
+        },
+    ).json()
+    assert (
+        admin.patch(
+            f"{url}/{policy['id']}",
+            headers={**headers, "Idempotency-Key": "enable-reminders"},
+            json={"expectedVersion": 1, "enabled": True},
+        ).status_code
+        == 200
+    )
+
+    def send(recipient: UUID, minutes: int) -> bool:
+        with database.transaction() as db:
+            return commit_policy_effect(
+                db,
+                UUID(policy["id"]),
+                uuid4(),
+                2,
+                UUID(draft["id"]),
+                UUID(team),
+                ticket["priority"],
+                "deadline_reminder",
+                lambda: now + timedelta(minutes=minutes),
+                lambda session: None,
+                task_id=task_id,
+                recipient_id=recipient,
+            )
+
+    assert not send(uuid4(), 0)
+    assert send(tech_id, 0)
+    assert not send(tech_id, 29)
+    assert send(tech_id, 30)
+    with database.transaction() as db:
+        recipient = db.get(Account, tech_id)
+        assert recipient
+        recipient.active = False
+    assert not send(tech_id, 60)
