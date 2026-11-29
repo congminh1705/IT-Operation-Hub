@@ -15,6 +15,7 @@ from app.infrastructure.database import Database
 from app.infrastructure.models import AuditLog
 from app.main import create_app
 from app.modules.auth.service import AuthService
+from app.modules.automation.execution import prepare_assignment, revalidate_assignment
 from app.modules.automation.policies import AutomationPolicy
 from app.modules.automation.proposals import (
     ExceptionProposal,
@@ -39,7 +40,7 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
     database: Database,
 ) -> None:
     category, team = prepare_catalog(database)
-    now = datetime.now(UTC)
+    now = datetime(2026, 11, 25, 1, tzinfo=UTC)
     app = create_app(AuthService(database, clock=lambda: now), SETTINGS)
     with (
         TestClient(app, base_url=ORIGIN) as client,
@@ -157,6 +158,28 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
             now + timedelta(hours=1),
             clock=lambda: now,
         ).id
+
+    with database.transaction() as session:
+        session.get_one(WorkTask, snapshot.task.id).assignment_locked = False
+    prepared = prepare_assignment(
+        database,
+        actor_id=admin_id,
+        task_id=snapshot.task.id,
+        policy_id=snapshot.policy.id,
+        candidate_id=admin_id,
+        work_kind="general",
+        clock=lambda: now,
+    )
+    assert prepared.slots == (slot,)
+    with database.transaction() as session:
+        assert revalidate_assignment(session, prepared, lambda: now).id == admin_id
+        ticket_model = session.get_one(Ticket, snapshot.ticket.id)
+        ticket_model.version += 1
+        session.flush()
+        with pytest.raises(TicketCommandRejected, match="STALE_EXECUTION_SNAPSHOT"):
+            revalidate_assignment(session, prepared, lambda: now)
+        ticket_model.version -= 1
+        session.get_one(WorkTask, snapshot.task.id).assignment_locked = True
 
     with database.session() as session:
         stored = session.get_one(ExceptionProposal, proposal_id)
