@@ -99,11 +99,11 @@ purpose: "Trace operationId, routes, principals, and business rules."
 | API13 | POST | `/assistant/ticket-drafts` | `createTicketDraft` | REQUESTER, TECHNICIAN, IT_MANAGER, ADMIN | Owner preview only, no ticket/SLA created yet. |
 | API13 | POST | `/assistant/ticket-drafts/{id}/confirm` | `confirmTicketDraft` | REQUESTER, TECHNICIAN, IT_MANAGER, ADMIN | Owner digest/version/TTL confirmed; same Ticket service and idempotency, requester from session. |
 | API14 | GET | `/knowledge` | `searchKnowledge` | REQUESTER, TECHNICIAN, IT_MANAGER, ADMIN | Published and current ACL for reader; no source means no invented citation. |
-| API14 | POST | `/knowledge` | `createKnowledgeArticle` | IT_MANAGER, ADMIN | Requires separately granted author permission; D-40 default deny until publisher/author policy approved. |
+| API14 | POST | `/knowledge` | `createKnowledgeArticle` | IT_MANAGER, ADMIN | Requires an active scoped author grant. The request names collection_id. |
 | API14 | GET | `/knowledge/{id}/versions/{version}` | `getKnowledgeVersion` | REQUESTER, TECHNICIAN, IT_MANAGER, ADMIN | Published version AND current article ACL; old citation does not retain revoked access. |
 | API14 | POST | `/knowledge/{id}/versions` | `createKnowledgeVersion` | IT_MANAGER, ADMIN | Explicit author/owner permission; no editing immutable Published version. |
-| API14 | POST | `/knowledge/{id}/publish` | `publishKnowledge` | IT_MANAGER, ADMIN | Separate publisher/ACL authority pending D-40. MA role alone not sufficient; revoke immediately, index async. |
-| API14 | POST | `/knowledge/{id}/access` | `changeKnowledgeAccess` | IT_MANAGER, ADMIN | Separate publisher/ACL authority pending D-40. MA role alone not sufficient; revoke immediately, index async. |
+| API14 | POST | `/knowledge/{id}/publish` | `publishKnowledge` | IT_MANAGER, ADMIN | Requires an active scoped capability. Publication names the exact draft version. ACL changes apply to current retrieval immediately. |
+| API14 | POST | `/knowledge/{id}/access` | `changeKnowledgeAccess` | IT_MANAGER, ADMIN | Requires an active scoped capability. Publication names the exact draft version. ACL changes apply to current retrieval immediately. |
 | API15 | GET | `/assets` | `listAssets` | REQUESTER, TECHNICIAN, IT_MANAGER, ADMIN | R assigned-to-self minimal; T related group ticket/own; MA organization. |
 | API15 | POST | `/assets` | `createAsset` | IT_MANAGER, ADMIN | MA only; unique code/declared serial. |
 | API15 | GET | `/assets/{id}` | `getAsset` | REQUESTER, TECHNICIAN, IT_MANAGER, ADMIN | R self-assigned minimal; T related group ticket/own; related ticket links checked separately. |

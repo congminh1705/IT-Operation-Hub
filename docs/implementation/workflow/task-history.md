@@ -16457,3 +16457,194 @@ PostgreSQL used the local development port with per-test schemas. Redis used the
 #### 10. Next step
 
 - Merge review for PR #59. AI-01 has not started.
+
+
+### AI-01.01 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-01.01/attempt-01
+- Task: [AI-01.01](../tasks/AI-01.01.md)
+- Parent / phase: AI-01 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+- Previous attempt: none.
+
+#### 2. Scope and delivered result
+
+- Objective: Versioned sources, explicit grants and publication.
+- Delivered: Stored article and immutable published version with digest, author, publisher and timestamp. Scoped author, publisher and ACL capabilities are separate and default deny.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/knowledge/sources.py | Scoped capabilities, publication and ACL mutation |
+| src/backend/app/modules/knowledge/retrieval.py | Live authorized search/citation snapshot and revalidation |
+| src/backend/migrations/versions/0034_knowledge_sources.py | Knowledge data and PostgreSQL immutability trigger |
+| src/backend/app/modules/organization/http.py and docs/api/openapi.json | Six knowledge API operations |
+| src/backend/tests/test_knowledge_sources.py and tests/fixtures/knowledge_planning.json | API and synthetic evidence |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| Versioned sources, explicit grants and publication | Current scope, immutable publication and no stale source leakage | PostgreSQL test rejected ungranted Admin and author-only publication, accepted publisher, and rejected editing published content at the DB boundary. | pass |
+
+#### 5. Verification results
+
+| Directory | Command / operation | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_knowledge_sources.py with isolated real PostgreSQL | Publication and live ACL fixture checks passed | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| src/backend | Compare runtime OpenAPI with docs/api/openapi.json | Six operation IDs and six schemas matched | pass |
+| provider and UI | Live model, embedding/indexing and browser wiring | Downstream scope | not-run |
+
+#### 6. Review
+
+- Codex verified backend and API. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- Named production grants remain unprovisioned. Tests use synthetic grants and source content.
+- No provider, embedding or RAG claimed. Current-version citations return unavailable after replacement or live ACL revocation.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/ai-01-knowledge-sources from main 392edc0. Reporting rule PR #60 already merged.
+- [Task handoff](../tasks/AI-01.01.md#6-evidence-and-handoff)
+
+#### 9. Execution record synchronization
+
+- Task, board, current context and Parent tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- AI-01.02 proceeded after focused verification.
+
+
+### AI-01.02 attempt 01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-01.02/attempt-01
+- Task: [AI-01.02](../tasks/AI-01.02.md)
+- Parent / phase: AI-01 / B
+- Executor: Codex
+- Session date: 2026-11-29 UTC+07.
+- State before / after: pending / review.
+- Previous attempt: none.
+
+#### 2. Scope and delivered result
+
+- Objective: Live ACL retrieval and citation revalidation.
+- Delivered: Search and citation resolve only the currently published, non-retired version under live ACL. Prepare snapshots for model context and recheck all source references before returning output. Added reusable synthetic fixture.
+
+#### 3. Changed files and key symbols
+
+| Path | Change |
+| --- | --- |
+| src/backend/app/modules/knowledge/sources.py | Scoped capabilities, publication and ACL mutation |
+| src/backend/app/modules/knowledge/retrieval.py | Live authorized search/citation snapshot and revalidation |
+| src/backend/migrations/versions/0034_knowledge_sources.py | Knowledge data and PostgreSQL immutability trigger |
+| src/backend/app/modules/organization/http.py and docs/api/openapi.json | Six knowledge API operations |
+| src/backend/tests/test_knowledge_sources.py and tests/fixtures/knowledge_planning.json | API and synthetic evidence |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome |
+| --- | --- | --- | --- |
+| Live ACL retrieval and citation revalidation | Current scope, immutable publication and no stale source leakage | PostgreSQL tests covered Draft and hidden source, grant and revoke, discarded citation after ACL change, and replacement publication invalidating the old citation. | pass |
+
+#### 5. Verification results
+
+| Directory | Command / operation | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_knowledge_sources.py with isolated real PostgreSQL | Publication and live ACL fixture checks passed | pass |
+| src/backend | ruff check . and mypy app | Passed | pass |
+| src/backend | Compare runtime OpenAPI with docs/api/openapi.json | Six operation IDs and six schemas matched | pass |
+| src/backend | python -m pytest --tb=short --basetemp D:/IT-Operation-Hub/.ai01/.pytest-ai01-full -q with PostgreSQL | 89 passed, 2 skipped (WF-05 Linux and Redis opt-in), 1 existing Starlette/httpx warning. Knowledge fixture rerun on final files | pass |
+| provider and UI | Live model, embedding/indexing and browser wiring | Downstream scope | not-run |
+
+#### 6. Review
+
+- Codex verified backend and API. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- Named production grants remain unprovisioned. Tests use synthetic grants and source content.
+- No provider, embedding or RAG claimed. Current-version citations return unavailable after replacement or live ACL revocation.
+
+#### 8. Artifacts and evidence
+
+- Branch phase-b/ai-01-knowledge-sources from main 392edc0. Reporting rule PR #60 already merged.
+- [Task handoff](../tasks/AI-01.02.md#6-evidence-and-handoff)
+
+#### 9. Execution record synchronization
+
+- Task, board, current context and Parent tracker updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- Joint PO review. AI-02 has not started.
+
+
+### AI-01 PO acceptance
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-01/po-acceptance-01
+- Parent / phase: AI-01 / B
+- Executor: Codex
+- State before / after: both leaves review / done. Parent EPIC_IN_PROGRESS / EPIC_DONE.
+
+#### 2. Scope and delivered result
+
+- PO accepted both AI-01 leaves and requested closure and the Parent PR.
+
+#### 3. Changed files and key symbols
+
+| Paths | Change |
+| --- | --- |
+| Task cards, package tracker, execution board, current context and history | Record acceptance and PR |
+
+#### 4. Acceptance results
+
+| Criterion | Actual | Outcome |
+| --- | --- | --- |
+| AI-01.01 and AI-01.02 | PO accepted both leaves | pass |
+| Parent closure | All leaves done. No separate UI owner | pass |
+
+#### 5. Verification results
+
+| Check | Result |
+| --- | --- |
+| Prior PostgreSQL tests | 89 passed, 2 opt-in cases skipped |
+| Ruff, Mypy and runtime OpenAPI | Passed |
+| GitHub PR | Title, body, head and base verified |
+| Provider and browser | Downstream scope, not-run |
+
+#### 6. Review
+
+- PO accepted both leaves. Codex technical checks remain in the original evidence.
+
+#### 7. Remaining blockers and decisions
+
+- No outstanding AI-01 closure requirement. Production grants, provider and retrieval/index pipeline remain downstream.
+
+#### 8. Artifacts and evidence
+
+- [PR #61](https://github.com/congminh1705/IT-Operation-Hub/pull/61)
+- [AI-01.01](#ai-0101-attempt-01) and [AI-01.02](#ai-0102-attempt-01)
+
+#### 9. Execution record synchronization
+
+- Two leaves done and Parent EPIC_DONE. Task cards, board, package tracker and current context updated.
+
+#### 10. Next step
+
+- Merge review for PR #61. AI-02 has not started.
