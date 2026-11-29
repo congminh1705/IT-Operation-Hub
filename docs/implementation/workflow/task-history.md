@@ -14975,3 +14975,48 @@ Three task cards, execution-board and current-context updated. Parent remains EP
 
 #### 10. Next action
 PO reviews the service leaves together. INT-03 owns browser integration evidence.
+
+
+<a id="wf-03-service-acceptance"></a>
+
+### WF-03 service acceptance (2026-11-29)
+
+#### 1. Metadata
+
+Format version: 1. Phase B. Owner PO. WF-03.01 through WF-03.03 review to done.
+
+#### 2. Scope
+
+PO accepted the three service tasks and requested the Parent PR.
+
+#### 3. Files
+
+Task cards, execution-board, current-context and task-history.
+
+#### 4. Acceptance
+
+Service work accepted. Parent EPIC_IN_PROGRESS pending INT-03 evidence.
+
+#### 5. Checks
+
+Board and task card state verified. Prior service tests are linked below. No application rerun for this documentation update.
+
+#### 6. Review
+
+PO confirmed acceptance. Agent synchronized the records.
+
+#### 7. Remaining work
+
+Live provider readiness, real reminder delivery, INT-03 browser evidence, and migration deployment outside test schemas.
+
+#### 8. Evidence
+
+[Service verification](#wf-03-service-review), implementation commit 2c86fc2.
+
+#### 9. Records
+
+All three task cards and the board show done. Current-context links here.
+
+#### 10. Next action
+
+Deliver the WF-03 PR into main. INT-03 owns browser integration evidence.
