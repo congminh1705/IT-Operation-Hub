@@ -69,6 +69,7 @@ class OutboxDelivery(Base):
     attempt: Mapped[int]
     available_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     lease_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    effect: Mapped[dict[str, Scalar] | None] = mapped_column(JSONB)
     delivered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
