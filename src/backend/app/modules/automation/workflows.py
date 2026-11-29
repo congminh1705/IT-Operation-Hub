@@ -13,7 +13,13 @@ from app.infrastructure.events import Actor, SafeFacts, Target, write_audit
 from app.infrastructure.models import Base
 from app.modules.auth.models import Account
 from app.modules.tickets.assignment import MANAGEMENT, TicketCommandRejected
-from app.modules.work_management.service import PlanDependencyInput, ordered_plan_nodes
+from app.modules.work_management.models import PlanVersion, WorkTask
+from app.modules.work_management.service import (
+    ManualPlanCreate,
+    PlanDependencyInput,
+    ordered_plan_nodes,
+    task_query,
+)
 from app.modules.workforce.models import Skill
 from app.modules.workforce.skills import catalog_scope
 
@@ -206,3 +212,52 @@ def publish_version(
         clock=lambda: now,
     )
     return CommandResult(row.id, row.version)
+
+
+class WorkflowExecutionView(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: UUID
+    version: int
+    title: str
+
+
+def validate_plan_template(db: Session, actor: Account, plan: ManualPlanCreate) -> None:
+    assert plan.workflow_version_id is not None
+    version = get_version(db, actor, plan.workflow_version_id)
+    if version.published_at is None:
+        raise TicketCommandRejected(409, "WORKFLOW_NOT_PUBLISHED")
+    template = version.content
+    steps = [
+        WorkflowStep.model_validate(
+            task.model_dump(include=set(WorkflowStep.model_fields))
+        )
+        for task in plan.tasks
+    ]
+
+    def edges(items: list[PlanDependencyInput]) -> set[tuple[int, int]]:
+        return {(edge.task_index, edge.predecessor_index) for edge in items}
+
+    if steps != template.steps or edges(plan.dependencies) != edges(
+        template.dependencies
+    ):
+        raise TicketCommandRejected(422, "WORKFLOW_PLAN_MISMATCH")
+
+
+def task_workflow(db: Session, actor: Account, task_id: UUID) -> WorkflowExecutionView:
+    task = db.scalar(task_query(db, actor).where(WorkTask.id == task_id))
+    if task is None or (actor.role == "TECHNICIAN" and task.assignee_id != actor.id):
+        raise TicketCommandRejected(404, "NOT_FOUND")
+    plan = db.get(PlanVersion, task.plan_version_id)
+    version = (
+        db.get(WorkflowVersion, plan.workflow_version_id)
+        if plan and plan.workflow_version_id
+        else None
+    )
+    if version is None or version.published_at is None:
+        raise TicketCommandRejected(404, "NOT_FOUND")
+    return WorkflowExecutionView(
+        id=version.id,
+        version=version.version,
+        title=WorkflowDraft.model_validate(version.content).title,
+    )

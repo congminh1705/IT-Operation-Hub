@@ -14790,3 +14790,38 @@ Cards, board, context and Parent registry updated.
 
 #### 10. Next step
 Implement and verify execution projection before Parent review.
+
+
+<a id="wf-02-projection-review"></a>
+
+### WF-02 service review (2026-11-29)
+
+#### 1. Metadata
+Format version: 1. Phase B. Owner PO. Both leaves review.
+
+#### 2. Scope
+Plans optionally reference an authorized published workflow version. Steps and edges must match the published snapshot. Technician can read only the assigned task workflow identity, version and title after current task scope checks.
+
+#### 3. Files
+work_management/models.py and service.py, automation/workflows.py, organization/http.py, migration 0026, OpenAPI, generated contract and test_workflow_templates.py.
+
+#### 4. Acceptance
+API tests verified published-only linkage, mismatch rejection, correct assignee visibility, denial for a same-team peer and requester, management endpoint denial for Technician, and immutable publication.
+
+#### 5. Checks
+From src/backend, pytest tests/test_workflow_templates.py tests/test_runtime_openapi.py tests/test_plan_activation.py -qx --tb=short on local PostgreSQL passed 12. Ruff and Mypy passed for changed backend scope. generate_frontend_contract.py --check matched 17 operations. Browser not run.
+
+#### 6. Review
+Agent verified service. PO acceptance pending. Existing task detail provides execution details; workflow endpoint provides only published template identification.
+
+#### 7. Remaining
+INT-03 real UI wiring and browser evidence remain open. Migration 0026 ran only in test schemas.
+
+#### 8. Git
+Branch phase-b/wf-02-workflow-templates.
+
+#### 9. Records
+Both task cards, board, current-context and history updated. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+PO reviews both leaves together before closure and PR delivery.

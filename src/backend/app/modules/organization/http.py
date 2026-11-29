@@ -48,11 +48,13 @@ from app.modules.auth.service import (
 )
 from app.modules.automation.workflows import (
     WorkflowDraft,
+    WorkflowExecutionView,
     WorkflowPublish,
     WorkflowVersionView,
     create_draft,
     get_version,
     publish_version,
+    task_workflow,
 )
 from app.modules.organization.access import (
     UserUpdate,
@@ -662,6 +664,18 @@ def organization_router(
             ),
             status=200,
             admin=False,
+        )
+
+    @router.get(
+        "/tasks/{id}/workflow",
+        operation_id="getTaskWorkflow",
+        response_model=WorkflowExecutionView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={status: {"model": Error} for status in (401, 403, 404, 422, 503)},
+    )
+    def workflow_for_task(id: UUID, request: Request) -> Response:
+        return query(
+            request, lambda db, actor: task_workflow(db, actor, id), admin=False
         )
 
     @router.post(

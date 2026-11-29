@@ -44,6 +44,9 @@ class PlanVersion(Base):
     state: Mapped[str] = mapped_column(String(20))
     goal: Mapped[str] = mapped_column(Text)
     source_ticket_version: Mapped[int]
+    workflow_version_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("workflow_template_version.id")
+    )
 
 
 class PlanCarryover(Base):

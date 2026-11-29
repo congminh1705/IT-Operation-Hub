@@ -35,8 +35,20 @@ def upgrade() -> None:
         sa.Column("published_by", sa.Uuid(), sa.ForeignKey("auth_account.id")),
         sa.UniqueConstraint("template_id", "version"),
     )
+    op.add_column("work_plan_version", sa.Column("workflow_version_id", sa.Uuid()))
+    op.create_foreign_key(
+        "fk_plan_workflow_version",
+        "work_plan_version",
+        "workflow_template_version",
+        ["workflow_version_id"],
+        ["id"],
+    )
 
 
 def downgrade() -> None:
+    op.drop_constraint(
+        "fk_plan_workflow_version", "work_plan_version", type_="foreignkey"
+    )
+    op.drop_column("work_plan_version", "workflow_version_id")
     op.drop_table("workflow_template_version")
     op.drop_table("workflow_template")

@@ -106,3 +106,77 @@ def test_publish_is_serialized_and_preserves_old_content(database: Database) -> 
         assert revised.status_code == 201, revised.text
         assert revised.json()["version"] == 2 and revised.json()["published_at"] is None
         assert manager.get(f"{URL}/versions/{first['id']}").json() == before
+
+
+def test_technician_sees_only_assigned_workflow_projection(database: Database) -> None:
+    from uuid import UUID
+
+    from test_ticket_intake import prepare_catalog
+    from test_ticket_reads import TICKETS, create_ticket
+
+    from app.modules.organization.models import TeamMember
+    from app.modules.work_management.models import WorkTask
+
+    category, team = prepare_catalog(database)
+    app = create_app(AuthService(database), SETTINGS)
+    admin, owner, technician, peer = [
+        TestClient(app, base_url=ORIGIN) for _ in range(4)
+    ]
+    _, headers = actor(database, admin, "ADMIN")
+    _, owner_headers = actor(database, owner, "REQUESTER")
+    tech_id, _ = actor(database, technician, "TECHNICIAN")
+    peer_id, _ = actor(database, peer, "TECHNICIAN")
+    ticket = create_ticket(owner, owner_headers, category, "Workflow plan")
+    template = draft_body()
+    version = command(admin, URL, headers, template).json()
+    plan_url = f"{TICKETS}/{ticket['id']}/plans"
+    body = {
+        "expectedVersion": 1,
+        "goal": "Restore service",
+        "workflow_version_id": version["id"],
+        "tasks": [
+            {
+                **template["steps"][0],
+                "starts_at": "2026-11-25T08:00:00+07:00",
+                "ends_at": "2026-11-25T09:00:00+07:00",
+            }
+        ],
+    }
+    assert (
+        command(admin, plan_url, headers, body).json()["code"]
+        == "WORKFLOW_NOT_PUBLISHED"
+    )
+    assert (
+        command(
+            admin,
+            f"{URL}/versions/{version['id']}/publish",
+            headers,
+            {"expectedVersion": 1},
+        ).status_code
+        == 200
+    )
+    changed = {**body, "tasks": [{**body["tasks"][0], "estimated_minutes": 11}]}
+    assert (
+        command(admin, plan_url, headers, changed).json()["code"]
+        == "WORKFLOW_PLAN_MISMATCH"
+    )
+    response = command(admin, plan_url, headers, body)
+    assert response.status_code == 201, response.text
+    task_id = UUID(response.json()["tasks"][0]["id"])
+    with database.transaction() as db:
+        db.add_all(
+            TeamMember(team_id=UUID(team), account_id=id, active=True)
+            for id in (tech_id, peer_id)
+        )
+        task = db.get(WorkTask, task_id)
+        assert task
+        task.assignee_id = tech_id
+    url = f"/api/v1/tasks/{task_id}/workflow"
+    assert technician.get(url).json() == {
+        "id": version["id"],
+        "version": 1,
+        "title": template["title"],
+    }
+    assert peer.get(url).status_code == 404
+    assert owner.get(url).status_code == 403
+    assert technician.get(f"{URL}/versions/{version['id']}").status_code == 403
