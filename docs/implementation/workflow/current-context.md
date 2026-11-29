@@ -14,7 +14,7 @@ authority: derived
 
 ## Latest task report
 
-- WF-07.01 and WF-07.02 in review. Protected assignments, live disable and compensation verified with PostgreSQL. INT-03 browser integration pending. [WF-07.01](task-history.md#wf-0701-attempt-01), [WF-07.02](task-history.md#wf-0702-attempt-01).
+- WF-07.01 and WF-07.02 done after PO backend acceptance. Parent EPIC_IN_PROGRESS pending INT-03 browser evidence. [PR #56](https://github.com/congminh1705/IT-Operation-Hub/pull/56) open into main. [Acceptance report](task-history.md#wf-07-po-backend-acceptance).
 
 - WF-06.01 and WF-06.02 done after PO backend acceptance. Parent EPIC_IN_PROGRESS pending INT-03 browser evidence. [PR #55](https://github.com/congminh1705/IT-Operation-Hub/pull/55) open into main. [Acceptance report](task-history.md#wf-06-po-backend-acceptance).
 

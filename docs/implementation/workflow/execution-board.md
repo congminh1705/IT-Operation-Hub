@@ -165,8 +165,8 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [WF-05.03](../tasks/WF-05.03.md) | [WF-05](../02-workflows.md#wf-05) | Implement bounded retry, dead-letter and outage visibility | [WF-05.02](../tasks/WF-05.02.md) | PO | done |
 | [WF-06.01](../tasks/WF-06.01.md) | [WF-06](../02-workflows.md#wf-06) | Persist sourced exception proposal snapshots | [WF-03.03](../tasks/WF-03.03.md), [WF-04.03](../tasks/WF-04.03.md) | PO | done |
 | [WF-06.02](../tasks/WF-06.02.md) | [WF-06](../02-workflows.md#wf-06) | Implement authorized current approval decisions | [WF-06.01](../tasks/WF-06.01.md) | PO | done |
-| [WF-07.01](../tasks/WF-07.01.md) | [WF-07](../02-workflows.md#wf-07) | Implement reasoned manual assignment locks and override | [WF-06.02](../tasks/WF-06.02.md) | PO | review |
-| [WF-07.02](../tasks/WF-07.02.md) | [WF-07](../02-workflows.md#wf-07) | Implement live disable and valid compensation guards | [WF-07.01](../tasks/WF-07.01.md) | PO | review |
+| [WF-07.01](../tasks/WF-07.01.md) | [WF-07](../02-workflows.md#wf-07) | Implement reasoned manual assignment locks and override | [WF-06.02](../tasks/WF-06.02.md) | PO | done |
+| [WF-07.02](../tasks/WF-07.02.md) | [WF-07](../02-workflows.md#wf-07) | Implement live disable and valid compensation guards | [WF-07.01](../tasks/WF-07.01.md) | PO | done |
 | [WF-08.01](../tasks/WF-08.01.md) | [WF-08](../02-workflows.md#wf-08) | Build scoped snapshot-to-command execution boundary | [WF-05.03](../tasks/WF-05.03.md), [WF-07.02](../tasks/WF-07.02.md) | PO | pending |
 | [WF-08.02](../tasks/WF-08.02.md) | [WF-08](../02-workflows.md#wf-08) | Commit idempotent actions with all domain facts | [WF-08.01](../tasks/WF-08.01.md) | PO | pending |
 | [WF-08.03](../tasks/WF-08.03.md) | [WF-08](../02-workflows.md#wf-08) | Classify transient, stale, denied and infeasible failures | [WF-08.02](../tasks/WF-08.02.md) | PO | pending |
