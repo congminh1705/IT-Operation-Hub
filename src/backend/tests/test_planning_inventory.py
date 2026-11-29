@@ -63,3 +63,79 @@ def test_inventory_persists_unique_scoped_demo_sources(database: Database) -> No
         assert planning_assets(db, manager_account, UUID(team), "MONITOR") == ()
         with pytest.raises(TicketCommandRejected, match="INVENTORY_SCOPE_DENIED"):
             planning_assets(db, db.get_one(Account, requester_id), UUID(team), "LAPTOP")
+
+
+def test_inventory_preview_reports_shortage_and_rejects_holds(
+    database: Database,
+) -> None:
+    from sqlalchemy import select
+
+    from app.modules.assets.inventory import InventoryAsset
+
+    _, team = prepare_catalog(database)
+    app = create_app(AuthService(database), SETTINGS)
+    manager, requester = [TestClient(app, base_url=ORIGIN) for _ in range(2)]
+    manager_id, headers = actor(database, manager, "IT_MANAGER")
+    actor(database, requester, "REQUESTER")
+    with database.transaction() as db:
+        db.add(TeamMember(team_id=UUID(team), account_id=manager_id, active=True))
+    endpoint = "/api/v1/assets/availability-preview"
+    request = {"team_id": team, "asset_type": "laptop", "requested_quantity": 2}
+    unknown = manager.post(endpoint, json=request).json()
+    assert unknown["status"] == "Unknown"
+    assert (
+        unknown["available_quantity"] is None and unknown["shortage_quantity"] is None
+    )
+    assert requester.post(endpoint, json=request).status_code == 403
+
+    setup = {
+        "team_id": team,
+        "code": "demo-1",
+        "serial": "secret-serial",
+        "asset_type": "laptop",
+        "state": "In Stock",
+        "source_ref": "demo-register",
+        "source_version": 1,
+    }
+    assert command(manager, CREATE, headers, setup).status_code == 201
+    assert (
+        command(
+            manager,
+            CREATE,
+            headers,
+            {**setup, "code": "demo-2", "serial": "lab-2", "state": "Under Repair"},
+        ).status_code
+        == 201
+    )
+    first = manager.post(endpoint, json=request).json()
+    second = manager.post(endpoint, json=request).json()
+    assert first["status"] == second["status"] == "Shortage"
+    assert first["available_quantity"] == 1 and first["shortage_quantity"] == 1
+    assert first["source_snapshot"] == second["source_snapshot"]
+    assert first["clarification_required"] is True
+    assert "SECRET-SERIAL" not in str(first) and "DEMO-REGISTER" not in str(first)
+    for _ in range(2):
+        rejected = manager.post(endpoint, json={**request, "mode": "RESERVE"})
+        assert rejected.status_code == 422
+        assert rejected.json()["code"] == "INVENTORY_RESERVATION_UNSUPPORTED"
+    with database.session() as db:
+        assert sorted(db.scalars(select(InventoryAsset.state))) == [
+            "In Stock",
+            "Under Repair",
+        ]
+
+    assert (
+        command(
+            manager, CREATE, headers, {**setup, "code": "demo-3", "serial": "lab-3"}
+        ).status_code
+        == 201
+    )
+    stale = manager.post(
+        endpoint, json={**request, "expected_snapshot": first["source_snapshot"]}
+    ).json()
+    assert stale["status"] == "Stale" and stale["clarification_required"] is True
+    current = manager.post(endpoint, json=request).json()
+    assert current["status"] == "Available" and current["available_quantity"] == 2
+    with database.transaction() as db:
+        db.get_one(TeamMember, (UUID(team), manager_id)).active = False
+    assert manager.post(endpoint, json=request).status_code == 403

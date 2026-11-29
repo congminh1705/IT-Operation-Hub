@@ -35,6 +35,11 @@ from app.modules.assets.inventory import (
     create_inventory_asset,
     inventory_asset_view,
 )
+from app.modules.assets.planning import (
+    PlanningInventoryRequest,
+    PlanningInventoryView,
+    preview_inventory,
+)
 from app.modules.audit import AuditViewPage, search_audit
 from app.modules.auth.http import (
     COMMAND_HEADERS,
@@ -642,6 +647,22 @@ def organization_router(
                 db, authorize(db, request, write=True), id, result
             ),
             status=201,
+            admin=False,
+        )
+
+    @router.post(
+        "/assets/availability-preview",
+        operation_id="previewPlanningInventory",
+        tags=["Assets"],
+        response_model=PlanningInventoryView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 422, 503)},
+    )
+    def inventory_preview(request: Request, body: PlanningInventoryRequest) -> Response:
+        clock = configured().clock
+        return query(
+            request,
+            lambda db, actor: preview_inventory(db, actor, body, clock),
             admin=False,
         )
 

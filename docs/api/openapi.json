@@ -8927,6 +8927,202 @@
         "x-business-rules": "BR-02/20; preview digest/TTL/idempotency"
       }
     },
+    "/assets/planning-inventory": {
+      "post": {
+        "tags": [
+          "Administration",
+          "Assets"
+        ],
+        "summary": "Inventory Create",
+        "operationId": "createPlanningInventoryAsset",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InventoryCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventoryAssetView"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "description": "Create one synthetic inventory asset for a currently authorized management scope.",
+        "x-implementation-status": "implemented",
+        "x-required-roles": [
+          "IT_MANAGER",
+          "ADMIN"
+        ]
+      }
+    },
+    "/assets/availability-preview": {
+      "post": {
+        "tags": [
+          "Administration",
+          "Assets"
+        ],
+        "summary": "Inventory Preview",
+        "operationId": "previewPlanningInventory",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanningInventoryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanningInventoryView"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "description": "Read current authorized inventory evidence. PRE-03.03 excludes reservations and returns 422 for RESERVE.",
+        "x-implementation-status": "implemented",
+        "x-required-roles": [
+          "IT_MANAGER",
+          "ADMIN"
+        ]
+      }
+    },
     "/knowledge": {
       "get": {
         "operationId": "searchKnowledge",
@@ -15568,6 +15764,244 @@
           "confirmed"
         ],
         "additionalProperties": false
+      },
+      "AssetKey": {
+        "type": "string",
+        "maxLength": 80,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+      },
+      "InventoryCreate": {
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "code": {
+            "$ref": "#/components/schemas/AssetKey"
+          },
+          "serial": {
+            "$ref": "#/components/schemas/AssetKey"
+          },
+          "asset_type": {
+            "$ref": "#/components/schemas/AssetKey"
+          },
+          "state": {
+            "$ref": "#/components/schemas/SetupState"
+          },
+          "source_ref": {
+            "$ref": "#/components/schemas/AssetKey"
+          },
+          "source_version": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Source Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "team_id",
+          "code",
+          "serial",
+          "asset_type",
+          "state",
+          "source_ref",
+          "source_version"
+        ],
+        "title": "InventoryCreate"
+      },
+      "InventoryAssetView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "serial": {
+            "type": "string",
+            "title": "Serial"
+          },
+          "asset_type": {
+            "type": "string",
+            "title": "Asset Type"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "source_ref": {
+            "type": "string",
+            "title": "Source Ref"
+          },
+          "source_version": {
+            "type": "integer",
+            "title": "Source Version"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "team_id",
+          "code",
+          "serial",
+          "asset_type",
+          "state",
+          "version",
+          "source_ref",
+          "source_version",
+          "recorded_at"
+        ],
+        "title": "InventoryAssetView"
+      },
+      "PlanningInventoryRequest": {
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "asset_type": {
+            "$ref": "#/components/schemas/AssetKey"
+          },
+          "requested_quantity": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 1.0,
+            "title": "Requested Quantity"
+          },
+          "expected_snapshot": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Snapshot"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "PREVIEW",
+              "RESERVE"
+            ],
+            "title": "Mode",
+            "default": "PREVIEW"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "team_id",
+          "asset_type",
+          "requested_quantity"
+        ],
+        "title": "PlanningInventoryRequest"
+      },
+      "PlanningInventoryView": {
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "asset_type": {
+            "type": "string",
+            "title": "Asset Type"
+          },
+          "requested_quantity": {
+            "type": "integer",
+            "title": "Requested Quantity"
+          },
+          "available_quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Available Quantity"
+          },
+          "shortage_quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shortage Quantity"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Available",
+              "Shortage",
+              "Unknown",
+              "Stale"
+            ],
+            "title": "Status"
+          },
+          "source_snapshot": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Snapshot"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observed At"
+          },
+          "clarification_required": {
+            "type": "boolean",
+            "title": "Clarification Required"
+          }
+        },
+        "type": "object",
+        "required": [
+          "team_id",
+          "asset_type",
+          "requested_quantity",
+          "available_quantity",
+          "shortage_quantity",
+          "status",
+          "source_snapshot",
+          "observed_at",
+          "clarification_required"
+        ],
+        "title": "PlanningInventoryView"
       },
       "KnowledgePublish": {
         "properties": {
