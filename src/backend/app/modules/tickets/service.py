@@ -79,7 +79,11 @@ def public_ticket(ticket: Ticket) -> TicketPublic:
 def create_text_ticket(
     db: Session, actor: Actor, body: TicketCreate, clock: Clock
 ) -> CommandResult:
+    from app.modules.assets.catalog import AssetTicketLink, lock_ticket_asset
+
     facts = derive_intake(db, actor.id, body)
+    if body.asset_id is not None:
+        lock_ticket_asset(db, actor.id, body.asset_id)
     now, identifier = read_utc(clock), uuid4()
     row = Ticket(
         id=identifier,
@@ -111,6 +115,9 @@ def create_text_ticket(
         else None,
     )
     db.add(row)
+    if body.asset_id is not None:
+        db.flush()
+        db.add(AssetTicketLink(asset_id=body.asset_id, ticket_id=identifier))
     target = Target("ticket", identifier)
     audit = SafeFacts(status=TicketStatus.NEW, version=1)
     # Use the same measured instant for ticket, audit and event initialization.

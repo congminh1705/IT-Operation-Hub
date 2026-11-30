@@ -88,3 +88,5 @@ A future request authorizes the selected implementation (or this decision-refine
 - Next eligible task / resume step:
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
+
+- Backend checks passed on PostgreSQL on 2026-12-01. PO accepted on 2026-12-01. Status done. [Verification](../workflow/task-history.md#ops-02-service-review) and [PO acceptance](../workflow/task-history.md#ops-02-po-acceptance).

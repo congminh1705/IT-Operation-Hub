@@ -18140,3 +18140,27 @@ Sáu lượt gemini-3.5-flash-lite theo thứ tự, ghi độ trễ ms và token
 
 - Format version 1. PO accepted OPS-01.01 and OPS-01.02 and requested the Parent PR. Both leaves moved from review to done. Backend evidence is recorded in [service review](#ops-01-service-review). No new tests were run for the status change.
 - OPS-01 remains EPIC_IN_PROGRESS until INT-04 integration and package acceptance. OPS-02.01 is the next leaf after delivery prerequisites are satisfied.
+
+<a id="ops-02-service-review"></a>
+
+## OPS-02.01, OPS-02.02 and OPS-02.03 — Service review — 2026-12-01
+
+- Format version 1. Phase B. Executor Codex. Three leaves moved from pending to review. Parent EPIC_IN_PROGRESS. OPS-01 was delivered through PR #72 and its acceptance commit is an ancestor of main at 554e275.
+
+| Task | Expected outcome | Actual result |
+| --- | --- | --- |
+| OPS-02.01 | Issue available stock to an active account with one committed effect | PASS. Two requests produced 200 and 409. Asset entered In Use, only one holder was visible and invalid recipient or role was rejected. Issuer, department at issue, timestamp and notes are stored on the assignment. |
+| OPS-02.02 | Retain history and guard return, repair and retirement | PASS. Replaying a return preserved the result and closed assignment. Repair restored In Use with a retained holder. Repair without a holder could move to stock and could not move to In Use. Retirement with a holder, blank reasons and reopening retirement were rejected. |
+| OPS-02.03 | Authorize picker and ticket link through the current asset scope | PASS. A current holder could create a linked ticket. Forged access and a link after return were denied. OPS-01 related-ticket scope regression passed. Reservation stays disabled under PRE-03.03 and the RESERVE rejection regression passed. |
+
+- Files. Asset lifecycle service, catalog authorization, organization HTTP routes, ticket intake/service, migration 0038 and [PostgreSQL API fixture](../../../src/backend/tests/test_asset_lifecycle.py).
+- Verification from src/backend. With ITOH_TEST_DATABASE_URL on local PostgreSQL, `uv run --no-sync pytest -q --tb=short` returned 98 passed, 2 skipped and 1 Starlette warning. Following the audit projection and additional transition assertions, `uv run --no-sync pytest -q --tb=short tests/test_asset_lifecycle.py tests/test_asset_catalog.py tests/test_planning_inventory.py tests/test_ticket_intake.py` returned 9 passed with the same warning. Scoped Ruff and mypy passed.
+- Actor and asset fixtures are synthetic. Redis and Linux-specific cases were skipped. Browser integration, static OpenAPI reconciliation and full Parent closure belong to INT-04. Migration downgrade was not run and requires resolving In Use records first.
+- Agent verified the backend. PO acceptance is pending. Next Parent is OPS-03 after PO handoff and delivery.
+
+<a id="ops-02-po-acceptance"></a>
+
+## OPS-02 — PO acceptance — 2026-12-01
+
+- Format version 1. PO accepted all three backend leaves and requested the Parent PR. OPS-02.01, OPS-02.02 and OPS-02.03 moved from review to done. [Service verification](#ops-02-service-review) records prior checks. This status update did not run new tests.
+- OPS-02 remains EPIC_IN_PROGRESS pending INT-04. OPS-03 follows after delivery.

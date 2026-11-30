@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- PO accepted OPS-02.01, OPS-02.02 and OPS-02.03 on 2026-12-01. All three are done. OPS-02 remains EPIC_IN_PROGRESS pending INT-04. [PO acceptance](task-history.md#ops-02-po-acceptance).
+
 - PO accepted OPS-01.01 and OPS-01.02 on 2026-12-01. Both are done. OPS-01 remains EPIC_IN_PROGRESS pending INT-04 integration and Parent closure. [PO acceptance](task-history.md#ops-01-po-acceptance).
 
 - AI-08.01 review, AI-08.02 in-progress. Live onboarding plan and assignment, live ACL suppression, Redis recovery and Linux SIGKILL replay passed. Locked work skipped model generation and a successful Flash-Lite result could not reassign work after policy revocation (TC-OPS06/08). TC-OPS02/03/04/07/09 verified on PostgreSQL ([five-case evidence](task-history.md#ai08-five-cases)). PO authorized a partial AI-08 PR into main. AI-08.02 remains in-progress. The [OPS-04.01 handoff](../tasks/OPS-04.01.md) requires resuming TC-OPS01 after recipient delivery is implemented. [Latest evidence](task-history.md#task-ai-08-02-attempt-02).

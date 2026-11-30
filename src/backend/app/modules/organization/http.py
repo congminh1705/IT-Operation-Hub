@@ -33,6 +33,7 @@ from app.modules.assets.catalog import (
     AssetDetail,
     AssetMetadataUpdate,
     AssetPage,
+    AssetRecord,
     AssetScope,
     AssignmentPage,
     asset_assignments,
@@ -46,6 +47,14 @@ from app.modules.assets.inventory import (
     InventoryCreate,
     create_inventory_asset,
     inventory_asset_view,
+)
+from app.modules.assets.lifecycle import (
+    AssetIssue,
+    AssetReturn,
+    AssetTransition,
+    issue_asset,
+    return_asset,
+    transition_asset,
 )
 from app.modules.assets.planning import (
     PlanningInventoryRequest,
@@ -727,6 +736,28 @@ def organization_router(
         )
 
     @router.get(
+        "/assets/ticket-picker",
+        operation_id="listTicketAssetCandidates",
+        tags=["Assets"],
+        response_model=AssetPage,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 422, 503)},
+    )
+    def ticket_asset_candidates(
+        request: Request,
+        q: str | None = Query(default=None, max_length=100),
+        page: int = Query(default=1, ge=1, le=1_000_000),
+        page_size: int = Query(default=25, ge=1, le=100),
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: search_assets(
+                db, actor, None, q, page, page_size, ticket_picker=True
+            ),
+            admin=False,
+        )
+
+    @router.get(
         "/assets/{asset_id}",
         operation_id="getAsset",
         tags=["Assets"],
@@ -765,6 +796,77 @@ def organization_router(
             admin=False,
         )
 
+
+    def project_asset_lifecycle(
+        db: Session, request: Request, result: CommandResult
+    ) -> AssetDetail:
+        actor = authorize(db, request, admin=False, write=True)
+        if actor.role not in ("IT_MANAGER", "ADMIN"):
+            raise Rejected(403, "FORBIDDEN")
+        projection = asset_detail(db, actor, result.id)
+        if not isinstance(projection.asset, AssetRecord) or projection.asset.version != result.version:
+            raise Rejected(409, "REPLAY_STALE")
+        return projection
+
+    @router.post(
+        "/assets/{asset_id}/assignments",
+        operation_id="assignAsset",
+        tags=["Assets"],
+        response_model=AssetDetail,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 404, 409, 422, 503)},
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def assignAsset_command(request: Request, asset_id: UUID, body: AssetIssue) -> Response:
+        return change(
+            request,
+            "asset.assignments",
+            {"asset_id": str(asset_id), **body.model_dump(mode="json")},
+            lambda db, actor: issue_asset(db, actor, asset_id, body, configured().clock),
+            lambda db, result: project_asset_lifecycle(db, request, result),
+            status=200,
+            admin=False,
+        )
+
+    @router.post(
+        "/assets/{asset_id}/returns",
+        operation_id="returnAsset",
+        tags=["Assets"],
+        response_model=AssetDetail,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 404, 409, 422, 503)},
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def returnAsset_command(request: Request, asset_id: UUID, body: AssetReturn) -> Response:
+        return change(
+            request,
+            "asset.returns",
+            {"asset_id": str(asset_id), **body.model_dump(mode="json")},
+            lambda db, actor: return_asset(db, actor, asset_id, body, configured().clock),
+            lambda db, result: project_asset_lifecycle(db, request, result),
+            status=200,
+            admin=False,
+        )
+
+    @router.post(
+        "/assets/{asset_id}/transitions",
+        operation_id="transitionAsset",
+        tags=["Assets"],
+        response_model=AssetDetail,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 404, 409, 422, 503)},
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def transitionAsset_command(request: Request, asset_id: UUID, body: AssetTransition) -> Response:
+        return change(
+            request,
+            "asset.transitions",
+            {"asset_id": str(asset_id), **body.model_dump(mode="json")},
+            lambda db, actor: transition_asset(db, actor, asset_id, body, configured().clock),
+            lambda db, result: project_asset_lifecycle(db, request, result),
+            status=200,
+            admin=False,
+        )
 
     @router.get(
         "/assets/{asset_id}/assignments",
