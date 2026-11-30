@@ -185,8 +185,8 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [AI-04.02](../tasks/AI-04.02.md) | [AI-04](../03-ai-automation.md#ai-04) | Persist deduplicated clarification without effective work | [AI-04.01](../tasks/AI-04.01.md) | PO | done |
 | [AI-05.01](../tasks/AI-05.01.md) | [AI-05](../03-ai-automation.md#ai-05) | Generate and validate sourced plan proposals | [AI-04.02](../tasks/AI-04.02.md), [WF-08.03](../tasks/WF-08.03.md) | PO | done |
 | [AI-05.02](../tasks/AI-05.02.md) | [AI-05](../03-ai-automation.md#ai-05) | Activate eligible AI plans through the shared executor | [AI-05.01](../tasks/AI-05.01.md) | PO | done |
-| [AI-06.01](../tasks/AI-06.01.md) | [AI-06](../03-ai-automation.md#ai-06) | Rank only backend-filtered candidates | [AI-05.02](../tasks/AI-05.02.md) | PO | pending |
-| [AI-06.02](../tasks/AI-06.02.md) | [AI-06](../03-ai-automation.md#ai-06) | Commit source-current AI assignments or shortage exceptions | [AI-06.01](../tasks/AI-06.01.md) | PO | pending |
+| [AI-06.01](../tasks/AI-06.01.md) | [AI-06](../03-ai-automation.md#ai-06) | Rank only backend-filtered candidates | [AI-05.02](../tasks/AI-05.02.md) | PO | review |
+| [AI-06.02](../tasks/AI-06.02.md) | [AI-06](../03-ai-automation.md#ai-06) | Commit source-current AI assignments or shortage exceptions | [AI-06.01](../tasks/AI-06.01.md) | PO | review |
 | [AI-07.01](../tasks/AI-07.01.md) | [AI-07](../03-ai-automation.md#ai-07) | Generate event-scoped replanning proposals | [AI-06.02](../tasks/AI-06.02.md), [WF-09.02](../tasks/WF-09.02.md), [WF-10.02](../tasks/WF-10.02.md) | PO | pending |
 | [AI-07.02](../tasks/AI-07.02.md) | [AI-07](../03-ai-automation.md#ai-07) | Execute guarded reassignment or exception path | [AI-07.01](../tasks/AI-07.01.md) | PO | pending |
 | [AI-08.01](../tasks/AI-08.01.md) | [AI-08](../03-ai-automation.md#ai-08) | Prepare verified live-model test entry and fixed cases | [AI-07.02](../tasks/AI-07.02.md) | PO | pending |
