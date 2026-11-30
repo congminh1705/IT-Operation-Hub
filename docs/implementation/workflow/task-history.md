@@ -17429,3 +17429,141 @@ PostgreSQL used the local development port with per-test schemas. Redis used the
 ### AI-04 backend acceptance ? 2026-11-30
 
 PO accepted AI-04.01 and AI-04.02 and requested delivery to main by PR. Both service tasks are done. The prior verification reports record 95 passed and 2 skipped. No tests rerun for this status update. Parent remains EPIC_IN_PROGRESS for INT-03 integrated acceptance.
+
+<a id="task-ai-05-01-attempt-01"></a>
+
+### AI-05.01 - Attempt 01 - 2026-11-30T22:17:53+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-05.01/attempt-01
+- Task: [specification](../tasks/AI-05.01.md)
+- Parent / phase: AI-05 / B
+- Executor: Codex
+- Started at: Exact start time not recorded. Work began after merge of PR #66.
+- Ended at: 2026-11-30T22:17:53+07:00
+- State before / after: pending / review
+- Previous attempt / correction: first recorded attempt
+
+#### 2. Scope and delivered result
+
+- Authorized objective and result: Validate model-selected steps against the published workflow and the current ticket and inventory snapshot. Reject unknown nodes and cycles before writes.
+- Incomplete scope: live provider, worker trigger and browser acceptance are not verified.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/automation/planning.py | generate_sourced_plan, validate_sourced_plan, persist_sourced_plan | Validate sources and commit eligible work |
+| src/backend/app/modules/automation/provider.py and policies.py | ProviderPlan and activate_onboarding_plan | Structured response and explicit policy grant |
+| docs/api/openapi.json and generated TypeScript | Optional policy flag, default off | API contract |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| AI-05 service criteria | Source-bound DAG, draft fallback and atomic activation | Synthetic provider output accepted with published template. Invalid nodes rejected without rows. Old policy version stayed Draft. Current grant produced Effective. Stale ticket rejected. | pass | [PostgreSQL scenario](../../../src/backend/tests/test_onboarding_intake.py) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python -m pytest -xq --tb=short tests/test_onboarding_intake.py tests/test_runtime_openapi.py tests/test_provider_budget.py tests/test_automation_policies.py | Regression with PostgreSQL and provider mock | 9 passed | pass |
+| src/backend | python -m pytest -q --tb=line | Full regression on PostgreSQL | 95 passed, 2 skipped, one Starlette deprecation warning | pass |
+| repo root | python docs/api/generate_frontend_contract.py --check and pnpm --dir src/frontend typecheck | API output and frontend compile | 21 selected operations matched and typecheck passed | pass |
+| worker/browser and provider | Live integration with configured model and browser | Integrated acceptance | Not exercised under this service delivery | not-run |
+
+#### 6. Review
+
+- Reviewer: Codex. PO service review pending.
+- Finding: an early regression run caught a missing test import. Corrected it and reran the focused tests.
+
+#### 7. Remaining blockers and decisions
+
+- INT-03 owns integrated acceptance. Current service entry requires configured provider and scheduler inputs.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/AI-05.01.md#6-evidence-and-handoff) and [implementation](https://github.com/congminh1705/IT-Operation-Hub/commit/9814ea6).
+- Environment: local PostgreSQL, synthetic tickets, mocked provider.
+
+#### 9. Execution record synchronization
+
+- Task card, execution board and current context updated. Both leaves review. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- PO reviews both services. AI-06.01 depends on AI-05.02 done.
+
+<a id="task-ai-05-02-attempt-01"></a>
+
+### AI-05.02 - Attempt 01 - 2026-11-30T22:17:53+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-05.02/attempt-01
+- Task: [specification](../tasks/AI-05.02.md)
+- Parent / phase: AI-05 / B
+- Executor: Codex
+- Started at: Exact start time not recorded. Work began after merge of PR #66.
+- Ended at: 2026-11-30T22:17:53+07:00
+- State before / after: pending / review
+- Previous attempt / correction: first recorded attempt
+
+#### 2. Scope and delivered result
+
+- Authorized objective and result: Recheck policy and sources under the ticket lock. Write a draft or activate through the shared executor in the same transaction.
+- Incomplete scope: live provider, worker trigger and browser acceptance are not verified.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/automation/planning.py | generate_sourced_plan, validate_sourced_plan, persist_sourced_plan | Validate sources and commit eligible work |
+| src/backend/app/modules/automation/provider.py and policies.py | ProviderPlan and activate_onboarding_plan | Structured response and explicit policy grant |
+| docs/api/openapi.json and generated TypeScript | Optional policy flag, default off | API contract |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| AI-05 service criteria | Source-bound DAG, draft fallback and atomic activation | Synthetic provider output accepted with published template. Invalid nodes rejected without rows. Old policy version stayed Draft. Current grant produced Effective. Stale ticket rejected. | pass | [PostgreSQL scenario](../../../src/backend/tests/test_onboarding_intake.py) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python -m pytest -xq --tb=short tests/test_onboarding_intake.py tests/test_runtime_openapi.py tests/test_provider_budget.py tests/test_automation_policies.py | Regression with PostgreSQL and provider mock | 9 passed | pass |
+| src/backend | python -m pytest -q --tb=line | Full regression on PostgreSQL | 95 passed, 2 skipped, one Starlette deprecation warning | pass |
+| repo root | python docs/api/generate_frontend_contract.py --check and pnpm --dir src/frontend typecheck | API output and frontend compile | 21 selected operations matched and typecheck passed | pass |
+| worker/browser and provider | Live integration with configured model and browser | Integrated acceptance | Not exercised under this service delivery | not-run |
+
+#### 6. Review
+
+- Reviewer: Codex. PO service review pending.
+- Finding: an early regression run caught a missing test import. Corrected it and reran the focused tests.
+
+#### 7. Remaining blockers and decisions
+
+- INT-03 owns integrated acceptance. Current service entry requires configured provider and scheduler inputs.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/AI-05.02.md#6-evidence-and-handoff) and [implementation](https://github.com/congminh1705/IT-Operation-Hub/commit/9814ea6).
+- Environment: local PostgreSQL, synthetic tickets, mocked provider.
+
+#### 9. Execution record synchronization
+
+- Task card, execution board and current context updated. Both leaves review. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- PO reviews both services. AI-06.01 depends on AI-05.02 done.
+
+<a id="ai-05-po-acceptance"></a>
+
+### AI-05 backend acceptance - 2026-11-30
+
+PO accepted AI-05.01 and AI-05.02 and requested a PR. Both service tasks are done. Previously verified: 95 passed, 2 skipped on PostgreSQL. No tests rerun for this documentation-only update. Parent remains EPIC_IN_PROGRESS pending INT-03 integration.

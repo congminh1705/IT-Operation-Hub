@@ -15029,6 +15029,7 @@
       "PolicyCreate": {
         "properties": {
           "publish_onboarding_clarification": {"type": "boolean", "default": false},
+          "activate_onboarding_plan": {"type": "boolean", "default": false},
           "team_ids": {
             "items": {
               "type": "string",
@@ -19296,6 +19297,7 @@
       "PolicyScope": {
         "properties": {
           "publish_onboarding_clarification": {"type": "boolean", "default": false},
+          "activate_onboarding_plan": {"type": "boolean", "default": false},
           "team_ids": {
             "items": {
               "type": "string",
