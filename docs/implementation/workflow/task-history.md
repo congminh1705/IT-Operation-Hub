@@ -17917,3 +17917,7 @@ Verified the main baseline and prepared the fixed synthetic scenario matrix. Pub
 #### 10. Next step
 
 - Verify the supplied project facts and secret access, prepare the isolated synthetic run, then execute AI-08.02. INT-03.01 depends on AI-08.02 done.
+
+### AI-08 generation model selection - 2026-11-30
+
+PO approved Gemini 4 Hydrogen (gemini-4-hydrogen) as the primary AI-08 generation model on 2026-11-30. Use Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite) only if Hydrogen is unavailable for the verified Free project. Verify the selected model and project quota before dispatch. Pin one model per evidence run under D-48 and keep paid spend at USD 0.

@@ -15,6 +15,7 @@ authority: derived
 ## Latest task report
 
 - AI-08 preflight is blocked on verified Gemini Free project access. AI-08.02 remains pending and A11 live evidence has not run. [Preflight and case matrix](task-history.md#task-ai-08-01-attempt-01).
+- PO approved Gemini 4 Hydrogen (gemini-4-hydrogen) as the primary AI-08 generation model on 2026-11-30. Use Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite) only if Hydrogen is unavailable for the verified Free project. Verify the selected model and project quota before dispatch. Pin one model per evidence run under D-48 and keep paid spend at USD 0.
 
 - AI-07 EPIC_IN_PROGRESS. PO accepted both backend leaves. Both are done. [Acceptance](task-history.md#ai-07-po-acceptance). Six scoped PostgreSQL checks passed. [AI-07.01](task-history.md#task-ai-07-01-attempt-01), [AI-07.02](task-history.md#task-ai-07-02-attempt-01). Default worker remains deterministic without a configured generator.
 
