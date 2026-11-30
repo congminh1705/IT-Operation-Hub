@@ -166,6 +166,7 @@
   background: white;
 }
 .shell-ticket-search {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -187,6 +188,17 @@
     14px Inter,
     sans-serif;
 }
+.shell-ticket-search:focus-within {
+  outline: 2px solid #087f78;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.shell-ticket-search:focus-within input {
+  padding-inline-end: 44px;
+}
+.shell-ticket-search input:focus-visible {
+  outline: none;
+}
 .shell-ticket-search input::placeholder {
   color: #5b6b65;
 }
@@ -206,6 +218,21 @@
   cursor: pointer;
 }
 .shell-icon-button:hover {
+  background: #e6f3ef;
+}
+.shell-ticket-search .shell-search-submit {
+  position: absolute;
+  inset-inline-end: 2px;
+  top: 50%;
+  translate: 0 -50%;
+  visibility: hidden;
+  border: 0;
+  background: transparent;
+}
+.shell-ticket-search:focus-within .shell-search-submit {
+  visibility: visible;
+}
+.shell-ticket-search .shell-search-submit:hover {
   background: #e6f3ef;
 }
 .shell-top-actions {

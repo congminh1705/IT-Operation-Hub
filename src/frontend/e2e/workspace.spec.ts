@@ -215,9 +215,18 @@ test("scoped ticket search navigates safely and personal/work active states are 
 }) => {
   for (const role of roles) {
     await page.goto(`/preview/workspace/${role}/dashboard`);
+    const searchSubmit = page.locator(".shell-search-submit");
+    await expect(searchSubmit).toBeHidden();
     await page
       .getByRole("searchbox", { name: "Tìm yêu cầu trong phạm vi của bạn" })
       .fill("VPN & role=ADMIN");
+    await expect(searchSubmit).toBeVisible();
+    const form = await page.locator(".shell-ticket-search").boundingBox();
+    const button = await searchSubmit.boundingBox();
+    if (!form || !button)
+      throw new Error("Search form and button must have bounds");
+    expect(button.x).toBeGreaterThanOrEqual(form.x);
+    expect(button.x + button.width).toBeLessThanOrEqual(form.x + form.width);
     await page
       .getByRole("button", { name: "Tìm yêu cầu", exact: true })
       .click();
