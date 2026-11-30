@@ -44,6 +44,22 @@ class Proposal(BaseModel):
     kind: Literal["proposal", "clarification"]
     summary: Text
     source_ids: tuple[UUID, ...] = Field(max_length=12)
+    plan: "ProviderPlan | None" = None
+
+
+class ProviderPlan(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    step_indices: tuple[Annotated[int, Field(ge=0, strict=True)], ...] = Field(
+        min_length=1, max_length=50
+    )
+    dependencies: tuple[
+        tuple[
+            Annotated[int, Field(ge=0, strict=True)],
+            Annotated[int, Field(ge=0, strict=True)],
+        ],
+        ...,
+    ] = Field(max_length=1225)
 
 
 class Embedding(BaseModel):

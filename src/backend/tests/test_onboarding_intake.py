@@ -1,3 +1,4 @@
+import asyncio
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
@@ -21,6 +22,12 @@ from app.modules.automation.intake import (
     publish_onboarding_clarification,
     validate_onboarding,
 )
+from app.modules.automation.planning import (
+    generate_and_persist_sourced_plan,
+    generate_sourced_plan,
+    persist_sourced_plan,
+)
+from app.modules.automation.provider import Proposal, ProviderInput, ProviderResult
 from app.modules.organization.models import TeamMember
 from app.modules.tickets.assignment import TicketCommandRejected
 from app.modules.tickets.conversation import (
@@ -28,6 +35,7 @@ from app.modules.tickets.conversation import (
     create_comment,
     list_comments,
 )
+from app.modules.workforce.calendar import Interval
 
 
 def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
@@ -66,7 +74,7 @@ def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
         )
 
         admin = TestClient(app, base_url=ORIGIN)
-        _, admin_headers = actor(database, admin, "ADMIN")
+        admin_id, admin_headers = actor(database, admin, "ADMIN")
         workflow = command(admin, URL, admin_headers, draft_body()).json()["id"]
         assert (
             command(
@@ -88,6 +96,7 @@ def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
                 "priorities": ["P2"],
                 "actions": ["assign"],
                 "publish_onboarding_clarification": True,
+                "activate_onboarding_plan": True,
                 "starts_at": "2026-11-24T00:00:00Z",
                 "expires_at": "2026-12-01T00:00:00Z",
             },
@@ -143,6 +152,101 @@ def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
             }
         )
         assert run_event(complete) == "eligible"
+
+        async def generate(request: ProviderInput) -> ProviderResult:
+            assert "Confirmed Demo Employee" not in request.model_dump_json()
+            return ProviderResult(
+                "succeeded",
+                "mock",
+                1,
+                output=Proposal.model_validate(
+                    {
+                        "kind": "proposal",
+                        "summary": "Synthetic workflow",
+                        "source_ids": [source.id for source in request.sources],
+                        "plan": {"step_indices": [0], "dependencies": []},
+                    }
+                ),
+            )
+
+        proposal = asyncio.run(
+            generate_sourced_plan(database, admin_id, complete, clock, generate)
+        )
+        with database.transaction() as db:
+            staff = db.get_one(Account, admin_id)
+            slot = Interval(
+                starts_at=instant,
+                ends_at=instant.replace(hour=2),
+            )
+            policy_id = UUID(policy["id"])
+            from app.modules.work_management.models import PlanVersion
+            from app.modules.work_management.service import PlanDependencyInput
+
+            for edge, code in [
+                (
+                    PlanDependencyInput(task_index=0, predecessor_index=1),
+                    "UNKNOWN_PLAN_NODE",
+                ),
+                (
+                    PlanDependencyInput(task_index=0, predecessor_index=0),
+                    "INVALID_PLAN_DEPENDENCY",
+                ),
+            ]:
+                invalid = proposal.model_copy(update={"dependencies": [edge]})
+                with pytest.raises(TicketCommandRejected, match=code):
+                    persist_sourced_plan(
+                        db,
+                        staff,
+                        complete,
+                        invalid,
+                        policy_version=2,
+                        policy_id=policy_id,
+                        slots=[slot],
+                        clock=clock,
+                    )
+            assert (
+                db.scalar(
+                    select(PlanVersion.id).where(PlanVersion.ticket_id == complete)
+                )
+                is None
+            )
+            draft = persist_sourced_plan(
+                db,
+                staff,
+                complete,
+                proposal,
+                policy_version=1,
+                policy_id=policy_id,
+                slots=[slot],
+                clock=clock,
+            )
+            assert draft.state == "Draft"
+        identifier = asyncio.run(
+            generate_and_persist_sourced_plan(
+                database,
+                admin_id,
+                complete,
+                policy_id=policy_id,
+                policy_version=2,
+                slots=[slot],
+                clock=clock,
+                generate=generate,
+            )
+        )
+        with database.transaction() as db:
+            assert db.get_one(PlanVersion, identifier).state == "Effective"
+            staff = db.get_one(Account, admin_id)
+            with pytest.raises(TicketCommandRejected, match="STALE_PLAN_SOURCE"):
+                persist_sourced_plan(
+                    db,
+                    staff,
+                    complete,
+                    proposal,
+                    policy_version=2,
+                    policy_id=policy_id,
+                    slots=[slot],
+                    clock=clock,
+                )
 
     with database.session() as db:
         staff = db.get_one(Account, manager)
