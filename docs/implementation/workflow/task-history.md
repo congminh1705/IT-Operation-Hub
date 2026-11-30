@@ -17697,3 +17697,9 @@ PO accepted AI-05.01 and AI-05.02 and requested a PR. Both service tasks are don
 #### 10. Next step
 
 - PO reviews the backend. AI-07 waits for its prerequisites and explicit assignment.
+
+<a id="ai-06-po-acceptance"></a>
+
+### AI-06 backend acceptance - 2026-11-30
+
+PO accepted both backend tasks and requested a PR. AI-06.01 and AI-06.02 are done. Six focused PostgreSQL tests passed for the implementation. No tests rerun for this documentation-only update. Parent remains EPIC_IN_PROGRESS pending INT-03 integration.
