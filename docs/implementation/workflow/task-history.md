@@ -17933,3 +17933,9 @@ PO approved Gemini 4 Hydrogen (gemini-4-hydrogen) as the primary AI-08 generatio
 
 Gemini 3.8 Flash (gemini-3.8-flash) is an additional PO-approved fallback. Keep Hydrogen as primary and prefer 3.8 Flash over 3.5 Flash-Lite when its project Free availability and quota are verified. A generation run pins one model.
 Hydrogen structured JSON retry returned HTTP 503 in 6964 ms (one request, 128 output-token cap). No usage metadata. Both fallback metadata lookups returned HTTP 200 and advertised generateContent. Project-specific fallback quotas and generation remain unverified. AI-08.01 stays blocked, AI-08.02 has not run.
+
+<a id="ai-08-flash-lite-smoke"></a>
+
+### AI-08 Flash-Lite live smoke - 2026-12-01
+
+At PO request, one synthetic generateContent call on gemini-3.5-flash-lite returned HTTP 200 and matched the expected structured JSON. Model version gemini-3.5-flash-lite, 1432 ms, 23 input tokens, 15 output tokens, 38 total, standard service tier. No retries. This verifies the generation probe only. Project-specific Flash-Lite quotas and the fixed PostgreSQL scenario run remain unverified.
