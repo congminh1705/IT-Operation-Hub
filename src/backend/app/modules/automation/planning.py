@@ -86,6 +86,7 @@ async def generate_sourced_plan(
         request = ProviderInput(
             mode="background",
             operation="generation",
+            response_profile="plan",
             instruction="Return a plan citing both source IDs. Include all step indices and required dependency pairs. Each pair is [task index, predecessor index].",
             sources=(
                 SourceInput(

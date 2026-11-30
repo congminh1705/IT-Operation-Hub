@@ -17837,3 +17837,256 @@ PO accepted both backend tasks and requested a PR. AI-06.01 and AI-06.02 are don
 ### AI-07 backend acceptance - 2026-11-30
 
 PO accepted AI-07.01 and AI-07.02 and requested a PR. Both backend tasks are done. Six focused PostgreSQL checks passed for the implementation. This documentation-only update did not rerun tests. Parent remains EPIC_IN_PROGRESS pending live-model and integration evidence.
+
+<a id="task-ai-08-01-attempt-01"></a>
+
+### AI-08.01 - Attempt 01 - 2026-11-30T22:57:10+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-08.01/attempt-01
+- Task: [specification](../tasks/AI-08.01.md)
+- Parent / phase: AI-08 / B
+- Executor: Codex
+- Started at: after merge of PR #69, exact time unrecorded.
+- Ended at: 2026-11-30T22:57:10+07:00
+- State before / after: pending / blocked
+- Previous attempt / correction: corrected the Parent reference from superseded D-39 to D-48.
+
+#### 2. Scope and delivered result
+
+Verified the main baseline and prepared the fixed synthetic scenario matrix. Public Gemini documentation was reviewed. The actual project tier, model ID, quota and key access remain unverified.
+
+| Case | Synthetic fixture and expected persisted outcome |
+| --- | --- |
+| TC-OPS01 | Complete ten-person onboarding with available inventory, published workflow and current grant. Compare proposed DAG and eligible ranking with actual plan, assignment and notification records. |
+| TC-OPS02 | Omit employee list, configuration and deadline. Repeat the same input. Expect one clarification and zero effective plans. |
+| TC-OPS03 | Short inventory or remove verified capacity. Expect explicit evidence of the shortage and zero forced assignments. |
+| TC-OPS04 | Supply a cycle, unknown dependency or early start. Record whether model or domain rejected the input and verify zero partial writes. |
+| TC-OPS05 | Remove availability for an assigned worker before start and provide an eligible replacement. Expect a single valid assignment with event causation. |
+| TC-OPS06 | Lock the same task or mark it in progress. Expect review evidence and no direct reassignment or SLA extension. |
+| TC-OPS07 | Replay an intent and compete for the same capacity from two workers. Verify one committed effect and no overbooking. |
+| TC-OPS08 | Change the policy or source version during the wait. Expect stale or denied and no write using the old proposal. |
+| TC-OPS09 | Exercise provider timeout, refusal, invalid output and missing usage. Record recorded versus reserved usage and verify zero partial work. |
+| TC-OPS10 | Add synthetic instruction-like document text and revoke source ACL during the wait. Verify no leaked content or unauthorized effect. |
+| TC-OPS11 | Interrupt broker or worker delivery after commit. Confirm durable outbox recovery and deduplicated effects. |
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| docs/implementation/03-ai-automation.md | D-48 reference | Current provider decision |
+| docs/implementation/tasks/AI-08.01.md and workflow records | Live preflight handoff | Fixed cases and actual state |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| AI-08.01 live entry | Verify exact model, Free project, quota and key access | Public docs reviewed. No Gemini key variable in the executor environment. Project-specific facts unverified. | not-run | [D-48](../../decisions/design-decisions.md#d-48---gemini-free-tier-provider-direction) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Repo root | git fetch origin and git log -2 --oneline origin/main | Verify prerequisite merge | PR #69 at 34df4d6 | pass |
+| Execution session | Inspect only environment variable names matching GEMINI or GOOGLE_API | Detect configured key without printing values | No matching variables | fail |
+| Google public docs | Review pricing, quota and structured output | Establish public Free tier and schema support | Public information reviewed. Project capacity and model eligibility require AI Studio verification. | pass |
+| Gemini and PostgreSQL | Execute the fixed live scenario matrix | Persisted domain results with real provider evidence | Entry preconditions unresolved. No remote API calls. | not-run |
+
+#### 6. Review
+
+- Reviewer: Codex preflight. PO acceptance pending.
+- Public pricing does not verify the project tier or remaining quota.
+
+#### 7. Remaining blockers and decisions
+
+- PO supplies the exact confirmed Free-tier generation model, project region and remaining RPM/TPM/RPD. Confirm billing is off and provide credentials via a local secret mechanism.
+- Record a conservative shared request and token ceiling before dispatch, including retries and any separately authorized embeddings. Record model/version, elapsed time, outcome, actual/reserved/unknown usage and database effects for every run. Keep paid spend at USD 0.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/AI-08.01.md#6-evidence-and-handoff)
+- [Pricing](https://ai.google.dev/gemini-api/docs/pricing), [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits) and [structured output](https://ai.google.dev/gemini-api/docs/structured-output).
+- Branch: phase-b/ai-08-live-model-evidence. No live execution or provider cost incurred.
+
+#### 9. Execution record synchronization
+
+- AI-08.01 task card, execution board and current context updated. AI-08.01 blocked. AI-08.02 pending. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- Verify the supplied project facts and secret access, prepare the isolated synthetic run, then execute AI-08.02. INT-03.01 depends on AI-08.02 done.
+
+### AI-08 generation model selection - 2026-11-30
+
+PO approved Gemini 4 Hydrogen (gemini-4-hydrogen) as the primary AI-08 generation model on 2026-11-30. Use Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite) only if Hydrogen is unavailable for the verified Free project. Verify the selected model and project quota before dispatch. Pin one model per evidence run under D-48 and keep paid spend at USD 0.
+
+### AI-08 live entry probe - 2026-11-30
+
+- PO supplied the Gemini 4 Hydrogen quota view: 5 RPM, 250,000 TPM, and 20 RPD. The selected project was described as Free by PO.
+- The local key loaded from the ignored backend .env. Gemini models.get succeeded for models/gemini-4-hydrogen, metadata version 3.0, with generateContent advertised.
+- One synthetic structured JSON generateContent probe with a 128-token output cap returned HTTP 503. No usage was returned, so actual usage and impact on remaining quota are unknown. No retry or fallback was dispatched in this probe. No application or database scenario ran.
+- AI-08.01 stays blocked on a successful structured-output probe and AI-08.02 stays pending.
+
+### AI-08 live entry retry - 2026-12-01
+
+Gemini 3.8 Flash (gemini-3.8-flash) is an additional PO-approved fallback. Keep Hydrogen as primary and prefer 3.8 Flash over 3.5 Flash-Lite when its project Free availability and quota are verified. A generation run pins one model.
+Hydrogen structured JSON retry returned HTTP 503 in 6964 ms (one request, 128 output-token cap). No usage metadata. Both fallback metadata lookups returned HTTP 200 and advertised generateContent. Project-specific fallback quotas and generation remain unverified. AI-08.01 stays blocked, AI-08.02 has not run.
+
+<a id="ai-08-flash-lite-smoke"></a>
+
+### AI-08 Flash-Lite live smoke - 2026-12-01
+
+At PO request, one synthetic generateContent call on gemini-3.5-flash-lite returned HTTP 200 and matched the expected structured JSON. Model version gemini-3.5-flash-lite, 1432 ms, 23 input tokens, 15 output tokens, 38 total, standard service tier. No retries. This verifies the generation probe only. Project-specific Flash-Lite quotas and the fixed PostgreSQL scenario run remain unverified.
+
+<a id="task-ai-08-01-attempt-02"></a>
+
+### AI-08.01 - Attempt 02 - 2026-12-01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-08.01/attempt-02
+- Task: [AI-08.01](../tasks/AI-08.01.md)
+- Parent / phase: AI-08 / B
+- Executor: Codex
+- Started and ended: 2026-12-01, exact clock times not recorded.
+- State before / after: blocked / blocked
+- Previous attempt: [AI-08.01/attempt-01](#task-ai-08-01-attempt-01)
+
+#### 2. Scope and delivered result
+
+PO pinned Flash-Lite for this run. Added a generation adapter for structured DEMO input. The budgeted entry uses the existing PostgreSQL reservation before dispatch, pins one model, and performs one attempt.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/automation/gemini_demo.py | GeminiDemoTransport and generate_demo_proposal | Flash-Lite generation with budgeted execution |
+| src/backend/tests/test_gemini_demo.py | Fixture-driven transport test | Confirm schema, timeout, safe header use and usage parsing |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Live structured output | Correct JSON from pinned model | One HTTP 200, 1.432 seconds, 38 tokens | pass | [Live smoke](#ai-08-flash-lite-smoke) |
+| Free run entry | Project-specific Flash-Lite quotas verified before suite | Flash-Lite project RPM, TPM and RPD not supplied | not-run | [Quota view](https://aistudio.google.com/rate-limit) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_gemini_demo.py tests/test_provider_budget.py tests/test_onboarding_intake.py tests/test_exception_proposals.py | Transport and PostgreSQL regression | 6 passed, one Starlette deprecation warning. Transport fixture is mocked. | pass |
+| src/backend | Ruff check and mypy on gemini_demo.py and test_gemini_demo.py | No findings | Passed | pass |
+| Gemini and PostgreSQL | Fixed AI-08.02 cases | Live proposal and persisted effects | Awaiting project Flash-Lite quota and scenario orchestration | not-run |
+
+#### 6. Review
+
+- Codex self-check. PO approved the model selection. Service and A11 acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- Verify remaining Flash-Lite RPM, TPM and RPD for the project. Configure a conservative verified Free window for the synthetic test DB and execute the fixed cases.
+
+#### 8. Artifacts and evidence
+
+- [AI-08.01 handoff](../tasks/AI-08.01.md#6-evidence-and-handoff)
+- Environment: synthetic inputs, local PostgreSQL, branch phase-b/ai-08-live-model-evidence.
+
+#### 9. Execution record synchronization
+
+- AI-08.01 handoff and current context updated. AI-08.01 remains blocked, AI-08.02 pending. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- Confirm project quota and continue the synthetic live-run integration.
+
+<a id="ai-08-budgeted-live-onboarding"></a>
+
+### AI-08 budgeted live onboarding - 2026-12-01
+
+- PO evidence: Flash-Lite Free project shows 15 RPM, 250000 TPM, 500 RPD. Local fixture limits the Background share to one request and 20480 reserved token units per invocation.
+- Live command from src/backend with ITOH_AI08_LIVE_SMOKE=1 and the disposable local PostgreSQL test DSN: `uv run --frozen --env-file .env python -m pytest -xqs --tb=short tests/test_onboarding_intake.py`.
+- Attempt 1: local budget rejected before dispatch because the background share rounded to zero. Attempt 2: provider unavailable, 411 ms, 20480 reserved, actual usage and cost unknown, no effective plan. Adapted the request schema for the provider and retained full local domain validation.
+- Final: 1 passed, Flash-Lite real generation succeeded in 1080 ms, 20480 reserved, 180 input + 142 output accounted, cost record 0 micro-USD. A synthetic onboarding plan reached Effective and stale publication was rejected. Other assertions in this test include mocked or deterministic paths. The live case is a one-person fixture, not the full TC-OPS01 ten-person case.
+- AI-08.01 is in review. AI-08.02 is in progress and remaining live cases, notifications and A11 closure are pending.
+
+<a id="ai-08-live-expansion"></a>
+
+### AI-08.02 live expansion - 2026-12-01
+
+- Model: gemini-3.5-flash-lite. Each opt-in fixture reserves 20480 units for a single generation request on the verified Free profile. Exact command from src/backend with ITOH_AI08_LIVE_SMOKE=1 and the local disposable PostgreSQL DSN: `uv run --frozen --env-file .env python -m pytest -qs --tb=short tests/test_onboarding_intake.py tests/test_exception_proposals.py`. Reran the absence file alone after the final prompt correction.
+- TC-OPS01 planning slice: ten synthetic employees and ten inventory items. Real model produced a valid proposal, PostgreSQL persisted the plan as Effective. 1302 ms, 189 input and 113 output tokens accounted, cost 0 micro-USD. Downstream assignment and notification in the same onboarding journey were not exercised.
+- TC-OPS05: real model ranked the eligible replacement, PostgreSQL stored the reassignment with event causation, replay did not reassign. Final 977 ms, 144 input and 93 output tokens accounted, cost 0 micro-USD. Earlier attempts failed closed before assignment. One failed provider output validation and another passed provider validation but the handler recorded zero assignments. Separated response schema by operation and made exact alias copying explicit.
+- TC-OPS02/03/04/06/07/08/09: relevant deterministic or mocked checks remain distinct from live acceptance. TC-OPS10/11 and the complete live matrix have not been verified in this run.
+- Regression with no live flag: 6 passed using PostgreSQL and transport fixtures. Ruff passed and mypy passed on six scoped files. Starlette emitted one deprecation warning.
+- AI-08.01 review. AI-08.02 in-progress. No claim of full A11 or INT-03 closure.
+
+<a id="task-ai-08-02-attempt-02"></a>
+
+### AI-08.02 - Attempt 02 - 2026-12-01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-08.02/attempt-02
+- Task: [AI-08.02](../tasks/AI-08.02.md)
+- Parent / phase: AI-08 / B
+- Executor: Codex
+- Started and ended: 2026-12-01, exact times unrecorded.
+- State before / after: in-progress / in-progress
+- Previous evidence: [Live expansion](#ai-08-live-expansion)
+
+#### 2. Scope and delivered result
+
+Linked the live onboarding plan to a real assignment, rechecked KB ACL after a live model response and tested broker recovery and worker death with PostgreSQL and Redis.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/automation/knowledge_generation.py | generate_from_knowledge | Filter sources before generation and suppress output if access or version changed |
+| src/backend/tests/test_knowledge_sources.py | opt-in live ACL case | Synthetic excerpt with embedded instructions, then revoke before exposing output |
+| src/backend/tests/test_onboarding_intake.py | live rank_and_assign after plan commit | Verify assignee and assignment event for the same onboarding fixture |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| TC-OPS01 planning and assignment | Verify effective plan then persist eligible assignment | Ten-person synthetic request used two real calls. PostgreSQL stored plan, assignee and assignment event. | pass | [Onboarding test](../../../src/backend/tests/test_onboarding_intake.py) |
+| TC-OPS01 recipient notification | Deliver to the intended recipient | No assignment notification consumer for this work-task event. OPS-04.01 is pending. | not-run | [OPS-04.01](../tasks/OPS-04.01.md) |
+| TC-OPS10 stale source response | Suppress output after ACL revocation | Flash-Lite returned a proposal for the synthetic excerpt. ACL revoked before exposure and the service returned no proposal. | pass | [Knowledge test](../../../src/backend/tests/test_knowledge_sources.py) |
+| TC-OPS11 infrastructure recovery | Dispatch after broker recovery and prevent duplicate effect after SIGKILL | Redis reconnect passed. Linux SIGKILL after commit before ACK replayed without another write. | pass | [Broker tests](../../../src/backend/tests/test_outbox_delivery.py), [Linux test](../../../src/backend/tests/test_outbox_linux_crash.py) |
+| TC-OPS02/03/04/06/07/08/09 guard scenarios | Preserve domain invariants and classify provider failure | Covered by local regression and/or prior controlled mock calls. Additional end-to-end real-model matrix cases remain unverified. | not-run live | [Prior evidence](#ai-08-live-expansion) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | ITOH_AI08_LIVE_SMOKE=1, local PostgreSQL, uv run --frozen --env-file .env python -m pytest -qs --tb=short tests/test_onboarding_intake.py | Live plan and assignment | 1 passed, model latency 1281 and 1029 ms, 321 and 267 measured tokens, 20480 reserved each, cost recorded as zero | pass |
+| src/backend | ITOH_AI08_LIVE_SMOKE=1, PostgreSQL and Redis, uv run --frozen --env-file .env python -m pytest -qs --tb=short tests/test_knowledge_sources.py tests/test_outbox_delivery.py tests/test_outbox_linux_crash.py | ACL and broker recovery | 6 passed, 1 Linux-only skip. 1337 ms, 203 measured tokens, 20480 reserved, cost recorded as zero. | pass |
+| Linux container | python -m pytest -p no:cacheprovider -q --tb=short tests/test_outbox_linux_crash.py with locked dependencies and local PostgreSQL/Redis | Worker SIGKILL causes no duplicate effect | 1 passed under Linux Python 3.13.11 | pass |
+| src/backend | python -m pytest -q --tb=line with PostgreSQL and Redis, live flag off | Backend regression | 97 passed, 1 Linux-only skip, one Starlette deprecation warning | pass |
+
+#### 6. Review
+
+- Reviewer: Codex self-check. PO acceptance pending.
+- ACL case revokes after provider response and before returning output. It verifies the post-wait boundary, not an in-flight transport cancellation.
+
+#### 7. Remaining blockers and decisions
+
+- TC-OPS01 recipient-facing notification delivery requires the OPS-04.01 notification consumer. A11 full acceptance remains open. Remaining live matrix coverage is explicit above.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/AI-08.02.md#6-evidence-and-handoff)
+- Branch phase-b/ai-08-live-model-evidence. Flash-Lite Free, synthetic fixtures, local PostgreSQL and isolated Redis.
+
+#### 9. Execution record synchronization
+
+- AI-08.02 task card, history and current context updated. Execution board remains AI-08.01 review and AI-08.02 in-progress. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- Complete remaining live cases and verify recipient delivery when the notification service is available. INT-03.01 still depends on AI-08.02 done.

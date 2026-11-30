@@ -5,6 +5,7 @@ from datetime import UTC, date, datetime, timedelta
 from uuid import UUID, uuid4
 
 import pytest
+from ai08_live import live_generator
 from fastapi.testclient import TestClient
 from psycopg.errors import SerializationFailure
 from sqlalchemy import delete, select
@@ -691,10 +692,11 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
             for _ in range(2)
         ]
     proposal_intents: list[UUID] = []
+    generate_live = live_generator(database, lambda: now)
 
     async def propose(intent: UUID, request: ProviderInput) -> ProviderResult:
         proposal_intents.append(intent)
-        return await rank(request)
+        return await (generate_live or rank)(request)
 
     handle = affected_work_handler(database, lambda: now, generate=propose)
     with database.session() as session:

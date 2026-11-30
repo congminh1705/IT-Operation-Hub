@@ -150,13 +150,13 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 ## AI-08 — Validate fixed M3 scenarios with a real model
 
-**Scope:** Verified D-39 live-test entry and bounded real-model evidence.
+**Scope:** Verified D-48 live-test entry and bounded real-model evidence.
 
 **Trace:** A1–A7, A10, A11 (M3 evidence); TC-OPS01–11 as available.
 
 **Completion criteria**
 
-1. At execution verify D-39 model access, billing/quota/current pricing and safely configured keys; fixed test DB/synthetic inputs only.
+1. At execution verify D-48 model access, billing/quota/current pricing and safely configured keys; fixed test DB/synthetic inputs only.
 2. Run complete/missing-input/shortage/cycle/absence/locked/stale/injection/provider-failure scenarios against persisted actions; retain model-versus-domain outcomes.
 3. Record actual/reserved/unknown cost and stay within verified Gemini free-tier quotas including retries/embeddings, with USD 0 paid spend; do not substitute mocks or silently switch model if live access is unavailable.
 
