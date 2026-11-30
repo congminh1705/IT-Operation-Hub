@@ -17423,3 +17423,9 @@ PostgreSQL used the local development port with per-test schemas. Redis used the
 #### 10. Next step
 
 - PO reviews both services. Full package closure also requires INT-03.
+
+<a id="ai-04-po-acceptance"></a>
+
+### AI-04 backend acceptance ? 2026-11-30
+
+PO accepted AI-04.01 and AI-04.02 and requested delivery to main by PR. Both service tasks are done. The prior verification reports record 95 passed and 2 skipped. No tests rerun for this status update. Parent remains EPIC_IN_PROGRESS for INT-03 integrated acceptance.

@@ -14,7 +14,7 @@ authority: derived
 
 ## Latest task report
 
-- AI-04 EPIC_IN_PROGRESS. Both services await PO review. Requester-confirmed inputs and policy-gated clarification tested on PostgreSQL. 95 passed, 2 skipped. [AI-04.01](task-history.md#task-ai-04-01-attempt-02), [AI-04.02](task-history.md#task-ai-04-02-attempt-02). Integrated acceptance belongs to INT-03.
+- AI-04 EPIC_IN_PROGRESS. PO accepted both backend tasks on 2026-11-30. Both are done. [Acceptance record](task-history.md#ai-04-po-acceptance). Requester-confirmed inputs and policy-gated clarification tested on PostgreSQL. 95 passed, 2 skipped. [AI-04.01](task-history.md#task-ai-04-01-attempt-02), [AI-04.02](task-history.md#task-ai-04-02-attempt-02). Integrated acceptance belongs to INT-03.
 
 - FE-02 EPIC_DONE after PO confirmation on 2026-11-30. All four tasks done, baseline PR #2 and remaining-delivery PR #3 merged. [Closure](task-history.md#fe-02-parent-closure).
 
