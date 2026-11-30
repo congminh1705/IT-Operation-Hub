@@ -690,7 +690,13 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
             )
             for _ in range(2)
         ]
-    handle = affected_work_handler(database, lambda: now)
+    proposal_intents: list[UUID] = []
+
+    async def propose(intent: UUID, request: ProviderInput) -> ProviderResult:
+        proposal_intents.append(intent)
+        return await rank(request)
+
+    handle = affected_work_handler(database, lambda: now, generate=propose)
     with database.session() as session:
         assert handle(session, session.get_one(DomainEvent, risk_ids[0])) == {
             "selected": 1,
@@ -762,11 +768,37 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
             correlation_id=uuid4(),
             clock=lambda: now,
         )
+
+    async def revoke_during_proposal(_: UUID, request: ProviderInput) -> ProviderResult:
+        with database.transaction() as session:
+            session.get_one(AutomationPolicy, executable.policy_id).enabled = False
+        return await rank(request)
+
+    guarded = affected_work_handler(
+        database, lambda: now, generate=revoke_during_proposal
+    )
+    with database.session() as session:
+        denied = guarded(session, session.get_one(DomainEvent, event_id))
+        assert denied["assigned"] == 0
+        assert session.get_one(WorkTask, executable.task_id).assignee_id == admin_id
+        assert (
+            session.get_one(Ticket, executable.ticket_id).sla_snapshot == sla_snapshot
+        )
+    with database.transaction() as session:
+        session.get_one(AutomationPolicy, executable.policy_id).enabled = True
     with database.session() as session:
         result = handle(session, session.get_one(DomainEvent, event_id))
         assert result["assigned"] == 1
         assert session.get_one(WorkTask, executable.task_id).assignee_id == candidate_id
         assert handle(session, session.get_one(DomainEvent, event_id))["assigned"] == 0
+        assert len(proposal_intents) == 1
+        assignment_event = session.scalars(
+            select(DomainEvent).where(
+                DomainEvent.causation_id == event_id,
+                DomainEvent.aggregate_id == executable.task_id,
+            )
+        ).first()
+        assert assignment_event is not None
 
     import os
     import time

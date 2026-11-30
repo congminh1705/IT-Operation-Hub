@@ -1,5 +1,7 @@
-"""Re-evaluate affected work using the deterministic assignment and reminder gates."""
+"""Re-evaluate affected work through the assignment and exception gates."""
 
+import asyncio
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from datetime import datetime
 from functools import partial
@@ -21,7 +23,8 @@ from app.modules.automation.affected_work import (
     AffectedTask,
     affected_tasks,
 )
-from app.modules.automation.execution import prepare_assignment
+from app.modules.automation.candidate_ranking import rank_assignment_candidates
+from app.modules.automation.execution import AssignmentSnapshot, prepare_assignment
 from app.modules.automation.execution_delivery import run_assignment_delivery
 from app.modules.automation.policies import (
     AutomationPolicy,
@@ -30,6 +33,7 @@ from app.modules.automation.policies import (
     commit_policy_effect,
     live_grant,
 )
+from app.modules.automation.provider import ProviderInput, ProviderResult
 from app.modules.organization.team_scope import lock_team_configuration
 from app.modules.tickets.assignment import TicketCommandRejected
 from app.modules.tickets.models import Ticket
@@ -248,7 +252,51 @@ def source_is_current(db: Session, *, event: DomainEvent, item: AffectedTask) ->
     return item in affected_tasks(db, event, lock_source=True)
 
 
-def affected_work_handler(database: Database, clock: Clock) -> Handler:
+type ReplanGenerator = Callable[[UUID, ProviderInput], Awaitable[ProviderResult]]
+
+
+def proposal_for_affected_task(
+    database: Database,
+    event: DomainEvent,
+    item: AffectedTask,
+    context: Evaluation,
+    clock: Clock,
+    generate: ReplanGenerator | None,
+) -> AssignmentSnapshot | None:
+    if generate is None:
+        return prepare_assignment(
+            database,
+            actor_id=context.actor_id,
+            task_id=item.id,
+            policy_id=context.policy_id,
+            candidate_id=context.candidates[0],
+            work_kind="general",
+            clock=clock,
+        )
+    intent = intent_for(event, item, "replan_proposal")
+    try:
+        ranked = asyncio.run(
+            rank_assignment_candidates(
+                database,
+                actor_id=context.actor_id,
+                task_id=item.id,
+                policy_id=context.policy_id,
+                clock=clock,
+                generate=partial(generate, intent),
+            )
+        )
+    except TicketCommandRejected:
+        return None
+    if not isinstance(ranked, tuple) or any(
+        entry.candidate_id not in context.candidates for entry in ranked
+    ):
+        return None
+    return ranked[0]
+
+
+def affected_work_handler(
+    database: Database, clock: Clock, *, generate: ReplanGenerator | None = None
+) -> Handler:
     def evaluate(db: Session, event: DomainEvent) -> Effect:
         items = affected_tasks(db, event)
         risk = event.event_type in (RISK_EVENTS | {RE_EVALUATION_EVENT})
@@ -272,15 +320,14 @@ def affected_work_handler(database: Database, clock: Clock) -> Handler:
                 if context.assignee_id in context.candidates:
                     continue
                 if context.candidates:
-                    snapshot = prepare_assignment(
-                        database,
-                        actor_id=context.actor_id,
-                        task_id=item.id,
-                        policy_id=context.policy_id,
-                        candidate_id=context.candidates[0],
-                        work_kind="general",
-                        clock=clock,
+                    snapshot = proposal_for_affected_task(
+                        database, event, item, context, clock, generate
                     )
+                    if snapshot is None:
+                        exceptions += request_review(
+                            database, event, item, context, clock
+                        )
+                        continue
                     if (
                         snapshot.task_version != item.version
                         or snapshot.policy_version != context.policy_version
