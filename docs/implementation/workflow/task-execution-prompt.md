@@ -339,4 +339,6 @@ PR publication rule: publish one Parent PR with the required title/description d
 
 PR titles must be in English with format `<type>(<scope>): Phase <A|B|C|D> | <PARENT_ID> | <specific outcome>`. PR descriptions, including headings, must be in Vietnamese. Preserve commands, identifiers and paths. Explain functional behavior before task IDs. Report actual checks, evidence, PO acceptance and remaining integration work. Verify rendered Markdown after publishing.
 
+For every Parent PR in phases A–D, use all eight Vietnamese headings in the exact order defined in [task-workflow.md](task-workflow.md). Open with the reviewer decision and a delivery table with one row per child plus a separate Parent row. Keep the API section and state when it does not apply. Link the test results available to reviewers, distinguish local-only results from evidence included in the PR, and report agent verification, PO acceptance and merge status separately. Verify the published description against the template before handoff.
+
 If a Parent adds, changes, removes or integrates an API, include the Vietnamese section `API v? h?p ??ng t?ch h?p` in the PR description and follow the endpoint, contract, access, compatibility and verification checklist in task-workflow.md.

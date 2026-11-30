@@ -149,7 +149,7 @@ Every Parent PR must include a complete delivery report before handoff. Review t
 - Record agent verification and explicit PO acceptance separately. State the actual Parent and child states, remaining defects or limitations, and any integration or deployment evidence still required.
 - Include source branch, base, commit, and links to the board and task history. Re-read the GitHub PR after publishing and check that the report describes the submitted diff and that the links resolve.
 
-Use the following description template:
+Use all eight headings in the template below, in the listed order, for every Parent PR across phases A–D. [PR #70](https://github.com/congminh1705/IT-Operation-Hub/pull/70) shows the format for a partial delivery approved by PO. Keep one row per child plus a separate Parent row. If API integration does not apply, record that in the API section. Before handoff, re-read the published description, verify all eight headings and check that evidence links point to files or results available to reviewers.
 
 ```markdown
 ## K?t qu? b?n giao
