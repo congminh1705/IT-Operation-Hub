@@ -151,6 +151,8 @@ Every Parent PR must include a complete delivery report before handoff. Review t
 
 Use the following description template:
 
+PO-approved worked example: [AI-05 PR #67](https://github.com/congminh1705/IT-Operation-Hub/pull/67). Follow the eight sections below, with one row per child and one Parent row. When API changes apply, give one row per affected operation.
+
 ```markdown
 ## K?t qu? b?n giao
 {T?m t?t Parent gi?i quy?t vi?c g? v? reviewer c?n quy?t ??nh g?.}

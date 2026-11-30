@@ -91,6 +91,7 @@ Git delivery is part of this assignment:
   workflow's required English PR title and complete Vietnamese Parent report. Verify every child
   task's outcome, review steps, actual check results and evidence, PO acceptance, remaining
   integration, and Git delivery against the PR description checklist. Report the actual PR URL.
+  Use [AI-05 PR #67](https://github.com/congminh1705/IT-Operation-Hub/pull/67) as the approved worked example.
 - In the Vietnamese final report and Parent PR summary, lead with the delivered behavior, actual task and Parent states, and the reviewer decision. Use one row per child plus a Parent row when handing off a Parent. Name any open check, dependency or owning task and distinguish Codex verification, PO acceptance and PR merge. Link detailed evidence in task-history rather than repeating it.
 - Do not merge automatically, push main, force-push or include unrelated changes.
 - Report Git access/push/PR failures explicitly; do not claim successful delivery.
@@ -239,6 +240,7 @@ Git delivery is part of this assignment:
   workflow's required English PR title and complete Vietnamese Parent report. Verify every child
   task's outcome, review steps, actual check results and evidence, PO acceptance, remaining
   integration, and Git delivery against the PR description checklist. Report the actual PR URL.
+  Use [AI-05 PR #67](https://github.com/congminh1705/IT-Operation-Hub/pull/67) as the approved worked example.
 - In the Vietnamese final report and Parent PR summary, lead with the delivered behavior, actual task and Parent states, and the reviewer decision. Use one row per child plus a Parent row when handing off a Parent. Name any open check, dependency or owning task and distinguish Codex verification, PO acceptance and PR merge. Link detailed evidence in task-history rather than repeating it.
 - Do not merge automatically, push main, force-push or include unrelated changes.
 - Report Git access/push/PR failures explicitly; do not claim successful delivery.
