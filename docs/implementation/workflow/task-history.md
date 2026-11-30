@@ -17289,3 +17289,137 @@ PostgreSQL used the local development port with per-test schemas. Redis used the
 
 - Next eligible task / resume step: Resume AI-04.01 before closing AI-04.02.
 - Eligibility / remaining prerequisite: Resolve the recorded source and verification gaps.
+
+<a id="task-ai-04-01-attempt-02"></a>
+
+### AI-04.01 ? Attempt 02 ? 2026-11-30T21:59:22+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-04.01/attempt-02
+- Task: [specification](../tasks/AI-04.01.md)
+- Parent / phase: AI-04 / B
+- Executor: Codex
+- Started at: continued from [attempt 01](#task-ai-04-01-attempt-01) after PO clarification, exact start time unrecorded.
+- Ended at: 2026-11-30T21:59:22+07:00
+- State before / after: blocked / review
+- Previous attempt / correction: PO confirmed requester-supplied ticket input as the onboarding source.
+
+#### 2. Scope and delivered result
+
+- Authorized objective and result: Check requester-confirmed ticket fields, source version and current scoped inventory before marking onboarding eligible.
+- Incomplete scope: integrated browser and real-effect acceptance belongs to INT-03.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/automation/intake.py | validate_onboarding, evaluate_ticket_event, publish_onboarding_clarification | Reconcile the current ticket and a live policy before public effects |
+| src/backend/app/workers/runtime.py | ticket.intake_evaluation | Register consumer on the AI queue |
+| docs/api/openapi.json | workflow_version_id and publish_onboarding_clarification | Optional workflow link and explicit grant, default off |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| AI-04 criteria 1?3 | Confirmed source, eligibility, deduplication, authorization | Synthetic ticket with stocked inventory eligible, incomplete ticket clarified once, missing grant suppressed, private comment hidden and stale mutation rejected | pass | [PostgreSQL scenario](../../../src/backend/tests/test_onboarding_intake.py) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python -m pytest -q --tb=line with local ITOH_TEST_DATABASE_URL | Regression | 95 passed, 2 skipped, one Starlette deprecation warning | pass |
+| src/backend | python -m pytest --tb=short -xq tests/test_onboarding_intake.py tests/test_runtime_openapi.py tests/test_automation_policies.py tests/test_ticket_intake.py tests/test_planning_inventory.py | Scoped regression | 13 passed | pass |
+| src/frontend | pnpm typecheck | Generated API types compile | Exit 0 | pass |
+| repo root | python docs/api/generate_frontend_contract.py --check | Reviewed operations match | 21 match | pass |
+| worker/browser | Live broker and browser journey | Integrated real-effect evidence | Deferred to INT-03 | not-run |
+
+#### 6. Review
+
+- Reviewer: Codex. PO approved the source rule. Service acceptance pending.
+- Finding: concurrent requests could conflict after the first public reply advanced the ticket version. Reconcile the existing prompt before applying a new version-checked write. PostgreSQL replay passed.
+
+#### 7. Remaining blockers and decisions
+
+- Service review is ready. INT-03 owns integrated acceptance.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/AI-04.01.md#6-evidence-and-handoff) and [implementation](https://github.com/congminh1705/IT-Operation-Hub/commit/568e223).
+- Environment: local PostgreSQL, synthetic tickets, phase-b/ai-04-intake-clarification. No external provider call.
+
+#### 9. Execution record synchronization
+
+- Task card, execution board and current context updated. Both leaves review. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- PO reviews both services. Full package closure also requires INT-03.
+
+<a id="task-ai-04-02-attempt-02"></a>
+
+### AI-04.02 ? Attempt 02 ? 2026-11-30T21:59:22+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-04.02/attempt-02
+- Task: [specification](../tasks/AI-04.02.md)
+- Parent / phase: AI-04 / B
+- Executor: Codex
+- Started at: continued from [attempt 01](#task-ai-04-02-attempt-01) after PO clarification, exact start time unrecorded.
+- Ended at: 2026-11-30T21:59:22+07:00
+- State before / after: in-progress / review
+- Previous attempt / correction: PO confirmed requester-supplied ticket input as the onboarding source.
+
+#### 2. Scope and delivered result
+
+- Authorized objective and result: Route committed ticket intake to the AI queue and publish one authorized clarification through the ticket service under a live workflow policy.
+- Incomplete scope: integrated browser and real-effect acceptance belongs to INT-03.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/automation/intake.py | validate_onboarding, evaluate_ticket_event, publish_onboarding_clarification | Reconcile the current ticket and a live policy before public effects |
+| src/backend/app/workers/runtime.py | ticket.intake_evaluation | Register consumer on the AI queue |
+| docs/api/openapi.json | workflow_version_id and publish_onboarding_clarification | Optional workflow link and explicit grant, default off |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| AI-04 criteria 1?3 | Confirmed source, eligibility, deduplication, authorization | Synthetic ticket with stocked inventory eligible, incomplete ticket clarified once, missing grant suppressed, private comment hidden and stale mutation rejected | pass | [PostgreSQL scenario](../../../src/backend/tests/test_onboarding_intake.py) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python -m pytest -q --tb=line with local ITOH_TEST_DATABASE_URL | Regression | 95 passed, 2 skipped, one Starlette deprecation warning | pass |
+| src/backend | python -m pytest --tb=short -xq tests/test_onboarding_intake.py tests/test_runtime_openapi.py tests/test_automation_policies.py tests/test_ticket_intake.py tests/test_planning_inventory.py | Scoped regression | 13 passed | pass |
+| src/frontend | pnpm typecheck | Generated API types compile | Exit 0 | pass |
+| repo root | python docs/api/generate_frontend_contract.py --check | Reviewed operations match | 21 match | pass |
+| worker/browser | Live broker and browser journey | Integrated real-effect evidence | Deferred to INT-03 | not-run |
+
+#### 6. Review
+
+- Reviewer: Codex. PO approved the source rule. Service acceptance pending.
+- Finding: concurrent requests could conflict after the first public reply advanced the ticket version. Reconcile the existing prompt before applying a new version-checked write. PostgreSQL replay passed.
+
+#### 7. Remaining blockers and decisions
+
+- Service review is ready. INT-03 owns integrated acceptance.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/AI-04.02.md#6-evidence-and-handoff) and [implementation](https://github.com/congminh1705/IT-Operation-Hub/commit/568e223).
+- Environment: local PostgreSQL, synthetic tickets, phase-b/ai-04-intake-clarification. No external provider call.
+
+#### 9. Execution record synchronization
+
+- Task card, execution board and current context updated. Both leaves review. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- PO reviews both services. Full package closure also requires INT-03.
