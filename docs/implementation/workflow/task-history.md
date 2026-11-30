@@ -17837,3 +17837,83 @@ PO accepted both backend tasks and requested a PR. AI-06.01 and AI-06.02 are don
 ### AI-07 backend acceptance - 2026-11-30
 
 PO accepted AI-07.01 and AI-07.02 and requested a PR. Both backend tasks are done. Six focused PostgreSQL checks passed for the implementation. This documentation-only update did not rerun tests. Parent remains EPIC_IN_PROGRESS pending live-model and integration evidence.
+
+<a id="task-ai-08-01-attempt-01"></a>
+
+### AI-08.01 - Attempt 01 - 2026-11-30T22:57:10+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-08.01/attempt-01
+- Task: [specification](../tasks/AI-08.01.md)
+- Parent / phase: AI-08 / B
+- Executor: Codex
+- Started at: after merge of PR #69, exact time unrecorded.
+- Ended at: 2026-11-30T22:57:10+07:00
+- State before / after: pending / blocked
+- Previous attempt / correction: corrected the Parent reference from superseded D-39 to D-48.
+
+#### 2. Scope and delivered result
+
+Verified the main baseline and prepared the fixed synthetic scenario matrix. Public Gemini documentation was reviewed. The actual project tier, model ID, quota and key access remain unverified.
+
+| Case | Synthetic fixture and expected persisted outcome |
+| --- | --- |
+| TC-OPS01 | Complete ten-person onboarding with available inventory, published workflow and current grant. Compare proposed DAG and eligible ranking with actual plan, assignment and notification records. |
+| TC-OPS02 | Omit employee list, configuration and deadline. Repeat the same input. Expect one clarification and zero effective plans. |
+| TC-OPS03 | Short inventory or remove verified capacity. Expect explicit evidence of the shortage and zero forced assignments. |
+| TC-OPS04 | Supply a cycle, unknown dependency or early start. Record whether model or domain rejected the input and verify zero partial writes. |
+| TC-OPS05 | Remove availability for an assigned worker before start and provide an eligible replacement. Expect a single valid assignment with event causation. |
+| TC-OPS06 | Lock the same task or mark it in progress. Expect review evidence and no direct reassignment or SLA extension. |
+| TC-OPS07 | Replay an intent and compete for the same capacity from two workers. Verify one committed effect and no overbooking. |
+| TC-OPS08 | Change the policy or source version during the wait. Expect stale or denied and no write using the old proposal. |
+| TC-OPS09 | Exercise provider timeout, refusal, invalid output and missing usage. Record recorded versus reserved usage and verify zero partial work. |
+| TC-OPS10 | Add synthetic instruction-like document text and revoke source ACL during the wait. Verify no leaked content or unauthorized effect. |
+| TC-OPS11 | Interrupt broker or worker delivery after commit. Confirm durable outbox recovery and deduplicated effects. |
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| docs/implementation/03-ai-automation.md | D-48 reference | Current provider decision |
+| docs/implementation/tasks/AI-08.01.md and workflow records | Live preflight handoff | Fixed cases and actual state |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| AI-08.01 live entry | Verify exact model, Free project, quota and key access | Public docs reviewed. No Gemini key variable in the executor environment. Project-specific facts unverified. | not-run | [D-48](../../decisions/design-decisions.md#d-48---gemini-free-tier-provider-direction) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Repo root | git fetch origin and git log -2 --oneline origin/main | Verify prerequisite merge | PR #69 at 34df4d6 | pass |
+| Execution session | Inspect only environment variable names matching GEMINI or GOOGLE_API | Detect configured key without printing values | No matching variables | fail |
+| Google public docs | Review pricing, quota and structured output | Establish public Free tier and schema support | Public information reviewed. Project capacity and model eligibility require AI Studio verification. | pass |
+| Gemini and PostgreSQL | Execute the fixed live scenario matrix | Persisted domain results with real provider evidence | Entry preconditions unresolved. No remote API calls. | not-run |
+
+#### 6. Review
+
+- Reviewer: Codex preflight. PO acceptance pending.
+- Public pricing does not verify the project tier or remaining quota.
+
+#### 7. Remaining blockers and decisions
+
+- PO supplies the exact confirmed Free-tier generation model, project region and remaining RPM/TPM/RPD. Confirm billing is off and provide credentials via a local secret mechanism.
+- Record a conservative shared request and token ceiling before dispatch, including retries and any separately authorized embeddings. Record model/version, elapsed time, outcome, actual/reserved/unknown usage and database effects for every run. Keep paid spend at USD 0.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/AI-08.01.md#6-evidence-and-handoff)
+- [Pricing](https://ai.google.dev/gemini-api/docs/pricing), [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits) and [structured output](https://ai.google.dev/gemini-api/docs/structured-output).
+- Branch: phase-b/ai-08-live-model-evidence. No live execution or provider cost incurred.
+
+#### 9. Execution record synchronization
+
+- AI-08.01 task card, execution board and current context updated. AI-08.01 blocked. AI-08.02 pending. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- Verify the supplied project facts and secret access, prepare the isolated synthetic run, then execute AI-08.02. INT-03.01 depends on AI-08.02 done.
