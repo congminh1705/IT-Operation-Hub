@@ -18157,3 +18157,10 @@ Sáu lượt gemini-3.5-flash-lite theo thứ tự, ghi độ trễ ms và token
 - Verification from src/backend. With ITOH_TEST_DATABASE_URL on local PostgreSQL, `uv run --no-sync pytest -q --tb=short` returned 98 passed, 2 skipped and 1 Starlette warning. Following the audit projection and additional transition assertions, `uv run --no-sync pytest -q --tb=short tests/test_asset_lifecycle.py tests/test_asset_catalog.py tests/test_planning_inventory.py tests/test_ticket_intake.py` returned 9 passed with the same warning. Scoped Ruff and mypy passed.
 - Actor and asset fixtures are synthetic. Redis and Linux-specific cases were skipped. Browser integration, static OpenAPI reconciliation and full Parent closure belong to INT-04. Migration downgrade was not run and requires resolving In Use records first.
 - Agent verified the backend. PO acceptance is pending. Next Parent is OPS-03 after PO handoff and delivery.
+
+<a id="ops-02-po-acceptance"></a>
+
+## OPS-02 — PO acceptance — 2026-12-01
+
+- Format version 1. PO accepted all three backend leaves and requested the Parent PR. OPS-02.01, OPS-02.02 and OPS-02.03 moved from review to done. [Service verification](#ops-02-service-review) records prior checks. This status update did not run new tests.
+- OPS-02 remains EPIC_IN_PROGRESS pending INT-04. OPS-03 follows after delivery.

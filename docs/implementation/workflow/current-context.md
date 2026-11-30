@@ -14,7 +14,7 @@ authority: derived
 
 ## Latest task report
 
-- OPS-02.01, OPS-02.02 and OPS-02.03 are in review. PostgreSQL backend verification passed. Parent closure requires INT-04. [Evidence](task-history.md#ops-02-service-review).
+- PO accepted OPS-02.01, OPS-02.02 and OPS-02.03 on 2026-12-01. All three are done. OPS-02 remains EPIC_IN_PROGRESS pending INT-04. [PO acceptance](task-history.md#ops-02-po-acceptance).
 
 - PO accepted OPS-01.01 and OPS-01.02 on 2026-12-01. Both are done. OPS-01 remains EPIC_IN_PROGRESS pending INT-04 integration and Parent closure. [PO acceptance](task-history.md#ops-01-po-acceptance).
 
