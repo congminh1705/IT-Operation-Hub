@@ -17703,3 +17703,137 @@ PO accepted AI-05.01 and AI-05.02 and requested a PR. Both service tasks are don
 ### AI-06 backend acceptance - 2026-11-30
 
 PO accepted both backend tasks and requested a PR. AI-06.01 and AI-06.02 are done. Six focused PostgreSQL tests passed for the implementation. No tests rerun for this documentation-only update. Parent remains EPIC_IN_PROGRESS pending INT-03 integration.
+
+<a id="task-ai-07-01-attempt-01"></a>
+
+### AI-07.01 - Attempt 01 - 2026-11-30T22:47:30+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-07.01/attempt-01
+- Task: [specification](../tasks/AI-07.01.md)
+- Parent / phase: AI-07 / B
+- Executor: Codex
+- Started at: after merge of PR #68, exact time unrecorded.
+- Ended at: 2026-11-30T22:47:30+07:00
+- State before / after: pending / review
+- Previous attempt / correction: first attempt.
+
+#### 2. Scope and delivered result
+
+- Authorized objective and result: Use an event-scoped model proposal for eligible affected tasks and retain the event causation in assignment history.
+- Incomplete scope: live provider registration and integrated acceptance.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/automation/re_evaluation.py | proposal_for_affected_task and affected_work_handler | Event-scoped generation, deterministic fallback and guarded effects |
+| src/backend/tests/test_exception_proposals.py | Injected provider on an absence event and policy revocation during generation | Verify persistence, replay, causation and safeguards |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Event-scoped backend | Only affected tasks and valid guards produce an effect | Absence assigns to an eligible candidate and persists causation. Replay does not generate a second proposal. Policy disabled during generation blocks the write. A locked risk task retains its assignment and SLA. | pass | [PostgreSQL test](../../../src/backend/tests/test_exception_proposals.py) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python -m pytest -xq --tb=short tests/test_exception_proposals.py tests/test_manual_allocation.py tests/test_provider_budget.py | Scoped PostgreSQL regression | 6 passed, one Starlette deprecation warning | pass |
+| src/backend | Ruff on both changed files and mypy on re_evaluation.py | Static checks | Passed | pass |
+| deployed integration | Live provider and browser workflow | Full integration evidence | Production worker still uses deterministic path by default. Not run. | not-run |
+
+#### 6. Review
+
+- Reviewer: Codex self-check. PO acceptance pending.
+- Finding: the generator can only supply ranked candidates. Execution rechecks event and policy before writing.
+
+#### 7. Remaining blockers and decisions
+
+- Use an authorized configured provider for live model evidence. AI-08 and INT-03 own those further checks. Whole-backend regression also not run.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/AI-07.01.md#6-evidence-and-handoff) and [implementation](https://github.com/congminh1705/IT-Operation-Hub/commit/5c50b74).
+- Environment: local PostgreSQL, synthetic tickets and injected mock.
+
+#### 9. Execution record synchronization
+
+- Task card, execution board and current context updated. Both leaves review. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- PO reviews both services. AI-08.01 depends on AI-07.02 done.
+
+<a id="task-ai-07-02-attempt-01"></a>
+
+### AI-07.02 - Attempt 01 - 2026-11-30T22:47:30+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-07.02/attempt-01
+- Task: [specification](../tasks/AI-07.02.md)
+- Parent / phase: AI-07 / B
+- Executor: Codex
+- Started at: after merge of PR #68, exact time unrecorded.
+- Ended at: 2026-11-30T22:47:30+07:00
+- State before / after: pending / review
+- Previous attempt / correction: first attempt.
+
+#### 2. Scope and delivered result
+
+- Authorized objective and result: Reuse the guarded executor and exception review path. Revalidate the event and policy after generation and preserve locked work and SLA.
+- Incomplete scope: live provider registration and integrated acceptance.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/automation/re_evaluation.py | proposal_for_affected_task and affected_work_handler | Event-scoped generation, deterministic fallback and guarded effects |
+| src/backend/tests/test_exception_proposals.py | Injected provider on an absence event and policy revocation during generation | Verify persistence, replay, causation and safeguards |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Event-scoped backend | Only affected tasks and valid guards produce an effect | Absence assigns to an eligible candidate and persists causation. Replay does not generate a second proposal. Policy disabled during generation blocks the write. A locked risk task retains its assignment and SLA. | pass | [PostgreSQL test](../../../src/backend/tests/test_exception_proposals.py) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python -m pytest -xq --tb=short tests/test_exception_proposals.py tests/test_manual_allocation.py tests/test_provider_budget.py | Scoped PostgreSQL regression | 6 passed, one Starlette deprecation warning | pass |
+| src/backend | Ruff on both changed files and mypy on re_evaluation.py | Static checks | Passed | pass |
+| deployed integration | Live provider and browser workflow | Full integration evidence | Production worker still uses deterministic path by default. Not run. | not-run |
+
+#### 6. Review
+
+- Reviewer: Codex self-check. PO acceptance pending.
+- Finding: the generator can only supply ranked candidates. Execution rechecks event and policy before writing.
+
+#### 7. Remaining blockers and decisions
+
+- Use an authorized configured provider for live model evidence. AI-08 and INT-03 own those further checks. Whole-backend regression also not run.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/AI-07.02.md#6-evidence-and-handoff) and [implementation](https://github.com/congminh1705/IT-Operation-Hub/commit/5c50b74).
+- Environment: local PostgreSQL, synthetic tickets and injected mock.
+
+#### 9. Execution record synchronization
+
+- Task card, execution board and current context updated. Both leaves review. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- PO reviews both services. AI-08.01 depends on AI-07.02 done.
+
+<a id="ai-07-po-acceptance"></a>
+
+### AI-07 backend acceptance - 2026-11-30
+
+PO accepted AI-07.01 and AI-07.02 and requested a PR. Both backend tasks are done. Six focused PostgreSQL checks passed for the implementation. This documentation-only update did not rerun tests. Parent remains EPIC_IN_PROGRESS pending live-model and integration evidence.
