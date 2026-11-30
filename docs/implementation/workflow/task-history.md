@@ -17939,3 +17939,65 @@ Hydrogen structured JSON retry returned HTTP 503 in 6964 ms (one request, 128 ou
 ### AI-08 Flash-Lite live smoke - 2026-12-01
 
 At PO request, one synthetic generateContent call on gemini-3.5-flash-lite returned HTTP 200 and matched the expected structured JSON. Model version gemini-3.5-flash-lite, 1432 ms, 23 input tokens, 15 output tokens, 38 total, standard service tier. No retries. This verifies the generation probe only. Project-specific Flash-Lite quotas and the fixed PostgreSQL scenario run remain unverified.
+
+<a id="task-ai-08-01-attempt-02"></a>
+
+### AI-08.01 - Attempt 02 - 2026-12-01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-08.01/attempt-02
+- Task: [AI-08.01](../tasks/AI-08.01.md)
+- Parent / phase: AI-08 / B
+- Executor: Codex
+- Started and ended: 2026-12-01, exact clock times not recorded.
+- State before / after: blocked / blocked
+- Previous attempt: [AI-08.01/attempt-01](#task-ai-08-01-attempt-01)
+
+#### 2. Scope and delivered result
+
+PO pinned Flash-Lite for this run. Added a generation adapter for structured DEMO input. The budgeted entry uses the existing PostgreSQL reservation before dispatch, pins one model, and performs one attempt.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/automation/gemini_demo.py | GeminiDemoTransport and generate_demo_proposal | Flash-Lite generation with budgeted execution |
+| src/backend/tests/test_gemini_demo.py | Fixture-driven transport test | Confirm schema, timeout, safe header use and usage parsing |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Live structured output | Correct JSON from pinned model | One HTTP 200, 1.432 seconds, 38 tokens | pass | [Live smoke](#ai-08-flash-lite-smoke) |
+| Free run entry | Project-specific Flash-Lite quotas verified before suite | Flash-Lite project RPM, TPM and RPD not supplied | not-run | [Quota view](https://aistudio.google.com/rate-limit) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python -m pytest -q tests/test_gemini_demo.py tests/test_provider_budget.py tests/test_onboarding_intake.py tests/test_exception_proposals.py | Transport and PostgreSQL regression | 6 passed, one Starlette deprecation warning. Transport fixture is mocked. | pass |
+| src/backend | Ruff check and mypy on gemini_demo.py and test_gemini_demo.py | No findings | Passed | pass |
+| Gemini and PostgreSQL | Fixed AI-08.02 cases | Live proposal and persisted effects | Awaiting project Flash-Lite quota and scenario orchestration | not-run |
+
+#### 6. Review
+
+- Codex self-check. PO approved the model selection. Service and A11 acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- Verify remaining Flash-Lite RPM, TPM and RPD for the project. Configure a conservative verified Free window for the synthetic test DB and execute the fixed cases.
+
+#### 8. Artifacts and evidence
+
+- [AI-08.01 handoff](../tasks/AI-08.01.md#6-evidence-and-handoff)
+- Environment: synthetic inputs, local PostgreSQL, branch phase-b/ai-08-live-model-evidence.
+
+#### 9. Execution record synchronization
+
+- AI-08.01 handoff and current context updated. AI-08.01 remains blocked, AI-08.02 pending. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- Confirm project quota and continue the synthetic live-run integration.
