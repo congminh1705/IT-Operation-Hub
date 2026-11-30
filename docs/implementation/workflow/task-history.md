@@ -17921,3 +17921,10 @@ Verified the main baseline and prepared the fixed synthetic scenario matrix. Pub
 ### AI-08 generation model selection - 2026-11-30
 
 PO approved Gemini 4 Hydrogen (gemini-4-hydrogen) as the primary AI-08 generation model on 2026-11-30. Use Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite) only if Hydrogen is unavailable for the verified Free project. Verify the selected model and project quota before dispatch. Pin one model per evidence run under D-48 and keep paid spend at USD 0.
+
+### AI-08 live entry probe - 2026-11-30
+
+- PO supplied the Gemini 4 Hydrogen quota view: 5 RPM, 250,000 TPM, and 20 RPD. The selected project was described as Free by PO.
+- The local key loaded from the ignored backend .env. Gemini models.get succeeded for models/gemini-4-hydrogen, metadata version 3.0, with generateContent advertised.
+- One synthetic structured JSON generateContent probe with a 128-token output cap returned HTTP 503. No usage was returned, so actual usage and impact on remaining quota are unknown. No retry or fallback was dispatched in this probe. No application or database scenario ran.
+- AI-08.01 stays blocked on a successful structured-output probe and AI-08.02 stays pending.
