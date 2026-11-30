@@ -193,9 +193,9 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [AI-08.02](../tasks/AI-08.02.md) | [AI-08](../03-ai-automation.md#ai-08) | Execute bounded M3 real-model scenario evidence | [AI-08.01](../tasks/AI-08.01.md) | PO | in-progress |
 | [OPS-01.01](../tasks/OPS-01.01.md) | [OPS-01](../04-operations-assistant.md#ops-01) | Implement complete asset metadata and scoped search | [AI-02.02](../tasks/AI-02.02.md), [FND-10.02](../tasks/FND-10.02.md) | PO | done |
 | [OPS-01.02](../tasks/OPS-01.02.md) | [OPS-01](../04-operations-assistant.md#ops-01) | Implement authorized asset detail and assignment history | [OPS-01.01](../tasks/OPS-01.01.md) | PO | done |
-| [OPS-02.01](../tasks/OPS-02.01.md) | [OPS-02](../04-operations-assistant.md#ops-02) | Implement atomic eligible asset issue | [OPS-01.02](../tasks/OPS-01.02.md) | PO | pending |
-| [OPS-02.02](../tasks/OPS-02.02.md) | [OPS-02](../04-operations-assistant.md#ops-02) | Implement idempotent return and guarded asset transitions | [OPS-02.01](../tasks/OPS-02.01.md) | PO | pending |
-| [OPS-02.03](../tasks/OPS-02.03.md) | [OPS-02](../04-operations-assistant.md#ops-02) | Enforce ticket asset lookup and reservation reconciliation | [OPS-02.02](../tasks/OPS-02.02.md) | PO | pending |
+| [OPS-02.01](../tasks/OPS-02.01.md) | [OPS-02](../04-operations-assistant.md#ops-02) | Implement atomic eligible asset issue | [OPS-01.02](../tasks/OPS-01.02.md) | PO | review |
+| [OPS-02.02](../tasks/OPS-02.02.md) | [OPS-02](../04-operations-assistant.md#ops-02) | Implement idempotent return and guarded asset transitions | [OPS-02.01](../tasks/OPS-02.01.md) | PO | review |
+| [OPS-02.03](../tasks/OPS-02.03.md) | [OPS-02](../04-operations-assistant.md#ops-02) | Enforce ticket asset lookup and reservation reconciliation | [OPS-02.02](../tasks/OPS-02.02.md) | PO | review |
 | [OPS-03.01](../tasks/OPS-03.01.md) | [OPS-03](../04-operations-assistant.md#ops-03) | Expose shared two-clock SLA projection | [FND-13.02](../tasks/FND-13.02.md), [WF-05.03](../tasks/WF-05.03.md) | PO | pending |
 | [OPS-03.02](../tasks/OPS-03.02.md) | [OPS-03](../04-operations-assistant.md#ops-03) | Persist deduplicated scan thresholds and recipient intents | [OPS-03.01](../tasks/OPS-03.01.md) | PO | pending |
 | [OPS-03.03](../tasks/OPS-03.03.md) | [OPS-03](../04-operations-assistant.md#ops-03) | Recover delayed scans with observable freshness | [OPS-03.02](../tasks/OPS-03.02.md) | PO | pending |

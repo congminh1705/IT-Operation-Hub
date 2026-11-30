@@ -72,6 +72,7 @@ class TicketCreate(BaseModel):
     category_id: UUID
     impact: Severity
     urgency: Severity
+    asset_id: UUID | None = None
     workflow_context: IntakeContext | None = None
 
     @field_validator("title", "description")

@@ -3,7 +3,18 @@ from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import DateTime, ForeignKey, Index, false, func, or_, select, text, true
+from sqlalchemy import (
+    DateTime,
+    ForeignKey,
+    Index,
+    String,
+    false,
+    func,
+    or_,
+    select,
+    text,
+    true,
+)
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, Session, mapped_column
 from sqlalchemy.sql import Select
@@ -42,6 +53,21 @@ class AssetAssignment(Base):
     holder_id: Mapped[UUID] = mapped_column(ForeignKey("auth_account.id"), index=True)
     assigned_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     returned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    issued_by: Mapped[UUID | None] = mapped_column(ForeignKey("auth_account.id"))
+    department_at_issue_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("org_department.id")
+    )
+    notes: Mapped[str | None] = mapped_column(String(1000))
+
+
+class AssetTransitionReason(Base):
+    __tablename__ = "asset_transition_reason"
+
+    asset_id: Mapped[UUID] = mapped_column(
+        ForeignKey("inventory_asset.id"), primary_key=True
+    )
+    version: Mapped[int] = mapped_column(primary_key=True)
+    reason: Mapped[str] = mapped_column(String(500))
 
 
 class AssetTicketLink(Base):
@@ -148,6 +174,33 @@ def visible_asset(db: Session, actor: Account) -> ColumnElement[bool]:
     return false()
 
 
+def ticket_asset_scope(actor: Account) -> ColumnElement[bool]:
+    if not actor.active:
+        return false()
+    if actor.role in MANAGEMENT:
+        return InventoryAsset.state != "Retired"
+    if actor.role in ("REQUESTER", "TECHNICIAN"):
+        return own_asset(actor)
+    return false()
+
+
+def lock_ticket_asset(db: Session, actor_id: UUID, asset_id: UUID) -> None:
+    actor = db.get(Account, actor_id, populate_existing=True)
+    asset = db.get(
+        InventoryAsset, asset_id, with_for_update=True, populate_existing=True
+    )
+    if (
+        actor is None
+        or asset is None
+        or not db.scalar(
+            select(InventoryAsset.id).where(
+                InventoryAsset.id == asset_id, ticket_asset_scope(actor)
+            )
+        )
+    ):
+        raise TicketCommandRejected(404, "ASSET_NOT_FOUND")
+
+
 def project_asset(actor: Account, asset: InventoryAsset) -> AssetRecord | AssetSummary:
     if actor.role == "REQUESTER":
         return AssetSummary.model_validate(asset)
@@ -161,8 +214,11 @@ def search_assets(
     q: str | None,
     page: int,
     page_size: int,
+    *,
+    ticket_picker: bool = False,
 ) -> AssetPage:
-    query = select(InventoryAsset).where(visible_asset(db, actor))
+    predicate = ticket_asset_scope(actor) if ticket_picker else visible_asset(db, actor)
+    query = select(InventoryAsset).where(predicate)
     if scope == "own":
         query = query.where(own_asset(actor))
     elif scope == "support" and actor.role not in MANAGEMENT:

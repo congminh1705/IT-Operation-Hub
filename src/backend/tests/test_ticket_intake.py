@@ -58,7 +58,7 @@ def test_intake_uses_validated_input_and_server_owned_configuration(
 ) -> None:
     category, team = prepare_catalog(database)
     payload = ticket_payload(category)
-    for forged in ("requester_id", "priority", "team_id", "code", "asset_id", "files"):
+    for forged in ("requester_id", "priority", "team_id", "code", "files"):
         with pytest.raises(ValidationError):
             TicketCreate.model_validate({**payload, forged: str(uuid4())})
     with pytest.raises(ValidationError):

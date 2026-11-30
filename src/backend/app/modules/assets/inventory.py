@@ -44,7 +44,7 @@ class InventoryAsset(Base):
         UniqueConstraint("code", name="uq_inventory_asset_code"),
         UniqueConstraint("serial", name="uq_inventory_asset_serial"),
         CheckConstraint(
-            "state IN ('In Stock', 'Under Repair', 'Retired')",
+            "state IN ('In Stock', 'In Use', 'Under Repair', 'Retired')",
             name="ck_inventory_setup_state",
         ),
         CheckConstraint(
