@@ -17561,3 +17561,9 @@ PO accepted AI-04.01 and AI-04.02 and requested delivery to main by PR. Both ser
 #### 10. Next step
 
 - PO reviews both services. AI-06.01 depends on AI-05.02 done.
+
+<a id="ai-05-po-acceptance"></a>
+
+### AI-05 backend acceptance - 2026-11-30
+
+PO accepted AI-05.01 and AI-05.02 and requested a PR. Both service tasks are done. Previously verified: 95 passed, 2 skipped on PostgreSQL. No tests rerun for this documentation-only update. Parent remains EPIC_IN_PROGRESS pending INT-03 integration.
