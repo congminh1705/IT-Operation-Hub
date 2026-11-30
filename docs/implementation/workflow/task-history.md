@@ -17928,3 +17928,8 @@ PO approved Gemini 4 Hydrogen (gemini-4-hydrogen) as the primary AI-08 generatio
 - The local key loaded from the ignored backend .env. Gemini models.get succeeded for models/gemini-4-hydrogen, metadata version 3.0, with generateContent advertised.
 - One synthetic structured JSON generateContent probe with a 128-token output cap returned HTTP 503. No usage was returned, so actual usage and impact on remaining quota are unknown. No retry or fallback was dispatched in this probe. No application or database scenario ran.
 - AI-08.01 stays blocked on a successful structured-output probe and AI-08.02 stays pending.
+
+### AI-08 live entry retry - 2026-12-01
+
+Gemini 3.8 Flash (gemini-3.8-flash) is an additional PO-approved fallback. Keep Hydrogen as primary and prefer 3.8 Flash over 3.5 Flash-Lite when its project Free availability and quota are verified. A generation run pins one model.
+Hydrogen structured JSON retry returned HTTP 503 in 6964 ms (one request, 128 output-token cap). No usage metadata. Both fallback metadata lookups returned HTTP 200 and advertised generateContent. Project-specific fallback quotas and generation remain unverified. AI-08.01 stays blocked, AI-08.02 has not run.
