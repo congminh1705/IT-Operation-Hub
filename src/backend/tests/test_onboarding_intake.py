@@ -175,7 +175,9 @@ def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
             )
 
         proposal = asyncio.run(
-            generate_sourced_plan(database, admin_id, complete, clock, generate)
+            generate_sourced_plan(
+                database, admin_id, complete, clock, live_generator(database, clock) or generate
+            )
         )
         with database.transaction() as db:
             staff = db.get_one(Account, admin_id)
@@ -324,6 +326,11 @@ def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
         result = validate_onboarding(db, staff, unverified_device, clock)
         assert result.issues == ("inventory",)
         assert result.inventory_snapshot is None and not result.eligible
+        assert db.scalar(
+            select(PlanVersion.id).where(
+                PlanVersion.ticket_id.in_((missing, unverified_device))
+            ).limit(1)
+        ) is None
         with pytest.raises(TicketCommandRejected, match="FORBIDDEN"):
             validate_onboarding(db, db.get_one(Account, requester), missing, clock)
 

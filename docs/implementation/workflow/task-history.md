@@ -18090,3 +18090,30 @@ Linked the live onboarding plan to a real assignment, rechecked KB ACL after a l
 #### 10. Next step
 
 - Complete remaining live cases and verify recipient delivery when the notification service is available. INT-03.01 still depends on AI-08.02 done.
+
+## AI-08.02 — bổ sung bằng chứng khóa và thu hồi policy
+
+- Format version: 1. Ngày 2026-12-01. Trạng thái `in-progress`. Phạm vi TC-OPS06 và TC-OPS08 trên fixture DEMO.
+- TC-OPS06 PASS. Task bị khóa và đang thực hiện. Handler tạo bằng chứng ngoại lệ, giữ người phụ trách và SLA, và không gọi model.
+- TC-OPS08 PASS. Policy bị tắt sau khi handler đã chuyển vào callback đề xuất. Flash-Lite trả kết quả thành công nhưng handler không phân công và PostgreSQL giữ người phụ trách cùng SLA. Model `gemini-3.5-flash-lite`, 1023 ms, dự trữ 20.480 token, đo 145 đầu vào và 95 đầu ra, chi phí ghi nhận USD 0.
+- TC-OPS05 chạy lại PASS. Khi policy được bật lại, phân công hợp lệ được lưu cùng sự kiện và replay không phân công lần nữa. Cùng model, 941 ms, dự trữ 20.480 token, đo 147 đầu vào và 94 đầu ra, chi phí ghi nhận USD 0.
+- Lệnh trong `src/backend` với PostgreSQL cục bộ port 55432 và `ITOH_AI08_LIVE_SMOKE=1`: `uv run --no-sync --env-file .env pytest -q -s --tb=short tests/test_exception_proposals.py`. Lần đầu PostgreSQL ngắt kết nối khi WSL dừng. Chạy lại với WSL hoạt động đạt 1 passed, 1 cảnh báo Starlette.
+- TC-OPS01 giao thông báo còn chờ OPS-04.01. TC-OPS02/03/04/07/09 giữ mức bằng chứng đã ghi ở attempt-02. Chưa đủ điều kiện chuyển review.
+
+<a id="ai08-five-cases"></a>
+
+## AI-08.02 — Kiểm chứng năm ca A11 trên PostgreSQL
+
+Format version 1 · 2026-12-01 · Agent kiểm tra · in-progress
+
+| Ca | Kết quả và bằng chứng quan sát |
+| --- | --- |
+| TC-OPS02 | PASS. Thiếu danh sách nhân viên, số lượng, hạn và cấu hình dẫn tới yêu cầu bổ sung. Replay bị đánh dấu stale. Kiểm tra hội thoại trả một bình luận công khai. Truy vấn PostgreSQL xác nhận ticket chưa có phiên bản kế hoạch. |
+| TC-OPS03 | PASS. Thiết bị chưa xác minh bị chặn ở bước kiểm tra tồn kho. Khi không còn ứng viên, hai lần chạy cho một audit CAPACITY, không gọi model và task chưa có người phụ trách. |
+| TC-OPS04 | PASS. Tạo đề xuất bằng Gemini rồi cố ý đưa cạnh tự tham chiếu và chỉ số ngoài DAG vào bước lưu. Domain từ chối và chưa ghi phiên bản. Test API riêng xác nhận chu trình bị trả 422 và số kế hoạch bằng 0. |
+| TC-OPS07 | PASS. Xếp hạng thật chứa ứng viên đủ điều kiện. Hai lần commit đồng thời cùng intent trả cùng kết quả, version chỉ tăng một. Hai yêu cầu API khác task tranh cùng năng lực cho một HTTP 200 và một 409 INSUFFICIENT_CAPACITY. |
+| TC-OPS09 | PASS với lỗi vận chuyển được tạo có kiểm soát. Adapter phân loại timeout, refusal và invalid. Ledger PostgreSQL giữ unknown khi timeout hoặc thiếu usage. Lượt fixture có usage được quyết toán 70/18 token. Các kết quả lỗi này đến từ transport kiểm thử. |
+
+Chạy từ src/backend với ITOH_AI08_LIVE_SMOKE=1 và ITOH_TEST_DATABASE_URL trỏ PostgreSQL DEMO. Lệnh: `uv run --no-sync --env-file .env pytest -q -s --tb=short tests/test_onboarding_intake.py tests/test_plan_dag.py tests/test_manual_allocation.py tests/test_exception_proposals.py tests/test_provider_budget.py`. Kết quả cuối 13 passed, 1 cảnh báo Starlette, 16,89 giây.
+
+Sáu lượt gemini-3.5-flash-lite theo thứ tự, ghi độ trễ ms và token vào/ra: 1132 (179/137), 939 (179/134), 1114 (148/103), 936 (149/130), 1015 (146/97), 1327 (149/98). Dự trữ 20480 token mỗi lượt, chi phí ghi nhận USD 0. Các lượt gọi dùng dữ liệu DEMO tổng hợp. Phần giao thông báo TC-OPS01 chờ OPS-04.01. Chưa có nghiệm thu PO.

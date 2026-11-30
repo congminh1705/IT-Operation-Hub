@@ -514,7 +514,7 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
             generate=generator,
         )
 
-    ranking = asyncio.run(rank_for_task(rank))
+    ranking = asyncio.run(rank_for_task(live_generator(database, lambda: now) or rank))
     assert isinstance(ranking, tuple) and executable in ranking
     with pytest.raises(TicketCommandRejected, match="INVALID_CANDIDATE_RANKING"):
         asyncio.run(rank_for_task(forged))
@@ -771,10 +771,15 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
             clock=lambda: now,
         )
 
+    assert proposal_intents == []
+    generate_guarded = live_generator(database, lambda: now) or rank
+
     async def revoke_during_proposal(_: UUID, request: ProviderInput) -> ProviderResult:
         with database.transaction() as session:
             session.get_one(AutomationPolicy, executable.policy_id).enabled = False
-        return await rank(request)
+        response = await generate_guarded(request)
+        assert response.status == "succeeded"
+        return response
 
     guarded = affected_work_handler(
         database, lambda: now, generate=revoke_during_proposal
