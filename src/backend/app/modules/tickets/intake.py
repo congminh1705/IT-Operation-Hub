@@ -1,9 +1,16 @@
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 from uuid import UUID
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    field_validator,
+)
 from sqlalchemy import Sequence, select
 from sqlalchemy.orm import Session
 
@@ -15,8 +22,15 @@ from app.modules.tickets.categories import TicketCategory
 type Severity = Literal["HIGH", "MEDIUM", "LOW"]
 
 
+EmployeeName = Annotated[
+    str,
+    StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=120),
+]
+
+
 class IntakeContext(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    workflow_version_id: UUID | None = None
 
     workflow_type: str | None = Field(
         default=None, min_length=1, max_length=120, strict=True
@@ -24,12 +38,23 @@ class IntakeContext(BaseModel):
     goal: str | None = Field(default=None, min_length=1, max_length=2000, strict=True)
     deadline: AwareDatetime | None = None
     machine_count: int | None = Field(default=None, ge=1, strict=True)
+    employees: list[EmployeeName] | None = Field(default=None, max_length=10000)
+    device_configuration: str | None = Field(
+        default=None, min_length=1, max_length=120, strict=True
+    )
 
-    @field_validator("workflow_type", "goal")
+    @field_validator("workflow_type", "goal", "device_configuration")
     @classmethod
     def context_has_no_nul(cls, value: str | None) -> str | None:
         if value is not None and chr(0) in value:
             raise ValueError("Invalid context")
+        return value
+
+    @field_validator("employees")
+    @classmethod
+    def employees_have_no_nul(cls, value: list[str] | None) -> list[str] | None:
+        if value is not None and any(chr(0) in name for name in value):
+            raise ValueError("Invalid employee list")
         return value
 
     @field_validator("deadline")

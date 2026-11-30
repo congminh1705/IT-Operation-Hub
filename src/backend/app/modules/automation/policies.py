@@ -58,6 +58,7 @@ class PolicyEffect(Base):
 
 class PolicyScope(BaseModel):
     model_config = ConfigDict(extra="forbid")
+    publish_onboarding_clarification: bool = Field(default=False, strict=True)
 
     team_ids: list[UUID] = Field(min_length=1, max_length=50)
     priorities: list[Priority] = Field(min_length=1, max_length=4)
