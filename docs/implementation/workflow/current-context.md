@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- OPS-01 service delivery is ready for PO review. OPS-01.01 and OPS-01.02 are review. INT-04 owns frontend integration and Parent closure. [Latest evidence](task-history.md#ops-01-service-review).
+
 - AI-08.01 review, AI-08.02 in-progress. Live onboarding plan and assignment, live ACL suppression, Redis recovery and Linux SIGKILL replay passed. Locked work skipped model generation and a successful Flash-Lite result could not reassign work after policy revocation (TC-OPS06/08). TC-OPS02/03/04/07/09 verified on PostgreSQL ([five-case evidence](task-history.md#ai08-five-cases)). PO authorized a partial AI-08 PR into main. AI-08.02 remains in-progress. The [OPS-04.01 handoff](../tasks/OPS-04.01.md) requires resuming TC-OPS01 after recipient delivery is implemented. [Latest evidence](task-history.md#task-ai-08-02-attempt-02).
 
 - AI-08 preflight is blocked on verified Gemini Free project access. AI-08.02 remains pending and A11 live evidence has not run. [Preflight and case matrix](task-history.md#task-ai-08-01-attempt-01).

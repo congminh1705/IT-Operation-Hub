@@ -18117,3 +18117,19 @@ Format version 1 · 2026-12-01 · Agent kiểm tra · in-progress
 Chạy từ src/backend với ITOH_AI08_LIVE_SMOKE=1 và ITOH_TEST_DATABASE_URL trỏ PostgreSQL DEMO. Lệnh: `uv run --no-sync --env-file .env pytest -q -s --tb=short tests/test_onboarding_intake.py tests/test_plan_dag.py tests/test_manual_allocation.py tests/test_exception_proposals.py tests/test_provider_budget.py`. Kết quả cuối 13 passed, 1 cảnh báo Starlette, 16,89 giây.
 
 Sáu lượt gemini-3.5-flash-lite theo thứ tự, ghi độ trễ ms và token vào/ra: 1132 (179/137), 939 (179/134), 1114 (148/103), 936 (149/130), 1015 (146/97), 1327 (149/98). Dự trữ 20480 token mỗi lượt, chi phí ghi nhận USD 0. Các lượt gọi dùng dữ liệu DEMO tổng hợp. Phần giao thông báo TC-OPS01 chờ OPS-04.01. Chưa có nghiệm thu PO.
+
+<a id="ops-01-service-review"></a>
+
+## OPS-01.01 and OPS-01.02 — Service review — 2026-12-01
+
+- Format version 1. Phase B. Executor Codex. OPS-01.01 moved from in-progress to review. OPS-01.02 moved from pending to review after the catalog service checks. Parent remains EPIC_IN_PROGRESS pending PO review and INT-04 closure.
+
+| Task | Expected outcome | Actual and evidence |
+| --- | --- | --- |
+| OPS-01.01 | Management metadata edits and asset lookup scoped before counts | PASS. PostgreSQL-backed API checks reject requester mutation, holder mass assignment, duplicate code/serial, reversed dates and stale version. Optional serial and valid dates persist. Requester search excludes invisible records and serial matches. |
+| OPS-01.02 | Scoped history, retained repair holder and independent ticket access | PASS. Requester sees current assignment only and changing asset ID returns 404. Technician support history is paged. Ticket transfer removes that ticket from link results and counts. Losing the last support link removes asset access. Repair retains the holder in detail and after metadata edits. |
+
+- Source paths. `app/modules/assets/catalog.py`, `app/modules/assets/inventory.py`, `app/modules/organization/http.py`, migration `0037_asset_metadata`, and [API regression fixture](../../../src/backend/tests/test_asset_catalog.py).
+- Commands from src/backend. `uv run --no-sync pytest -q --tb=short` with local disposable PostgreSQL produced 97 passed, 2 skipped, 1 Starlette deprecation warning. Redis-specific and Linux hard-crash checks were skipped in this run. Initial catalog and planning inventory run passed 3 tests before the final history and ticket assertions. Ruff and mypy passed on the changed backend modules. The asset test verifies the runtime ticket-link operation ID.
+- Agent verification complete for the scoped backend. PO acceptance pending. Assignment and ticket link data were seeded with synthetic rows. Issue, return and link mutation belong to OPS-02. Real browser integration and static/runtime asset DTO reconciliation remain with INT-04. Migration upgrade was exercised through the PostgreSQL fixture. Downgrade was not run and restoring serial NOT NULL requires rows with missing serials to be resolved first.
+- Next eligible task after PO acceptance of OPS-01.02 is OPS-02.01. INT-04 remains the owner of browser and package closure.
