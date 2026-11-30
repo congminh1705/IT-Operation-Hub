@@ -89,7 +89,7 @@ This **work-package/epic registry** retains all 88 stable scope IDs. The registr
 | Work package | Outcome | Planning dependencies | Epic state |
 | --- | --- | --- | --- |
 | [FE-01](06-frontend-first.md#fe-01) | Frontend scaffold and mock contract | — | EPIC_DONE |
-| [FE-02](06-frontend-first.md#fe-02) | Design system and responsive workspace shell | FE-01 | EPIC_IN_PROGRESS |
+| [FE-02](06-frontend-first.md#fe-02) | Design system and responsive workspace shell | FE-01 | EPIC_DONE |
 | [FE-03](06-frontend-first.md#fe-03) | Login, profile and password interaction | FE-02 | EPIC_DONE |
 | [FE-04](06-frontend-first.md#fe-04) | Administration and SLA configuration screens | FE-03 | EPIC_DONE |
 | [FE-05](06-frontend-first.md#fe-05) | Ticket list, search and create form | FE-03 | EPIC_DONE |
@@ -198,4 +198,4 @@ Completion record
 Application evidence is currently **NOT RUN**. Documentation checks for this backlog establish only link/ID/coverage/dependency consistency.
 
 
-Parent delivery: one PR per completed work package, using a Parent branch such as `phase-b/fnd-18-audit-search` and PR title `Phase B | FND-18 | <specific outcome>`. FE-01 PR #1 and FE-02 baseline PR #2 are merged. FE-02.04 is done; remaining FE-02 delta delivery follows Parent closure. Preserve the phase branch; follow [workflow PR rules](workflow/task-workflow.md#parent-pull-requests).
+Parent delivery: one PR per completed work package, using a Parent branch such as `phase-b/fnd-18-audit-search` and PR title `Phase B | FND-18 | <specific outcome>`. FE-01 PR #1 and FE-02 baseline PR #2 are merged. FE-02 remaining delivery merged in PR #3. All four FE-02 tasks are done and PO closed the Parent on 2026-11-30. Preserve the phase branch; follow [workflow PR rules](workflow/task-workflow.md#parent-pull-requests).
