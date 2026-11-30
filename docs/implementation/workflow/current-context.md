@@ -14,7 +14,7 @@ authority: derived
 
 ## Latest task report
 
-- AI-08.01 review, AI-08.02 in-progress. Live onboarding plan and assignment, live ACL suppression, Redis recovery and Linux SIGKILL replay passed. Recipient delivery remains open in OPS-04.01. [Latest evidence](task-history.md#task-ai-08-02-attempt-02).
+- AI-08.01 review, AI-08.02 in-progress. Live onboarding plan and assignment, live ACL suppression, Redis recovery and Linux SIGKILL replay passed. Locked work skipped model generation and a successful Flash-Lite result could not reassign work after policy revocation (TC-OPS06/08). TC-OPS02/03/04/07/09 verified on PostgreSQL ([five-case evidence](task-history.md#ai08-five-cases)). PO authorized a partial AI-08 PR into main. AI-08.02 remains in-progress. The [OPS-04.01 handoff](../tasks/OPS-04.01.md) requires resuming TC-OPS01 after recipient delivery is implemented. [Latest evidence](task-history.md#task-ai-08-02-attempt-02).
 
 - AI-08 preflight is blocked on verified Gemini Free project access. AI-08.02 remains pending and A11 live evidence has not run. [Preflight and case matrix](task-history.md#task-ai-08-01-attempt-01).
 - AI-08 now pins gemini-3.5-flash-lite. Live smoke passed. The DEMO transport and its budgeted entry point are ready. The full run still needs verified project quota. [Attempt 02](task-history.md#task-ai-08-01-attempt-02).
