@@ -63,7 +63,7 @@ export function Topbar({
         />
         <button
           type="submit"
-          className="shell-icon-button"
+          className="shell-icon-button shell-search-submit"
           aria-label="Tìm yêu cầu"
         >
           <Icon name="arrow-right" />
