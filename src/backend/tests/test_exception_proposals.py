@@ -1,3 +1,5 @@
+import asyncio
+from collections.abc import Awaitable, Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from uuid import UUID, uuid4
@@ -23,7 +25,13 @@ from app.main import create_app
 from app.modules.auth.service import AuthService
 from app.modules.automation import execution
 from app.modules.automation.affected_work import affected_tasks
+from app.modules.automation.candidate_ranking import (
+    CandidateShortage,
+    rank_and_assign,
+    rank_assignment_candidates,
+)
 from app.modules.automation.execution import (
+    AssignmentSnapshot,
     execute_assignment,
     prepare_assignment,
     revalidate_assignment,
@@ -40,6 +48,7 @@ from app.modules.automation.proposals import (
     VersionReference,
     store_exception_snapshot,
 )
+from app.modules.automation.provider import Proposal, ProviderInput, ProviderResult
 from app.modules.automation.re_evaluation import affected_work_handler
 from app.modules.organization.models import TeamMember
 from app.modules.tickets.assignment import TicketCommandRejected
@@ -462,6 +471,85 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
     )
     with database.transaction() as session:
         session.get_one(AutomationPolicy, executable.policy_id).enabled = True
+
+    async def rank(request: ProviderInput) -> ProviderResult:
+        aliases = tuple(source.id for source in request.sources)
+        assert admin_id not in aliases
+        assert all(
+            source.excerpt.startswith("Completion in minutes: ")
+            for source in request.sources
+        )
+        return ProviderResult(
+            "succeeded",
+            "mock",
+            1,
+            output=Proposal(
+                kind="proposal",
+                summary="Available slots",
+                source_ids=aliases,
+                candidate_order=aliases,
+            ),
+        )
+
+    async def forged(request: ProviderInput) -> ProviderResult:
+        reply = await rank(request)
+        assert isinstance(reply.output, Proposal)
+        return ProviderResult(
+            "succeeded",
+            "mock",
+            1,
+            output=reply.output.model_copy(update={"candidate_order": (uuid4(),)}),
+        )
+
+    async def rank_for_task(
+        generator: Callable[[ProviderInput], Awaitable[ProviderResult]],
+    ) -> tuple[AssignmentSnapshot, ...] | CandidateShortage:
+        return await rank_assignment_candidates(
+            database,
+            actor_id=admin_id,
+            task_id=executable.task_id,
+            policy_id=executable.policy_id,
+            clock=lambda: now,
+            generate=generator,
+        )
+
+    ranking = asyncio.run(rank_for_task(rank))
+    assert isinstance(ranking, tuple) and executable in ranking
+    with pytest.raises(TicketCommandRejected, match="INVALID_CANDIDATE_RANKING"):
+        asyncio.run(rank_for_task(forged))
+
+    shortage_intent = uuid4()
+    with database.transaction() as session:
+        membership = session.get_one(TeamMember, (executable.team_id, admin_id))
+        membership.active = False
+
+    async def should_not_rank(_: ProviderInput) -> ProviderResult:
+        pytest.fail("No candidate should be sent to the model")
+
+    for _ in range(2):
+        shortage = asyncio.run(
+            rank_and_assign(
+                database,
+                shortage_intent,
+                actor_id=admin_id,
+                task_id=executable.task_id,
+                policy_id=executable.policy_id,
+                clock=lambda: now,
+                generate=should_not_rank,
+            )
+        )
+        assert isinstance(shortage, CandidateShortage) and shortage.audit_id
+    with database.transaction() as session:
+        evidence = session.scalars(
+            select(AuditLog).where(
+                AuditLog.target_id == executable.task_id,
+                AuditLog.action == "task.assignment_shortage",
+            )
+        ).one()
+        assert evidence.before_after_redacted["after"]["reason_code"] == "CAPACITY"
+        assert session.get_one(WorkTask, executable.task_id).assignee_id is None
+        session.get_one(TeamMember, (executable.team_id, admin_id)).active = True
+
     intent = uuid4()
 
     def commit():

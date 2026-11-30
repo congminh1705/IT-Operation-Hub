@@ -17567,3 +17567,139 @@ PO accepted AI-04.01 and AI-04.02 and requested delivery to main by PR. Both ser
 ### AI-05 backend acceptance - 2026-11-30
 
 PO accepted AI-05.01 and AI-05.02 and requested a PR. Both service tasks are done. Previously verified: 95 passed, 2 skipped on PostgreSQL. No tests rerun for this documentation-only update. Parent remains EPIC_IN_PROGRESS pending INT-03 integration.
+
+<a id="task-ai-06-01-attempt-01"></a>
+
+### AI-06.01 - Attempt 01 - 2026-11-30T22:42:04+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-06.01/attempt-01
+- Task: [specification](../tasks/AI-06.01.md)
+- Parent / phase: AI-06 / B
+- Executor: Codex
+- Started at: after verifying merge of PR #67, exact clock time not recorded.
+- Ended at: 2026-11-30T22:42:04+07:00
+- State before / after: pending / review
+- Previous attempt / correction: first recorded attempt.
+
+#### 2. Scope and delivered result
+
+- Authorized objective and result: Filter by backend eligibility and schedule. Send ephemeral aliases and completion time only. Reject invented aliases and unsupported order.
+- Incomplete scope: integrated worker, live provider and browser evidence.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/automation/candidate_ranking.py | rank_assignment_candidates, rank_and_assign | Bound model input, validate ranking, route assignment or audited shortage |
+| src/backend/app/modules/automation/provider.py and app/infrastructure/events.py | candidate_order and infeasible_candidates | Typed model output and aggregate audit evidence |
+| src/backend/tests/test_exception_proposals.py | PostgreSQL scenarios | Forged candidate, revoked membership, replay and executor regression |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| AI-06 scoped service acceptance | Eligible candidates only, locked assignment and shortage evidence | Mock saw only aliases and completion offsets. Forged ID rejected. Revoked membership yielded one audit, no assignment. Existing contention and policy tests passed. | pass | [Tests](../../../src/backend/tests/test_exception_proposals.py) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python -m pytest -xq --tb=short tests/test_exception_proposals.py tests/test_manual_allocation.py tests/test_provider_budget.py | PostgreSQL with synthetic fixtures | 6 passed, one Starlette deprecation warning | pass |
+| src/backend | Ruff on four changed Python files and mypy on the three production modules | Scoped static checks | Pass | pass |
+| worker/provider/browser | Live integrated journey and full regression | Further evidence | Not run in this delivery | not-run |
+
+#### 6. Review
+
+- Reviewer: Codex. PO acceptance pending.
+- Finding: validate model output as an exact permutation of the supplied aliases and reconcile against completion order.
+
+#### 7. Remaining blockers and decisions
+
+- INT-03 owns integrated acceptance. The shortage is an audit record. The current service entry requires an injected provider executor.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/AI-06.01.md#6-evidence-and-handoff) and [implementation](https://github.com/congminh1705/IT-Operation-Hub/commit/a4e9fc8).
+- Environment: local PostgreSQL, synthetic data and provider mock.
+
+#### 9. Execution record synchronization
+
+- Task card, execution board and current context updated. Both leaves review. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- PO reviews the backend. AI-07 waits for its prerequisites and explicit assignment.
+
+<a id="task-ai-06-02-attempt-01"></a>
+
+### AI-06.02 - Attempt 01 - 2026-11-30T22:42:04+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-06.02/attempt-01
+- Task: [specification](../tasks/AI-06.02.md)
+- Parent / phase: AI-06 / B
+- Executor: Codex
+- Started at: after verifying merge of PR #67, exact clock time not recorded.
+- Ended at: 2026-11-30T22:42:04+07:00
+- State before / after: pending / review
+- Previous attempt / correction: first recorded attempt.
+
+#### 2. Scope and delivered result
+
+- Authorized objective and result: Use the existing locked assignment executor. If there is no candidate, recheck eligibility and record one scoped shortage audit per intent.
+- Incomplete scope: integrated worker, live provider and browser evidence.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/automation/candidate_ranking.py | rank_assignment_candidates, rank_and_assign | Bound model input, validate ranking, route assignment or audited shortage |
+| src/backend/app/modules/automation/provider.py and app/infrastructure/events.py | candidate_order and infeasible_candidates | Typed model output and aggregate audit evidence |
+| src/backend/tests/test_exception_proposals.py | PostgreSQL scenarios | Forged candidate, revoked membership, replay and executor regression |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| AI-06 scoped service acceptance | Eligible candidates only, locked assignment and shortage evidence | Mock saw only aliases and completion offsets. Forged ID rejected. Revoked membership yielded one audit, no assignment. Existing contention and policy tests passed. | pass | [Tests](../../../src/backend/tests/test_exception_proposals.py) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python -m pytest -xq --tb=short tests/test_exception_proposals.py tests/test_manual_allocation.py tests/test_provider_budget.py | PostgreSQL with synthetic fixtures | 6 passed, one Starlette deprecation warning | pass |
+| src/backend | Ruff on four changed Python files and mypy on the three production modules | Scoped static checks | Pass | pass |
+| worker/provider/browser | Live integrated journey and full regression | Further evidence | Not run in this delivery | not-run |
+
+#### 6. Review
+
+- Reviewer: Codex. PO acceptance pending.
+- Finding: validate model output as an exact permutation of the supplied aliases and reconcile against completion order.
+
+#### 7. Remaining blockers and decisions
+
+- INT-03 owns integrated acceptance. The shortage is an audit record. The current service entry requires an injected provider executor.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/AI-06.02.md#6-evidence-and-handoff) and [implementation](https://github.com/congminh1705/IT-Operation-Hub/commit/a4e9fc8).
+- Environment: local PostgreSQL, synthetic data and provider mock.
+
+#### 9. Execution record synchronization
+
+- Task card, execution board and current context updated. Both leaves review. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- PO reviews the backend. AI-07 waits for its prerequisites and explicit assignment.
+
+<a id="ai-06-po-acceptance"></a>
+
+### AI-06 backend acceptance - 2026-11-30
+
+PO accepted both backend tasks and requested a PR. AI-06.01 and AI-06.02 are done. Six focused PostgreSQL tests passed for the implementation. No tests rerun for this documentation-only update. Parent remains EPIC_IN_PROGRESS pending INT-03 integration.

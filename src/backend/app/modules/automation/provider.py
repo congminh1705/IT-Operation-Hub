@@ -45,6 +45,7 @@ class Proposal(BaseModel):
     summary: Text
     source_ids: tuple[UUID, ...] = Field(max_length=12)
     plan: "ProviderPlan | None" = None
+    candidate_order: tuple[UUID, ...] | None = Field(default=None, max_length=12)
 
 
 class ProviderPlan(BaseModel):
