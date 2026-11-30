@@ -13946,6 +13946,16 @@
                   "type": "string"
                 }
               },
+              "employees": {
+                "type": ["array", "null"],
+                "maxItems": 10000,
+                "items": {"type": "string", "minLength": 1, "maxLength": 120}
+              },
+              "device_configuration": {
+                "type": ["string", "null"],
+                "minLength": 1,
+                "maxLength": 120
+              },
               "machine_count": {
                 "type": "integer",
                 "minimum": 1

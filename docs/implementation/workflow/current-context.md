@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- AI-04 EPIC_IN_PROGRESS. AI-04.01 is blocked on confirming the employee verification source. AI-04.02 has working public clarification and sequential replay coverage. Final PostgreSQL check: 8 passed. [AI-04.01](task-history.md#task-ai-04-01-attempt-01) and [AI-04.02](task-history.md#task-ai-04-02-attempt-01).
+
 - FE-02 EPIC_DONE after PO confirmation on 2026-11-30. All four tasks done, baseline PR #2 and remaining-delivery PR #3 merged. [Closure](task-history.md#fe-02-parent-closure).
 
 - AI-03 EPIC_DONE after PO accepted all three backend tasks on 2026-11-30. Backend 94 passed, 2 skipped. Live Gemini not run. [Acceptance](task-history.md#ai-03-po-acceptance). [PR #63](https://github.com/congminh1705/IT-Operation-Hub/pull/63) open into main.

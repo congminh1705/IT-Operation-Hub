@@ -17140,3 +17140,152 @@ PostgreSQL used the local development port with per-test schemas. Redis used the
 #### 10. Next step
 
 - No subsequent implementation started in this closure.
+
+<a id="task-ai-04-01-attempt-01"></a>
+
+### AI-04.01 ? Attempt 01 ? 2026-11-30
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-04.01/attempt-01
+- Task: [task specification](../tasks/AI-04.01.md)
+- Parent / phase: AI-04 / Phase B
+- Executor: Codex
+- Started at: 2026-11-30T14:27:00+07:00 (approximate)
+- Ended at: 2026-11-30T14:32:00+07:00 (approximate)
+- State before / after: pending / blocked
+- Previous attempt / correction: none, first attempt
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Validate onboarding source completeness.
+- Delivered this attempt: Read the confirmed ticket and current scoped inventory. Reject missing fields, inaccessible tickets and unknown inventory.
+- Incomplete scope / deviations: Choose who verifies requester-provided employees and what versioned record proves verification. The persisted ticket records the submission only.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/automation/intake.py | Onboarding validation and clarification command | Intake service |
+| src/backend/app/modules/tickets/intake.py and docs/api/openapi.json | Optional structured onboarding fields | Confirmed input contract |
+| src/backend/tests/test_onboarding_intake.py | PostgreSQL scenario | Missing inputs, unknown inventory, permissions and replay |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Section 5 service checks | Validate source and authorization before any effect | Read the confirmed ticket and current scoped inventory. Reject missing fields, inaccessible tickets and unknown inventory. | pass | [Test](../../../src/backend/tests/test_onboarding_intake.py) |
+| Section 5 remaining scope | Complete mapped criterion | Choose who verifies requester-provided employees and what versioned record proves verification. The persisted ticket records the submission only. | not-run | [Task card](../tasks/AI-04.01.md) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | `.venv/Scripts/python.exe -m pytest -xq --tb=short tests/test_onboarding_intake.py tests/test_ticket_intake.py tests/test_planning_inventory.py` | Real PostgreSQL checks | 8 passed after recreating the local test container | pass |
+| src/backend | Ruff and mypy on both intake modules and test_onboarding_intake.py | No findings | Both passed | pass |
+| repo root | `python docs/api/generate_frontend_contract.py --check` | Selected generated contract matches | 21 operations matched | pass |
+| src/backend | Initial PostgreSQL run before container recreation | Tests execute | Connection timed out during fixture setup | fail |
+
+#### 6. Review
+
+- Type / reviewer: Codex self-check. PO acceptance pending.
+- Findings / resolution: Choose who verifies requester-provided employees and what versioned record proves verification. The persisted ticket records the submission only.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: Choose who verifies requester-provided employees and what versioned record proves verification. The persisted ticket records the submission only.
+- Required resolution / owner: PO confirms the employee source. Codex completes the affected checks.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/AI-04.01.md#6-evidence-and-handoff)
+- Logs / screenshots / reports: terminal check results above
+- Commit / build / environment: local PostgreSQL and branch phase-b/ai-04-intake-clarification
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated and linked.
+- Execution-board task row: blocked, PO owner and Codex executor.
+- Current context: updated with both attempt links.
+- Parent state: EPIC_IN_PROGRESS pending the remaining acceptance.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Resume AI-04.01 before closing AI-04.02.
+- Eligibility / remaining prerequisite: Resolve the recorded source and verification gaps.
+
+
+<a id="task-ai-04-02-attempt-01"></a>
+
+### AI-04.02 ? Attempt 01 ? 2026-11-30
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-04.02/attempt-01
+- Task: [task specification](../tasks/AI-04.02.md)
+- Parent / phase: AI-04 / Phase B
+- Executor: Codex
+- Started at: 2026-11-30T14:27:00+07:00 (approximate)
+- Ended at: 2026-11-30T14:32:00+07:00 (approximate)
+- State before / after: pending / in-progress
+- Previous attempt / correction: none, first attempt
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Persist deduplicated public clarification.
+- Delivered this attempt: An authorized ticket actor can publish structured prompts. Replaying the same missing input returns the original public comment.
+- Incomplete scope / deviations: Formal handoff depends on AI-04.01. Concurrent replay and internal-text isolation still need dedicated evidence.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/automation/intake.py | Onboarding validation and clarification command | Intake service |
+| src/backend/app/modules/tickets/intake.py and docs/api/openapi.json | Optional structured onboarding fields | Confirmed input contract |
+| src/backend/tests/test_onboarding_intake.py | PostgreSQL scenario | Missing inputs, unknown inventory, permissions and replay |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Section 5 service checks | Validate source and authorization before any effect | An authorized ticket actor can publish structured prompts. Replaying the same missing input returns the original public comment. | pass | [Test](../../../src/backend/tests/test_onboarding_intake.py) |
+| Section 5 remaining scope | Complete mapped criterion | Formal handoff depends on AI-04.01. Concurrent replay and internal-text isolation still need dedicated evidence. | not-run | [Task card](../tasks/AI-04.02.md) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | `.venv/Scripts/python.exe -m pytest -xq --tb=short tests/test_onboarding_intake.py tests/test_ticket_intake.py tests/test_planning_inventory.py` | Real PostgreSQL checks | 8 passed after recreating the local test container | pass |
+| src/backend | Ruff and mypy on both intake modules and test_onboarding_intake.py | No findings | Both passed | pass |
+| repo root | `python docs/api/generate_frontend_contract.py --check` | Selected generated contract matches | 21 operations matched | pass |
+| src/backend | Initial PostgreSQL run before container recreation | Tests execute | Connection timed out during fixture setup | fail |
+
+#### 6. Review
+
+- Type / reviewer: Codex self-check. PO acceptance pending.
+- Findings / resolution: Formal handoff depends on AI-04.01. Concurrent replay and internal-text isolation still need dedicated evidence.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: Formal handoff depends on AI-04.01. Concurrent replay and internal-text isolation still need dedicated evidence.
+- Required resolution / owner: PO confirms the employee source. Codex completes the affected checks.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/AI-04.02.md#6-evidence-and-handoff)
+- Logs / screenshots / reports: terminal check results above
+- Commit / build / environment: local PostgreSQL and branch phase-b/ai-04-intake-clarification
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated and linked.
+- Execution-board task row: in-progress, PO owner and Codex executor.
+- Current context: updated with both attempt links.
+- Parent state: EPIC_IN_PROGRESS pending the remaining acceptance.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Resume AI-04.01 before closing AI-04.02.
+- Eligibility / remaining prerequisite: Resolve the recorded source and verification gaps.
