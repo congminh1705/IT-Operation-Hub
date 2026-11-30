@@ -18133,3 +18133,10 @@ Sáu lượt gemini-3.5-flash-lite theo thứ tự, ghi độ trễ ms và token
 - Commands from src/backend. `uv run --no-sync pytest -q --tb=short` with local disposable PostgreSQL produced 97 passed, 2 skipped, 1 Starlette deprecation warning. Redis-specific and Linux hard-crash checks were skipped in this run. Initial catalog and planning inventory run passed 3 tests before the final history and ticket assertions. Ruff and mypy passed on the changed backend modules. The asset test verifies the runtime ticket-link operation ID.
 - Agent verification complete for the scoped backend. PO acceptance pending. Assignment and ticket link data were seeded with synthetic rows. Issue, return and link mutation belong to OPS-02. Real browser integration and static/runtime asset DTO reconciliation remain with INT-04. Migration upgrade was exercised through the PostgreSQL fixture. Downgrade was not run and restoring serial NOT NULL requires rows with missing serials to be resolved first.
 - Next eligible task after PO acceptance of OPS-01.02 is OPS-02.01. INT-04 remains the owner of browser and package closure.
+
+<a id="ops-01-po-acceptance"></a>
+
+## OPS-01 — PO acceptance — 2026-12-01
+
+- Format version 1. PO accepted OPS-01.01 and OPS-01.02 and requested the Parent PR. Both leaves moved from review to done. Backend evidence is recorded in [service review](#ops-01-service-review). No new tests were run for the status change.
+- OPS-01 remains EPIC_IN_PROGRESS until INT-04 integration and package acceptance. OPS-02.01 is the next leaf after delivery prerequisites are satisfied.
