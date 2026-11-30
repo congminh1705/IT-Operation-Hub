@@ -24,6 +24,13 @@ Check `GET /api/v1/health/live` and `GET /api/v1/health/ready` on port 8000. Liv
 
 Run backend checks from this directory:
 
+For the [real-session browser checks](../frontend/README.md#real-cookie-session-integration-int-0101), run the two suites sequentially in separate harness invocations. The Admin suite changes seeded accounts. Each invocation creates a fresh PostgreSQL schema so the auth suite starts with its expected accounts and passwords.
+
+```powershell
+.venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-admin.spec.ts
+.venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-auth.spec.ts
+```
+
 ```sh
 uv run --frozen ruff check .
 uv run --frozen mypy app tests
