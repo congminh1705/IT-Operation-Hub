@@ -61,6 +61,7 @@ class SafeFacts:
     reason_code: AuditReason | None = None
     priority: str | None = None
     previous_priority: str | None = None
+    infeasible_candidates: int | None = None
 
     def project(self) -> dict[str, Scalar]:
         result: dict[str, Scalar] = {
@@ -73,6 +74,8 @@ class SafeFacts:
         }
         if self.verification_id is not None:
             result["verification_id"] = str(self.verification_id)
+        if self.infeasible_candidates is not None:
+            result["infeasible_candidates"] = self.infeasible_candidates
         if self.approval_id is not None:
             result["approval_id"] = str(self.approval_id)
         if self.policy_id is not None:
