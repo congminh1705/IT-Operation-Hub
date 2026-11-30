@@ -9,7 +9,6 @@ from uuid import UUID
 from app.infrastructure.clock import Clock
 from app.infrastructure.database import Database
 from app.modules.automation.provider import (
-    Proposal,
     ProviderInput,
     ProviderLimits,
     ProviderResult,
@@ -20,6 +19,27 @@ from app.modules.automation.provider_execution import execute_provider_call
 
 MODEL_ID = "gemini-3.5-flash-lite"
 ENDPOINT = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL_ID}:generateContent"
+RESPONSE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "kind": {"type": "string", "enum": ["proposal", "clarification"]},
+        "summary": {"type": "string"},
+        "source_ids": {"type": "array", "items": {"type": "string"}},
+        "candidate_order": {"type": "array", "items": {"type": "string"}},
+        "plan": {
+            "type": "object",
+            "properties": {
+                "step_indices": {"type": "array", "items": {"type": "integer"}},
+                "dependencies": {
+                    "type": "array",
+                    "items": {"type": "array", "items": {"type": "integer"}},
+                },
+            },
+            "required": ["step_indices", "dependencies"],
+        },
+    },
+    "required": ["kind", "summary", "source_ids"],
+}
 
 
 class GeminiDemoTransport:
@@ -57,7 +77,7 @@ class GeminiDemoTransport:
             "contents": [{"parts": [{"text": request.model_dump_json()}]}],
             "generationConfig": {
                 "responseMimeType": "application/json",
-                "responseJsonSchema": Proposal.model_json_schema(),
+                "responseJsonSchema": RESPONSE_SCHEMA,
                 "maxOutputTokens": max_output_tokens,
             },
         }

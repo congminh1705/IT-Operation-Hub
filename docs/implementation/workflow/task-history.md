@@ -18001,3 +18001,13 @@ PO pinned Flash-Lite for this run. Added a generation adapter for structured DEM
 #### 10. Next step
 
 - Confirm project quota and continue the synthetic live-run integration.
+
+<a id="ai-08-budgeted-live-onboarding"></a>
+
+### AI-08 budgeted live onboarding - 2026-12-01
+
+- PO evidence: Flash-Lite Free project shows 15 RPM, 250000 TPM, 500 RPD. Local fixture limits the Background share to one request and 20480 reserved token units per invocation.
+- Live command from src/backend with ITOH_AI08_LIVE_SMOKE=1 and the disposable local PostgreSQL test DSN: `uv run --frozen --env-file .env python -m pytest -xqs --tb=short tests/test_onboarding_intake.py`.
+- Attempt 1: local budget rejected before dispatch because the background share rounded to zero. Attempt 2: provider unavailable, 411 ms, 20480 reserved, actual usage and cost unknown, no effective plan. Adapted the request schema for the provider and retained full local domain validation.
+- Final: 1 passed, Flash-Lite real generation succeeded in 1080 ms, 20480 reserved, 180 input + 142 output accounted, cost record 0 micro-USD. A synthetic onboarding plan reached Effective and stale publication was rejected. Other assertions in this test include mocked or deterministic paths. The live case is a one-person fixture, not the full TC-OPS01 ten-person case.
+- AI-08.01 is in review. AI-08.02 is in progress and remaining live cases, notifications and A11 closure are pending.

@@ -1,6 +1,7 @@
 import asyncio
+import os
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 import pytest
@@ -17,6 +18,8 @@ from app.infrastructure.models import DomainEvent
 from app.main import create_app
 from app.modules.auth.models import Account
 from app.modules.auth.service import AuthService
+from app.modules.automation.budget import ProviderReservation, QuotaWindow
+from app.modules.automation.gemini_demo import MODEL_ID, generate_demo_proposal
 from app.modules.automation.intake import (
     evaluate_ticket_event,
     publish_onboarding_clarification,
@@ -221,6 +224,50 @@ def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
                 clock=clock,
             )
             assert draft.state == "Draft"
+        live = os.getenv("ITOH_AI08_LIVE_SMOKE") == "1"
+        window_id, intent_id = uuid4(), uuid4()
+        if live:
+            with database.transaction() as db:
+                db.add(
+                    QuotaWindow(
+                        id=window_id,
+                        account_scope=uuid4(),
+                        starts_at=instant - timedelta(minutes=1),
+                        expires_at=instant + timedelta(minutes=1),
+                        verified_until=instant + timedelta(minutes=1),
+                        enabled=True,
+                        verified_free=True,
+                        model_ids={"generation": [MODEL_ID]},
+                        request_limit=3,
+                        token_limit=51200,
+                    )
+                )
+
+        async def generate_effective(request: ProviderInput) -> ProviderResult:
+            if not live:
+                return await generate(request)
+            result = await generate_demo_proposal(
+                database,
+                window_id,
+                intent_id,
+                request,
+                api_key=os.environ["GEMINI_API_KEY"],
+                clock=clock,
+            )
+            with database.session() as db:
+                receipt = db.scalars(
+                    select(ProviderReservation).where(
+                        ProviderReservation.intent_id == intent_id,
+                    )
+                ).one()
+                print(
+                    f"AI08 model={receipt.observed_model} outcome={receipt.outcome} "
+                    f"elapsed_ms={receipt.latency_ms} reserved={receipt.reserved_tokens} "
+                    f"input={receipt.measured_input} output={receipt.measured_output} "
+                    f"cost_microusd={receipt.cost_microusd}"
+                )
+            return result
+
         identifier = asyncio.run(
             generate_and_persist_sourced_plan(
                 database,
@@ -230,7 +277,7 @@ def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
                 policy_version=2,
                 slots=[slot],
                 clock=clock,
-                generate=generate,
+                generate=generate_effective,
             )
         )
         with database.transaction() as db:

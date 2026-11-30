@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- AI-08.01 review, AI-08.02 in-progress. Flash-Lite quota verified and one budgeted live PostgreSQL case passed. [Live evidence](task-history.md#ai-08-budgeted-live-onboarding).
+
 - AI-08 preflight is blocked on verified Gemini Free project access. AI-08.02 remains pending and A11 live evidence has not run. [Preflight and case matrix](task-history.md#task-ai-08-01-attempt-01).
 - AI-08 now pins gemini-3.5-flash-lite. Live smoke passed. The DEMO transport and its budgeted entry point are ready. The full run still needs verified project quota. [Attempt 02](task-history.md#task-ai-08-01-attempt-02).
 - PO approved Gemini 4 Hydrogen (gemini-4-hydrogen) as the primary AI-08 generation model on 2026-11-30. Use Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite) only if Hydrogen is unavailable for the verified Free project. Verify the selected model and project quota before dispatch. Pin one model per evidence run under D-48 and keep paid spend at USD 0.
