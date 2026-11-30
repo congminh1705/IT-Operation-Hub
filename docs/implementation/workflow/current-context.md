@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- AI-07 EPIC_IN_PROGRESS. Both backend leaves await PO review. Six scoped PostgreSQL checks passed. [AI-07.01](task-history.md#task-ai-07-01-attempt-01), [AI-07.02](task-history.md#task-ai-07-02-attempt-01). Default worker remains deterministic without a configured generator.
+
 - AI-06 EPIC_IN_PROGRESS. PO accepted both backend tasks. Both are done. [Acceptance record](task-history.md#ai-06-po-acceptance). Scoped PostgreSQL tests: 6 passed. [AI-06.01](task-history.md#task-ai-06-01-attempt-01), [AI-06.02](task-history.md#task-ai-06-02-attempt-01). INT-03 owns integrated closure.
 
 - AI-05 EPIC_IN_PROGRESS. PO accepted both backend services and both tasks are done. [Acceptance record](task-history.md#ai-05-po-acceptance). Sourced DAG and policy-gated persistence verified with mock provider and PostgreSQL. [AI-05.01](task-history.md#task-ai-05-01-attempt-01), [AI-05.02](task-history.md#task-ai-05-02-attempt-01). INT-03 owns integrated closure.
