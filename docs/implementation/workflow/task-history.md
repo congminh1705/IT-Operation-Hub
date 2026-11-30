@@ -18022,3 +18022,71 @@ PO pinned Flash-Lite for this run. Added a generation adapter for structured DEM
 - TC-OPS02/03/04/06/07/08/09: relevant deterministic or mocked checks remain distinct from live acceptance. TC-OPS10/11 and the complete live matrix have not been verified in this run.
 - Regression with no live flag: 6 passed using PostgreSQL and transport fixtures. Ruff passed and mypy passed on six scoped files. Starlette emitted one deprecation warning.
 - AI-08.01 review. AI-08.02 in-progress. No claim of full A11 or INT-03 closure.
+
+<a id="task-ai-08-02-attempt-02"></a>
+
+### AI-08.02 - Attempt 02 - 2026-12-01
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-08.02/attempt-02
+- Task: [AI-08.02](../tasks/AI-08.02.md)
+- Parent / phase: AI-08 / B
+- Executor: Codex
+- Started and ended: 2026-12-01, exact times unrecorded.
+- State before / after: in-progress / in-progress
+- Previous evidence: [Live expansion](#ai-08-live-expansion)
+
+#### 2. Scope and delivered result
+
+Linked the live onboarding plan to a real assignment, rechecked KB ACL after a live model response and tested broker recovery and worker death with PostgreSQL and Redis.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/automation/knowledge_generation.py | generate_from_knowledge | Filter sources before generation and suppress output if access or version changed |
+| src/backend/tests/test_knowledge_sources.py | opt-in live ACL case | Synthetic excerpt with embedded instructions, then revoke before exposing output |
+| src/backend/tests/test_onboarding_intake.py | live rank_and_assign after plan commit | Verify assignee and assignment event for the same onboarding fixture |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| TC-OPS01 planning and assignment | Verify effective plan then persist eligible assignment | Ten-person synthetic request used two real calls. PostgreSQL stored plan, assignee and assignment event. | pass | [Onboarding test](../../../src/backend/tests/test_onboarding_intake.py) |
+| TC-OPS01 recipient notification | Deliver to the intended recipient | No assignment notification consumer for this work-task event. OPS-04.01 is pending. | not-run | [OPS-04.01](../tasks/OPS-04.01.md) |
+| TC-OPS10 stale source response | Suppress output after ACL revocation | Flash-Lite returned a proposal for the synthetic excerpt. ACL revoked before exposure and the service returned no proposal. | pass | [Knowledge test](../../../src/backend/tests/test_knowledge_sources.py) |
+| TC-OPS11 infrastructure recovery | Dispatch after broker recovery and prevent duplicate effect after SIGKILL | Redis reconnect passed. Linux SIGKILL after commit before ACK replayed without another write. | pass | [Broker tests](../../../src/backend/tests/test_outbox_delivery.py), [Linux test](../../../src/backend/tests/test_outbox_linux_crash.py) |
+| TC-OPS02/03/04/06/07/08/09 guard scenarios | Preserve domain invariants and classify provider failure | Covered by local regression and/or prior controlled mock calls. Additional end-to-end real-model matrix cases remain unverified. | not-run live | [Prior evidence](#ai-08-live-expansion) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | ITOH_AI08_LIVE_SMOKE=1, local PostgreSQL, uv run --frozen --env-file .env python -m pytest -qs --tb=short tests/test_onboarding_intake.py | Live plan and assignment | 1 passed, model latency 1281 and 1029 ms, 321 and 267 measured tokens, 20480 reserved each, cost recorded as zero | pass |
+| src/backend | ITOH_AI08_LIVE_SMOKE=1, PostgreSQL and Redis, uv run --frozen --env-file .env python -m pytest -qs --tb=short tests/test_knowledge_sources.py tests/test_outbox_delivery.py tests/test_outbox_linux_crash.py | ACL and broker recovery | 6 passed, 1 Linux-only skip. 1337 ms, 203 measured tokens, 20480 reserved, cost recorded as zero. | pass |
+| Linux container | python -m pytest -p no:cacheprovider -q --tb=short tests/test_outbox_linux_crash.py with locked dependencies and local PostgreSQL/Redis | Worker SIGKILL causes no duplicate effect | 1 passed under Linux Python 3.13.11 | pass |
+| src/backend | python -m pytest -q --tb=line with PostgreSQL and Redis, live flag off | Backend regression | 97 passed, 1 Linux-only skip, one Starlette deprecation warning | pass |
+
+#### 6. Review
+
+- Reviewer: Codex self-check. PO acceptance pending.
+- ACL case revokes after provider response and before returning output. It verifies the post-wait boundary, not an in-flight transport cancellation.
+
+#### 7. Remaining blockers and decisions
+
+- TC-OPS01 recipient-facing notification delivery requires the OPS-04.01 notification consumer. A11 full acceptance remains open. Remaining live matrix coverage is explicit above.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/AI-08.02.md#6-evidence-and-handoff)
+- Branch phase-b/ai-08-live-model-evidence. Flash-Lite Free, synthetic fixtures, local PostgreSQL and isolated Redis.
+
+#### 9. Execution record synchronization
+
+- AI-08.02 task card, history and current context updated. Execution board remains AI-08.01 review and AI-08.02 in-progress. Parent EPIC_IN_PROGRESS.
+
+#### 10. Next step
+
+- Complete remaining live cases and verify recipient delivery when the notification service is available. INT-03.01 still depends on AI-08.02 done.

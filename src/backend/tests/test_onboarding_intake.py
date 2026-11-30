@@ -18,6 +18,7 @@ from app.infrastructure.models import DomainEvent
 from app.main import create_app
 from app.modules.auth.models import Account
 from app.modules.auth.service import AuthService
+from app.modules.automation.candidate_ranking import rank_and_assign
 from app.modules.automation.intake import (
     evaluate_ticket_event,
     publish_onboarding_clarification,
@@ -37,6 +38,7 @@ from app.modules.tickets.conversation import (
     list_comments,
 )
 from app.modules.workforce.calendar import Interval
+from app.modules.workforce.models import CalendarDay, WorkforceSkills
 
 
 def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
@@ -98,6 +100,7 @@ def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
                 "actions": ["assign"],
                 "publish_onboarding_clarification": True,
                 "activate_onboarding_plan": True,
+                "assignment_limit": 1,
                 "starts_at": "2026-11-24T00:00:00Z",
                 "expires_at": "2026-12-01T00:00:00Z",
             },
@@ -250,6 +253,65 @@ def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
                     slots=[slot],
                     clock=clock,
                 )
+
+        from app.modules.work_management.models import WorkTask
+
+        with database.transaction() as db:
+            task_id = db.scalars(
+                select(WorkTask.id).where(WorkTask.plan_version_id == identifier)
+            ).one()
+            db.add(WorkforceSkills(account_id=admin_id, version=1))
+            db.add(TeamMember(team_id=UUID(team), account_id=admin_id, active=True))
+            db.flush()
+            db.add(
+                CalendarDay(
+                    account_id=admin_id,
+                    local_date=instant.date(),
+                    workforce_version=1,
+                    holiday=False,
+                    budget_minutes=120,
+                    intervals=[slot.model_dump(mode="json")],
+                )
+            )
+
+        async def rank(request: ProviderInput) -> ProviderResult:
+            aliases = tuple(source.id for source in request.sources)
+            return ProviderResult(
+                "succeeded",
+                "mock",
+                1,
+                output=Proposal(
+                    kind="proposal",
+                    summary="Available capacity",
+                    source_ids=aliases,
+                    candidate_order=aliases,
+                ),
+            )
+
+        assignment = asyncio.run(
+            rank_and_assign(
+                database,
+                uuid4(),
+                actor_id=admin_id,
+                task_id=task_id,
+                policy_id=policy_id,
+                clock=clock,
+                generate=live_generator(database, clock) or rank,
+            )
+        )
+        with database.session() as db:
+            assert db.get_one(WorkTask, task_id).assignee_id == admin_id, assignment
+            assert (
+                db.scalars(
+                    select(DomainEvent).where(
+                        DomainEvent.aggregate_id == task_id,
+                        DomainEvent.event_type == "task.assignment_automated",
+                    )
+                )
+                .one()
+                .aggregate_version
+                >= 2
+            )
 
     with database.session() as db:
         staff = db.get_one(Account, manager)
