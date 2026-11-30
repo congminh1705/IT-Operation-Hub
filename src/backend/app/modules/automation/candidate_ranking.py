@@ -74,7 +74,8 @@ async def rank_assignment_candidates(
     request = ProviderInput(
         mode="background",
         operation="generation",
-        instruction="Rank the aliases by increasing completion time. Return every alias once in candidate_order and cite the same aliases. Use only the supplied schedule evidence.",
+        response_profile="candidate_ranking",
+        instruction="Rank the aliases by increasing completion time. Copy each sources[].id UUID exactly into candidate_order and source_ids. Set kind to proposal. Never shorten, infer, or replace UUIDs. Use only the supplied schedule evidence.",
         sources=tuple(
             SourceInput(
                 id=alias,

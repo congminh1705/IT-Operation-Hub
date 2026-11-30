@@ -18011,3 +18011,14 @@ PO pinned Flash-Lite for this run. Added a generation adapter for structured DEM
 - Attempt 1: local budget rejected before dispatch because the background share rounded to zero. Attempt 2: provider unavailable, 411 ms, 20480 reserved, actual usage and cost unknown, no effective plan. Adapted the request schema for the provider and retained full local domain validation.
 - Final: 1 passed, Flash-Lite real generation succeeded in 1080 ms, 20480 reserved, 180 input + 142 output accounted, cost record 0 micro-USD. A synthetic onboarding plan reached Effective and stale publication was rejected. Other assertions in this test include mocked or deterministic paths. The live case is a one-person fixture, not the full TC-OPS01 ten-person case.
 - AI-08.01 is in review. AI-08.02 is in progress and remaining live cases, notifications and A11 closure are pending.
+
+<a id="ai-08-live-expansion"></a>
+
+### AI-08.02 live expansion - 2026-12-01
+
+- Model: gemini-3.5-flash-lite. Each opt-in fixture reserves 20480 units for a single generation request on the verified Free profile. Exact command from src/backend with ITOH_AI08_LIVE_SMOKE=1 and the local disposable PostgreSQL DSN: `uv run --frozen --env-file .env python -m pytest -qs --tb=short tests/test_onboarding_intake.py tests/test_exception_proposals.py`. Reran the absence file alone after the final prompt correction.
+- TC-OPS01 planning slice: ten synthetic employees and ten inventory items. Real model produced a valid proposal, PostgreSQL persisted the plan as Effective. 1302 ms, 189 input and 113 output tokens accounted, cost 0 micro-USD. Downstream assignment and notification in the same onboarding journey were not exercised.
+- TC-OPS05: real model ranked the eligible replacement, PostgreSQL stored the reassignment with event causation, replay did not reassign. Final 977 ms, 144 input and 93 output tokens accounted, cost 0 micro-USD. Earlier attempts failed closed before assignment. One failed provider output validation and another passed provider validation but the handler recorded zero assignments. Separated response schema by operation and made exact alias copying explicit.
+- TC-OPS02/03/04/06/07/08/09: relevant deterministic or mocked checks remain distinct from live acceptance. TC-OPS10/11 and the complete live matrix have not been verified in this run.
+- Regression with no live flag: 6 passed using PostgreSQL and transport fixtures. Ruff passed and mypy passed on six scoped files. Starlette emitted one deprecation warning.
+- AI-08.01 review. AI-08.02 in-progress. No claim of full A11 or INT-03 closure.

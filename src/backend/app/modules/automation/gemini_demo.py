@@ -19,26 +19,22 @@ from app.modules.automation.provider_execution import execute_provider_call
 
 MODEL_ID = "gemini-3.5-flash-lite"
 ENDPOINT = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL_ID}:generateContent"
-RESPONSE_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "kind": {"type": "string", "enum": ["proposal", "clarification"]},
-        "summary": {"type": "string"},
-        "source_ids": {"type": "array", "items": {"type": "string"}},
-        "candidate_order": {"type": "array", "items": {"type": "string"}},
-        "plan": {
-            "type": "object",
-            "properties": {
-                "step_indices": {"type": "array", "items": {"type": "integer"}},
-                "dependencies": {
-                    "type": "array",
-                    "items": {"type": "array", "items": {"type": "integer"}},
-                },
+RESPONSE_PROPERTIES = {
+    "kind": {"type": "string", "enum": ["proposal", "clarification"]},
+    "summary": {"type": "string"},
+    "source_ids": {"type": "array", "items": {"type": "string"}},
+    "candidate_order": {"type": "array", "items": {"type": "string"}},
+    "plan": {
+        "type": "object",
+        "properties": {
+            "step_indices": {"type": "array", "items": {"type": "integer"}},
+            "dependencies": {
+                "type": "array",
+                "items": {"type": "array", "items": {"type": "integer"}},
             },
-            "required": ["step_indices", "dependencies"],
         },
+        "required": ["step_indices", "dependencies"],
     },
-    "required": ["kind", "summary", "source_ids"],
 }
 
 
@@ -63,6 +59,13 @@ class GeminiDemoTransport:
     def _generate(
         self, request: ProviderInput, max_output_tokens: int
     ) -> TransportReply:
+        required = ["kind", "summary", "source_ids"]
+        properties = RESPONSE_PROPERTIES
+        if request.response_profile is not None:
+            field = "plan" if request.response_profile == "plan" else "candidate_order"
+            required.append(field)
+            properties = {key: RESPONSE_PROPERTIES[key] for key in required}
+        schema = {"type": "object", "properties": properties, "required": required}
         payload = {
             "systemInstruction": {
                 "parts": [
@@ -77,7 +80,7 @@ class GeminiDemoTransport:
             "contents": [{"parts": [{"text": request.model_dump_json()}]}],
             "generationConfig": {
                 "responseMimeType": "application/json",
-                "responseJsonSchema": RESPONSE_SCHEMA,
+                "responseJsonSchema": schema,
                 "maxOutputTokens": max_output_tokens,
             },
         }

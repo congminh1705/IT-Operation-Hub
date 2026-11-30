@@ -1,10 +1,10 @@
 import asyncio
-import os
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
 import pytest
+from ai08_live import live_generator
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 from test_organization import ORIGIN, SETTINGS, actor
@@ -18,8 +18,6 @@ from app.infrastructure.models import DomainEvent
 from app.main import create_app
 from app.modules.auth.models import Account
 from app.modules.auth.service import AuthService
-from app.modules.automation.budget import ProviderReservation, QuotaWindow
-from app.modules.automation.gemini_demo import MODEL_ID, generate_demo_proposal
 from app.modules.automation.intake import (
     evaluate_ticket_event,
     publish_onboarding_clarification,
@@ -128,28 +126,29 @@ def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
         )
         assert run_event(incomplete) == "clarification"
         assert run_event(incomplete) == "stale"
-        assert (
-            command(
-                admin,
-                CREATE,
-                admin_headers,
-                {
-                    "team_id": team,
-                    "code": "demo-1",
-                    "serial": "demo-1",
-                    "asset_type": "LAPTOP",
-                    "state": "In Stock",
-                    "source_ref": "DEMO",
-                    "source_version": 1,
-                },
-            ).status_code
-            == 201
-        )
+        for index in range(10):
+            assert (
+                command(
+                    admin,
+                    CREATE,
+                    admin_headers,
+                    {
+                        "team_id": team,
+                        "code": f"demo-{index}",
+                        "serial": f"demo-{index}",
+                        "asset_type": "LAPTOP",
+                        "state": "In Stock",
+                        "source_ref": "DEMO",
+                        "source_version": 1,
+                    },
+                ).status_code
+                == 201
+            )
         complete = create_ticket(
             {
                 **ctx,
-                "employees": ["Confirmed Demo Employee"],
-                "machine_count": 1,
+                "employees": [f"Confirmed Demo Employee {i}" for i in range(10)],
+                "machine_count": 10,
                 "device_configuration": "LAPTOP",
                 "deadline": "2026-11-26T00:00:00Z",
             }
@@ -224,50 +223,7 @@ def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
                 clock=clock,
             )
             assert draft.state == "Draft"
-        live = os.getenv("ITOH_AI08_LIVE_SMOKE") == "1"
-        window_id, intent_id = uuid4(), uuid4()
-        if live:
-            with database.transaction() as db:
-                db.add(
-                    QuotaWindow(
-                        id=window_id,
-                        account_scope=uuid4(),
-                        starts_at=instant - timedelta(minutes=1),
-                        expires_at=instant + timedelta(minutes=1),
-                        verified_until=instant + timedelta(minutes=1),
-                        enabled=True,
-                        verified_free=True,
-                        model_ids={"generation": [MODEL_ID]},
-                        request_limit=3,
-                        token_limit=51200,
-                    )
-                )
-
-        async def generate_effective(request: ProviderInput) -> ProviderResult:
-            if not live:
-                return await generate(request)
-            result = await generate_demo_proposal(
-                database,
-                window_id,
-                intent_id,
-                request,
-                api_key=os.environ["GEMINI_API_KEY"],
-                clock=clock,
-            )
-            with database.session() as db:
-                receipt = db.scalars(
-                    select(ProviderReservation).where(
-                        ProviderReservation.intent_id == intent_id,
-                    )
-                ).one()
-                print(
-                    f"AI08 model={receipt.observed_model} outcome={receipt.outcome} "
-                    f"elapsed_ms={receipt.latency_ms} reserved={receipt.reserved_tokens} "
-                    f"input={receipt.measured_input} output={receipt.measured_output} "
-                    f"cost_microusd={receipt.cost_microusd}"
-                )
-            return result
-
+        generate_effective = live_generator(database, clock) or generate
         identifier = asyncio.run(
             generate_and_persist_sourced_plan(
                 database,

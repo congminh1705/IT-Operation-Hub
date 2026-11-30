@@ -37,6 +37,7 @@ class ProviderInput(BaseModel):
     operation: Operation
     instruction: Text
     sources: tuple[SourceInput, ...] = Field(max_length=12)
+    response_profile: Literal["plan", "candidate_ranking"] | None = None
 
 
 class Proposal(BaseModel):
