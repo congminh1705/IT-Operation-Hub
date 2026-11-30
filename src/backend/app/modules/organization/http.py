@@ -29,6 +29,18 @@ from app.infrastructure.events import (
     enqueue_event,
     write_audit,
 )
+from app.modules.assets.catalog import (
+    AssetDetail,
+    AssetMetadataUpdate,
+    AssetPage,
+    AssetScope,
+    AssignmentPage,
+    asset_assignments,
+    asset_detail,
+    asset_tickets,
+    search_assets,
+    update_asset_metadata,
+)
 from app.modules.assets.inventory import (
     InventoryAssetView,
     InventoryCreate,
@@ -692,6 +704,108 @@ def organization_router(
             status=201,
             admin=False,
         )
+
+    @router.get(
+        "/assets",
+        operation_id="listAssets",
+        tags=["Assets"],
+        response_model=AssetPage,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 422, 503)},
+    )
+    def assets_search(
+        request: Request,
+        scope: AssetScope | None = None,
+        q: str | None = Query(default=None, max_length=100),
+        page: int = Query(default=1, ge=1, le=1_000_000),
+        page_size: int = Query(default=25, ge=1, le=100),
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: search_assets(db, actor, scope, q, page, page_size),
+            admin=False,
+        )
+
+    @router.get(
+        "/assets/{asset_id}",
+        operation_id="getAsset",
+        tags=["Assets"],
+        response_model=AssetDetail,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 404, 422, 503)},
+    )
+    def assets_detail(request: Request, asset_id: UUID) -> Response:
+        return query(
+            request, lambda db, actor: asset_detail(db, actor, asset_id), admin=False
+        )
+
+    @router.patch(
+        "/assets/{asset_id}",
+        operation_id="updateAsset",
+        tags=["Assets"],
+        response_model=AssetDetail,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 404, 409, 422, 503)},
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def assets_update(
+        request: Request, asset_id: UUID, body: AssetMetadataUpdate
+    ) -> Response:
+        return change(
+            request,
+            "inventory.update_asset_metadata",
+            {"id": str(asset_id), **body.model_dump(mode="json", exclude_unset=True)},
+            lambda db, actor: update_asset_metadata(
+                db, actor, asset_id, body, configured().clock
+            ),
+            lambda db, result: asset_detail(
+                db, authorize(db, request, admin=False, write=True), result.id
+            ),
+            status=200,
+            admin=False,
+        )
+
+
+    @router.get(
+        "/assets/{asset_id}/assignments",
+        operation_id="listAssetAssignments",
+        tags=["Assets"],
+        response_model=AssignmentPage,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 404, 422, 503)},
+    )
+    def assets_assignments(
+        request: Request,
+        asset_id: UUID,
+        page: int = Query(default=1, ge=1, le=1_000_000),
+        page_size: int = Query(default=25, ge=1, le=100),
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: asset_assignments(db, actor, asset_id, page, page_size),
+            admin=False,
+        )
+
+    @router.get(
+        "/assets/{asset_id}/tickets",
+        operation_id="listAssetTickets",
+        tags=["Assets"],
+        response_model=TicketPage,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 404, 422, 503)},
+    )
+    def assets_tickets(
+        request: Request,
+        asset_id: UUID,
+        page: int = Query(default=1, ge=1, le=1_000_000),
+        page_size: int = Query(default=25, ge=1, le=100),
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: asset_tickets(db, actor, asset_id, page, page_size),
+            admin=False,
+        )
+
 
     @router.get(
         "/knowledge",
