@@ -29,6 +29,7 @@ database_dsn = os.environ.get("ITOH_DATABASE_DSN")
 if database_dsn:
     from app.infrastructure.clock import utc_now
     from app.infrastructure.database import Database, create_database_engine
+    from app.modules.automation.intake import evaluate_ticket_event
     from app.modules.automation.re_evaluation import PURPOSE, affected_work_handler
     from app.workers.transport import Consumer, bind_delivery
 
@@ -43,6 +44,11 @@ if database_dsn:
                 PURPOSE,
                 "workforce.affected_work",
                 "work_management.affected_work",
+            )
+        }
+        | {
+            "ticket.intake_evaluation": Consumer(
+                "ai", lambda db, event: evaluate_ticket_event(db, event, utc_now)
             )
         },
     )
