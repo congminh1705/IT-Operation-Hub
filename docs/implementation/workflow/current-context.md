@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- PR #73 merged into main at 7b317c9. OPS-03 implements separate SLA clocks, independent threshold scans and recovery telemetry. PO accepted all three leaves on 2026-12-01. All three are done. Backend regression passed 101 tests with one Linux-only skip. [Evidence](task-history.md#ops-03-service-review) and [PO acceptance](task-history.md#ops-03-po-acceptance). Recipient inbox delivery remains in OPS-04.01. INT-02 owns integrated closure.
+
 - PO accepted OPS-02.01, OPS-02.02 and OPS-02.03 on 2026-12-01. All three are done. OPS-02 remains EPIC_IN_PROGRESS pending INT-04. [PO acceptance](task-history.md#ops-02-po-acceptance).
 
 - PO accepted OPS-01.01 and OPS-01.02 on 2026-12-01. Both are done. OPS-01 remains EPIC_IN_PROGRESS pending INT-04 integration and Parent closure. [PO acceptance](task-history.md#ops-01-po-acceptance).

@@ -101,7 +101,14 @@ def test_management_assigns_and_transfers_without_resetting_sla(
         )
         assert moved.status_code == 200, moved.text
         assert moved.json()["team_id"] == str(other)
-        assert moved.json()["status"] == status and moved.json()["sla"] == ticket["sla"]
+        assert moved.json()["status"] == status
+        expected_sla = ticket["sla"]
+        if status == "Pending":
+            expected_sla = {
+                **expected_sla,
+                "resolution": {**expected_sla["resolution"], "label": "paused"},
+            }
+        assert moved.json()["sla"] == expected_sla
     with database.session() as db:
         events = list(
             db.scalars(
@@ -250,7 +257,11 @@ def test_claim_and_start_check_current_actor_version_and_sla(
     started = transition(winner, winner_headers, "In Progress", 3)
     assert started.status_code == 200, started.text
     assert started.json()["status"] == "In Progress" and started.json()["version"] == 4
-    assert started.json()["sla"] == {
+    assert {
+        key: value
+        for key, value in started.json()["sla"].items()
+        if key not in ("response", "resolution", "breach_history")
+    } == {
         "response_used_seconds": 40,
         "resolution_used_seconds": 31,
         "resolution_paused": False,

@@ -196,9 +196,9 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [OPS-02.01](../tasks/OPS-02.01.md) | [OPS-02](../04-operations-assistant.md#ops-02) | Implement atomic eligible asset issue | [OPS-01.02](../tasks/OPS-01.02.md) | PO | done |
 | [OPS-02.02](../tasks/OPS-02.02.md) | [OPS-02](../04-operations-assistant.md#ops-02) | Implement idempotent return and guarded asset transitions | [OPS-02.01](../tasks/OPS-02.01.md) | PO | done |
 | [OPS-02.03](../tasks/OPS-02.03.md) | [OPS-02](../04-operations-assistant.md#ops-02) | Enforce ticket asset lookup and reservation reconciliation | [OPS-02.02](../tasks/OPS-02.02.md) | PO | done |
-| [OPS-03.01](../tasks/OPS-03.01.md) | [OPS-03](../04-operations-assistant.md#ops-03) | Expose shared two-clock SLA projection | [FND-13.02](../tasks/FND-13.02.md), [WF-05.03](../tasks/WF-05.03.md) | PO | pending |
-| [OPS-03.02](../tasks/OPS-03.02.md) | [OPS-03](../04-operations-assistant.md#ops-03) | Persist deduplicated scan thresholds and recipient intents | [OPS-03.01](../tasks/OPS-03.01.md) | PO | pending |
-| [OPS-03.03](../tasks/OPS-03.03.md) | [OPS-03](../04-operations-assistant.md#ops-03) | Recover delayed scans with observable freshness | [OPS-03.02](../tasks/OPS-03.02.md) | PO | pending |
+| [OPS-03.01](../tasks/OPS-03.01.md) | [OPS-03](../04-operations-assistant.md#ops-03) | Expose shared two-clock SLA projection | [FND-13.02](../tasks/FND-13.02.md), [WF-05.03](../tasks/WF-05.03.md) | PO | done |
+| [OPS-03.02](../tasks/OPS-03.02.md) | [OPS-03](../04-operations-assistant.md#ops-03) | Persist deduplicated scan thresholds and recipient intents | [OPS-03.01](../tasks/OPS-03.01.md) | PO | done |
+| [OPS-03.03](../tasks/OPS-03.03.md) | [OPS-03](../04-operations-assistant.md#ops-03) | Recover delayed scans with observable freshness | [OPS-03.02](../tasks/OPS-03.02.md) | PO | done |
 | [OPS-04.01](../tasks/OPS-04.01.md) | [OPS-04](../04-operations-assistant.md#ops-04) | Deliver current-authorized deduplicated notification intents | [OPS-03.03](../tasks/OPS-03.03.md) | PO | pending |
 | [OPS-04.02](../tasks/OPS-04.02.md) | [OPS-04](../04-operations-assistant.md#ops-04) | Implement own notification paging and idempotent read | [OPS-04.01](../tasks/OPS-04.01.md) | PO | pending |
 | [OPS-05.01](../tasks/OPS-05.01.md) | [OPS-05](../04-operations-assistant.md#ops-05) | Implement content-validated private staging | [FND-12.04](../tasks/FND-12.04.md) | PO | pending |

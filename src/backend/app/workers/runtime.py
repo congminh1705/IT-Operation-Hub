@@ -31,6 +31,7 @@ if database_dsn:
     from app.infrastructure.database import Database, create_database_engine
     from app.modules.automation.intake import evaluate_ticket_event
     from app.modules.automation.re_evaluation import PURPOSE, affected_work_handler
+    from app.workers.sla import bind_sla_scan
     from app.workers.transport import Consumer, bind_delivery
 
     database = Database(create_database_engine(database_dsn))
@@ -52,3 +53,5 @@ if database_dsn:
             )
         },
     )
+
+    bind_sla_scan(app, database, utc_now)

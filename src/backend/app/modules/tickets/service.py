@@ -6,7 +6,7 @@ from uuid import UUID, uuid4
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
-from app.infrastructure.clock import Clock, read_utc
+from app.infrastructure.clock import Clock, read_utc, utc_now
 from app.infrastructure.commands import CommandResult
 from app.infrastructure.events import (
     Actor,
@@ -16,8 +16,9 @@ from app.infrastructure.events import (
     write_audit,
 )
 from app.modules.sla.policy import Priority
+from app.modules.sla.projection import SLAView, project_sla
 from app.modules.tickets.intake import TicketCreate, derive_intake, next_ticket_code
-from app.modules.tickets.models import Ticket
+from app.modules.tickets.models import Ticket, TicketSLABreach
 
 
 class TicketStatus(StrEnum):
@@ -28,16 +29,6 @@ class TicketStatus(StrEnum):
     RESOLVED = "Resolved"
     CLOSED = "Closed"
     CANCELLED = "Cancelled"
-
-
-class SLAView(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    response_used_seconds: int = Field(ge=0)
-    resolution_used_seconds: int = Field(ge=0)
-    resolution_paused: bool
-    first_response_at: datetime | None
-    adjustment_revision: int = Field(ge=0)
 
 
 class TicketPublic(BaseModel):
@@ -55,7 +46,11 @@ class TicketPublic(BaseModel):
     sla: SLAView
 
 
-def public_ticket(ticket: Ticket) -> TicketPublic:
+def public_ticket(
+    ticket: Ticket,
+    now: datetime | None = None,
+    history: tuple[TicketSLABreach, ...] = (),
+) -> TicketPublic:
     return TicketPublic(
         id=ticket.id,
         code=ticket.code,
@@ -66,13 +61,7 @@ def public_ticket(ticket: Ticket) -> TicketPublic:
         requester_id=ticket.requester_id,
         team_id=ticket.team_id,
         version=ticket.version,
-        sla=SLAView(
-            response_used_seconds=ticket.response_used_seconds,
-            resolution_used_seconds=ticket.resolution_used_seconds,
-            resolution_paused=ticket.resolution_paused,
-            first_response_at=ticket.first_response_at,
-            adjustment_revision=ticket.adjustment_revision,
-        ),
+        sla=project_sla(ticket, now or utc_now(), history),
     )
 
 

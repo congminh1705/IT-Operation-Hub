@@ -29,7 +29,9 @@ def command(
     return cast(
         Response,
         client.post(
-            url, json=dict(payload), headers={**headers, "Idempotency-Key": str(uuid4())}
+            url,
+            json=dict(payload),
+            headers={**headers, "Idempotency-Key": str(uuid4())},
         ),
     )
 
@@ -84,7 +86,12 @@ def test_comment_audience_and_first_response(database: Database) -> None:
     assert datetime.fromisoformat(sla["first_response_at"]) == now
     now += timedelta(seconds=60)
     assert command(admin, url, admin_headers, public).status_code == 201
-    assert owner.get(detail).json()["sla"] == sla
+    later_sla = owner.get(detail).json()["sla"]
+    assert later_sla["response"] == sla["response"]
+    assert later_sla["first_response_at"] == sla["first_response_at"]
+    assert later_sla["resolution"]["elapsed_seconds"] == (
+        sla["resolution"]["elapsed_seconds"] + 60
+    )
     for status in ("Closed", "Cancelled"):
         with database.transaction() as db:
             row = db.get(Ticket, UUID(ticket["id"]))

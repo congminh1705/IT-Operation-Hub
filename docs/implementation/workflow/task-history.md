@@ -18164,3 +18164,30 @@ Sáu lượt gemini-3.5-flash-lite theo thứ tự, ghi độ trễ ms và token
 
 - Format version 1. PO accepted all three backend leaves and requested the Parent PR. OPS-02.01, OPS-02.02 and OPS-02.03 moved from review to done. [Service verification](#ops-02-service-review) records prior checks. This status update did not run new tests.
 - OPS-02 remains EPIC_IN_PROGRESS pending INT-04. OPS-03 follows after delivery.
+
+<a id="ops-03-service-review"></a>
+
+## OPS-03 — Two-clock SLA, threshold scans and recovery — 2026-12-01
+
+- Format version 1. Phase B. Executor Codex. Baseline main 7b317c9, the merge commit of OPS-02 PR #73.
+- Parent closure remains with INT-02. Inbox delivery consumes recipient intents in OPS-04.01.
+
+| Task | Expected outcome | Actual result |
+| --- | --- | --- |
+| OPS-03.01 | Separate response and resolution budgets, elapsed time, threshold and stopped/paused states | PostgreSQL-backed ticket API checks and existing lifecycle tests cover response stopping, resolution pause/resume, reopen and priority adjustment against persisted budgets. Historical breach data is exposed on ticket detail. |
+| OPS-03.02 | One periodic scan and deduplicated 80/100 recipient intents | Fake-clock PostgreSQL tests exercise repeated runs and parallel sweeps with persisted recipient keys. The Celery Beat entry schedules the scan every 60 seconds. |
+| OPS-03.03 | Recover after broker interruption and show scan delay | A real Redis/Celery worker ran a recovered dispatch after a connection failure against an unavailable endpoint. A fake-clock gap crossed both thresholds. PostgreSQL retained the original elapsed time and recorded overdue only, plus crossing and detection times. |
+
+- Source paths. `app/modules/sla/projection.py`, `app/modules/sla/scanner.py`, `app/workers/sla.py`, worker health, migration 0039, and [PostgreSQL and Redis fixture](../../../src/backend/tests/test_sla_scanner.py).
+- Contract. [OpenAPI source](../../api/openapi.json) and generated TypeScript include the clock projections. Existing raw SLA counters retain their meaning. `pnpm.cmd --dir src/frontend typecheck` passed. The API adapter Vitest suite passed 14 tests. Frontend contract generator check and five generator unit tests passed. Scoped Ruff and mypy passed.
+- Recovery demonstration uses an unavailable broker endpoint followed by publication through an available Redis instance and a running worker. It verifies catch-up on the next scheduled task. Broker production restart and browser UI acceptance have not been run. The scan age is observable in worker health. A 60-second detection guarantee is unavailable while the broker is down.
+- Agent verification only. PO acceptance pending. After service delivery, OPS-04.01 is the next dependent leaf. INT-02 remains the integrated closure owner.
+
+- Final verification. From src/backend, "uv run --no-sync pytest -q --tb=short" with local PostgreSQL and Redis returned 101 passed, 1 Linux-only skip and 1 Starlette deprecation warning. Earlier runs exposed stale whole-response assertions and contract drift. Assertions now distinguish dynamic clock values from persisted counters and runtime OpenAPI matches the reviewed contract. Three leaves advanced to review. Parent remains EPIC_IN_PROGRESS.
+
+<a id="ops-03-po-acceptance"></a>
+
+## OPS-03 — PO acceptance — 2026-12-01
+
+- Format version 1. PO accepted OPS-03.01, OPS-03.02 and OPS-03.03 and requested the Parent PR. All three moved from review to done. [Service evidence](#ops-03-service-review). No new tests ran for this documentation update.
+- Parent EPIC_IN_PROGRESS pending INT-02. OPS-04.01 follows after delivery.
