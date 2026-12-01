@@ -18184,3 +18184,10 @@ Sáu lượt gemini-3.5-flash-lite theo thứ tự, ghi độ trễ ms và token
 - Agent verification only. PO acceptance pending. After service delivery, OPS-04.01 is the next dependent leaf. INT-02 remains the integrated closure owner.
 
 - Final verification. From src/backend, "uv run --no-sync pytest -q --tb=short" with local PostgreSQL and Redis returned 101 passed, 1 Linux-only skip and 1 Starlette deprecation warning. Earlier runs exposed stale whole-response assertions and contract drift. Assertions now distinguish dynamic clock values from persisted counters and runtime OpenAPI matches the reviewed contract. Three leaves advanced to review. Parent remains EPIC_IN_PROGRESS.
+
+<a id="ops-03-po-acceptance"></a>
+
+## OPS-03 — PO acceptance — 2026-12-01
+
+- Format version 1. PO accepted OPS-03.01, OPS-03.02 and OPS-03.03 and requested the Parent PR. All three moved from review to done. [Service evidence](#ops-03-service-review). No new tests ran for this documentation update.
+- Parent EPIC_IN_PROGRESS pending INT-02. OPS-04.01 follows after delivery.
