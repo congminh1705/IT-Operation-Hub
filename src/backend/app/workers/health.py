@@ -9,11 +9,15 @@ from redis.exceptions import RedisError
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.infrastructure.database import Database, create_database_engine
+from app.modules.sla.scanner import scan_freshness
 from app.workers.delivery import delivery_metrics
 
 
 def main() -> int:
-    result: dict[str, bool | int] = {"broker_ready": False, "database_ready": False}
+    result: dict[str, bool | int | str | None] = {
+        "broker_ready": False,
+        "database_ready": False,
+    }
     try:
         with Redis.from_url(
             os.environ.get("ITOH_REDIS_URL", "redis://127.0.0.1:6379/0"),
@@ -27,7 +31,9 @@ def main() -> int:
     if dsn:
         engine = create_database_engine(dsn)
         try:
-            result.update(delivery_metrics(Database(engine), datetime.now(UTC)))
+            database, now = Database(engine), datetime.now(UTC)
+            result.update(delivery_metrics(database, now))
+            result.update(scan_freshness(database, now))
             result["database_ready"] = True
         except SQLAlchemyError:
             pass

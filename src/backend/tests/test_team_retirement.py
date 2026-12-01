@@ -136,7 +136,18 @@ def test_intake_retirement_transfers_open_work_and_serializes_membership(
     assert previous.get(f"{TICKETS}/{ticket_id}").status_code == 404
     current = replacement.get(f"{TICKETS}/{ticket_id}").json()
     assert current["team_id"] == str(destination) and current["assignee_id"] == str(new)
-    assert current["status"] == "Pending" and current["sla"] == body["sla"]
+    assert current["status"] == "Pending"
+    assert current["sla"]["response"]["elapsed_seconds"] >= (
+        body["sla"]["response"]["elapsed_seconds"]
+    )
+    assert current["sla"] == {
+        **body["sla"],
+        "response": {
+            **body["sla"]["response"],
+            "elapsed_seconds": current["sla"]["response"]["elapsed_seconds"],
+        },
+        "resolution": {**body["sla"]["resolution"], "label": "paused"},
+    }
     assert replacement.get(f"{TASKS}/{task['id']}").json()["team_id"] == str(
         destination
     )

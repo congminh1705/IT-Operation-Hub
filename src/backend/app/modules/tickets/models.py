@@ -85,3 +85,5 @@ class TicketSLABreach(Base):
     elapsed_seconds: Mapped[int]
     budget_seconds: Mapped[int]
     detected_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+    crossed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

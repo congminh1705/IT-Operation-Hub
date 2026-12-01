@@ -1903,6 +1903,7 @@ def organization_router(
                 sort=sort,
                 page=page,
                 page_size=page_size,
+                now=read_utc(configured().clock),
             )
 
         return query(request, read, admin=False)
@@ -1917,7 +1918,9 @@ def organization_router(
     )
     def ticket_detail(request: Request, id: UUID) -> Response:
         def read(db: Session, actor: Account) -> TicketPublic | TicketInternal:
-            projection = get_ticket(db, TicketAccess.resolve(db, actor), id)
+            projection = get_ticket(
+                db, TicketAccess.resolve(db, actor), id, read_utc(configured().clock)
+            )
             if projection is None:
                 raise Rejected(404, "NOT_FOUND")
             return projection
@@ -1934,7 +1937,9 @@ def organization_router(
         current = authorize(db, request, write=True)
         if internal_only and current.role not in ("IT_MANAGER", "ADMIN", "TECHNICIAN"):
             raise Rejected(403, "FORBIDDEN")
-        projection = get_ticket(db, TicketAccess.resolve(db, current), result.id)
+        projection = get_ticket(
+            db, TicketAccess.resolve(db, current), result.id, read_utc(configured().clock)
+        )
         if projection is None or (
             internal_only and not isinstance(projection, TicketInternal)
         ):
@@ -2128,7 +2133,7 @@ def organization_router(
             current = authorize(db, request, write=True)
             if ticket is None or ticket.requester_id != current.id:
                 raise Rejected(404, "NOT_FOUND")
-            return public_ticket(ticket)
+            return public_ticket(ticket, read_utc(configured().clock))
 
         return await run_in_threadpool(
             change,

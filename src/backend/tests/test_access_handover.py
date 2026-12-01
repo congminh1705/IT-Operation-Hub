@@ -206,8 +206,15 @@ def test_regular_rollback_and_emergency_suspension_then_reviewed_repair(
     new_ticket = admin.get(ticket_url).json()
     new_work = admin.get(task_url).json()
     assert new_ticket["assignee_id"] == new_work["assignee_id"] == str(replacement_id)
+    assert new_ticket["status"] == "Pending"
+    before_sla, after_sla = current_ticket["sla"], new_ticket["sla"]
+    assert after_sla["resolution"] == before_sla["resolution"]
     assert (
-        new_ticket["status"] == "Pending" and new_ticket["sla"] == current_ticket["sla"]
+        after_sla["response"]["elapsed_seconds"]
+        >= (before_sla["response"]["elapsed_seconds"])
     )
+    assert {key: value for key, value in after_sla.items() if key != "response"} == {
+        key: value for key, value in before_sla.items() if key != "response"
+    }
     assert new_work["status"] == "In Progress" and new_work["assignment_locked"]
     assert current.get("/api/v1/auth/me").status_code == 401

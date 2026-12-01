@@ -246,11 +246,19 @@ def test_task_transitions_keep_blocked_load_and_ticket_independent(
         == 200
     )
     current = requester.get(f"{TICKETS}/{ticket['id']}").json()
-    assert (current["status"], current["version"], current["sla"]) == (
+    assert (current["status"], current["version"]) == (
         ticket["status"],
         ticket["version"],
-        ticket["sla"],
     )
+    assert {
+        key: value
+        for key, value in current["sla"].items()
+        if key not in ("response", "resolution")
+    } == {
+        key: value
+        for key, value in ticket["sla"].items()
+        if key not in ("response", "resolution")
+    }
     with database.session() as db:
         rows = list(
             db.scalars(

@@ -161,7 +161,11 @@ def test_ticket_api_persists_snapshot_and_outbox_atomically(database: Database) 
         view = created.json()
         assert view["status"] == "New" and view["priority"] == "P2"
         assert view["team_id"] == team and view["requester_id"] == str(requester)
-        assert view["sla"] == {
+        assert {
+            key: value
+            for key, value in view["sla"].items()
+            if key not in ("response", "resolution", "breach_history")
+        } == {
             "response_used_seconds": 0,
             "resolution_used_seconds": 0,
             "resolution_paused": False,

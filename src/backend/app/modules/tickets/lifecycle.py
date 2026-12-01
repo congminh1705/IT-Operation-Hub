@@ -111,6 +111,8 @@ def transition_ticket(
             )
             raise TicketCommandRejected(422, error) from None
         append_comment(db, actor, row, comment, now, internal=True)
+    if target == TicketStatus.CANCELLED and row.first_response_at is None:
+        row.response_used_seconds = max(0, int((now - row.created_at).total_seconds()))
     if target in (TicketStatus.PENDING, TicketStatus.RESOLVED, TicketStatus.CANCELLED):
         stop_resolution(row, now)
     elif target == TicketStatus.IN_PROGRESS and source != TicketStatus.OPEN:

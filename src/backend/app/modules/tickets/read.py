@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
@@ -12,7 +13,7 @@ from sqlalchemy.sql.elements import ColumnElement
 from app.modules.auth.models import Account
 from app.modules.organization.team_scope import effective_team_ids
 from app.modules.sla.policy import Priority
-from app.modules.tickets.models import Ticket
+from app.modules.tickets.models import Ticket, TicketSLABreach
 from app.modules.tickets.service import TicketPublic, public_ticket
 
 type ListScope = Literal["mine", "work"]
@@ -62,12 +63,19 @@ class TicketInternal(TicketPublic):
 
 
 def get_ticket(
-    db: Session, access: TicketAccess, ticket_id: UUID
+    db: Session, access: TicketAccess, ticket_id: UUID, now: datetime | None = None
 ) -> TicketPublic | TicketInternal | None:
     row = db.scalar(select(Ticket).where(Ticket.id == ticket_id, access.predicate()))
     if row is None:
         return None
-    projected = public_ticket(row)
+    history = tuple(
+        db.scalars(
+            select(TicketSLABreach)
+            .where(TicketSLABreach.ticket_id == ticket_id)
+            .order_by(TicketSLABreach.adjustment_revision, TicketSLABreach.clock_type)
+        )
+    )
+    projected = public_ticket(row, now, history)
     if access.can_view_internal(row):
         return TicketInternal(
             **projected.model_dump(),
@@ -97,6 +105,7 @@ def search_tickets(
     sort: TicketSort,
     page: int,
     page_size: int,
+    now: datetime | None = None,
 ) -> TicketPage:
     query = select(Ticket).where(access.predicate(scope))
     if status is not None:
@@ -122,7 +131,7 @@ def search_tickets(
         .limit(page_size)
     )
     return TicketPage(
-        items=[public_ticket(row) for row in rows],
+        items=[public_ticket(row, now) for row in rows],
         page=page,
         page_size=page_size,
         total=total,

@@ -13976,18 +13976,115 @@
         ],
         "additionalProperties": false
       },
+      "ClockLabel": {
+        "type": "string",
+        "enum": [
+          "within_target",
+          "at_risk",
+          "breached",
+          "paused",
+          "responded",
+          "resolved",
+          "stopped"
+        ]
+      },
+      "ClockView": {
+        "properties": {
+          "elapsed_seconds": {
+            "type": "integer",
+            "title": "Elapsed Seconds"
+          },
+          "budget_seconds": {
+            "type": "integer",
+            "title": "Budget Seconds"
+          },
+          "label": {
+            "$ref": "#/components/schemas/ClockLabel"
+          },
+          "breached": {
+            "type": "boolean",
+            "title": "Breached"
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  80,
+                  100
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "elapsed_seconds",
+          "budget_seconds",
+          "label",
+          "breached",
+          "threshold"
+        ],
+        "title": "ClockView"
+      },
+      "BreachView": {
+        "properties": {
+          "adjustment_revision": {
+            "type": "integer",
+            "title": "Adjustment Revision"
+          },
+          "clock_type": {
+            "type": "string",
+            "title": "Clock Type"
+          },
+          "detected_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Detected At"
+          },
+          "crossed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crossed At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "adjustment_revision",
+          "clock_type",
+          "detected_at",
+          "crossed_at"
+        ],
+        "title": "BreachView"
+      },
       "SLAView": {
         "properties": {
           "response_used_seconds": {
             "type": "integer",
-            "minimum": 0.0
+            "minimum": 0.0,
+            "title": "Response Used Seconds"
           },
           "resolution_used_seconds": {
             "type": "integer",
-            "minimum": 0.0
+            "minimum": 0.0,
+            "title": "Resolution Used Seconds"
           },
           "resolution_paused": {
-            "type": "boolean"
+            "type": "boolean",
+            "title": "Resolution Paused"
           },
           "first_response_at": {
             "anyOf": [
@@ -13998,11 +14095,26 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "title": "First Response At"
           },
           "adjustment_revision": {
             "type": "integer",
-            "minimum": 0.0
+            "minimum": 0.0,
+            "title": "Adjustment Revision"
+          },
+          "response": {
+            "$ref": "#/components/schemas/ClockView"
+          },
+          "resolution": {
+            "$ref": "#/components/schemas/ClockView"
+          },
+          "breach_history": {
+            "items": {
+              "$ref": "#/components/schemas/BreachView"
+            },
+            "type": "array",
+            "title": "Breach History"
           }
         },
         "additionalProperties": false,
@@ -14012,8 +14124,12 @@
           "resolution_used_seconds",
           "resolution_paused",
           "first_response_at",
-          "adjustment_revision"
-        ]
+          "adjustment_revision",
+          "response",
+          "resolution",
+          "breach_history"
+        ],
+        "title": "SLAView"
       },
       "TicketPublic": {
         "properties": {
