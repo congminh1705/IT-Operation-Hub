@@ -176,7 +176,11 @@ def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
 
         proposal = asyncio.run(
             generate_sourced_plan(
-                database, admin_id, complete, clock, live_generator(database, clock) or generate
+                database,
+                admin_id,
+                complete,
+                clock,
+                live_generator(database, clock) or generate,
             )
         )
         with database.transaction() as db:
@@ -315,6 +319,40 @@ def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
                 >= 2
             )
 
+        # TC-OPS01: real assignment event reaches only its recipient, replay-safe.
+        from test_notifications import URL as NOTIFICATIONS
+        from test_notifications import drain
+
+        from app.modules.notifications.service import Notification
+
+        drain(database, datetime.now(UTC))
+        with database.session() as db:
+            rows = list(
+                db.scalars(
+                    select(Notification).where(Notification.target_id == task_id)
+                )
+            )
+            assert len(rows) == 1 and rows[0].recipient_id == admin_id
+        inbox = admin.get(NOTIFICATIONS)
+        assert inbox.status_code == 200, inbox.text
+        assert any(
+            item["resource_reference"] == f"/tasks/{task_id}"
+            for item in inbox.json()["items"]
+        )
+        assert not any(
+            item["resource_reference"] == f"/tasks/{task_id}"
+            for item in client.get(NOTIFICATIONS).json()["items"]
+        )
+
+        # A role downgrade must redact task links, not break the entire inbox.
+        with database.transaction() as db:
+            db.get_one(Account, admin_id).role = "REQUESTER"
+        redacted = admin.get(NOTIFICATIONS)
+        assert redacted.status_code == 200, redacted.text
+        assert all(
+            item["resource_reference"] is None for item in redacted.json()["items"]
+        )
+
     with database.session() as db:
         staff = db.get_one(Account, manager)
         assert validate_onboarding(db, staff, missing, clock).issues == (
@@ -326,11 +364,14 @@ def test_onboarding_requires_confirmed_ticket_fields_and_current_inventory(
         result = validate_onboarding(db, staff, unverified_device, clock)
         assert result.issues == ("inventory",)
         assert result.inventory_snapshot is None and not result.eligible
-        assert db.scalar(
-            select(PlanVersion.id).where(
-                PlanVersion.ticket_id.in_((missing, unverified_device))
-            ).limit(1)
-        ) is None
+        assert (
+            db.scalar(
+                select(PlanVersion.id)
+                .where(PlanVersion.ticket_id.in_((missing, unverified_device)))
+                .limit(1)
+            )
+            is None
+        )
         with pytest.raises(TicketCommandRejected, match="FORBIDDEN"):
             validate_onboarding(db, db.get_one(Account, requester), missing, clock)
 

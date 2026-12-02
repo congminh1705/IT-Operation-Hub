@@ -18351,3 +18351,84 @@ Sáu lượt gemini-3.5-flash-lite theo thứ tự, ghi độ trễ ms và token
 
 - Next eligible task / resume step: PO nghiệm thu OPS-04 và xác nhận follow-up AI-08.02. Không tự triển khai Parent tiếp.
 - Eligibility / remaining prerequisite: OPS-05.01 có FND-12.04 done; chỉ bắt đầu sau bàn giao/merge OPS-04 và lệnh mới của PO. INT-02.01 còn phụ thuộc OPS-05.03; không mở gate chỉ vì OPS-04 đạt test.
+
+<a id="task-ai-08-02-attempt-03"></a>
+
+### AI-08.02 — Attempt 03 — 2026-12-03T03:08:14+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: AI-08.02/attempt-03
+- Task: [AI-08.02](../tasks/AI-08.02.md)
+- Parent / phase: AI-08 / Phase B; follow-up bắt buộc trong OPS-04.01.
+- Executor: Codex
+- Started at: không ghi timestamp chính xác lúc khởi chạy; phiên 2026-12-03, Asia/Bangkok (+07:00).
+- Ended at: 2026-12-03T03:08:14+07:00 (chốt bằng chứng và đối chiếu Git).
+- State before / after: in-progress / review
+- Previous attempt / correction: [attempt-02](#task-ai-08-02-attempt-02), [khóa/thu hồi policy](#ai-0802--bổ-sung-bằng-chứng-khóa-và-thu-hồi-policy), [năm ca bổ sung](#ai08-five-cases). Không thay đổi kết quả lịch sử; đóng phần thông báo TC-OPS01 còn chờ OPS-04.01.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: chạy lại TC-OPS01 sau khi có notification consumer, không mở Parent mới.
+- Delivered this attempt: model thật tạo proposal/kế hoạch Effective và xếp hạng; domain phân công trên PostgreSQL, event outbox được consume đồng thời/replay và chỉ có một notification cho assignee. API hộp thư assignee trả link task; Requester không có link/notification này. Hạ role assignee xuống Requester thì nội dung trở thành generic, không làm lỗi hộp thư.
+- Incomplete scope / deviations: không còn thiếu evidence recipient delivery của TC-OPS01. Không chạy lại toàn bộ A11 live; các ca khác giữ bằng chứng cũ ghi rõ bên dưới. TC-OPS09 là transport lỗi có kiểm soát, không được gọi là outage thật của Gemini. QA-04 và tích hợp INT vẫn có gate riêng; chưa nghiệm thu thay PO.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/test_onboarding_intake.py | drain outbox, check recipient inbox and role downgrade | Kết nối live planning/ranking tới notification thực |
+| docs/implementation/tasks/AI-08.02.md; workflow/task-history.md; workflow/current-context.md; workflow/execution-board.md | Latest evidence và review state | Gỡ điều kiện chờ đã được kiểm chứng |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| TC-OPS01 complete onboarding | Model plan/rank, persist assignment, notify đúng một recipient | Live Flash-Lite thành công; PostgreSQL và own inbox đạt, concurrent replay không trùng | pass | test_onboarding_intake.py, live command bên dưới |
+| Fixed remaining cases | Missing/shortage/cycle/absence/locked/stale/injection/failure | Bằng chứng TC-OPS02–10 đã có ở các report trước; không coi mock hôm nay là live mới | pass | attempt-02 và năm ca bổ sung, khóa/thu hồi policy |
+| Recovery TC-OPS11 | Durable replay, không nhân effect | Kế thừa Linux SIGKILL evidence trước; hôm nay chạy lại Redis notification worker/replay và SLA recovery | pass | test_notifications.py; test_sla_scanner.py; attempt-02 |
+| Cost and provider boundary | Không đổi model, dữ liệu giả lập, USD 0 paid | 3 receipt succeeded, model gemini-3.5-flash-lite, cost_microusd=0; không lộ key | pass | Receipt table dưới đây |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | `ITOH_AI08_LIVE_SMOKE=1`, ITOH_TEST_DATABASE_URL local; `uv run --no-sync --env-file .env pytest -q -s --tb=short tests/test_onboarding_intake.py` | Live end-to-end service effect | 1 passed, 1 Starlette warning, 5.69s | pass |
+| src/backend | Cùng lệnh live, lần đầu khi PostgreSQL vừa start | DB phải sẵn sàng | Setup lỗi database system is starting up; chưa gọi model. Đã chờ pg_isready rồi chạy lại đạt | fail |
+| src/backend | Hồi quy backend và final affected suite tại report OPS-04.02 | Không hồi quy | 105 passed/1 Linux-only skip, sau đó 12 affected passed | pass |
+| browser / Linux | Live browser integration và hard-kill mới | Gate riêng | Không chạy trong follow-up này; không ghi nhận bằng chứng mới | not-run |
+
+| Lượt live | Model/version nhận được | Latency ms | Reserved tokens | Input / output đo được | Cost microusd | Outcome |
+| --- | --- | --- | --- | --- | --- | --- |
+| Proposal kế hoạch | gemini-3.5-flash-lite; không có build version riêng | 1076 | 20480 | 186 / 107 | 0 | succeeded |
+| Kế hoạch Effective | gemini-3.5-flash-lite; không có build version riêng | 856 | 20480 | 186 / 140 | 0 | succeeded |
+| Xếp hạng/phân công | gemini-3.5-flash-lite; không có build version riêng | 905 | 20480 | 148 / 125 | 0 | succeeded |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex. PO chưa nghiệm thu kết quả bổ sung này.
+- Findings / resolution: phân biệt grantor với executor tự động để không mất notification khi grantor chính là người được giao. Đã che link nội bộ sau downgrade role. Không sửa policy hay thêm quyền cho AI.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: không còn blocker notification cho service leaf AI-08.02. QA-04/INT vẫn phải kiểm tra tích hợp, không suy ra đã đạt toàn bộ release gate A11/A13.
+- Required resolution / owner: PO nghiệm thu evidence bổ sung; INT-03.01 vẫn chỉ đủ prerequisite sau khi AI-08.02 được chốt done và delivery đáp ứng workflow.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [AI-08.02 evidence](../tasks/AI-08.02.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: receipt số liệu lưu trong bảng này; fixture tự xóa schema và không lưu prompt/key vào report. Không có ảnh browser mới.
+- Commit / build / environment: branch phase-b/ops-04-authorized-notifications. OPS-04.01 32e02f5; OPS-04.02 5c04224. Đã push và xác minh remote=5c04224f5868a85e294c0bf9e6ad51c91db5a9d1 lúc 2026-12-03T03:08:14+07:00. Commit follow-up này được ghi tại current-context.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: AI-08.02 trỏ attempt-03; các report cũ vẫn nguyên vẹn.
+- Execution-board task row: AI-08.02 review, Owner PO; AI-08.01 giữ review.
+- Current context: latest OPS-04 và AI-08 follow-up; trạng thái trước đó được giữ như lịch sử, không phải kết quả mới nhất.
+- Parent state: OPS-04 và AI-08 đều chưa EPIC_DONE; chưa có PO acceptance mới hoặc integration closure.
+
+#### 10. Next step
+
+- Next eligible task / resume step: PO xem hai leaf OPS-04 và evidence bổ sung AI-08.02; không tự làm INT hoặc OPS-05.
+- Eligibility / remaining prerequisite: nghiệm thu, Parent delivery/merge theo workflow. Chưa mở PR hoàn tất Parent vì còn điều kiện closure; có thể bàn giao PR backend khi PO chốt như các Parent OPS trước.
