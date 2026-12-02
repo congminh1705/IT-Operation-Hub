@@ -70,6 +70,8 @@ def create_app(
         operation = getattr(request.scope.get("route"), "operation_id", None)
         if operation in {
             "listAudit",
+            "listNotifications",
+            "readNotification",
             "listTaskAllocationCandidates",
             "createAutomationPolicy",
             "getAutomationPolicy",

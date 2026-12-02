@@ -90,6 +90,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Child tasks:** [OPS-04.01](tasks/OPS-04.01.md), [OPS-04.02](tasks/OPS-04.02.md).
 
+**Current delivery (2026-12-03):** both backend leaves are review. Persisted notifications and own inbox/read APIs are verified on PostgreSQL/Redis. [Leaf 1 evidence](workflow/task-history.md#task-ops-04-01-attempt-01), [leaf 2 and API evidence](workflow/task-history.md#task-ops-04-02-attempt-01). PO acceptance and INT-02/INT-06 closure remain open; Parent EPIC_IN_PROGRESS.
+
 **Handoff:** Verified outputs feed [INT-02](07-integration.md#int-02), [OPS-16](04-operations-assistant.md#ops-16), [QA-01](05-acceptance.md#qa-01) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-02](07-integration.md#int-02), [INT-06](07-integration.md#int-06). [Criterion owners and closure](package-task-coverage.md#ops-04).
 
 <a id="ops-05"></a>
