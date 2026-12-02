@@ -343,7 +343,18 @@ def record_task_effect(
         aggregate_version=task.version,
         correlation_id=task.id,
         causation_id=origin.event_id if origin else None,
-        handlers=("work_management.affected_work",),
+        handlers=("work_management.affected_work",)
+        + (
+            ("task.assignment_notification",)
+            if action
+            in (
+                "task.assigned",
+                "task.assignment_overridden",
+                "task.assignment_automated",
+                "task.assignment_compensated",
+            )
+            else ()
+        ),
         facts=after,
         clock=lambda: now,
     )

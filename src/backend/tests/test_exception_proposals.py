@@ -598,9 +598,13 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
                 DomainEvent.event_type == "task.assignment_automated"
             )
         ).one()
-        assert session.scalars(
+        deliveries = list(session.scalars(
             select(OutboxDelivery).where(OutboxDelivery.event_id == event.id)
-        ).one()
+        ))
+        assert {row.handler_purpose for row in deliveries} == {
+            "work_management.affected_work", "task.assignment_notification",
+        }
+        assert len(deliveries) == 2
         assert session.scalars(
             select(AuditLog).where(AuditLog.action == "task.assignment_automated")
         ).one()

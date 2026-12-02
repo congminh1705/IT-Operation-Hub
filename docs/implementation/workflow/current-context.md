@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- OPS-04 implementation on phase-b/ops-04-authorized-notifications, baseline efe48e2 (OPS-03 PR #74 merged). OPS-04.01 is review; OPS-04.02 verification and final delivery records are being completed. Backend regression: 105 passed, 1 Linux-only skipped. Parent remains EPIC_IN_PROGRESS pending INT-02/INT-06 and PO acceptance. [OPS-04.01 report](task-history.md#task-ops-04-01-attempt-01).
+
 - PR #73 merged into main at 7b317c9. OPS-03 implements separate SLA clocks, independent threshold scans and recovery telemetry. PO accepted all three leaves on 2026-12-01. All three are done. Backend regression passed 101 tests with one Linux-only skip. [Evidence](task-history.md#ops-03-service-review) and [PO acceptance](task-history.md#ops-03-po-acceptance). Recipient inbox delivery remains in OPS-04.01. INT-02 owns integrated closure.
 
 - PO accepted OPS-02.01, OPS-02.02 and OPS-02.03 on 2026-12-01. All three are done. OPS-02 remains EPIC_IN_PROGRESS pending INT-04. [PO acceptance](task-history.md#ops-02-po-acceptance).

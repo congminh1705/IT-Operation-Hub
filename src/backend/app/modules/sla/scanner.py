@@ -25,6 +25,7 @@ class SLAIntent(Base):
     )
     detected_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     crossed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    processed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class SLAScanState(Base):
