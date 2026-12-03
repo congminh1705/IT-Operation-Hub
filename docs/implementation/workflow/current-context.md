@@ -14,7 +14,7 @@ authority: derived
 
 ## Latest task report
 
-- OPS-05 backend leaves are review on phase-b/ops-05-private-attachments, baseline e99fa16. Private validation, recoverable batch upload and current-audience downloads are implemented. Full PostgreSQL/Redis regression: 119 passed, 1 skipped. Follow-up storage suite: 13 passed. PO acceptance and INT-02 integrated closure are pending. [Staging](task-history.md#task-ops-05-01-attempt-02), [finalization](task-history.md#task-ops-05-02-attempt-01), [downloads](task-history.md#task-ops-05-03-attempt-01).
+- PO accepted OPS-05.01, OPS-05.02 and OPS-05.03. All three backend leaves are done on phase-b/ops-05-private-attachments, baseline e99fa16. Private validation, recoverable batch upload and current-audience downloads are implemented. Full PostgreSQL/Redis regression: 119 passed, 1 skipped. Follow-up storage suite: 13 passed. Parent remains EPIC_IN_PROGRESS pending INT-02 integrated closure. [PO acceptance](task-history.md#ops05-po-acceptance), [staging](task-history.md#task-ops-05-01-attempt-02), [finalization](task-history.md#task-ops-05-02-attempt-01), [downloads](task-history.md#task-ops-05-03-attempt-01).
 
 - PO accepted AI-08.01, AI-08.02, OPS-04.01 and OPS-04.02. All four tasks are done. AI-08 is EPIC_DONE. OPS-04 remains EPIC_IN_PROGRESS until INT-02/INT-06 provide integrated acceptance. The AI-08 notification evidence and acceptance are delivered with the OPS-04 branch. [Acceptance](task-history.md#ai08-ops04-po-acceptance).
 

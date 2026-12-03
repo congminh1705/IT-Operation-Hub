@@ -72,7 +72,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Agent verified the scoped backend. PO acceptance is pending.
+- Status: done. PO accepted the scoped backend. [Acceptance](../workflow/task-history.md#ops05-po-acceptance).
 - Latest report: [OPS-05.03/attempt-01](../workflow/task-history.md#task-ops-05-03-attempt-01).
 - List only visible ticket/comment metadata. Downloads verify current access and return attachment disposition, nosniff and no-store.
 - PostgreSQL API fixtures passed internal-note denial, revoked team scope and safe download headers. Repository/runtime OpenAPI equality passed.

@@ -72,7 +72,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Agent verified the scoped backend. PO acceptance is pending.
+- Status: done. PO accepted the scoped backend. [Acceptance](../workflow/task-history.md#ops05-po-acceptance).
 - Latest report: [OPS-05.02/attempt-01](../workflow/task-history.md#task-ops-05-02-attempt-01).
 - Persist UUIDs before object writes. Bind an entire valid batch in one PostgreSQL transaction and retain old text on upload failure. Reclaim unbound objects through immediate cleanup or the scheduled sweep.
 - PostgreSQL API fixtures passed mixed-file denial, write failure rollback, same-key replay and expired orphan cleanup without duplicating the ticket.

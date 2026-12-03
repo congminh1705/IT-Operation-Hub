@@ -72,7 +72,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Agent verified the scoped backend. PO acceptance is pending.
+- Status: done. PO accepted the scoped backend. [Acceptance](../workflow/task-history.md#ops05-po-acceptance).
 - Latest report: [OPS-05.01/attempt-02](../workflow/task-history.md#task-ops-05-01-attempt-02).
 - Signed PNG/JPEG/WebP/PDF checks, matching MIME and extension, batch cap, private local writes and injected S3 adapter.
 - 13 staging checks passed, including injected S3 put/get/delete, invalid signatures and exact byte cap.

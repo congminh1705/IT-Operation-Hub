@@ -18667,3 +18667,12 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 
 - Full backend with local PostgreSQL and Redis from src/backend: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-directory> -q --tb=short` returned 119 passed, 1 skipped, and 1 Starlette deprecation warning in 134.09s. The skip is the Linux-only crash fixture on this Windows run.
 - Follow-up staging checks: 13 passed after adding explicit PNG/JPEG/WebP signature cases. Runtime attachment OpenAPI parity passed separately.
+
+
+<a id="ops05-po-acceptance"></a>
+
+### OPS-05 PO acceptance
+
+- PO accepted OPS-05.01, OPS-05.02 and OPS-05.03 and requested the Parent PR. All three leaves moved from review to done.
+- Parent remains EPIC_IN_PROGRESS pending browser and integration closure in INT-02. Live S3 deployment verification was not run.
+- No new tests were run for this status update. [Backend verification](#shared-regression-evidence-for-ops-05-review) records 119 passed and 1 Linux-only skip, plus 13 targeted staging checks.
