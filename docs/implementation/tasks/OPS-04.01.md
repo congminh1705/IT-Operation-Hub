@@ -73,6 +73,8 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
+- Current status: done following [PO acceptance](../workflow/task-history.md#ai08-ops04-po-acceptance). The prior evidence below records the state at verification.
+
 - Review follow-up: [stale SLA delivery regression](../workflow/task-history.md#ops-04-sla-revision-recheck) passed on PostgreSQL. Delayed intents for an old SLA revision are checkpointed without creating a notification.
 
 - Status: review; backend verified, PO acceptance pending.

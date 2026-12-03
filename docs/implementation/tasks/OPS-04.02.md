@@ -73,6 +73,8 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
+- Current status: done following [PO acceptance](../workflow/task-history.md#ai08-ops04-po-acceptance). The prior evidence below records the state at verification.
+
 - Status: review; backend complete, PO acceptance pending.
 - Latest Report ID: OPS-04.02/attempt-01.
 - Latest history entry: [Report and acceptance evidence](../workflow/task-history.md#task-ops-04-02-attempt-01).

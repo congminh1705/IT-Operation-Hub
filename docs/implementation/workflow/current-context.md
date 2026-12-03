@@ -14,6 +14,9 @@ authority: derived
 
 ## Latest task report
 
+- PO accepted AI-08.01, AI-08.02, OPS-04.01 and OPS-04.02. All four tasks are done. AI-08 is EPIC_DONE. OPS-04 remains EPIC_IN_PROGRESS until INT-02/INT-06 provide integrated acceptance. The AI-08 notification evidence and acceptance are delivered with the OPS-04 branch. [Acceptance](task-history.md#ai08-ops04-po-acceptance).
+
+
 - OPS-04 review follow-up: delayed alerts from obsolete SLA revisions are dropped. Eight affected checks passed on PostgreSQL and Redis. The AI-08 review matrix records the evidence level for each case and the remaining PO confirmation. [OPS-04 recheck](task-history.md#ops-04-sla-revision-recheck) and [AI-08 cross-check](task-history.md#ai-08-evidence-cross-check).
 
 - OPS-04.01 and OPS-04.02 are review on phase-b/ops-04-authorized-notifications. Baseline efe48e2 includes merged OPS-03 PR #74. Assignment/comment/state/SLA inbox effects, own paging/read receipts and current authorization are implemented. Full backend 105 passed / 1 Linux-only skipped; final affected checks 12 passed, frontend types and 14 adapter checks passed. [Delivery](task-history.md#task-ops-04-01-attempt-01), [API and final checks](task-history.md#task-ops-04-02-attempt-01). PO acceptance pending; Parent EPIC_IN_PROGRESS until INT-02/INT-06. Live TC-OPS01 passed; AI-08.02 is review with [attempt-03](task-history.md#task-ai-08-02-attempt-03). No new Parent started.

@@ -18465,3 +18465,12 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - Trạng thái `review`. Đối chiếu code phát hiện intent cũ có thể được giao sau khi đổi SLA. Worker hiện bỏ qua intent khác revision và lưu checkpoint. Ca hồi quy xác nhận revision cũ không gửi và revision mới vẫn gửi.
 - Từ `src/backend`, với PostgreSQL và Redis cục bộ, chạy `.venv/Scripts/python.exe -m pytest -q --tb=short tests/test_notification_delivery.py tests/test_notifications.py tests/test_sla_scanner.py tests/test_onboarding_intake.py`. Kết quả 8 passed, 1 cảnh báo Starlette. Không bật Gemini live. Ruff đạt trên hai file sửa.
 - Chờ PO nghiệm thu backend. Điều kiện tích hợp Parent thuộc INT-02 và INT-06.
+
+<a id="ai08-ops04-po-acceptance"></a>
+
+### AI-08 and OPS-04 PO acceptance
+
+- PO accepted all four leaves and requested the PR. AI-08.01, AI-08.02, OPS-04.01 and OPS-04.02 moved from review to done.
+- AI-08 is EPIC_DONE in its scoped acceptance. [Case-by-case evidence](#ai-08-evidence-cross-check) retains the distinction between live model evidence, domain checks and controlled provider errors. No new model calls or independent billing verification were made at acceptance.
+- OPS-04 backend scope is accepted. Parent remains EPIC_IN_PROGRESS until INT-02 and INT-06 close the integrated criteria. [Latest backend verification](#ops-04-sla-revision-recheck).
+- This acceptance update changes documentation and status only. It reuses prior test evidence. The related AI-08 follow-up ships in the OPS-04 PR because it exercises the delivery service on that branch.
