@@ -156,7 +156,7 @@ This **work-package/epic registry** retains all 88 stable scope IDs. The registr
 | [OPS-02](04-operations-assistant.md#ops-02) | Implement asset issue, return, state changes and ticket links | [OPS-01](04-operations-assistant.md#ops-01) | EPIC_READY |
 | [OPS-03](04-operations-assistant.md#ops-03) | Complete SLA displays and independent alert scans | [FND-13](01-foundation.md#fnd-13), [WF-05](02-workflows.md#wf-05) | EPIC_READY |
 | [OPS-04](04-operations-assistant.md#ops-04) | Deliver authorized in-app notifications | [OPS-03](04-operations-assistant.md#ops-03), [WF-05](02-workflows.md#wf-05) | EPIC_IN_PROGRESS |
-| [OPS-05](04-operations-assistant.md#ops-05) | Implement private attachments and recovery | [FND-12](01-foundation.md#fnd-12) | EPIC_READY |
+| [OPS-05](04-operations-assistant.md#ops-05) | Implement private attachments and recovery | [FND-12](01-foundation.md#fnd-12) | EPIC_IN_PROGRESS |
 | [OPS-06](04-operations-assistant.md#ops-06) | Complete KB authoring, publishing and ACL UI | [AI-01](03-ai-automation.md#ai-01) | EPIC_READY |
 | [OPS-07](04-operations-assistant.md#ops-07) | Build pgvector indexing and authorized retrieval | [OPS-06](04-operations-assistant.md#ops-06), [AI-03](03-ai-automation.md#ai-03), [WF-05](02-workflows.md#wf-05) | EPIC_READY |
 | [OPS-08](04-operations-assistant.md#ops-08) | Implement private chats and assistant availability | [FND-04](01-foundation.md#fnd-04), [AI-03](03-ai-automation.md#ai-03), [PRE-03](00-decisions.md#pre-03) | EPIC_READY |

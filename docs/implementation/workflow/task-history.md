@@ -18474,3 +18474,205 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - AI-08 is EPIC_DONE in its scoped acceptance. [Case-by-case evidence](#ai-08-evidence-cross-check) retains the distinction between live model evidence, domain checks and controlled provider errors. No new model calls or independent billing verification were made at acceptance.
 - OPS-04 backend scope is accepted. Parent remains EPIC_IN_PROGRESS until INT-02 and INT-06 close the integrated criteria. [Latest backend verification](#ops-04-sla-revision-recheck).
 - This acceptance update changes documentation and status only. It reuses prior test evidence. The related AI-08 follow-up ships in the OPS-04 PR because it exercises the delivery service on that branch.
+
+
+<a id="ops-0501-staging-attempt"></a>
+
+### OPS-05.01 private staging attempt
+
+- Format version 1. Codex. OPS-05.01 pending to in-progress. OPS-05.02 and OPS-05.03 remain pending. Baseline main e99fa16, merged PR #75.
+- Implemented bounded type/signature checks, batch validation before writes, private UUID keys, an injected S3 adapter and cleanup of attempted writes after failure.
+- Verification from src/backend: .venv/Scripts/python.exe -m pytest --basetemp <unique-temp-directory> -q tests/test_attachment_staging.py returned 9 passed. Scoped Ruff and mypy passed.
+- No S3 service, HTTP upload workflow, transactional finalization or parent-authorized download was exercised. No PO review has been recorded for OPS-05. Next step is adapter verification and durable upload/finalization integration before review.
+
+<a id="task-ops-05-01-attempt-02"></a>
+
+### OPS-05.01 ? Attempt 02 ? 2026-12-03T23:01:48.9276973+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-05.01/attempt-02
+- Executor: Codex
+- Task: [Task card](../tasks/OPS-05.01.md)
+- Parent and phase: OPS-05 / Phase B
+- State before / after: in-progress / review
+- Started at: exact start time was not captured.
+- Ended at: 2026-12-03T23:01:48.9276973+07:00, local offset recorded by the host.
+- Previous report: [Staging attempt](#ops-0501-staging-attempt)
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Validate formats, exact byte limit and private object keys.
+- Delivered: Signed PNG/JPEG/WebP/PDF checks, matching MIME and extension, batch cap, private local writes and injected S3 adapter.
+
+#### 3. Changed files and key symbols
+
+- src/backend/app/modules/attachments/storage.py and src/backend/tests/test_attachment_staging.py.
+
+#### 4. Acceptance results
+
+| Expected | Observed | Status |
+| --- | --- | --- |
+| Validate formats, exact byte limit and private object keys | 13 staging checks passed, including injected S3 put/get/delete, invalid signatures and exact byte cap. | pass |
+| Deployed S3 and integrated browser checks | Injected S3 fixture only. Browser integration belongs to INT-02. | not-run |
+
+#### 5. Verification results
+
+- Scoped DB/API run from src/backend: `.venv/Scripts/python.exe -m pytest -q --tb=short tests/test_attachment_api.py tests/test_attachment_staging.py` with local PostgreSQL and Redis settings. 11 passed before adding S3 contract, runtime OpenAPI and additional image signature checks.
+- Final storage suite: `.venv/Scripts/python.exe -m pytest -q tests/test_attachment_staging.py`. 13 passed. Runtime OpenAPI test also passed in the separate targeted run.
+- `.venv/Scripts/ruff.exe check app migrations tests` and `.venv/Scripts/mypy.exe app` passed.
+
+#### 6. Review
+
+- Codex self-review. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- No scoped backend blocker identified. Real S3 deployment and browser integration have no execution evidence in this branch.
+
+#### 8. Artifacts and evidence
+
+- [Backend setup and API](../../../src/backend/README.md#private-attachment-api-ops-05).
+- Source commits: a22b836 and a818929. Baseline e99fa16, merged OPS-04 PR #75.
+
+#### 9. Execution record synchronization
+
+- Task card, execution board and current context updated. Parent remains EPIC_IN_PROGRESS pending PO acceptance and INT-02 closure.
+
+#### 10. Next step
+
+- PO reviews the three backend leaves together. INT-02 owns browser integration. No additional Parent started.
+
+<a id="task-ops-05-02-attempt-01"></a>
+
+### OPS-05.02 ? Attempt 01 ? 2026-12-03T23:01:48.9276973+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-05.02/attempt-01
+- Executor: Codex
+- Task: [Task card](../tasks/OPS-05.02.md)
+- Parent and phase: OPS-05 / Phase B
+- State before / after: pending / review
+- Started at: exact start time was not captured.
+- Ended at: 2026-12-03T23:01:48.9276973+07:00, local offset recorded by the host.
+- Previous report: None. First implementation report for this leaf.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Finalize ownership and recover interrupted attachment writes.
+- Delivered: Persist UUIDs before object writes. Bind an entire valid batch in one PostgreSQL transaction and retain old text on upload failure. Reclaim unbound objects through immediate cleanup or the scheduled sweep.
+
+#### 3. Changed files and key symbols
+
+- src/backend/app/modules/attachments/service.py, src/backend/app/workers/runtime.py and migration 0041.
+
+#### 4. Acceptance results
+
+| Expected | Observed | Status |
+| --- | --- | --- |
+| Finalize ownership and recover interrupted attachment writes | PostgreSQL API fixtures passed mixed-file denial, write failure rollback, same-key replay and expired orphan cleanup without duplicating the ticket. | pass |
+| Deployed S3 and integrated browser checks | Injected S3 fixture only. Browser integration belongs to INT-02. | not-run |
+
+#### 5. Verification results
+
+- Scoped DB/API run from src/backend: `.venv/Scripts/python.exe -m pytest -q --tb=short tests/test_attachment_api.py tests/test_attachment_staging.py` with local PostgreSQL and Redis settings. 11 passed before adding S3 contract, runtime OpenAPI and additional image signature checks.
+- Final storage suite: `.venv/Scripts/python.exe -m pytest -q tests/test_attachment_staging.py`. 13 passed. Runtime OpenAPI test also passed in the separate targeted run.
+- `.venv/Scripts/ruff.exe check app migrations tests` and `.venv/Scripts/mypy.exe app` passed.
+
+#### 6. Review
+
+- Codex self-review. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- No scoped backend blocker identified. Real S3 deployment and browser integration have no execution evidence in this branch.
+
+#### 8. Artifacts and evidence
+
+- [Backend setup and API](../../../src/backend/README.md#private-attachment-api-ops-05).
+- Source commits: 1284797 and 2da99dd. Baseline e99fa16, merged OPS-04 PR #75.
+
+#### 9. Execution record synchronization
+
+- Task card, execution board and current context updated. Parent remains EPIC_IN_PROGRESS pending PO acceptance and INT-02 closure.
+
+#### 10. Next step
+
+- PO reviews the three backend leaves together. INT-02 owns browser integration. No additional Parent started.
+
+<a id="task-ops-05-03-attempt-01"></a>
+
+### OPS-05.03 ? Attempt 01 ? 2026-12-03T23:01:48.9276973+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-05.03/attempt-01
+- Executor: Codex
+- Task: [Task card](../tasks/OPS-05.03.md)
+- Parent and phase: OPS-05 / Phase B
+- State before / after: pending / review
+- Started at: exact start time was not captured.
+- Ended at: 2026-12-03T23:01:48.9276973+07:00, local offset recorded by the host.
+- Previous report: None. First implementation report for this leaf.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Authorize metadata and downloads using the current parent audience.
+- Delivered: List only visible ticket/comment metadata. Downloads verify current access and return attachment disposition, nosniff and no-store.
+
+#### 3. Changed files and key symbols
+
+- src/backend/app/modules/organization/http.py, src/backend/tests/test_attachment_api.py and docs/api/openapi.json.
+
+#### 4. Acceptance results
+
+| Expected | Observed | Status |
+| --- | --- | --- |
+| Authorize metadata and downloads using the current parent audience | PostgreSQL API fixtures passed internal-note denial, revoked team scope and safe download headers. Repository/runtime OpenAPI equality passed. | pass |
+| Deployed S3 and integrated browser checks | Injected S3 fixture only. Browser integration belongs to INT-02. | not-run |
+
+#### 5. Verification results
+
+- Scoped DB/API run from src/backend: `.venv/Scripts/python.exe -m pytest -q --tb=short tests/test_attachment_api.py tests/test_attachment_staging.py` with local PostgreSQL and Redis settings. 11 passed before adding S3 contract, runtime OpenAPI and additional image signature checks.
+- Final storage suite: `.venv/Scripts/python.exe -m pytest -q tests/test_attachment_staging.py`. 13 passed. Runtime OpenAPI test also passed in the separate targeted run.
+- `.venv/Scripts/ruff.exe check app migrations tests` and `.venv/Scripts/mypy.exe app` passed.
+
+#### 6. Review
+
+- Codex self-review. PO acceptance pending.
+
+#### 7. Remaining blockers and decisions
+
+- No scoped backend blocker identified. Real S3 deployment and browser integration have no execution evidence in this branch.
+
+#### 8. Artifacts and evidence
+
+- [Backend setup and API](../../../src/backend/README.md#private-attachment-api-ops-05).
+- Source commits: 2da99dd. Baseline e99fa16, merged OPS-04 PR #75.
+
+#### 9. Execution record synchronization
+
+- Task card, execution board and current context updated. Parent remains EPIC_IN_PROGRESS pending PO acceptance and INT-02 closure.
+
+#### 10. Next step
+
+- PO reviews the three backend leaves together. INT-02 owns browser integration. No additional Parent started.
+
+
+#### Shared regression evidence for OPS-05 review
+
+- Full backend with local PostgreSQL and Redis from src/backend: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-directory> -q --tb=short` returned 119 passed, 1 skipped, and 1 Starlette deprecation warning in 134.09s. The skip is the Linux-only crash fixture on this Windows run.
+- Follow-up staging checks: 13 passed after adding explicit PNG/JPEG/WebP signature cases. Runtime attachment OpenAPI parity passed separately.
+
+
+<a id="ops05-po-acceptance"></a>
+
+### OPS-05 PO acceptance
+
+- PO accepted OPS-05.01, OPS-05.02 and OPS-05.03 and requested the Parent PR. All three leaves moved from review to done.
+- Parent remains EPIC_IN_PROGRESS pending browser and integration closure in INT-02. Live S3 deployment verification was not run.
+- No new tests were run for this status update. [Backend verification](#shared-regression-evidence-for-ops-05-review) records 119 passed and 1 Linux-only skip, plus 13 targeted staging checks.

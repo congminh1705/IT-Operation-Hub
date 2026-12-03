@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 
 from app.health import router as health_router
 from app.infrastructure.database import Database, create_database_engine
+from app.modules.attachments.storage import PrivateStorage
 from app.modules.auth.http import AuthSettings, auth_router, failure
 from app.modules.auth.service import AuthService
 from app.modules.organization.http import error_response, organization_router
@@ -21,6 +22,7 @@ def create_app(
     settings: AuthSettings | None = None,
     *,
     assistant_readiness: Callable[[], bool] | None = None,
+    attachment_storage: PrivateStorage | None = None,
 ) -> FastAPI:
     if settings is None:
         blocklist_path = os.getenv("ITOH_PASSWORD_BLOCKLIST")
@@ -71,6 +73,9 @@ def create_app(
         if operation in {
             "listAudit",
             "listNotifications",
+            "uploadTicketAttachment",
+            "listTicketAttachments",
+            "downloadAttachment",
             "readNotification",
             "listTaskAllocationCandidates",
             "createAutomationPolicy",
@@ -113,7 +118,12 @@ def create_app(
     application.include_router(health_router, prefix="/api/v1")
     application.include_router(auth_router(service, settings), prefix="/api/v1")
     application.include_router(
-        organization_router(service, settings, assistant_readiness=assistant_readiness),
+        organization_router(
+            service,
+            settings,
+            assistant_readiness=assistant_readiness,
+            attachment_storage=attachment_storage,
+        ),
         prefix="/api/v1",
     )
     return application
