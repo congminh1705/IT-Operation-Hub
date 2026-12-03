@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- OPS-05 started on phase-b/ops-05-private-attachments from main e99fa16 (PR #75 merged). OPS-05.01 staging and local boundary checks are implemented with 9 tests passing. Private S3 adapter integration, transactional finalization and authorized downloads remain. [Task](../tasks/OPS-05.01.md).
+
 - PO accepted AI-08.01, AI-08.02, OPS-04.01 and OPS-04.02. All four tasks are done. AI-08 is EPIC_DONE. OPS-04 remains EPIC_IN_PROGRESS until INT-02/INT-06 provide integrated acceptance. The AI-08 notification evidence and acceptance are delivered with the OPS-04 branch. [Acceptance](task-history.md#ai08-ops04-po-acceptance).
 
 

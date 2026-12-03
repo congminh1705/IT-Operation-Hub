@@ -18474,3 +18474,13 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - AI-08 is EPIC_DONE in its scoped acceptance. [Case-by-case evidence](#ai-08-evidence-cross-check) retains the distinction between live model evidence, domain checks and controlled provider errors. No new model calls or independent billing verification were made at acceptance.
 - OPS-04 backend scope is accepted. Parent remains EPIC_IN_PROGRESS until INT-02 and INT-06 close the integrated criteria. [Latest backend verification](#ops-04-sla-revision-recheck).
 - This acceptance update changes documentation and status only. It reuses prior test evidence. The related AI-08 follow-up ships in the OPS-04 PR because it exercises the delivery service on that branch.
+
+
+<a id="ops-0501-staging-attempt"></a>
+
+### OPS-05.01 private staging attempt
+
+- Format version 1. Codex. OPS-05.01 pending to in-progress. OPS-05.02 and OPS-05.03 remain pending. Baseline main e99fa16, merged PR #75.
+- Implemented bounded type/signature checks, batch validation before writes, private UUID keys, an injected S3 adapter and cleanup of attempted writes after failure.
+- Verification from src/backend: .venv/Scripts/python.exe -m pytest --basetemp <unique-temp-directory> -q tests/test_attachment_staging.py returned 9 passed. Scoped Ruff and mypy passed.
+- No S3 service, HTTP upload workflow, transactional finalization or parent-authorized download was exercised. No PO review has been recorded for OPS-05. Next step is adapter verification and durable upload/finalization integration before review.

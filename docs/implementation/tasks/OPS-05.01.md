@@ -72,6 +72,8 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
+- Current attempt: in-progress. Private staging validation, UUID object keys, local storage and an injected S3 adapter implemented. Nine scoped tests passed, with Ruff and mypy passing. S3 runtime verification and attachment workflow wiring remain. [Attempt report](../workflow/task-history.md#ops-0501-staging-attempt).
+
 **Planning state:** no implementation attempt/report, application test, review, commit or build evidence exists for this task. Application checks are **NOT RUN**. Replace this planning statement with actual evidence when work occurs.
 
 **Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
