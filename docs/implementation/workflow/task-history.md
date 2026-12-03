@@ -18432,3 +18432,5 @@ Sáu lượt gemini-3.5-flash-lite theo thứ tự, ghi độ trễ ms và token
 
 - Next eligible task / resume step: PO xem hai leaf OPS-04 và evidence bổ sung AI-08.02; không tự làm INT hoặc OPS-05.
 - Eligibility / remaining prerequisite: nghiệm thu, Parent delivery/merge theo workflow. Chưa mở PR hoàn tất Parent vì còn điều kiện closure; có thể bàn giao PR backend khi PO chốt như các Parent OPS trước.
+
+- Git delivery verification after report: follow-up commit `bb0b564` đã push; `git ls-remote --heads origin refs/heads/phase-b/ops-04-authorized-notifications` khớp local HEAD `bb0b564b30caa323300e7b0ea3339bd62e10eac9`. Hai commit leaf là `32e02f5` và `5c04224`. Không có thay đổi source sau kiểm tra cuối; bản cập nhật tài liệu này ghi lại kết quả push đã quan sát.
