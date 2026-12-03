@@ -34,12 +34,13 @@ class KnowledgeAnswer:
     status: Literal["answered", "insufficient_evidence", "unavailable"]
     answer: str | None = None
     citations: tuple[str, ...] = ()
+    references: tuple[tuple[UUID, int, int, str], ...] = ()
 
 
 def candidates(
     actor_id: UUID, profile: EmbeddingProfile
 ) -> Select[Article, ArticleVersion, IndexedChunk]:
-    return (
+    rows = (
         readable_sources(actor_id)
         .join(
             IndexedChunk,
@@ -56,6 +57,9 @@ def candidates(
         )
         .add_columns(IndexedChunk)
     )
+    if profile.public_only:
+        rows = rows.where(Article.acl["roles"].has_key("REQUESTER"))
+    return rows
 
 
 async def search_index(
@@ -146,9 +150,18 @@ async def generate_from_index(
     profile: EmbeddingProfile,
     clock: Clock,
     generate: Callable[[ProviderInput], Awaitable[ProviderResult]],
+    *,
+    source_allowed: Callable[[str], bool] | None = None,
 ) -> KnowledgeAnswer:
     sources = await search_index(database, actor_id, query, intent_id, profile, clock)
-    if not sources or not sources_still_indexed(database, actor_id, profile, sources):
+    if (
+        not sources
+        or (
+            source_allowed is not None
+            and any(not source_allowed(s.content) for s in sources)
+        )
+        or not sources_still_indexed(database, actor_id, profile, sources)
+    ):
         return KnowledgeAnswer("insufficient_evidence")
     reply = await generate(
         ProviderInput(
@@ -184,4 +197,5 @@ async def generate_from_index(
             for s in sources
             if s.article_id in chosen
         ),
+        tuple((s.article_id, s.article_revision, s.version, s.digest) for s in sources),
     )

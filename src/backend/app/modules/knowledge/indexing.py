@@ -106,6 +106,7 @@ class EmbeddingProfile:
     limits: ProviderLimits
     transport: ProviderTransport
     source_ids: frozenset[UUID]
+    public_only: bool = False
 
     def __post_init__(self) -> None:
         if (

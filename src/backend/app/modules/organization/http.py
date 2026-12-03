@@ -1,3 +1,4 @@
+import asyncio
 import os
 import re
 from base64 import b64decode
@@ -67,6 +68,8 @@ from app.modules.assets.planning import (
     PlanningInventoryView,
     preview_inventory,
 )
+from app.modules.assistant import service as assistant
+from app.modules.assistant import storage as chats
 from app.modules.attachments import service as attachments
 from app.modules.attachments.storage import (
     MAX_BYTES,
@@ -124,6 +127,7 @@ from app.modules.automation.workflows import (
 )
 from app.modules.knowledge import retrieval
 from app.modules.knowledge import sources as knowledge
+from app.modules.knowledge.vector_retrieval import KnowledgeAnswer
 from app.modules.notifications.read import (
     NotificationView,
     NotificationViewPage,
@@ -403,6 +407,7 @@ def organization_router(
     settings: AuthSettings,
     *,
     assistant_readiness: Callable[[], bool] | None = None,
+    assistant_profile: assistant.AssistantProfile | None = None,
     attachment_storage: PrivateStorage | None = None,
 ) -> APIRouter:
     router = APIRouter(tags=["Administration"])
@@ -455,6 +460,236 @@ def organization_router(
             return error_response(exc.status, exc.code)
         except SQLAlchemyError:
             return error_response(503, "UNAVAILABLE")
+
+    assistant_errors: dict[int | str, dict[str, Any]] = {
+        code: {"model": Error} for code in (401, 403, 404, 409, 422, 503)
+    }
+
+    @router.get(
+        "/assistant/conversations",
+        operation_id="listConversations",
+        response_model=chats.ConversationPage,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def assistant_conversations(
+        request: Request,
+        page: Annotated[int, Query(ge=1, le=1_000_000)] = 1,
+        page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: chats.list_conversations(db, actor, page, page_size),
+            admin=False,
+        )
+
+    @router.post(
+        "/assistant/conversations",
+        operation_id="createConversation",
+        status_code=201,
+        response_model=chats.ConversationView,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def assistant_create(request: Request, body: chats.ConversationCreate) -> Response:
+        return change(
+            request,
+            "assistant.create",
+            body.model_dump(mode="json"),
+            lambda db, actor: chats.create_conversation(db, actor, body),
+            lambda db, result: chats.conversation_view(
+                db, authorize(db, request), result.id
+            ),
+            status=201,
+            admin=False,
+        )
+
+    @router.get(
+        "/assistant/conversations/{id}",
+        operation_id="getConversation",
+        response_model=chats.ConversationView,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def assistant_conversation(request: Request, id: UUID) -> Response:
+        return query(
+            request,
+            lambda db, actor: chats.conversation_view(db, actor, id),
+            admin=False,
+        )
+
+    @router.delete(
+        "/assistant/conversations/{id}",
+        operation_id="deleteConversation",
+        status_code=204,
+        response_class=Response,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def assistant_delete(request: Request, id: UUID) -> Response:
+        result = change(
+            request,
+            "assistant.delete",
+            {"id": str(id)},
+            lambda db, actor: chats.delete_conversation(
+                db, actor, id, read_utc(configured().clock)
+            ),
+            lambda db, result: chats.ConversationView.model_validate(
+                chats.own_conversation(
+                    db, authorize(db, request), result.id, allow_deleted=True
+                )
+            ),
+            status=200,
+            admin=False,
+        )
+        if result.status_code == 200:
+            return Response(status_code=204, headers={"Cache-Control": "no-store"})
+        return result
+
+    @router.get(
+        "/assistant/conversations/{id}/messages",
+        operation_id="listConversationMessages",
+        response_model=chats.AssistantResultPage,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def assistant_history(
+        request: Request,
+        id: UUID,
+        page: Annotated[int, Query(ge=1, le=1_000_000)] = 1,
+        page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: assistant.history(
+                db, actor, id, read_utc(configured().clock), page, page_size
+            ),
+            admin=False,
+        )
+
+    @router.post(
+        "/assistant/conversations/{id}/messages",
+        operation_id="sendAssistantMessage",
+        response_model=chats.AssistantResult,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    async def assistant_message(
+        request: Request, id: UUID, body: chats.AssistantMessage
+    ) -> Response:
+        try:
+            auth = configured()
+            clock = auth.clock
+
+            def begin() -> tuple[UUID, assistant.TurnStart]:
+                with auth.database.transaction() as db:
+                    current = authorize(db, request, write=True)
+                    keys = request.headers.getlist("idempotency-key")
+                    if len(keys) != 1 or not keys[0].strip() or len(keys[0]) > 128:
+                        raise Rejected(422, "INVALID_IDEMPOTENCY_KEY")
+                    return current.id, assistant.start_turn(
+                        db,
+                        current,
+                        id,
+                        keys[0],
+                        body,
+                        assistant_profile,
+                        read_utc(clock),
+                    )
+
+            actor_id, started = await run_in_threadpool(begin)
+            if started.replay is not None:
+                result = started.replay
+            else:
+                assert assistant_profile is not None
+                try:
+                    async with asyncio.timeout(75):
+                        answer = await assistant.generate(
+                            auth.database,
+                            actor_id,
+                            started.id,
+                            body.content,
+                            started.visibility,
+                            assistant_profile,
+                            clock,
+                        )
+                except TimeoutError:
+                    answer = KnowledgeAnswer("unavailable")
+
+                def complete() -> chats.AssistantResult:
+                    with auth.database.transaction() as db:
+                        current = authorize(db, request, write=True)
+                        if current.id != actor_id:
+                            raise Rejected(404, "NOT_FOUND")
+                        return assistant.finish_turn(
+                            db,
+                            current,
+                            id,
+                            started.id,
+                            answer,
+                            assistant_profile,
+                            read_utc(clock),
+                        )
+
+                result = await run_in_threadpool(complete)
+            return JSONResponse(
+                result.model_dump(mode="json"), headers={"Cache-Control": "no-store"}
+            )
+        except (Rejected, TicketCommandRejected) as exc:
+            return error_response(exc.status, exc.code)
+        except SQLAlchemyError:
+            return error_response(503, "UNAVAILABLE")
+
+    @router.get(
+        "/admin/assistant",
+        operation_id="getAssistantSettings",
+        response_model=chats.AssistantSettings,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def assistant_settings(request: Request) -> Response:
+        return query(
+            request,
+            lambda db, _: assistant.settings_view(
+                db, assistant_profile, read_utc(configured().clock)
+            ),
+        )
+
+    @router.patch(
+        "/admin/assistant",
+        operation_id="updateAssistantSettings",
+        response_model=chats.AssistantSettings,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def assistant_settings_update(
+        request: Request, body: chats.AssistantSettingsUpdate
+    ) -> Response:
+        clock = configured().clock
+        return change(
+            request,
+            "assistant.settings",
+            body.model_dump(mode="json"),
+            lambda db, actor: assistant.update_settings(
+                db, actor, body, assistant_profile, clock
+            ),
+            lambda db, _: assistant.settings_view(
+                db, assistant_profile, read_utc(clock)
+            ),
+            status=200,
+        )
 
     @router.get(
         "/audit",
@@ -1346,6 +1581,18 @@ def organization_router(
             admin=False,
         )
 
+    def interactive_readiness(db: Session) -> bool:
+        if assistant_profile is not None:
+            return assistant.settings_view(
+                db, assistant_profile, read_utc(configured().clock)
+            ).available
+        if assistant_readiness is None:
+            return False
+        try:
+            return assistant_readiness()
+        except Exception:  # noqa: BLE001 - core policy reads do not depend on provider health
+            return False
+
     @router.get(
         "/automation/policies/{id}",
         operation_id="getAutomationPolicy",
@@ -1361,9 +1608,7 @@ def organization_router(
                 actor,
                 id,
                 configured().clock,
-                assistant_available=assistant_readiness()
-                if assistant_readiness
-                else False,
+                assistant_available=interactive_readiness(db),
             ),
             admin=False,
         )
