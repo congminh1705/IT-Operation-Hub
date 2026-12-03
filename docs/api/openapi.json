@@ -8129,13 +8129,13 @@
       }
     },
     "/assistant/conversations": {
-      "post": {
-        "operationId": "createConversation",
-        "summary": "Create conversation",
+      "get": {
         "tags": [
+          "Administration",
           "Assistant"
         ],
-        "description": "Owner from session; INTERNAL only scoped IT for linked ticket. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "summary": "Assistant Conversations",
+        "operationId": "listConversations",
         "security": [
           {
             "SessionCookie": []
@@ -8143,103 +8143,116 @@
         ],
         "parameters": [
           {
-            "$ref": "#/components/parameters/Csrf"
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
           },
           {
-            "$ref": "#/components/parameters/Idempotency"
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
           }
         ],
         "responses": {
-          "201": {
-            "description": "Committed successfully.",
+          "200": {
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ConversationView"
+                  "$ref": "#/components/schemas/ConversationPage"
                 }
               }
             }
           },
           "401": {
-            "description": "Missing/expired/revoked session.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Unauthorized"
           },
           "403": {
-            "description": "Function or CSRF/Origin denied.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Forbidden"
           },
           "404": {
-            "description": "Not found or outside scope; identical safe response.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           },
           "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Conflict"
           },
           "422": {
-            "description": "Field/business validation failed; no partial effects.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Unprocessable Content"
           },
           "503": {
-            "description": "Dependency unavailable; no fabricated success.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Service Unavailable"
           }
         },
-        "x-contract-id": "API12",
-        "x-required-roles": [
-          "REQUESTER",
-          "TECHNICIAN",
-          "IT_MANAGER",
-          "ADMIN"
+        "x-implementation-status": "implemented"
+      },
+      "post": {
+        "tags": [
+          "Administration",
+          "Assistant"
         ],
-        "x-data-scope": "Owner from session; INTERNAL only scoped IT for linked ticket.",
-        "x-implementation-status": "not-started",
+        "summary": "Assistant Create",
+        "operationId": "createConversation",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -8250,18 +8263,119 @@
             }
           }
         },
-        "x-source-use-cases": "UC-AI01/02/04â€“07",
-        "x-business-rules": "BR-20/21; owner and public/internal"
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationView"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "x-contract-id": "API12",
+        "x-required-roles": [
+          "REQUESTER",
+          "TECHNICIAN",
+          "IT_MANAGER",
+          "ADMIN"
+        ],
+        "x-data-scope": "Owner from session; INTERNAL only scoped IT for linked ticket.",
+        "x-source-use-cases": "UC-AI01/02/04\u00e2\u20ac\u201c07",
+        "x-business-rules": "BR-20/21; owner and public/internal",
+        "x-implementation-status": "implemented"
       }
     },
     "/assistant/conversations/{id}": {
       "get": {
-        "operationId": "getConversation",
-        "summary": "Read conversation",
         "tags": [
+          "Administration",
           "Assistant"
         ],
-        "description": "Owner only; current source visibility rechecked, revoked content redacted. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "summary": "Assistant Conversation",
+        "operationId": "getConversation",
         "security": [
           {
             "SessionCookie": []
@@ -8274,13 +8388,14 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "format": "uuid",
+              "title": "Id"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Scoped response.",
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
@@ -8290,74 +8405,64 @@
             }
           },
           "401": {
-            "description": "Missing/expired/revoked session.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Unauthorized"
           },
           "403": {
-            "description": "Function or CSRF/Origin denied.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Forbidden"
           },
           "404": {
-            "description": "Not found or outside scope; identical safe response.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           },
           "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Conflict"
           },
           "422": {
-            "description": "Field/business validation failed; no partial effects.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Unprocessable Content"
           },
           "503": {
-            "description": "Dependency unavailable; no fabricated success.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Service Unavailable"
           }
         },
         "x-contract-id": "API12",
@@ -8368,17 +8473,17 @@
           "ADMIN"
         ],
         "x-data-scope": "Owner only; current source visibility rechecked, revoked content redacted.",
-        "x-implementation-status": "not-started",
-        "x-source-use-cases": "UC-AI01/02/04â€“07",
-        "x-business-rules": "BR-20/21; owner and public/internal"
+        "x-source-use-cases": "UC-AI01/02/04\u00e2\u20ac\u201c07",
+        "x-business-rules": "BR-20/21; owner and public/internal",
+        "x-implementation-status": "implemented"
       },
       "delete": {
-        "operationId": "deleteConversation",
-        "summary": "Delete conversation",
         "tags": [
+          "Administration",
           "Assistant"
         ],
-        "description": "Owner only; retention/tombstone D-40; never delete Ticket/Task/audit/idempotency evidence. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "summary": "Assistant Delete",
+        "operationId": "deleteConversation",
         "security": [
           {
             "SessionCookie": []
@@ -8391,92 +8496,92 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "format": "uuid",
+              "title": "Id"
             }
           },
           {
-            "$ref": "#/components/parameters/Csrf"
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           },
           {
-            "$ref": "#/components/parameters/Idempotency"
-          },
-          {
-            "$ref": "#/components/parameters/ExpectedVersion"
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
           }
         ],
         "responses": {
           "204": {
-            "description": "Committed successfully."
+            "description": "Successful Response"
           },
           "401": {
-            "description": "Missing/expired/revoked session.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Unauthorized"
           },
           "403": {
-            "description": "Function or CSRF/Origin denied.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Forbidden"
           },
           "404": {
-            "description": "Not found or outside scope; identical safe response.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           },
           "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Conflict"
           },
           "422": {
-            "description": "Field/business validation failed; no partial effects.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Unprocessable Content"
           },
           "503": {
-            "description": "Dependency unavailable; no fabricated success.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Service Unavailable"
           }
         },
         "x-contract-id": "API12",
@@ -8487,152 +8592,19 @@
           "ADMIN"
         ],
         "x-data-scope": "Owner only; retention/tombstone D-40; never delete Ticket/Task/audit/idempotency evidence.",
-        "x-implementation-status": "not-started",
-        "x-source-use-cases": "UC-AI01/02/04â€“07",
-        "x-business-rules": "BR-20/21; owner and public/internal"
+        "x-source-use-cases": "UC-AI01/02/04\u00e2\u20ac\u201c07",
+        "x-business-rules": "BR-20/21; owner and public/internal",
+        "x-implementation-status": "implemented"
       }
     },
     "/assistant/conversations/{id}/messages": {
-      "post": {
-        "operationId": "sendAssistantMessage",
-        "summary": "Ask assistant",
-        "tags": [
-          "Assistant"
-        ],
-        "description": "JSON response, no streaming contract yet; own scope/Published KB/ACL/citations. No secret/internal DEMO leakage. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
-        "security": [
-          {
-            "SessionCookie": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "$ref": "#/components/parameters/Csrf"
-          },
-          {
-            "$ref": "#/components/parameters/Idempotency"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Committed successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AssistantResult"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing/expired/revoked session.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Function or CSRF/Origin denied.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found or outside scope; identical safe response.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Field/business validation failed; no partial effects.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Dependency unavailable; no fabricated success.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "x-contract-id": "API12",
-        "x-required-roles": [
-          "REQUESTER",
-          "TECHNICIAN",
-          "IT_MANAGER",
-          "ADMIN"
-        ],
-        "x-data-scope": "JSON response, no streaming contract yet; own scope/Published KB/ACL/citations. No secret/internal DEMO leakage.",
-        "x-implementation-status": "not-started",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AssistantMessage"
-              }
-            }
-          }
-        },
-        "x-source-use-cases": "UC-AI01/02/04â€“07",
-        "x-business-rules": "BR-20/21; owner and public/internal"
-      },
       "get": {
-        "operationId": "listConversationMessages",
-        "summary": "listConversationMessages",
         "tags": [
+          "Administration",
           "Assistant"
         ],
-        "description": "Owner only; source ACL/current visibility redacted again when reading history. No other users chats. Design-draft; not implemented.",
+        "summary": "Assistant History",
+        "operationId": "listConversationMessages",
         "security": [
           {
             "SessionCookie": []
@@ -8645,19 +8617,38 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "format": "uuid",
+              "title": "Id"
             }
           },
           {
-            "$ref": "#/components/parameters/Page"
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
           },
           {
-            "$ref": "#/components/parameters/PageSize"
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Scoped response.",
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
@@ -8667,74 +8658,64 @@
             }
           },
           "401": {
-            "description": "Missing/expired/revoked session.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Unauthorized"
           },
           "403": {
-            "description": "Function or CSRF/Origin denied.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Forbidden"
           },
           "404": {
-            "description": "Not found or outside scope; identical safe response.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           },
           "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Conflict"
           },
           "422": {
-            "description": "Field/business validation failed; no partial effects.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Unprocessable Content"
           },
           "503": {
-            "description": "Dependency unavailable; no fabricated success.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Service Unavailable"
           }
         },
         "x-contract-id": "API12",
@@ -8745,9 +8726,145 @@
           "ADMIN"
         ],
         "x-data-scope": "Owner only; source ACL/current visibility redacted again when reading history. No other users chats.",
-        "x-implementation-status": "not-started",
-        "x-source-use-cases": "UC-AI01/02/04â€“07",
-        "x-business-rules": "BR-20/21; owner and public/internal"
+        "x-source-use-cases": "UC-AI01/02/04\u00e2\u20ac\u201c07",
+        "x-business-rules": "BR-20/21; owner and public/internal",
+        "x-implementation-status": "implemented"
+      },
+      "post": {
+        "tags": [
+          "Administration",
+          "Assistant"
+        ],
+        "summary": "Assistant Message",
+        "operationId": "sendAssistantMessage",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssistantMessage"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-contract-id": "API12",
+        "x-required-roles": [
+          "REQUESTER",
+          "TECHNICIAN",
+          "IT_MANAGER",
+          "ADMIN"
+        ],
+        "x-data-scope": "JSON response, no streaming contract yet; own scope/Published KB/ACL/citations. No secret/internal DEMO leakage.",
+        "x-source-use-cases": "UC-AI01/02/04\u00e2\u20ac\u201c07",
+        "x-business-rules": "BR-20/21; owner and public/internal",
+        "x-implementation-status": "implemented"
       }
     },
     "/assistant/ticket-drafts": {
@@ -11719,21 +11836,20 @@
     },
     "/admin/assistant": {
       "get": {
-        "operationId": "getAssistantSettings",
-        "summary": "Read availability settings",
         "tags": [
-          "Assistant administration"
+          "Administration",
+          "Assistant"
         ],
-        "description": "Safe status only; no credential read endpoint. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "summary": "Assistant Settings",
+        "operationId": "getAssistantSettings",
         "security": [
           {
             "SessionCookie": []
           }
         ],
-        "parameters": [],
         "responses": {
           "200": {
-            "description": "Scoped response.",
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
@@ -11743,74 +11859,64 @@
             }
           },
           "401": {
-            "description": "Missing/expired/revoked session.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Unauthorized"
           },
           "403": {
-            "description": "Function or CSRF/Origin denied.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Forbidden"
           },
           "404": {
-            "description": "Not found or outside scope; identical safe response.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           },
           "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Conflict"
           },
           "422": {
-            "description": "Field/business validation failed; no partial effects.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Unprocessable Content"
           },
           "503": {
-            "description": "Dependency unavailable; no fabricated success.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Service Unavailable"
           }
         },
         "x-contract-id": "API17",
@@ -11818,118 +11924,22 @@
           "ADMIN"
         ],
         "x-data-scope": "Safe status only; no credential read endpoint.",
-        "x-implementation-status": "not-started",
         "x-source-use-cases": "UC-AI08",
-        "x-business-rules": "D-24/33; no secrets or othersâ€™ chats"
+        "x-business-rules": "D-24/33; no secrets or others\u00e2\u20ac\u2122 chats",
+        "x-implementation-status": "implemented"
       },
       "patch": {
-        "operationId": "updateAssistantSettings",
-        "summary": "Enable or disable assistant",
         "tags": [
-          "Assistant administration"
+          "Administration",
+          "Assistant"
         ],
-        "description": "No credential input in chat/API examples; automation policy is distinct MA authority. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "summary": "Assistant Settings Update",
+        "operationId": "updateAssistantSettings",
         "security": [
           {
             "SessionCookie": []
           }
         ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/Csrf"
-          },
-          {
-            "$ref": "#/components/parameters/Idempotency"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Committed successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AssistantSettings"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing/expired/revoked session.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Function or CSRF/Origin denied.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found or outside scope; identical safe response.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Field/business validation failed; no partial effects.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Dependency unavailable; no fabricated success.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "x-contract-id": "API17",
-        "x-required-roles": [
-          "ADMIN"
-        ],
-        "x-data-scope": "No credential input in chat/API examples; automation policy is distinct MA authority.",
-        "x-implementation-status": "not-started",
         "requestBody": {
           "required": true,
           "content": {
@@ -11940,8 +11950,106 @@
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantSettings"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "x-contract-id": "API17",
+        "x-required-roles": [
+          "ADMIN"
+        ],
+        "x-data-scope": "No credential input in chat/API examples; automation policy is distinct MA authority.",
         "x-source-use-cases": "UC-AI08",
-        "x-business-rules": "D-24/33; no secrets or othersâ€™ chats"
+        "x-business-rules": "D-24/33; no secrets or others\u00e2\u20ac\u2122 chats",
+        "x-implementation-status": "implemented"
       }
     },
     "/health/live": {
@@ -16004,143 +16112,201 @@
         ],
         "additionalProperties": false
       },
-      "ConversationCreate": {
-        "type": "object",
+      "ConversationPage": {
         "properties": {
-          "visibility": {
-            "type": "string",
-            "enum": [
-              "PUBLIC",
-              "INTERNAL"
-            ]
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ConversationView"
+            },
+            "type": "array",
+            "title": "Items"
           },
-          "ticket_id": {
-            "type": "string",
-            "format": "uuid"
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "ConversationPage"
+      },
+      "Visibility": {
+        "type": "string",
+        "enum": [
+          "PUBLIC",
+          "INTERNAL"
+        ]
+      },
+      "ConversationCreate": {
+        "properties": {
+          "visibility": {
+            "$ref": "#/components/schemas/Visibility"
+          },
+          "ticket_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ticket Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "visibility"
         ],
-        "additionalProperties": false
+        "title": "ConversationCreate"
       },
       "ConversationView": {
-        "type": "object",
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Id"
           },
           "owner_id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Owner Id"
           },
           "visibility": {
-            "type": "string",
-            "enum": [
-              "PUBLIC",
-              "INTERNAL"
-            ]
+            "$ref": "#/components/schemas/Visibility"
           },
           "version": {
             "type": "integer",
-            "minimum": 1
+            "title": "Version"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "id",
           "owner_id",
           "visibility",
           "version"
         ],
-        "additionalProperties": false
+        "title": "ConversationView"
       },
       "Citation": {
-        "type": "object",
         "properties": {
           "source_reference": {
-            "type": "string"
+            "type": "string",
+            "title": "Source Reference"
           },
           "source_version": {
             "type": "integer",
-            "minimum": 1
+            "title": "Source Version"
           },
           "label": {
-            "type": "string"
+            "type": "string",
+            "title": "Label"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "source_reference",
           "source_version",
           "label"
         ],
-        "additionalProperties": false
+        "title": "Citation"
       },
       "AssistantMessage": {
-        "type": "object",
         "properties": {
           "content": {
             "type": "string",
+            "maxLength": 200,
             "minLength": 1,
-            "maxLength": 10000
+            "title": "Content"
           },
           "expectedVersion": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1.0,
+            "title": "Expectedversion"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "content",
           "expectedVersion"
         ],
-        "additionalProperties": false
+        "title": "AssistantMessage"
       },
       "AssistantResult": {
-        "type": "object",
         "properties": {
           "message_id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Message Id"
           },
           "conversation_id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Conversation Id"
           },
           "content": {
-            "type": "string"
+            "type": "string",
+            "title": "Content"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question"
           },
           "citations": {
-            "type": "array",
             "items": {
               "$ref": "#/components/schemas/Citation"
-            }
+            },
+            "type": "array",
+            "title": "Citations"
           },
           "outcome": {
             "type": "string",
             "enum": [
               "ANSWER",
               "NEEDS_INFORMATION",
-              "DRAFT",
               "REFUSED"
-            ]
-          },
-          "action_cards": {
-            "type": "array",
-            "maxItems": 6,
-            "items": {
-              "$ref": "#/components/schemas/AssistantActionCard"
-            },
-            "description": "Optional prepared forms/handoffs. Existing chat messages may omit it. Native domain responses drive result cards; model output is not proof of execution."
+            ],
+            "title": "Outcome"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "message_id",
           "conversation_id",
           "content",
+          "question",
           "citations",
           "outcome"
         ],
-        "additionalProperties": false
+        "title": "AssistantResult"
       },
       "DraftCreate": {
         "type": "object",
@@ -17157,49 +17323,60 @@
         "title": "AuditView"
       },
       "AssistantSettings": {
-        "type": "object",
         "properties": {
           "version": {
             "type": "integer",
-            "minimum": 1
+            "title": "Version"
           },
           "enabled": {
             "type": "boolean",
-            "description": "Interactive generation availability only. D-42 workspace/status/native forms remain accessible by role; business automation is controlled independently through effective policies. This is not a flag to stop SLA or all workers."
+            "title": "Enabled"
           },
           "provider_configured": {
-            "type": "boolean"
+            "type": "boolean",
+            "title": "Provider Configured"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "version",
           "enabled",
-          "provider_configured"
+          "provider_configured",
+          "available"
         ],
-        "additionalProperties": false
+        "title": "AssistantSettings"
       },
       "AssistantSettingsUpdate": {
-        "type": "object",
         "properties": {
           "expectedVersion": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1.0,
+            "title": "Expectedversion"
           },
           "enabled": {
             "type": "boolean",
-            "description": "Interactive generation availability only. D-42 workspace/status/native forms remain accessible by role; business automation is controlled independently through effective policies. This is not a flag to stop SLA or all workers."
+            "title": "Enabled"
           },
           "reason": {
             "type": "string",
-            "minLength": 10
+            "maxLength": 500,
+            "minLength": 10,
+            "title": "Reason"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "expectedVersion",
           "enabled",
           "reason"
         ],
-        "additionalProperties": false
+        "title": "AssistantSettingsUpdate"
       },
       "SLABudget": {
         "type": "object",
@@ -18006,35 +18183,36 @@
         ]
       },
       "AssistantResultPage": {
-        "type": "object",
-        "additionalProperties": false,
         "properties": {
           "items": {
-            "type": "array",
             "items": {
               "$ref": "#/components/schemas/AssistantResult"
-            }
+            },
+            "type": "array",
+            "title": "Items"
           },
           "page": {
             "type": "integer",
-            "minimum": 1
+            "title": "Page"
           },
           "page_size": {
             "type": "integer",
-            "minimum": 1,
-            "maximum": 100
+            "title": "Page Size"
           },
           "total": {
             "type": "integer",
-            "minimum": 0
+            "title": "Total"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "items",
           "page",
           "page_size",
           "total"
-        ]
+        ],
+        "title": "AssistantResultPage"
       },
       "AssistantActionCard": {
         "type": "object",

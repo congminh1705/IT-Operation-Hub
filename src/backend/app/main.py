@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 
 from app.health import router as health_router
 from app.infrastructure.database import Database, create_database_engine
+from app.modules.assistant.service import AssistantProfile
 from app.modules.attachments.storage import PrivateStorage
 from app.modules.auth.http import AuthSettings, auth_router, failure
 from app.modules.auth.service import AuthService
@@ -22,6 +23,7 @@ def create_app(
     settings: AuthSettings | None = None,
     *,
     assistant_readiness: Callable[[], bool] | None = None,
+    assistant_profile: AssistantProfile | None = None,
     attachment_storage: PrivateStorage | None = None,
 ) -> FastAPI:
     if settings is None:
@@ -72,6 +74,14 @@ def create_app(
         operation = getattr(request.scope.get("route"), "operation_id", None)
         if operation in {
             "listAudit",
+            "listConversations",
+            "createConversation",
+            "getConversation",
+            "deleteConversation",
+            "listConversationMessages",
+            "sendAssistantMessage",
+            "getAssistantSettings",
+            "updateAssistantSettings",
             "listNotifications",
             "searchKnowledge",
             "getKnowledgeVersion",
@@ -130,6 +140,7 @@ def create_app(
             service,
             settings,
             assistant_readiness=assistant_readiness,
+            assistant_profile=assistant_profile,
             attachment_storage=attachment_storage,
         ),
         prefix="/api/v1",

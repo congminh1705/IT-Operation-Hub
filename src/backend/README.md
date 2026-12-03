@@ -376,3 +376,38 @@ filter eligible sources in SQL before ranking and recheck source rights before
 returning a generated answer. The public citation endpoint rechecks current
 permissions. Missing eligible evidence returns insufficient_evidence. The
 existing keyword-only path retains its prior behavior. INT-05 owns app wiring.
+
+
+### Private assistant pilot (OPS-08)
+
+Apply migration 0044. The interactive assistant defaults to off. Conversation
+create, read and delete and native domain APIs remain usable while generation
+is off. Automation policies and SLA workers have independent switches.
+
+- GET/POST /api/v1/assistant/conversations lists or opens the caller's own chats.
+  PUBLIC and ticket-bound INTERNAL are separate. INTERNAL requires current
+  internal ticket rights on every read and turn. DELETE hides the owner's chat
+  immediately. The hourly worker purges deleted bodies and messages older than
+  30 days under the approved synthetic pilot. Confirmed business records and
+  audit rows are separate. Production retention is a separate decision.
+- POST /api/v1/assistant/conversations/{id}/messages accepts a 200-character
+  question, expectedVersion, session/CSRF and Idempotency-Key. The private
+  reservation commits before the provider wait. An identical replay never
+  dispatches another request while its receipt exists. Use the conversation
+  read to refresh its version. No action cards are produced at this layer.
+- GET /api/v1/assistant/conversations/{id}/messages rechecks current owner,
+  ticket scope, all referenced KB revisions and ACL. PUBLIC only uses KB
+  published for the Requester audience and still checks the current reader.
+  The service returns a generic result when evidence is revoked or unavailable.
+  It trusts no citation supplied by clients and exposes no provider credentials.
+- GET/PATCH /api/v1/admin/assistant exposes safe status to Admin and changes
+  only the interactive switch. To enable in a synthetic environment inject a
+  server-owned AssistantProfile into create_app with explicitly approved DEMO
+  accounts, indexed source IDs, the verified Free quota window and metered
+  embedding/generation transports. The switch alone never configures a provider
+  or broadens data eligibility. Use the same shared quota window for both modes.
+- Render assistant text as text. The backend rejects detected credential
+  patterns, external URLs and markup before forwarding prompts or displaying
+  results. No external link/image retrieval or executable output is supported.
+  INT-05 owns browser wiring and clearing UI state on session changes;
+  API responses use no-store and all tenant checks are server-side.

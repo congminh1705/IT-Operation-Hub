@@ -18999,3 +18999,234 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - PO accepted OPS-07.01 and OPS-07.02 and requested the Parent PR. Both leaves moved from review to done.
 - OPS-07 remains EPIC_IN_PROGRESS pending INT-05 browser integration. No live embedding transport was enabled. Live use requires a separately verified Free-tier profile and authorized data scope.
 - This is a status update. No new tests were run. [Backend regression](#shared-ops-07-regression-evidence) records 125 passes and one Linux-only skip.
+
+
+<a id="task-ops-08-01-attempt-01"></a>
+
+### OPS-08.01 - Attempt 01 - 2026-12-03T23:55:17.7473964+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-08.01/attempt-01
+- Task: [Task specification](../tasks/OPS-08.01.md)
+- Parent / phase: OPS-08 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-03T23:55:17.7473964+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none; first implementation after PR #78.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Persist separate owner-specific PUBLIC and INTERNAL conversations under pilot retention.
+- Delivered this attempt: Owner-only list, detail and delete. Current ticket scope gates internal context. Deleted threads are hidden immediately and bodies are purged separately from domain data.
+- Incomplete scope / deviations: verified with a synthetic profile only. Live provider and browser integration are separate. The 200-character prompt bound matches current indexed retrieval; conversation input is not an action or draft command.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/storage.py, app/workers/runtime.py, migration 0044 | OPS-08.01 | Private assistant service and scoped verification. |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| TC-AI11 and TC-AI17 | Persist separate owner-specific PUBLIC and INTERNAL conversations under pilot retention. | Requester could not create an internal chat. Foreign Admin links returned 404. Revoked team access denied list/detail. The owner could delete and purge the chat while its ticket remained. | pass | [Private assistant tests](../../../src/backend/tests/test_private_assistant.py) |
+| Browser and live provider | Integrated account changes and real provider profile | API-only, synthetic provider; no external calls | not-run | [Coverage](../package-task-coverage.md#ops-08) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short tests/test_private_assistant.py tests/test_provider_budget.py tests/test_knowledge_vectors.py tests/test_automation_policies.py tests/test_runtime_openapi.py with local PostgreSQL/pgvector and Redis | Scoped chat, ACL, budget, contract and independent policies | 14 passed | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | Lint and strict types pass | Passed | pass |
+| repo root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Generated types and adapter checks pass | Typecheck passed and 14 adapter checks passed | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex.
+- Findings / resolution: the initial retention fixture also expired the session after changing the clock. The final fixture verifies the expected 401 first, then renews the same account test session to measure history expiry independently.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no known scoped backend blocker. Live provider configuration and production retention were not verified.
+- Required resolution / owner: PO reviews all three leaves. INT-05 verifies integrated browser and session-switch behavior.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-08.01.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: no screenshots. [Backend setup and API](../../../src/backend/README.md#private-assistant-pilot-ops-08).
+- Commit / build / environment: 64dc4de. Branch phase-b/ops-08-private-assistant from main 656fcda, PR #78 merged.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review; PO owns acceptance.
+- Current context: updated with report links.
+- Parent state: EPIC_IN_PROGRESS pending PO and INT-05 integration.
+
+#### 10. Next step
+
+- Next eligible task / resume step: PO reviews OPS-08.01 through OPS-08.03 together.
+- Eligibility / remaining prerequisite: close backend review and merge its delivery before beginning another assigned Parent.
+
+
+<a id="task-ops-08-02-attempt-01"></a>
+
+### OPS-08.02 - Attempt 01 - 2026-12-03T23:55:17.7473964+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-08.02/attempt-01
+- Task: [Task specification](../tasks/OPS-08.02.md)
+- Parent / phase: OPS-08 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-03T23:55:17.7473964+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none; first implementation after PR #78.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Validate the interactive switch against provider, source and synthetic data eligibility.
+- Delivered this attempt: Admin settings expose safe flags only. Trusted configuration requires explicitly scoped DEMO accounts and source IDs, a complete matching index and verified shared quota. Native ticket commands and worker routing are independent.
+- Incomplete scope / deviations: verified with a synthetic profile only. Live provider and browser integration are separate. The 200-character prompt bound matches current indexed retrieval; conversation input is not an action or draft command.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/service.py and app/modules/organization/http.py | OPS-08.02 | Private assistant service and scoped verification. |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| TC-AI10 and TC-AI18 | Validate the interactive switch against provider, source and synthetic data eligibility. | Invalid enable returned 409. Disabled chat generation returned 503 while native ticket creation succeeded. Indexed background work ran before enabling chat. Provider outage yielded a generic refusal and unknown usage remained reserved. | pass | [Private assistant tests](../../../src/backend/tests/test_private_assistant.py) |
+| Browser and live provider | Integrated account changes and real provider profile | API-only, synthetic provider; no external calls | not-run | [Coverage](../package-task-coverage.md#ops-08) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short tests/test_private_assistant.py tests/test_provider_budget.py tests/test_knowledge_vectors.py tests/test_automation_policies.py tests/test_runtime_openapi.py with local PostgreSQL/pgvector and Redis | Scoped chat, ACL, budget, contract and independent policies | 14 passed | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | Lint and strict types pass | Passed | pass |
+| repo root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Generated types and adapter checks pass | Typecheck passed and 14 adapter checks passed | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex.
+- Findings / resolution: the initial retention fixture also expired the session after changing the clock. The final fixture verifies the expected 401 first, then renews the same account test session to measure history expiry independently.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no known scoped backend blocker. Live provider configuration and production retention were not verified.
+- Required resolution / owner: PO reviews all three leaves. INT-05 verifies integrated browser and session-switch behavior.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-08.02.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: no screenshots. [Backend setup and API](../../../src/backend/README.md#private-assistant-pilot-ops-08).
+- Commit / build / environment: d227e06. Branch phase-b/ops-08-private-assistant from main 656fcda, PR #78 merged.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review; PO owns acceptance.
+- Current context: updated with report links.
+- Parent state: EPIC_IN_PROGRESS pending PO and INT-05 integration.
+
+#### 10. Next step
+
+- Next eligible task / resume step: PO reviews OPS-08.01 through OPS-08.03 together.
+- Eligibility / remaining prerequisite: close backend review and merge its delivery before beginning another assigned Parent.
+
+
+<a id="task-ops-08-03-attempt-01"></a>
+
+### OPS-08.03 - Attempt 01 - 2026-12-03T23:55:17.7473964+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-08.03/attempt-01
+- Task: [Task specification](../tasks/OPS-08.03.md)
+- Parent / phase: OPS-08 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-03T23:55:17.7473964+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none; first implementation after PR #78.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Recheck history and in-flight output against current source and owner scope.
+- Delivered this attempt: Turns use an idempotent reservation. Reads and response completion recheck ACL and source revisions. Prompts with detected credentials are rejected and generated markup/external links are suppressed. No-store and owner checks prevent cross-account projection.
+- Incomplete scope / deviations: verified with a synthetic profile only. Live provider and browser integration are separate. The 200-character prompt bound matches current indexed retrieval; conversation input is not an action or draft command.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/service.py, app/modules/knowledge/vector_retrieval.py, app/modules/organization/http.py, docs/api/openapi.json and tests/test_private_assistant.py | OPS-08.03 | Private assistant service and scoped verification. |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| TC-AI10 through TC-AI12, TC-AI17 and TC-AI18 | Recheck history and in-flight output against current source and owner scope. | PostgreSQL tests showed no extra provider call on replay, no external URL in output, no source-dependent response after ACL revocation and hidden history after the 30-day cutoff. Expired authentication was verified separately from retention. | pass | [Private assistant tests](../../../src/backend/tests/test_private_assistant.py) |
+| Browser and live provider | Integrated account changes and real provider profile | API-only, synthetic provider; no external calls | not-run | [Coverage](../package-task-coverage.md#ops-08) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short tests/test_private_assistant.py tests/test_provider_budget.py tests/test_knowledge_vectors.py tests/test_automation_policies.py tests/test_runtime_openapi.py with local PostgreSQL/pgvector and Redis | Scoped chat, ACL, budget, contract and independent policies | 14 passed | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | Lint and strict types pass | Passed | pass |
+| repo root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Generated types and adapter checks pass | Typecheck passed and 14 adapter checks passed | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex.
+- Findings / resolution: the initial retention fixture also expired the session after changing the clock. The final fixture verifies the expected 401 first, then renews the same account test session to measure history expiry independently.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no known scoped backend blocker. Live provider configuration and production retention were not verified.
+- Required resolution / owner: PO reviews all three leaves. INT-05 verifies integrated browser and session-switch behavior.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-08.03.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: no screenshots. [Backend setup and API](../../../src/backend/README.md#private-assistant-pilot-ops-08).
+- Commit / build / environment: 0a153ea. Branch phase-b/ops-08-private-assistant from main 656fcda, PR #78 merged.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review; PO owns acceptance.
+- Current context: updated with report links.
+- Parent state: EPIC_IN_PROGRESS pending PO and INT-05 integration.
+
+#### 10. Next step
+
+- Next eligible task / resume step: PO reviews OPS-08.01 through OPS-08.03 together.
+- Eligibility / remaining prerequisite: close backend review and merge its delivery before beginning another assigned Parent.
+
+
+#### Shared OPS-08 regression evidence
+
+- Full suite from src/backend with local PostgreSQL 18/pgvector and Redis: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-dir> -q --tb=short` returned 128 passed, 1 Linux-only skipped, and 1 Starlette deprecation warning in 123.42s.
+- The final focused suite passed 14 checks. Frontend typecheck and 14 adapter checks passed. No live provider requests, browser acceptance or production deployment was performed.
+
+
+<a id="ops08-po-acceptance"></a>
+
+### OPS-08 PO acceptance - 2026-12-04
+
+- PO accepted OPS-08.01 through OPS-08.03 and requested the Parent PR. All three leaves moved from review to done.
+- OPS-08 remains EPIC_IN_PROGRESS pending INT-05 browser integration. Provider verification used synthetic fixtures. Production retention and live provider configuration remain outside this acceptance.
+- Status-only update. No tests rerun. [Backend and contract evidence](#shared-ops-08-regression-evidence) records 128 backend passes and one Linux-only skip.
