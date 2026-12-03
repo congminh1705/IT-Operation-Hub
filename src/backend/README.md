@@ -284,3 +284,34 @@ Run `python -m pytest -q tests/test_notifications.py tests/test_notification_del
 services. Tests create and remove isolated PostgreSQL schemas and use a unique
 Redis key prefix. They do not provision persistent DEMO logins. Browser wiring and
 integrated acceptance remain with INT-02/INT-06.
+
+### Private attachment API (OPS-05)
+
+Apply migration 0041 before enabling the file endpoints. Set
+`ITOH_PRIVATE_ATTACHMENT_ROOT` on the API to an absolute, private directory
+outside any web root. The API and the reconciliation worker must use the same
+private volume. For S3, inject an `S3Storage` using a configured client and a
+bucket with Block Public Access. Run `attachments.service.reconcile` against
+that same store in the deployment scheduler. The built-in Celery schedule
+is enabled for local storage when the worker and Beat have the root set.
+
+Create a ticket or comment with its normal idempotency key and retain its ID.
+Send POST /api/v1/tickets/{id}/attachments with a distinct Idempotency-Key,
+current session and CSRF headers. The JSON body has a files array, each item
+containing filename, media_type and content_base64. Supply comment_id in the
+query for a file owned by a public comment or internal note. Send all files in
+one batch. A failed upload leaves the existing text available. Retry the
+upload on that same parent and with the same key and bytes to recover the
+same outcome if the original response was lost. The API journals object
+keys before writing and only exposes files after the batch commits. Failed
+operations clean up immediately when possible and expired unbound records
+are retried by reconciliation.
+
+GET /api/v1/tickets/{id}/attachments with the same optional comment_id lists
+the corresponding audience. GET /api/v1/attachments/{id}/download rechecks
+access and returns a private non-cacheable attachment response. Attachment
+IDs are opaque UUIDs. Object paths and public links are never returned.
+
+The local API test uses a private temporary directory. The S3 contract test
+uses an injected client fixture. A deployed S3 bucket and browser integration
+are separate environment checks.

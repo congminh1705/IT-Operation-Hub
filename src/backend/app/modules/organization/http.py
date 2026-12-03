@@ -1,9 +1,15 @@
+import os
 import re
+from base64 import b64decode
 from collections.abc import Callable
 from datetime import date
+from hashlib import sha256
 from hmac import compare_digest
+from io import BytesIO
+from pathlib import Path
 from typing import Annotated, Any, Literal, cast
 from unicodedata import normalize
+from urllib.parse import quote
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Query, Request, Response
@@ -60,6 +66,16 @@ from app.modules.assets.planning import (
     PlanningInventoryRequest,
     PlanningInventoryView,
     preview_inventory,
+)
+from app.modules.attachments import service as attachments
+from app.modules.attachments.storage import (
+    MAX_BYTES,
+    MAX_FILES,
+    InvalidAttachment,
+    LocalStorage,
+    PrivateStorage,
+    Upload,
+    validate,
 )
 from app.modules.audit import AuditViewPage, search_audit
 from app.modules.auth.http import (
@@ -363,11 +379,31 @@ def error_response(status: int, code: str) -> JSONResponse:
     )
 
 
+class AttachmentUpload(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    filename: str = Field(max_length=255)
+    media_type: str = Field(max_length=32)
+    content_base64: str = Field(max_length=4 * ((MAX_BYTES + 2) // 3))
+
+
+class AttachmentUploadBatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    files: list[AttachmentUpload] = Field(min_length=1, max_length=MAX_FILES)
+
+
+def attachment_upload_schema() -> dict[str, object]:
+    schema = AttachmentUploadBatch.model_json_schema()
+    definitions = schema.pop("$defs")
+    schema["properties"]["files"]["items"] = definitions["AttachmentUpload"]
+    return schema
+
+
 def organization_router(
     service: AuthService | None,
     settings: AuthSettings,
     *,
     assistant_readiness: Callable[[], bool] | None = None,
+    attachment_storage: PrivateStorage | None = None,
 ) -> APIRouter:
     router = APIRouter(tags=["Administration"])
 
@@ -1995,7 +2031,10 @@ def organization_router(
         if internal_only and current.role not in ("IT_MANAGER", "ADMIN", "TECHNICIAN"):
             raise Rejected(403, "FORBIDDEN")
         projection = get_ticket(
-            db, TicketAccess.resolve(db, current), result.id, read_utc(configured().clock)
+            db,
+            TicketAccess.resolve(db, current),
+            result.id,
+            read_utc(configured().clock),
         )
         if projection is None or (
             internal_only and not isinstance(projection, TicketInternal)
@@ -2040,6 +2079,193 @@ def organization_router(
             status=201,
             admin=False,
         )
+
+    def private_storage() -> PrivateStorage:
+        if attachment_storage is not None:
+            return attachment_storage
+        root = os.getenv("ITOH_PRIVATE_ATTACHMENT_ROOT")
+        if not root:
+            raise Rejected(503, "UNAVAILABLE")
+        return LocalStorage(Path(root))
+
+    @router.post(
+        "/tickets/{id}/attachments",
+        operation_id="uploadTicketAttachment",
+        response_model=attachments.AttachmentBatch,
+        status_code=201,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={
+            code: {"model": Error} for code in (401, 403, 404, 409, 413, 422, 503)
+        },
+        openapi_extra={
+            "parameters": COMMAND_HEADERS,
+            "requestBody": {
+                "required": True,
+                "content": {"application/json": {"schema": attachment_upload_schema()}},
+            },
+        },
+    )
+    async def upload_attachments(
+        request: Request, id: UUID, comment_id: UUID | None = None
+    ) -> Response:
+        def preflight() -> None:
+            with configured().database.transaction() as db:
+                actor = authorize(db, request, write=True)
+                attachments.audience(db, actor, id, comment_id)
+            keys = request.headers.getlist("idempotency-key")
+            if len(keys) != 1 or not keys[0].strip() or len(keys[0]) > 128:
+                raise Rejected(422, "INVALID_IDEMPOTENCY_KEY")
+
+        try:
+            await run_in_threadpool(preflight)
+            storage = private_storage()
+            if (
+                request.headers.get("content-type", "").split(";")[0].strip().lower()
+                != "application/json"
+            ):
+                return error_response(422, "INVALID_INPUT")
+            payload = bytearray()
+            limit = MAX_FILES * (4 * ((MAX_BYTES + 2) // 3) + 4096)
+            async for chunk in request.stream():
+                if len(payload) + len(chunk) > limit:
+                    return error_response(413, "INVALID_INPUT")
+                payload.extend(chunk)
+            body = AttachmentUploadBatch.model_validate_json(bytes(payload))
+            files: list[tuple[str, str, bytes]] = []
+            for item in body.files:
+                data = b64decode(item.content_base64, validate=True)
+                validated = validate(
+                    Upload(item.filename, item.media_type, BytesIO(data))
+                )
+                files.append((item.filename, item.media_type.lower(), validated))
+        except (Rejected, TicketCommandRejected) as exc:
+            return error_response(exc.status, exc.code)
+        except (ValidationError, InvalidAttachment, ValueError):
+            return error_response(422, "INVALID_INPUT")
+        except SQLAlchemyError:
+            return error_response(503, "UNAVAILABLE")
+
+        def run_upload() -> Response:
+            database = configured().database
+            now = read_utc(configured().clock)
+            try:
+                batch, objects = attachments.reserve(database, files, now)
+            except SQLAlchemyError:
+                return error_response(503, "UNAVAILABLE")
+
+            def project(
+                db: Session, result: CommandResult
+            ) -> attachments.AttachmentBatch:
+                actor = authorize(db, request, write=True)
+                rows = db.scalars(
+                    select(attachments.Attachment)
+                    .where(attachments.Attachment.batch_id == result.id)
+                    .order_by(attachments.Attachment.id),
+                )
+                return attachments.AttachmentBatch(
+                    items=[attachments.view(db, actor, row) for row in rows]
+                )
+
+            try:
+                return change(
+                    request,
+                    "ticket.attachments",
+                    {
+                        "ticket_id": str(id),
+                        "comment_id": str(comment_id) if comment_id else None,
+                        "files": [
+                            [name, media, sha256(data).hexdigest()]
+                            for name, media, data in files
+                        ],
+                    },
+                    lambda db, actor: attachments.bind(
+                        db, actor, storage, batch, id, comment_id, objects
+                    ),
+                    project,
+                    status=201,
+                    admin=False,
+                )
+            finally:
+                try:
+                    attachments.reconcile(database, storage, now, batch=batch)
+                except SQLAlchemyError:
+                    # The durable journal is available to the next sweep.
+                    pass
+
+        return await run_in_threadpool(run_upload)
+
+    @router.get(
+        "/tickets/{id}/attachments",
+        operation_id="listTicketAttachments",
+        response_model=attachments.AttachmentBatch,
+        dependencies=[session_cookie_dependency(settings)],
+    )
+    def list_attachments(
+        request: Request, id: UUID, comment_id: UUID | None = None
+    ) -> Response:
+        def list_visible(db: Session, actor: Account) -> attachments.AttachmentBatch:
+            attachments.audience(db, actor, id, comment_id)
+            rows = db.scalars(
+                select(attachments.Attachment)
+                .where(
+                    attachments.Attachment.ticket_id == id,
+                    attachments.Attachment.comment_id == comment_id,
+                )
+                .order_by(attachments.Attachment.created_at, attachments.Attachment.id),
+            )
+            return attachments.AttachmentBatch(
+                items=[attachments.view(db, actor, row) for row in rows]
+            )
+
+        return query(request, list_visible, admin=False)
+
+    @router.get(
+        "/attachments/{id}/download",
+        operation_id="downloadAttachment",
+        dependencies=[session_cookie_dependency(settings)],
+        response_class=Response,
+        responses={
+            200: {
+                "content": {
+                    "application/octet-stream": {
+                        "schema": {"type": "string", "format": "binary"}
+                    }
+                }
+            },
+            **{code: {"model": Error} for code in (401, 404, 422, 503)},
+        },
+    )
+    def download_attachment(request: Request, id: UUID) -> Response:
+        try:
+            with configured().database.transaction() as db:
+                actor = authorize(db, request)
+                row = db.get(attachments.Attachment, id)
+                if row is None:
+                    raise Rejected(404, "NOT_FOUND")
+                item = attachments.view(db, actor, row)
+                media = row.media_type
+            storage = private_storage()
+            try:
+                with storage.open(id) as stream:
+                    data = stream.read(item.size_bytes + 1)
+            except Exception as exc:
+                raise Rejected(503, "UNAVAILABLE") from exc
+            if len(data) != item.size_bytes:
+                raise Rejected(503, "UNAVAILABLE")
+            return Response(
+                data,
+                media_type=media,
+                headers={
+                    "Content-Disposition": "attachment; filename*=UTF-8''"
+                    + quote(item.filename, safe=""),
+                    "X-Content-Type-Options": "nosniff",
+                    "Cache-Control": "no-store",
+                },
+            )
+        except (Rejected, TicketCommandRejected) as exc:
+            return error_response(exc.status, exc.code)
+        except SQLAlchemyError:
+            return error_response(503, "UNAVAILABLE")
 
     @router.get(
         "/tickets/{id}/events",

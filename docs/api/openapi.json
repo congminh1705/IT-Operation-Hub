@@ -4000,12 +4000,11 @@
     },
     "/tickets/{id}/attachments": {
       "post": {
-        "operationId": "uploadTicketAttachment",
-        "summary": "Upload private file",
         "tags": [
-          "Ticket content"
+          "Administration"
         ],
-        "description": "Parent/comment audience verified; max 10 MB/file; one file per operation, up to 5 accepted in one user action. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "summary": "Upload Attachments",
+        "operationId": "uploadTicketAttachment",
         "security": [
           {
             "SessionCookie": []
@@ -4018,99 +4017,176 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "format": "uuid",
+              "title": "Id"
             }
           },
           {
-            "$ref": "#/components/parameters/Csrf"
+            "name": "comment_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Comment Id"
+            }
           },
           {
-            "$ref": "#/components/parameters/Idempotency"
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
           }
         ],
         "responses": {
           "201": {
-            "description": "Committed successfully.",
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AttachmentView"
+                  "$ref": "#/components/schemas/AttachmentBatch"
                 }
               }
             }
           },
           "401": {
-            "description": "Missing/expired/revoked session.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Unauthorized"
           },
           "403": {
-            "description": "Function or CSRF/Origin denied.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Forbidden"
           },
           "404": {
-            "description": "Not found or outside scope; identical safe response.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           },
           "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "422": {
-            "description": "Field/business validation failed; no partial effects.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Dependency unavailable; no fabricated success.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Conflict"
           },
           "413": {
-            "description": "File/body exceeds allowed size; no accepted attachment."
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Content Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "files": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "filename": {
+                          "maxLength": 255,
+                          "title": "Filename",
+                          "type": "string"
+                        },
+                        "media_type": {
+                          "maxLength": 32,
+                          "title": "Media Type",
+                          "type": "string"
+                        },
+                        "content_base64": {
+                          "maxLength": 13333336,
+                          "title": "Content Base64",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "filename",
+                        "media_type",
+                        "content_base64"
+                      ],
+                      "title": "AttachmentUpload",
+                      "type": "object"
+                    },
+                    "maxItems": 5,
+                    "minItems": 1,
+                    "title": "Files",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "files"
+                ],
+                "title": "AttachmentUploadBatch",
+                "type": "object"
+              }
+            }
           }
         },
         "x-contract-id": "API04",
@@ -4121,29 +4197,16 @@
           "ADMIN"
         ],
         "x-data-scope": "Parent/comment audience verified; max 10 MB/file; one file per operation, up to 5 accepted in one user action.",
-        "x-implementation-status": "not-started",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "$ref": "#/components/schemas/AttachmentUpload"
-              }
-            }
-          }
-        },
-        "x-source-use-cases": "UC15â€“17",
-        "x-business-rules": "BR-06â€“08; parent-content scope"
-      }
-    },
-    "/attachments/{id}/download": {
+        "x-implementation-status": "implemented",
+        "x-source-use-cases": "UC15\u00e2\u20ac\u201c17",
+        "x-business-rules": "BR-06\u00e2\u20ac\u201c08; parent-content scope"
+      },
       "get": {
-        "operationId": "downloadAttachment",
-        "summary": "Download file",
         "tags": [
-          "Ticket content"
+          "Administration"
         ],
-        "description": "Current parent content scope, no public object URL; safe Content-Disposition, nosniff. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "summary": "List Attachments",
+        "operationId": "listTicketAttachments",
         "security": [
           {
             "SessionCookie": []
@@ -4156,13 +4219,80 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "format": "uuid",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "comment_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Comment Id"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Scoped response.",
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttachmentBatch"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-implementation-status": "implemented"
+      }
+    },
+    "/attachments/{id}/download": {
+      "get": {
+        "tags": [
+          "Administration"
+        ],
+        "summary": "Download Attachment",
+        "operationId": "downloadAttachment",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
             "content": {
               "application/octet-stream": {
                 "schema": {
@@ -4170,93 +4300,47 @@
                   "format": "binary"
                 }
               }
-            },
-            "headers": {
-              "Content-Disposition": {
-                "description": "Safe attachment filename",
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "X-Content-Type-Options": {
-                "schema": {
-                  "type": "string",
-                  "enum": [
-                    "nosniff"
-                  ]
-                }
-              }
             }
           },
           "401": {
-            "description": "Missing/expired/revoked session.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "403": {
-            "description": "Function or CSRF/Origin denied.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Unauthorized"
           },
           "404": {
-            "description": "Not found or outside scope; identical safe response.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Not Found"
           },
           "422": {
-            "description": "Field/business validation failed; no partial effects.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Unprocessable Content"
           },
           "503": {
-            "description": "Dependency unavailable; no fabricated success.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Service Unavailable"
           }
         },
         "x-contract-id": "API04",
@@ -4267,9 +4351,9 @@
           "ADMIN"
         ],
         "x-data-scope": "Current parent content scope, no public object URL; safe Content-Disposition, nosniff.",
-        "x-implementation-status": "not-started",
-        "x-source-use-cases": "UC15â€“17",
-        "x-business-rules": "BR-06â€“08; parent-content scope"
+        "x-implementation-status": "implemented",
+        "x-source-use-cases": "UC15\u00e2\u20ac\u201c17",
+        "x-business-rules": "BR-06\u00e2\u20ac\u201c08; parent-content scope"
       }
     },
     "/tickets/{id}/plans": {
@@ -14498,40 +14582,71 @@
         ],
         "additionalProperties": false
       },
-      "AttachmentView": {
+      "AttachmentBatch": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AttachmentView"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
         "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "AttachmentBatch"
+      },
+      "AttachmentView": {
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Id"
           },
           "ticket_id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Ticket Id"
+          },
+          "comment_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment Id"
           },
           "filename": {
-            "type": "string"
+            "type": "string",
+            "title": "Filename"
           },
           "size_bytes": {
             "type": "integer",
-            "minimum": 0
+            "title": "Size Bytes"
           },
           "visibility": {
             "type": "string",
-            "enum": [
-              "PUBLIC",
-              "INTERNAL"
-            ]
+            "title": "Visibility"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "id",
           "ticket_id",
+          "comment_id",
           "filename",
           "size_bytes",
           "visibility"
         ],
-        "additionalProperties": false
+        "title": "AttachmentView"
       },
       "Snapshot": {
         "type": "object",
