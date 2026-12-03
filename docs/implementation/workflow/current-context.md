@@ -14,7 +14,7 @@ authority: derived
 
 ## Latest task report
 
-- OPS-07.01 and OPS-07.02 are review on phase-b/ops-07-authorized-retrieval, based on e00ceb0 after merged PR #77. Version-bound pgvector indexing and live ACL retrieval passed with synthetic provider fixtures. Full PostgreSQL/pgvector and Redis suite: 125 passed, 1 Linux-only skipped. No live embedding calls or browser integration. [Index](task-history.md#task-ops-07-01-attempt-01), [retrieval](task-history.md#task-ops-07-02-attempt-01).
+- PO accepted OPS-07.01 and OPS-07.02. Both backend leaves are done on phase-b/ops-07-authorized-retrieval, based on e00ceb0 after merged PR #77. Version-bound pgvector indexing and live ACL retrieval passed with synthetic provider fixtures. Full PostgreSQL/pgvector and Redis suite: 125 passed, 1 Linux-only skipped. Parent remains EPIC_IN_PROGRESS pending INT-05. No live embedding calls or browser integration. [PO acceptance](task-history.md#ops07-po-acceptance), [index](task-history.md#task-ops-07-01-attempt-01), [retrieval](task-history.md#task-ops-07-02-attempt-01).
 
 - PO accepted OPS-06.01 and OPS-06.02. Both backend leaves are done on phase-b/ops-06-knowledge-publishing, baseline df771f4 after merged PR #76. Scoped editorial/retirement, live ACL, version citations and separate index projections are implemented. Full regression 123 passed and 1 Linux-only skipped. Final API contract checks 5 passed, frontend types and 14 adapter checks passed. Parent remains EPIC_IN_PROGRESS pending INT-05 integration. [PO acceptance](task-history.md#ops06-po-acceptance), [lifecycle](task-history.md#task-ops-06-01-attempt-01), [ACL and index](task-history.md#task-ops-06-02-attempt-01).
 

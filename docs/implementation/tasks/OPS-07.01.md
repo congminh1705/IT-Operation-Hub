@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Backend tested with PostgreSQL/pgvector and synthetic embedding fixtures. PO acceptance pending.
+- Status: done. PO accepted the backend tested with PostgreSQL/pgvector and synthetic embedding fixtures. [Acceptance](../workflow/task-history.md#ops07-po-acceptance).
 - Latest report: [OPS-07.01/attempt-01](../workflow/task-history.md#task-ops-07-01-attempt-01).
 - Migration 0043, pgvector 768-dimensional pilot, version-bound chunks and shared embedding quota. The injected index consumer records only a complete manifest as Ready.
 - The pgvector database retained one chunk after replay. A provider outage counted as unknown, retry settled measured usage, and publication changed during embedding without allowing the stale write. Retirement did not dispatch another embedding.

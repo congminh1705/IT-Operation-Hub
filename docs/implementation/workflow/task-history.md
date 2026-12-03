@@ -18990,3 +18990,12 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 
 - Full backend from src/backend: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-dir> -q --tb=short` with isolated PostgreSQL 18/pgvector on port 55433 and local Redis returned 125 passed, 1 Linux-only skipped and 1 Starlette deprecation warning in 128.84s.
 - The targeted vector fixture passed against real pgvector with an injected embedding provider. No live embedding, paid traffic, production data, new public HTTP API or browser wiring was exercised.
+
+
+<a id="ops07-po-acceptance"></a>
+
+### OPS-07 PO acceptance
+
+- PO accepted OPS-07.01 and OPS-07.02 and requested the Parent PR. Both leaves moved from review to done.
+- OPS-07 remains EPIC_IN_PROGRESS pending INT-05 browser integration. No live embedding transport was enabled. Live use requires a separately verified Free-tier profile and authorized data scope.
+- This is a status update. No new tests were run. [Backend regression](#shared-ops-07-regression-evidence) records 125 passes and one Linux-only skip.

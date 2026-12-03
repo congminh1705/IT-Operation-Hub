@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Backend tested with PostgreSQL/pgvector and synthetic embedding fixtures. PO acceptance pending.
+- Status: done. PO accepted the backend tested with PostgreSQL/pgvector and synthetic embedding fixtures. [Acceptance](../workflow/task-history.md#ops07-po-acceptance).
 - Latest report: [OPS-07.02/attempt-01](../workflow/task-history.md#task-ops-07-02-attempt-01).
 - Readability, matching index profile, publication and revision filter the SQL candidates. The answer is projected as text and version links only after revalidation. No eligible candidates returns insufficient evidence.
 - An outsider caused no query embedding. The authorized reader received a version link. ACL revoked during generation hid the output and old source link despite the vector row still being present.
