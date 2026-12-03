@@ -18840,3 +18840,162 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - PO accepted OPS-06.01 and OPS-06.02 and requested the Parent PR. Both leaves moved from review to done.
 - OPS-06 remains EPIC_IN_PROGRESS pending INT-05 browser integration. OPS-07 owns index consumers and embedding execution.
 - Status-only update. No tests were rerun. [Backend and contract evidence](#shared-ops-06-regression-evidence) records 123 backend passes, one Linux-only skip and five final API checks.
+
+
+<a id="task-ops-07-01-attempt-01"></a>
+
+### OPS-07.01 - Attempt 01 - 2026-12-03T23:24:17.9198569+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-07.01/attempt-01
+- Task: [Task specification](../tasks/OPS-07.01.md)
+- Parent / phase: OPS-07 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-03T23:24:17.9198569+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none; first implementation on the merged OPS-06 baseline.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Index published versions with bounded pipeline and quota accounting.
+- Delivered this attempt: Migration 0043, pgvector 768-dimensional pilot, version-bound chunks and shared embedding quota. The injected index consumer records only a complete manifest as Ready.
+- Incomplete scope / deviations: 768 dimensions is the reviewed pilot candidate. Implemented a conservative 512 UTF-8 byte window and up to 64 byte overlap, favoring paragraph boundaries. Live model eligibility, production egress and INT-05 are outside this run.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/knowledge/indexing.py, src/backend/app/workers/registry.py and migration 0043 | Index published versions with bounded pipeline and quota accounting | Version-bound private KB effects. |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| OPS-07.01 | Index published versions with bounded pipeline and quota accounting | The pgvector database retained one chunk after replay. A provider outage counted as unknown, retry settled measured usage, and publication changed during embedding without allowing the stale write. Retirement did not dispatch another embedding. | pass | [PostgreSQL vector fixture](../../../src/backend/tests/test_knowledge_vectors.py) |
+| External integration | Live model and browser execution | No verified embedding profile deployed. INT-05 browser work is separate. | not-run | [Coverage](../package-task-coverage.md#ops-07) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short tests/test_knowledge_vectors.py tests/test_knowledge_sources.py tests/test_provider_budget.py with PostgreSQL/pgvector | Index, ACL and quota tests | 6 passed in first targeted run. The expanded stale-publication fixture also passed in a subsequent targeted run. | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Passed | pass |
+| app | Live embedding and integrated UI | Provider confirmed under D-48 and UI integrated | No external calls or browser execution | not-run |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex.
+- Findings / resolution: query evidence is constrained to the active model and parser/index revision. The outbox consumer is disabled by default unless an embedding profile is injected explicitly.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: live embedding profile remains unverified. This does not block reviewing the synthetic service implementation.
+- Required resolution / owner: PO reviews both leaves. INT-05 owns runtime UI integration. The deployment owner verifies the model, free project and data scope before registering a live transport.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-07.01.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: no screenshots. Run commands and test assertions are listed above.
+- Commit / build / environment: 3d1f96b on phase-b/ops-07-authorized-retrieval. Baseline e00ceb0 after PR #77 merged.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review, PO retains ownership.
+- Current context: summary and evidence links updated.
+- Parent state: EPIC_IN_PROGRESS pending PO review and INT-05 integration.
+
+#### 10. Next step
+
+- Next eligible task / resume step: PO reviews OPS-07.01 and OPS-07.02 together.
+- Eligibility / remaining prerequisite: Parent delivery by PR and merge before beginning the next requested Parent.
+
+
+<a id="task-ops-07-02-attempt-01"></a>
+
+### OPS-07.02 - Attempt 01 - 2026-12-03T23:24:17.9198569+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-07.02/attempt-01
+- Task: [Task specification](../tasks/OPS-07.02.md)
+- Parent / phase: OPS-07 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-03T23:24:17.9198569+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none; first implementation on the merged OPS-06 baseline.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Retrieve only matching current published vectors under live ACL.
+- Delivered this attempt: Readability, matching index profile, publication and revision filter the SQL candidates. The answer is projected as text and version links only after revalidation. No eligible candidates returns insufficient evidence.
+- Incomplete scope / deviations: 768 dimensions is the reviewed pilot candidate. Implemented a conservative 512 UTF-8 byte window and up to 64 byte overlap, favoring paragraph boundaries. Live model eligibility, production egress and INT-05 are outside this run.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/knowledge/vector_retrieval.py and src/backend/tests/test_knowledge_vectors.py | Retrieve only matching current published vectors under live ACL | Version-bound private KB effects. |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| OPS-07.02 | Retrieve only matching current published vectors under live ACL | An outsider caused no query embedding. The authorized reader received a version link. ACL revoked during generation hid the output and old source link despite the vector row still being present. | pass | [PostgreSQL vector fixture](../../../src/backend/tests/test_knowledge_vectors.py) |
+| External integration | Live model and browser execution | No verified embedding profile deployed. INT-05 browser work is separate. | not-run | [Coverage](../package-task-coverage.md#ops-07) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short tests/test_knowledge_vectors.py tests/test_knowledge_sources.py tests/test_provider_budget.py with PostgreSQL/pgvector | Index, ACL and quota tests | 6 passed in first targeted run. The expanded stale-publication fixture also passed in a subsequent targeted run. | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Passed | pass |
+| app | Live embedding and integrated UI | Provider confirmed under D-48 and UI integrated | No external calls or browser execution | not-run |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex.
+- Findings / resolution: query evidence is constrained to the active model and parser/index revision. The outbox consumer is disabled by default unless an embedding profile is injected explicitly.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: live embedding profile remains unverified. This does not block reviewing the synthetic service implementation.
+- Required resolution / owner: PO reviews both leaves. INT-05 owns runtime UI integration. The deployment owner verifies the model, free project and data scope before registering a live transport.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-07.02.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: no screenshots. Run commands and test assertions are listed above.
+- Commit / build / environment: c6c1b58 on phase-b/ops-07-authorized-retrieval. Baseline e00ceb0 after PR #77 merged.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review, PO retains ownership.
+- Current context: summary and evidence links updated.
+- Parent state: EPIC_IN_PROGRESS pending PO review and INT-05 integration.
+
+#### 10. Next step
+
+- Next eligible task / resume step: PO reviews OPS-07.01 and OPS-07.02 together.
+- Eligibility / remaining prerequisite: Parent delivery by PR and merge before beginning the next requested Parent.
+
+
+#### Shared OPS-07 regression evidence
+
+- Full backend from src/backend: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-dir> -q --tb=short` with isolated PostgreSQL 18/pgvector on port 55433 and local Redis returned 125 passed, 1 Linux-only skipped and 1 Starlette deprecation warning in 128.84s.
+- The targeted vector fixture passed against real pgvector with an injected embedding provider. No live embedding, paid traffic, production data, new public HTTP API or browser wiring was exercised.
+
+
+<a id="ops07-po-acceptance"></a>
+
+### OPS-07 PO acceptance
+
+- PO accepted OPS-07.01 and OPS-07.02 and requested the Parent PR. Both leaves moved from review to done.
+- OPS-07 remains EPIC_IN_PROGRESS pending INT-05 browser integration. No live embedding transport was enabled. Live use requires a separately verified Free-tier profile and authorized data scope.
+- This is a status update. No new tests were run. [Backend regression](#shared-ops-07-regression-evidence) records 125 passes and one Linux-only skip.

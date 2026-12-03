@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:18.7-trixie@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b
+    image: pgvector/pgvector:0.8.3-pg18-trixie@sha256:6232c5ea178707f278d060b51747c30f310164595674e95d5f9d100f4a48b56c
     environment:
       POSTGRES_DB: itoh
       POSTGRES_USER: itoh

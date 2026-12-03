@@ -337,3 +337,42 @@ NotIndexed until an index operation is requested.
 - Search and citation results expose publication state, separate index state,
   published version and an authorized resource reference. The citation
   endpoint always rechecks reader ACL. INT-05 owns browser wiring.
+
+
+### Version-bound knowledge vectors (OPS-07)
+
+Use the pinned pgvector PostgreSQL image in compose.yaml. Migration 0043
+requires the vector extension in the public schema. If the migration role
+cannot install extensions, have the database operator install it first.
+Changing the image does not require deleting an existing PostgreSQL 18 volume.
+
+The pilot uses 768 dimensions, parser revision 1, paragraph-aware windows
+of at most 512 UTF-8 bytes and overlap of at most 64 bytes. This conservative
+byte bound is not a provider tokenizer. The source/version, chunk ordinal,
+character offsets, digest, model and parser/index revision are stored. A
+different model or preprocessing profile must not be mixed into old results.
+
+The default worker does not configure an embedding provider. In the approved
+synthetic environment, construct an EmbeddingProfile with an explicit source
+allowlist, a verified shared quota window, matching limits, and an injected
+transport. Register it with delivery_consumers(database, clock,
+embedding=profile) and bind_delivery on both dispatch and worker entry
+points before enabling the index queue. The shared provider executor meters
+background and assistant embedding requests. No live model ID is selected by
+this implementation. Verify the exact free project, model, quota and data-use
+approval before adding a live transport.
+
+The outbox handler indexes only the current Published revision, saves
+completed chunks under deterministic keys and activates a manifest only
+after it is complete. Transport retries are bounded and unknown usage stays
+reserved. Older vectors cannot qualify for search after ACL changes,
+replacement publication or retirement. Existing pre-OPS-06 publications that
+lack an index intent remain NotIndexed until an authorized lifecycle change
+requests indexing. No bulk backfill is started automatically.
+
+Use search_index or generate_from_index in the approved service integration.
+They require current ACL and a matching active index before query embedding,
+filter eligible sources in SQL before ranking and recheck source rights before
+returning a generated answer. The public citation endpoint rechecks current
+permissions. Missing eligible evidence returns insufficient_evidence. The
+existing keyword-only path retains its prior behavior. INT-05 owns app wiring.
