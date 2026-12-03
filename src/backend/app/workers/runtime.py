@@ -57,3 +57,21 @@ if database_dsn:
     )
 
     bind_sla_scan(app, database, utc_now)
+
+    attachment_root = os.environ.get("ITOH_PRIVATE_ATTACHMENT_ROOT")
+    if attachment_root:
+        from pathlib import Path
+
+        from app.modules.attachments.service import reconcile
+        from app.modules.attachments.storage import LocalStorage
+
+        attachment_store = LocalStorage(Path(attachment_root))
+
+        def reconcile_attachments() -> None:
+            reconcile(database, attachment_store, utc_now())
+
+        app.task(name="itoh.sla.reconcile_attachments")(reconcile_attachments)
+        app.conf.beat_schedule["attachment-orphan-reconciliation"] = {
+            "task": "itoh.sla.reconcile_attachments",
+            "schedule": 300.0,
+        }
