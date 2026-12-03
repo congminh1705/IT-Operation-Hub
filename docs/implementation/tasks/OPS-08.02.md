@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Scoped backend verified on PostgreSQL/pgvector and Redis. PO acceptance pending.
+- Status: done. PO accepted the scoped backend. [Acceptance](../workflow/task-history.md#ops08-po-acceptance).
 - Latest report: [OPS-08.02/attempt-01](../workflow/task-history.md#task-ops-08-02-attempt-01).
 - Admin settings expose safe flags only. Trusted configuration requires explicitly scoped DEMO accounts and source IDs, a complete matching index and verified shared quota. Native ticket commands and worker routing are independent.
 - Invalid enable returned 409. Disabled chat generation returned 503 while native ticket creation succeeded. Indexed background work ran before enabling chat. Provider outage yielded a generic refusal and unknown usage remained reserved.

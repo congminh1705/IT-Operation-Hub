@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Scoped backend verified on PostgreSQL/pgvector and Redis. PO acceptance pending.
+- Status: done. PO accepted the scoped backend. [Acceptance](../workflow/task-history.md#ops08-po-acceptance).
 - Latest report: [OPS-08.03/attempt-01](../workflow/task-history.md#task-ops-08-03-attempt-01).
 - Turns use an idempotent reservation. Reads and response completion recheck ACL and source revisions. Prompts with detected credentials are rejected and generated markup/external links are suppressed. No-store and owner checks prevent cross-account projection.
 - PostgreSQL tests showed no extra provider call on replay, no external URL in output, no source-dependent response after ACL revocation and hidden history after the 30-day cutoff. Expired authentication was verified separately from retention.

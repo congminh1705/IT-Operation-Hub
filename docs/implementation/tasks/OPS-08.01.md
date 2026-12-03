@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Scoped backend verified on PostgreSQL/pgvector and Redis. PO acceptance pending.
+- Status: done. PO accepted the scoped backend. [Acceptance](../workflow/task-history.md#ops08-po-acceptance).
 - Latest report: [OPS-08.01/attempt-01](../workflow/task-history.md#task-ops-08-01-attempt-01).
 - Owner-only list, detail and delete. Current ticket scope gates internal context. Deleted threads are hidden immediately and bodies are purged separately from domain data.
 - Requester could not create an internal chat. Foreign Admin links returned 404. Revoked team access denied list/detail. The owner could delete and purge the chat while its ticket remained.
