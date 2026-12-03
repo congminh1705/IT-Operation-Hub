@@ -1,0 +1,453 @@
+"""Assistant readiness, metered turns and source-current history."""
+
+import re
+from dataclasses import dataclass, replace
+from datetime import datetime, timedelta
+from hashlib import sha256
+from uuid import UUID, uuid4, uuid5
+
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from app.infrastructure.clock import Clock, read_utc
+from app.infrastructure.commands import CommandResult
+from app.infrastructure.database import Database
+from app.infrastructure.events import Actor, SafeFacts, Target, write_audit
+from app.modules.auth.models import Account
+from app.modules.automation.budget import BudgetRejected, QuotaWindow
+from app.modules.automation.provider import (
+    ProviderInput,
+    ProviderLimits,
+    ProviderResult,
+    ProviderTransport,
+)
+from app.modules.automation.provider_execution import execute_provider_call
+from app.modules.knowledge.indexing import (
+    PARSER_REVISION,
+    EmbeddingProfile,
+    IndexedChunk,
+)
+from app.modules.knowledge.retrieval import readable_sources
+from app.modules.knowledge.sources import Article
+from app.modules.knowledge.vector_retrieval import KnowledgeAnswer, generate_from_index
+from app.modules.tickets.assignment import TicketCommandRejected
+
+from .storage import (
+    CHAT_RETENTION,
+    AssistantConfig,
+    AssistantMessage,
+    AssistantResult,
+    AssistantResultPage,
+    AssistantSettings,
+    AssistantSettingsUpdate,
+    ChatTurn,
+    Citation,
+    Conversation,
+    own_conversation,
+    require_scope,
+)
+
+TURN_TIMEOUT = timedelta(seconds=90)
+UNSAFE_TEXT = re.compile(
+    r"(?i)https?\s*://|javascript\s*:|data\s*:|<\s*[/!a-z]|"
+    r"\b(?:password|passwd|token|secret|api[_ -]?key|credential|authorization)\s*[:=]|"
+    r"\bbearer\s+[\w.\-]+|-----BEGIN [A-Z ]+PRIVATE KEY-----|"
+    r"\b(?:AIza[\w-]{20,}|sk-[\w-]{12,}|eyJ[\w-]+\.[\w-]+\.\S+)"
+)
+
+
+def safe_text(value: str) -> bool:
+    return all(
+        ch.isprintable() or ch in "\n\t" for ch in value
+    ) and not UNSAFE_TEXT.search(value)
+
+
+@dataclass(frozen=True)
+class AssistantProfile:
+    """A trusted injection for the approved synthetic pilot only."""
+
+    embedding: EmbeddingProfile
+    limits: ProviderLimits
+    transport: ProviderTransport
+    demo_accounts: frozenset[UUID]
+    synthetic_only: bool
+
+
+def provider_configured(
+    db: Session, profile: AssistantProfile | None, now: datetime
+) -> bool:
+    if (
+        profile is None
+        or not profile.synthetic_only
+        or not profile.demo_accounts
+        or not profile.embedding.source_ids
+        or profile.limits.embedding_dimensions is not None
+    ):
+        return False
+    window = db.get(QuotaWindow, profile.embedding.window_id, populate_existing=True)
+    if (
+        window is None
+        or not window.enabled
+        or not window.verified_free
+        or not window.starts_at <= now < min(window.expires_at, window.verified_until)
+        or profile.limits.model_id not in window.model_ids.get("generation", [])
+        or profile.embedding.limits.model_id
+        not in window.model_ids.get("embedding", [])
+    ):
+        return False
+    active_windows = db.scalar(
+        select(func.count())
+        .select_from(QuotaWindow)
+        .where(
+            QuotaWindow.account_scope == window.account_scope,
+            QuotaWindow.enabled.is_(True),
+            QuotaWindow.starts_at <= now,
+            QuotaWindow.expires_at > now,
+        )
+    )
+    if active_windows != 1:
+        return False
+    return (
+        db.scalar(
+            select(Article.id)
+            .join(
+                IndexedChunk,
+                (IndexedChunk.article_id == Article.id)
+                & (IndexedChunk.index_revision == Article.index_revision)
+                & (IndexedChunk.source_version == Article.published_version),
+            )
+            .where(
+                IndexedChunk.model_id == profile.embedding.limits.model_id,
+                IndexedChunk.parser_revision == PARSER_REVISION,
+                Article.id.in_(profile.embedding.source_ids),
+                Article.retired_at.is_(None),
+                Article.published_version.is_not(None),
+                Article.index_state == "Ready",
+                Article.index_model == profile.embedding.limits.model_id,
+            )
+            .limit(1)
+        )
+        is not None
+    )
+
+
+def settings_view(
+    db: Session, profile: AssistantProfile | None, now: datetime
+) -> AssistantSettings:
+    config = db.get_one(AssistantConfig, 1)
+    configured = provider_configured(db, profile, now)
+    return AssistantSettings(
+        version=config.version,
+        enabled=config.enabled,
+        provider_configured=configured,
+        available=config.enabled and configured,
+    )
+
+
+def update_settings(
+    db: Session,
+    actor: Account,
+    body: AssistantSettingsUpdate,
+    profile: AssistantProfile | None,
+    clock: Clock,
+) -> CommandResult:
+    if actor.role != "ADMIN":
+        raise TicketCommandRejected(403, "FORBIDDEN")
+    config = db.get_one(AssistantConfig, 1, with_for_update=True)
+    if config.version != body.expectedVersion:
+        raise TicketCommandRejected(409, "STALE_VERSION")
+    if not safe_text(body.reason):
+        raise TicketCommandRejected(422, "INVALID_INPUT")
+    if body.enabled and not provider_configured(db, profile, read_utc(clock)):
+        raise TicketCommandRejected(409, "ASSISTANT_UNAVAILABLE")
+    before = SafeFacts(version=config.version, active=config.enabled)
+    config.enabled = body.enabled
+    config.version += 1
+    write_audit(
+        db,
+        actor=Actor("user", actor.id),
+        action="assistant.settings",
+        target=Target("assistant_settings", UUID(int=1)),
+        before=before,
+        after=SafeFacts(
+            version=config.version, active=config.enabled, reason_provided=True
+        ),
+        clock=clock,
+    )
+    return CommandResult(UUID(int=1), config.version)
+
+
+def source_rights(
+    db: Session, actor: Account, chat: Conversation, turn: ChatTurn
+) -> bool:
+    if not turn.references:
+        return False
+    expected = {
+        (UUID(str(item[0])), int(item[1]), int(item[2]), str(item[3]))
+        for item in turn.references
+    }
+    statement = readable_sources(actor.id).where(
+        Article.id.in_({item[0] for item in expected})
+    )
+    if chat.visibility == "PUBLIC":
+        statement = statement.where(Article.acl["roles"].has_key("REQUESTER"))
+    return expected == {
+        (article.id, article.revision, version.version, version.digest)
+        for article, version in db.execute(statement)
+    }
+
+
+def project_turn(
+    db: Session,
+    actor: Account,
+    chat: Conversation,
+    turn: ChatTurn,
+) -> AssistantResult:
+    allowed = turn.state == "answered" and source_rights(db, actor, chat, turn)
+    if allowed:
+        cited = set(turn.citations)
+        citations = []
+        for identifier, _, version, _ in turn.references:
+            source_version = int(version)
+            link = f"/api/v1/knowledge/{identifier}/versions/{source_version}"
+            if link in cited:
+                citations.append(
+                    Citation(
+                        source_reference=link,
+                        source_version=source_version,
+                        label=f"Knowledge source v{source_version}",
+                    )
+                )
+        return AssistantResult(
+            message_id=turn.id,
+            conversation_id=chat.id,
+            content=turn.answer or "",
+            question=turn.question,
+            citations=citations,
+            outcome="ANSWER",
+        )
+    if turn.state == "insufficient_evidence":
+        return AssistantResult(
+            message_id=turn.id,
+            conversation_id=chat.id,
+            content="Insufficient evidence.",
+            question=turn.question,
+            citations=[],
+            outcome="NEEDS_INFORMATION",
+        )
+    return AssistantResult(
+        message_id=turn.id,
+        conversation_id=chat.id,
+        content="Assistant output unavailable.",
+        question=None,
+        citations=[],
+        outcome="REFUSED",
+    )
+
+
+def history(
+    db: Session,
+    actor: Account,
+    identifier: UUID,
+    now: datetime,
+    page: int,
+    page_size: int,
+) -> AssistantResultPage:
+    chat = own_conversation(db, actor, identifier)
+    require_scope(db, actor, chat.visibility, chat.ticket_id)
+    eligible = (
+        ChatTurn.conversation_id == chat.id,
+        ChatTurn.created_at > now - CHAT_RETENTION,
+        ChatTurn.state != "pending",
+    )
+    total = db.scalar(select(func.count()).select_from(ChatTurn).where(*eligible)) or 0
+    turns = db.scalars(
+        select(ChatTurn)
+        .where(*eligible)
+        .order_by(ChatTurn.created_at, ChatTurn.id)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    )
+    return AssistantResultPage(
+        items=[project_turn(db, actor, chat, row) for row in turns],
+        page=page,
+        page_size=page_size,
+        total=total,
+    )
+
+
+@dataclass(frozen=True)
+class TurnStart:
+    id: UUID
+    visibility: str
+    replay: AssistantResult | None = None
+
+
+def start_turn(
+    db: Session,
+    actor: Account,
+    identifier: UUID,
+    key: str,
+    body: AssistantMessage,
+    profile: AssistantProfile | None,
+    now: datetime,
+) -> TurnStart:
+    chat = own_conversation(db, actor, identifier, lock=True)
+    require_scope(db, actor, chat.visibility, chat.ticket_id)
+    key_hash = sha256(key.encode()).hexdigest()
+    request_hash = sha256(body.model_dump_json().encode()).hexdigest()
+    existing = db.scalar(
+        select(ChatTurn).where(
+            ChatTurn.conversation_id == chat.id,
+            ChatTurn.request_key == key_hash,
+        )
+    )
+    if existing is not None:
+        if existing.request_hash != request_hash:
+            raise TicketCommandRejected(409, "CONFLICT")
+        if existing.created_at <= now - CHAT_RETENTION:
+            raise TicketCommandRejected(404, "NOT_FOUND")
+        if existing.state == "pending":
+            if existing.created_at > now - TURN_TIMEOUT:
+                raise TicketCommandRejected(409, "ASSISTANT_PENDING")
+            existing.state = "unavailable"
+            existing.question = ""
+        return TurnStart(
+            existing.id, chat.visibility, project_turn(db, actor, chat, existing)
+        )
+    if chat.version != body.expectedVersion:
+        raise TicketCommandRejected(409, "STALE_VERSION")
+    if not safe_text(body.content):
+        raise TicketCommandRejected(422, "INVALID_INPUT")
+    config = db.get_one(AssistantConfig, 1)
+    if (
+        profile is None
+        or actor.id not in profile.demo_accounts
+        or not config.enabled
+        or not provider_configured(db, profile, now)
+    ):
+        raise TicketCommandRejected(503, "ASSISTANT_UNAVAILABLE")
+    row = ChatTurn(
+        id=uuid4(),
+        conversation_id=chat.id,
+        request_key=key_hash,
+        request_hash=request_hash,
+        question=body.content,
+        state="pending",
+        references=[],
+        citations=[],
+        created_at=now,
+        version=chat.version + 1,
+        settings_version=config.version,
+    )
+    chat.version += 1
+    db.add(row)
+    return TurnStart(row.id, chat.visibility)
+
+
+async def generate(
+    database: Database,
+    actor_id: UUID,
+    identifier: UUID,
+    question: str,
+    visibility: str,
+    profile: AssistantProfile,
+    clock: Clock,
+) -> KnowledgeAnswer:
+    async def call(request: ProviderInput) -> ProviderResult:
+        with database.session() as db:
+            config = db.get_one(AssistantConfig, 1)
+            turn = db.get(ChatTurn, identifier)
+            actor = db.get(Account, actor_id, populate_existing=True)
+            if (
+                turn is None
+                or turn.state != "pending"
+                or actor is None
+                or not actor.active
+                or not config.enabled
+                or config.version != turn.settings_version
+            ):
+                return ProviderResult("unavailable", None, 0)
+            try:
+                chat = own_conversation(db, actor, turn.conversation_id)
+                require_scope(db, actor, chat.visibility, chat.ticket_id)
+            except TicketCommandRejected:
+                return ProviderResult("unavailable", None, 0)
+        try:
+            return await execute_provider_call(
+                database,
+                profile.embedding.window_id,
+                uuid5(identifier, "generation"),
+                1,
+                profile.transport,
+                request,
+                profile.limits,
+                clock,
+            )
+        except (BudgetRejected, ValueError):
+            return ProviderResult("unavailable", None, 0)
+
+    return await generate_from_index(
+        database,
+        actor_id,
+        question,
+        uuid5(identifier, "embedding"),
+        replace(profile.embedding, public_only=visibility == "PUBLIC"),
+        clock,
+        call,
+        source_allowed=safe_text,
+    )
+
+
+def finish_turn(
+    db: Session,
+    actor: Account,
+    conversation: UUID,
+    identifier: UUID,
+    answer: KnowledgeAnswer,
+    profile: AssistantProfile,
+    now: datetime,
+) -> AssistantResult:
+    chat = own_conversation(db, actor, conversation, lock=True)
+    require_scope(db, actor, chat.visibility, chat.ticket_id)
+    turn = db.get(ChatTurn, identifier, with_for_update=True)
+    if (
+        turn is None
+        or turn.conversation_id != chat.id
+        or turn.created_at <= now - CHAT_RETENTION
+    ):
+        raise TicketCommandRejected(404, "NOT_FOUND")
+    if turn.state != "pending":
+        return project_turn(db, actor, chat, turn)
+    config = db.get_one(AssistantConfig, 1, with_for_update=True)
+    if (
+        turn.created_at <= now - TURN_TIMEOUT
+        or chat.version != turn.version
+        or not config.enabled
+        or config.version != turn.settings_version
+        or actor.id not in profile.demo_accounts
+        or not provider_configured(db, profile, now)
+    ):
+        turn.state = "unavailable"
+    else:
+        turn.state = answer.status
+        if (
+            answer.status == "answered"
+            and answer.answer is not None
+            and safe_text(answer.answer)
+        ):
+            turn.references = [
+                [str(key), revision, version, digest]
+                for key, revision, version, digest in answer.references
+            ]
+            if source_rights(db, actor, chat, turn):
+                turn.answer = answer.answer
+                turn.citations = list(answer.citations)
+            else:
+                turn.state = "unavailable"
+        elif answer.status == "answered":
+            turn.state = "unavailable"
+    if turn.state == "unavailable":
+        turn.question = ""
+        turn.references = []
+    return project_turn(db, actor, chat, turn)
