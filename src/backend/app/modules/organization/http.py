@@ -1131,6 +1131,45 @@ def organization_router(
             admin=False,
         )
 
+    @router.get(
+        "/knowledge/{id}/editorial",
+        operation_id="getKnowledgeEditorial",
+        tags=["Knowledge"], response_model=knowledge.EditorialView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 404, 422, 503)},
+    )
+    def knowledge_editorial(
+        request: Request, id: UUID,
+        page: Annotated[int, Query(ge=1, le=1_000_000)] = 1,
+        page_size: Annotated[int, Query(ge=1, le=20)] = 10,
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: knowledge.editorial(db, actor, id, configured().clock, page, page_size),
+            admin=False,
+        )
+
+    @router.post(
+        "/knowledge/{id}/retire",
+        operation_id="retireKnowledge",
+        tags=["Knowledge"], response_model=knowledge.KnowledgeView,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 404, 409, 422, 503)},
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def knowledge_retire(
+        id: UUID, request: Request, body: knowledge.KnowledgeRetire
+    ) -> Response:
+        clock = configured().clock
+        return change(
+            request, "knowledge_retire", {"id": str(id), **body.model_dump(mode="json")},
+            lambda db, actor: knowledge.retire(db, actor, id, body, clock),
+            lambda db, result: knowledge.project_write(
+                db, authorize(db, request, write=True), result.id, "publish", clock
+            ),
+            status=200, admin=False,
+        )
+
     @router.post(
         "/knowledge/{id}/access",
         operation_id="changeKnowledgeAccess",

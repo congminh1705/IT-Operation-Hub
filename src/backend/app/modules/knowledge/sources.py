@@ -12,7 +12,13 @@ from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from app.infrastructure.clock import Clock, read_utc
 from app.infrastructure.commands import CommandResult
-from app.infrastructure.events import Actor, SafeFacts, Target, write_audit
+from app.infrastructure.events import (
+    Actor,
+    SafeFacts,
+    Target,
+    enqueue_event,
+    write_audit,
+)
 from app.infrastructure.models import Base
 from app.modules.auth.models import Account
 from app.modules.tickets.assignment import MANAGEMENT, TicketCommandRejected
@@ -31,6 +37,8 @@ class Article(Base):
     revision: Mapped[int]
     published_version: Mapped[int | None]
     acl: Mapped[dict[str, list[str]]] = mapped_column(JSONB)
+    index_state: Mapped[str] = mapped_column(String(20), server_default="NotIndexed")
+    index_revision: Mapped[int] = mapped_column(server_default="0")
     retired_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
@@ -90,7 +98,13 @@ class KnowledgeACLCommand(KnowledgeCommand):
     reason: str = Field(min_length=10, max_length=500)
 
 
+class KnowledgeRetire(KnowledgeCommand):
+    reason: str = Field(min_length=10, max_length=500)
+
+
 class KnowledgeView(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     id: UUID
     revision: int
     title: str
@@ -99,6 +113,9 @@ class KnowledgeView(BaseModel):
     content: str | None = None
     digest: str | None = None
     published_at: datetime | None = None
+    index_state: str
+    published_version: int | None
+    source_reference: str | None
 
 
 def scoped_grant(
@@ -148,7 +165,9 @@ def require_grant(
         raise TicketCommandRejected(403, "KNOWLEDGE_GRANT_REQUIRED")
 
 
-def view(article: Article, version: ArticleVersion | None = None) -> KnowledgeView:
+def view(
+    article: Article, version: ArticleVersion | None = None, *, cite: bool = False
+) -> KnowledgeView:
     state: Literal["Draft", "Published", "Retired"] = "Draft"
     if article.retired_at is not None:
         state = "Retired"
@@ -163,6 +182,17 @@ def view(article: Article, version: ArticleVersion | None = None) -> KnowledgeVi
         content=version.content if version else None,
         digest=version.digest if version else None,
         published_at=version.published_at if version else None,
+        index_state=(
+            article.index_state
+            if version is None or version.version == article.published_version
+            else "NotIndexed"
+        ),
+        published_version=article.published_version,
+        source_reference=(
+            f"/api/v1/knowledge/{article.id}/versions/{article.published_version}"
+            if cite and state == "Published"
+            else None
+        ),
     )
 
 
@@ -210,6 +240,7 @@ def create_article(
         owner_id=actor.id,
         title=body.title,
         revision=1,
+        index_state="NotIndexed",
         acl={"users": [], "teams": [], "roles": []},
     )
     db.add(article)
@@ -268,7 +299,9 @@ def publish(
     version.published_at = read_utc(clock)
     article.published_version = version.version
     article.revision += 1
+    article.index_state = "Pending"
     log_change(db, actor, article, "knowledge.published", clock)
+    index_intent(db, actor, article, "knowledge.index_requested", clock)
     return CommandResult(id, article.revision)
 
 
@@ -289,6 +322,9 @@ def change_access(
     }
     article.revision += 1
     log_change(db, actor, article, "knowledge.access_changed", clock)
+    if article.published_version is not None:
+        article.index_state = "Pending"
+        index_intent(db, actor, article, "knowledge.access_changed", clock)
     return CommandResult(id, article.revision)
 
 
@@ -302,3 +338,97 @@ def project_write(
     article = db.get_one(Article, id)
     require_grant(db, actor, article.collection_id, id, capability, clock)
     return view(article)
+
+
+def index_intent(
+    db: Session, actor: Account, article: Article, event_type: str, clock: Clock
+) -> None:
+    article.index_revision = article.revision
+    enqueue_event(
+        db,
+        actor=Actor("user", actor.id),
+        target=Target("knowledge", article.id),
+        event_type=event_type,
+        schema_version=1,
+        aggregate_version=article.revision,
+        correlation_id=article.id,
+        handlers=("knowledge.index_lifecycle",),
+        facts=SafeFacts(
+            version=article.published_version, active=article.retired_at is None
+        ),
+        clock=clock,
+    )
+
+
+def retire(
+    db: Session, actor: Account, id: UUID, body: KnowledgeRetire, clock: Clock
+) -> CommandResult:
+    article = write_article(db, actor, id, body.expectedVersion, "publish", clock)
+    if article.published_version is None:
+        raise TicketCommandRejected(409, "KNOWLEDGE_NOT_PUBLISHED")
+    if chr(0) in body.reason:
+        raise TicketCommandRejected(422, "INVALID_KNOWLEDGE_REASON")
+    article.retired_at = read_utc(clock)
+    article.index_state = "Revoked"
+    article.revision += 1
+    log_change(db, actor, article, "knowledge.retired", clock)
+    index_intent(db, actor, article, "knowledge.retired", clock)
+    return CommandResult(id, article.revision)
+
+
+class EditorialView(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    article: KnowledgeView
+    versions: list[KnowledgeView]
+    acl: dict[str, list[str]] | None
+
+
+def editorial(
+    db: Session, actor: Account, id: UUID, clock: Clock, page: int, page_size: int
+) -> EditorialView:
+    article = db.get(Article, id)
+    if article is None:
+        raise TicketCommandRejected(404, "NOT_FOUND")
+    now = read_utc(clock)
+    access = scoped_grant(db, actor, article.collection_id, id, "access", now)
+    can_edit = scoped_grant(
+        db, actor, article.collection_id, id, "author", now
+    ) or scoped_grant(db, actor, article.collection_id, id, "publish", now)
+    if not access and not can_edit:
+        raise TicketCommandRejected(404, "NOT_FOUND")
+    rows = (
+        db.scalars(
+            select(ArticleVersion)
+            .where(ArticleVersion.article_id == id)
+            .order_by(ArticleVersion.version.desc())
+            .offset((page - 1) * page_size)
+            .limit(page_size)
+        )
+        if can_edit
+        else ()
+    )
+    return EditorialView(
+        article=view(article),
+        versions=[view(article, version) for version in rows],
+        acl=article.acl if access else None,
+    )
+
+
+def record_index_outcome(
+    db: Session,
+    article_id: UUID,
+    revision: int,
+    version: int,
+    state: Literal["Ready", "Failed"],
+) -> bool:
+    # Consumers must keep this row lock until their version-bound effects commit.
+    article = db.get(Article, article_id, with_for_update=True, populate_existing=True)
+    if (
+        article is None
+        or article.retired_at is not None
+        or article.index_revision != revision
+        or article.published_version != version
+    ):
+        return False
+    article.index_state = state
+    return True
