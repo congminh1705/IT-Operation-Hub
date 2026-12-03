@@ -14,6 +14,8 @@ authority: derived
 
 ## Latest task report
 
+- OPS-04 review follow-up: delayed alerts from obsolete SLA revisions are dropped. Eight affected checks passed on PostgreSQL and Redis. The AI-08 review matrix records the evidence level for each case and the remaining PO confirmation. [OPS-04 recheck](task-history.md#ops-04-sla-revision-recheck) and [AI-08 cross-check](task-history.md#ai-08-evidence-cross-check).
+
 - OPS-04.01 and OPS-04.02 are review on phase-b/ops-04-authorized-notifications. Baseline efe48e2 includes merged OPS-03 PR #74. Assignment/comment/state/SLA inbox effects, own paging/read receipts and current authorization are implemented. Full backend 105 passed / 1 Linux-only skipped; final affected checks 12 passed, frontend types and 14 adapter checks passed. [Delivery](task-history.md#task-ops-04-01-attempt-01), [API and final checks](task-history.md#task-ops-04-02-attempt-01). PO acceptance pending; Parent EPIC_IN_PROGRESS until INT-02/INT-06. Live TC-OPS01 passed; AI-08.02 is review with [attempt-03](task-history.md#task-ai-08-02-attempt-03). No new Parent started.
 - Git delivery: OPS-04.01 commit 32e02f5, OPS-04.02 commit 5c04224 and AI-08.02 follow-up bb0b564 pushed. Remote verified as bb0b564b30caa323300e7b0ea3339bd62e10eac9 after the follow-up push; this documentation update only records that verified result. No OPS-04 PR created yet: PO service acceptance and full Parent integration closure are distinct.
 

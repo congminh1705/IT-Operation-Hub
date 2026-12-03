@@ -172,6 +172,12 @@ def deliver_sla(database: Database, clock: Clock) -> None:
         )
         for intent in intents:
             ticket = db.get(Ticket, intent.ticket_id, populate_existing=True)
+            if (
+                ticket is None
+                or ticket.adjustment_revision != intent.adjustment_revision
+            ):
+                intent.processed_at = read_utc(clock)
+                continue
             actor = db.get(Account, intent.recipient_id, populate_existing=True)
             managers = db.scalar(
                 select(Account.id)
@@ -181,7 +187,7 @@ def deliver_sla(database: Database, clock: Clock) -> None:
             eligible = actor is not None and (
                 actor.role == "IT_MANAGER"
                 or (actor.role == "ADMIN" and managers is None)
-                or (ticket is not None and ticket.assignee_id == actor.id)
+                or ticket.assignee_id == actor.id
             )
             if eligible:
                 source = f"sla:{intent.ticket_id}:{intent.adjustment_revision}:{intent.clock_type}:{intent.threshold}"

@@ -73,6 +73,8 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
+- Review follow-up: [stale SLA delivery regression](../workflow/task-history.md#ops-04-sla-revision-recheck) passed on PostgreSQL. Delayed intents for an old SLA revision are checkpointed without creating a notification.
+
 - Status: review; backend verified, PO acceptance pending.
 - Latest Report ID: OPS-04.01/attempt-01.
 - Latest history entry: [Report and acceptance evidence](../workflow/task-history.md#task-ops-04-01-attempt-01).

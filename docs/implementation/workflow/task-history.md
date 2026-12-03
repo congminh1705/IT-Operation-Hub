@@ -18434,3 +18434,34 @@ Sáu lượt gemini-3.5-flash-lite theo thứ tự, ghi độ trễ ms và token
 - Eligibility / remaining prerequisite: nghiệm thu, Parent delivery/merge theo workflow. Chưa mở PR hoàn tất Parent vì còn điều kiện closure; có thể bàn giao PR backend khi PO chốt như các Parent OPS trước.
 
 - Git delivery verification after report: follow-up commit `bb0b564` đã push; `git ls-remote --heads origin refs/heads/phase-b/ops-04-authorized-notifications` khớp local HEAD `bb0b564b30caa323300e7b0ea3339bd62e10eac9`. Hai commit leaf là `32e02f5` và `5c04224`. Không có thay đổi source sau kiểm tra cuối; bản cập nhật tài liệu này ghi lại kết quả push đã quan sát.
+
+<a id="ai-08-evidence-cross-check"></a>
+
+### AI-08 — Đối chiếu bằng chứng nghiệm thu
+
+Đối chiếu hồ sơ hiện có. Không gọi lại Gemini trong lượt này. Cả hai task giữ `review`.
+
+| Ca | Bằng chứng đã ghi |
+| --- | --- |
+| TC-OPS01 | Gemini thật lập kế hoạch và xếp hạng. PostgreSQL lưu phân công, người nhận có đúng một thông báo sau replay. [Attempt 03](#task-ai-08-02-attempt-03) |
+| TC-OPS02 | Luồng nghiệp vụ phát hiện thiếu đầu vào, yêu cầu bổ sung một lần và không lưu kế hoạch. |
+| TC-OPS03 | Kiểm tra tồn kho/năng lực chặn phân công khi thiếu nguồn lực, dừng trước khi gọi model. |
+| TC-OPS04 | Dùng đề xuất live rồi chủ động đưa cạnh không hợp lệ vào dữ liệu kiểm thử. Domain từ chối và không lưu kế hoạch. |
+| TC-OPS05 | Gemini thật xếp hạng người thay thế. Domain lưu phân công và replay không tạo lần hai. [Live expansion](#ai-08-live-expansion) |
+| TC-OPS06 | Task bị khóa hoặc đang làm giữ nguyên người phụ trách và SLA, dừng trước khi gọi model. |
+| TC-OPS07 | Có xếp hạng live. Hai lần commit cùng intent và hai yêu cầu khác task tranh năng lực được kiểm tra trên PostgreSQL. |
+| TC-OPS08 | Gemini thật trả đề xuất sau khi policy bị tắt. Domain từ chối ghi phân công. |
+| TC-OPS09 | Transport kiểm thử tạo timeout, refusal và invalid output. Có bằng chứng ledger với usage thiếu. Lỗi thật từng quan sát là provider unavailable, không đại diện mọi nhánh lỗi. |
+| TC-OPS10 | Gemini thật trả đề xuất từ dữ liệu giả lập. Quyền nguồn bị thu hồi trước khi trả kết quả nên nội dung bị chặn. |
+| TC-OPS11 | Bằng chứng Redis phục hồi và Linux SIGKILL sau commit trước ACK. Replay không ghi thêm hiệu ứng. |
+
+Nguồn đối chiếu TC-OPS02/03/04/07/09 là [bộ năm ca](#ai08-five-cases). TC-OPS06/08 có mục khóa và thu hồi policy. TC-OPS10/11 có [attempt 02](#task-ai-08-02-attempt-02).
+
+Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flash-Lite Free với 15 RPM, 250.000 TPM và 500 RPD. Các receipt TC-OPS01 ghi USD 0. Cần PO đối chiếu khóa sử dụng trong lượt live thuộc đúng project Free đã xác nhận. Cờ `verified_free` trong fixture là cấu hình nội bộ. TC-OPS09 giữ phân loại kiểm thử lỗi có kiểm soát, chưa xác nhận các lỗi tương ứng từ Gemini thật. Gate release A11 đầy đủ thuộc QA-04.
+<a id="ops-04-sla-revision-recheck"></a>
+
+### OPS-04.01 — Kiểm tra lại cảnh báo SLA đến muộn
+
+- Trạng thái `review`. Đối chiếu code phát hiện intent cũ có thể được giao sau khi đổi SLA. Worker hiện bỏ qua intent khác revision và lưu checkpoint. Ca hồi quy xác nhận revision cũ không gửi và revision mới vẫn gửi.
+- Từ `src/backend`, với PostgreSQL và Redis cục bộ, chạy `.venv/Scripts/python.exe -m pytest -q --tb=short tests/test_notification_delivery.py tests/test_notifications.py tests/test_sla_scanner.py tests/test_onboarding_intake.py`. Kết quả 8 passed, 1 cảnh báo Starlette. Không bật Gemini live. Ruff đạt trên hai file sửa.
+- Chờ PO nghiệm thu backend. Điều kiện tích hợp Parent thuộc INT-02 và INT-06.

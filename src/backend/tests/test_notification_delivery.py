@@ -2,6 +2,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 from test_organization import ORIGIN, SETTINGS, actor
@@ -22,7 +23,10 @@ from app.modules.sla.scanner import SLAIntent, scan_sla
 from app.modules.tickets.models import Ticket
 
 
-def test_sla_current_recipient_checkpoint_and_unique_effect(database: Database) -> None:
+@pytest.mark.parametrize("adjusted", [False, True], ids=["current", "stale-revision"])
+def test_sla_current_recipient_checkpoint_and_unique_effect(
+    database: Database, adjusted: bool
+) -> None:
     category, team = prepare_catalog(database)
     instant = datetime.now(UTC)
     app = create_app(AuthService(database, clock=lambda: instant), SETTINGS)
@@ -37,15 +41,21 @@ def test_sla_current_recipient_checkpoint_and_unique_effect(database: Database) 
     instant += timedelta(seconds=ticket["sla"]["response"]["budget_seconds"])
     scan_sla(database, lambda: instant)
     with database.transaction() as db:
-        db.get_one(Ticket, UUID(ticket["id"])).assignee_id = None
+        record = db.get_one(Ticket, UUID(ticket["id"]))
+        record.assignee_id = None
+        if adjusted:
+            record.adjustment_revision += 1
     with ThreadPoolExecutor(max_workers=2) as pool:
         list(pool.map(lambda _: deliver_sla(database, lambda: instant), range(2)))
     deliver_sla(database, lambda: instant)
     with database.session() as db:
         notifications = list(db.scalars(select(Notification)))
-        assert notifications and all(
-            row.recipient_id == manager_id for row in notifications
-        )
+        if adjusted:
+            assert not notifications
+        else:
+            assert notifications and all(
+                row.recipient_id == manager_id for row in notifications
+            )
         assert all(
             row.processed_at is not None for row in db.scalars(select(SLAIntent))
         )
@@ -53,7 +63,11 @@ def test_sla_current_recipient_checkpoint_and_unique_effect(database: Database) 
     scan_sla(database, lambda: instant)
     deliver_sla(database, lambda: instant)
     with database.session() as db:
-        assert len(list(db.scalars(select(Notification)))) == count
+        rows = list(db.scalars(select(Notification)))
+        if adjusted:
+            assert rows and all(row.source_key.split(":")[2] == "1" for row in rows)
+        else:
+            assert len(rows) == count
 
 
 def test_assignment_stale_event_and_direct_concurrency(database: Database) -> None:
