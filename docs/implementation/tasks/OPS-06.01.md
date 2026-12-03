@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Backend and contract checked by Codex. PO acceptance pending.
+- Status: done. PO accepted the backend and contract. [Acceptance](../workflow/task-history.md#ops06-po-acceptance).
 - Latest report: [OPS-06.01/attempt-01](../workflow/task-history.md#task-ops-06-01-attempt-01).
 - Separate live grant checks, immutable published versions, optimistic revision check and current-grant editorial access. Retirement denies new writes and reader access.
 - Two concurrent publishes returned 200 and 409. Unprivileged Admin was denied editorial access. The database rejected edits to published content.

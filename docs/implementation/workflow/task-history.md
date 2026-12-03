@@ -18831,3 +18831,12 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - Full suite from src/backend: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-dir> -q --tb=short` with local PostgreSQL and Redis returned 123 passed, 1 Linux-only skipped and 1 Starlette deprecation warning in 140.08s. This run preceded the final safe validation test. The final targeted runtime OpenAPI suite passed all 5 checks.
 - Frontend typecheck passed. `pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts` passed 14 checks.
 - No live Gemini, real embedding, browser acceptance or production deployment was performed.
+
+
+<a id="ops06-po-acceptance"></a>
+
+### OPS-06 PO acceptance
+
+- PO accepted OPS-06.01 and OPS-06.02 and requested the Parent PR. Both leaves moved from review to done.
+- OPS-06 remains EPIC_IN_PROGRESS pending INT-05 browser integration. OPS-07 owns index consumers and embedding execution.
+- Status-only update. No tests were rerun. [Backend and contract evidence](#shared-ops-06-regression-evidence) records 123 backend passes, one Linux-only skip and five final API checks.

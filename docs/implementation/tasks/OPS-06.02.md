@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Backend and contract checked by Codex. PO acceptance pending.
+- Status: done. PO accepted the backend and contract. [Acceptance](../workflow/task-history.md#ops06-po-acceptance).
 - Latest report: [OPS-06.02/attempt-01](../workflow/task-history.md#task-ops-06-02-attempt-01).
 - Atomic index/revocation intents with metadata only. Search, detail and counts use current ACL. New revisions reject completion from older index jobs.
 - Revocation during generation suppressed results. Old index outcome was rejected. Retired source URL and counts were denied, and index state changed independently of publication.
