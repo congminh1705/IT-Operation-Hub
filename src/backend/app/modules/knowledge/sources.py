@@ -38,6 +38,7 @@ class Article(Base):
     published_version: Mapped[int | None]
     acl: Mapped[dict[str, list[str]]] = mapped_column(JSONB)
     index_state: Mapped[str] = mapped_column(String(20), server_default="NotIndexed")
+    index_model: Mapped[str | None] = mapped_column(String(100))
     index_revision: Mapped[int] = mapped_column(server_default="0")
     retired_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
