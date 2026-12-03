@@ -38,6 +38,18 @@ if database_dsn:
 
     bind_sla_scan(app, database, utc_now)
 
+    from app.modules.assistant.storage import purge
+
+    def purge_assistant_history() -> None:
+        with database.transaction() as db:
+            purge(db, utc_now())
+
+    app.task(name="itoh.sla.purge_assistant_history")(purge_assistant_history)
+    app.conf.beat_schedule["assistant-history-retention"] = {
+        "task": "itoh.sla.purge_assistant_history",
+        "schedule": 3600.0,
+    }
+
     attachment_root = os.environ.get("ITOH_PRIVATE_ATTACHMENT_ROOT")
     if attachment_root:
         from pathlib import Path
