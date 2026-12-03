@@ -1,5 +1,6 @@
 import asyncio
 import json
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from uuid import UUID, uuid4
@@ -7,16 +8,22 @@ from uuid import UUID, uuid4
 import pytest
 from ai08_live import live_generator
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from test_organization import ORIGIN, SETTINGS, actor
 from test_ticket_lifecycle import command
 
 from app.infrastructure.database import Database
+from app.infrastructure.models import DomainEvent, OutboxDelivery
 from app.main import create_app
 from app.modules.auth.service import AuthService
 from app.modules.automation.knowledge_generation import generate_from_knowledge
 from app.modules.automation.provider import Proposal, ProviderInput, ProviderResult
-from app.modules.knowledge.sources import ArticleVersion, KnowledgeGrant
+from app.modules.knowledge.sources import (
+    ArticleVersion,
+    KnowledgeGrant,
+    record_index_outcome,
+)
 
 URL = "/api/v1/knowledge"
 FIXTURE = json.loads(
@@ -73,10 +80,23 @@ def test_publication_requires_separate_live_grants_and_immutable_source(
     assert (
         command(author, path + "/publish", author_headers, publish).status_code == 403
     )
-    published = command(publisher, path + "/publish", publisher_headers, publish)
+
+    def attempt(_: int):
+        return command(publisher, path + "/publish", publisher_headers, publish)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(attempt, range(2)))
+    assert sorted(r.status_code for r in results) == [200, 409]
+    published = next(r for r in results if r.status_code == 200)
     assert published.status_code == 200, published.text
     assert published.json()["state"] == "Published"
     assert published.json()["content"] is None
+    assert published.json()["index_state"] == "Pending"
+    assert ungranted.get(path + "/editorial").status_code == 404
+    assert (
+        publisher.get(path + "/editorial").json()["versions"][0]["content"] == content
+    )
+    assert author.get(path + "/editorial").json()["acl"] is None
     with database.session() as db:
         row = db.get_one(ArticleVersion, (article_id, 1))
         assert (
@@ -177,6 +197,11 @@ def test_live_acl_filters_sources_and_revalidates_citations(database: Database) 
     assert acl(3, [str(reader_id)]).status_code == 200
     views = requester.get(URL, params={"q": "network"}).json()
     assert views["total"] == 1 and views["items"][0]["content"] is None
+    assert views["items"][0]["index_state"] == "Pending"
+    assert views["items"][0]["source_reference"] == public + "/versions/1"
+    with database.transaction() as db:
+        assert record_index_outcome(db, article_id, 4, 1, "Ready")
+    assert requester.get(URL).json()["items"][0]["index_state"] == "Ready"
     detail = requester.get(public + "/versions/1")
     assert detail.status_code == 200 and detail.json()["content"] == content
     payload = prepare_knowledge_sources(database, reader_id, "network")
@@ -214,6 +239,9 @@ def test_live_acl_filters_sources_and_revalidates_citations(database: Database) 
         )
         is None
     )
+    with database.transaction() as db:
+        assert not record_index_outcome(db, article_id, 4, 1, "Ready")
+        assert record_index_outcome(db, article_id, 5, 1, "Ready")
     assert not sources_still_readable(database, reader_id, payload)
     assert prepare_knowledge_sources(database, reader_id, "network") == ()
     assert requester.get(public + "/versions/1").status_code == 404
@@ -238,3 +266,38 @@ def test_live_acl_filters_sources_and_revalidates_citations(database: Database) 
     )
     assert requester.get(public + "/versions/1").status_code == 404
     assert requester.get(public + "/versions/2").status_code == 200
+
+    retirement = {"expectedVersion": 8, "reason": "Synthetic source is obsolete"}
+    retired = command(admin, public + "/retire", admin_headers, retirement)
+    assert retired.status_code == 200, retired.text
+    assert retired.json()["state"] == "Retired"
+    assert retired.json()["index_state"] == "Revoked"
+    assert requester.get(public + "/versions/2").status_code == 404
+    assert requester.get(URL).json()["total"] == 0
+    with database.transaction() as db:
+        assert not record_index_outcome(db, article_id, 8, 2, "Ready")
+        events = list(
+            db.scalars(
+                select(DomainEvent)
+                .join(OutboxDelivery, OutboxDelivery.event_id == DomainEvent.id)
+                .where(
+                    DomainEvent.aggregate_id == article_id,
+                    OutboxDelivery.handler_purpose == "knowledge.index_lifecycle",
+                )
+                .order_by(DomainEvent.aggregate_version)
+            )
+        )
+    assert [event.event_type for event in events] == [
+        "knowledge.index_requested",
+        "knowledge.access_changed",
+        "knowledge.access_changed",
+        "knowledge.access_changed",
+        "knowledge.index_requested",
+        "knowledge.retired",
+    ]
+    assert events[-1].payload["active"] is False
+    assert events[-1].payload["version"] == 2
+    assert all(
+        content not in str(event.payload) and str(reader_id) not in str(event.payload)
+        for event in events
+    )

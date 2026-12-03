@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from sqlalchemy import Select, String, cast, func, or_, select
 from sqlalchemy.orm import Session
 
@@ -25,6 +25,7 @@ class SourceSnapshot:
 
 
 class KnowledgeViewPage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     items: list[KnowledgeView]
     total: int
     page: int
@@ -85,7 +86,7 @@ def search_knowledge(
     )
     return KnowledgeViewPage(
         items=[
-            view(article)
+            view(article, cite=True)
             for article, _ in db.execute(
                 rows.offset((page - 1) * page_size).limit(page_size)
             )
@@ -106,7 +107,7 @@ def get_knowledge_version(
     ).one_or_none()
     if row is None:
         raise TicketCommandRejected(404, "NOT_FOUND")
-    return view(*row)
+    return view(*row, cite=True)
 
 
 def prepare_knowledge_sources(

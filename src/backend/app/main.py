@@ -73,6 +73,8 @@ def create_app(
         if operation in {
             "listAudit",
             "listNotifications",
+            "getKnowledgeEditorial",
+            "retireKnowledge",
             "uploadTicketAttachment",
             "listTicketAttachments",
             "downloadAttachment",
