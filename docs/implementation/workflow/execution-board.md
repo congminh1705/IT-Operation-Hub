@@ -204,8 +204,8 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [OPS-05.01](../tasks/OPS-05.01.md) | [OPS-05](../04-operations-assistant.md#ops-05) | Implement content-validated private staging | [FND-12.04](../tasks/FND-12.04.md) | PO | done |
 | [OPS-05.02](../tasks/OPS-05.02.md) | [OPS-05](../04-operations-assistant.md#ops-05) | Finalize attachment ownership with domain outcome recovery | [OPS-05.01](../tasks/OPS-05.01.md) | PO | done |
 | [OPS-05.03](../tasks/OPS-05.03.md) | [OPS-05](../04-operations-assistant.md#ops-05) | Implement current-parent authorized downloads | [OPS-05.02](../tasks/OPS-05.02.md) | PO | done |
-| [OPS-06.01](../tasks/OPS-06.01.md) | [OPS-06](../04-operations-assistant.md#ops-06) | Implement full KB author/publisher version lifecycle | [AI-01.02](../tasks/AI-01.02.md) | PO | pending |
-| [OPS-06.02](../tasks/OPS-06.02.md) | [OPS-06](../04-operations-assistant.md#ops-06) | Implement immediate ACL revocation and index projections | [OPS-06.01](../tasks/OPS-06.01.md) | PO | pending |
+| [OPS-06.01](../tasks/OPS-06.01.md) | [OPS-06](../04-operations-assistant.md#ops-06) | Implement full KB author/publisher version lifecycle | [AI-01.02](../tasks/AI-01.02.md) | PO | review |
+| [OPS-06.02](../tasks/OPS-06.02.md) | [OPS-06](../04-operations-assistant.md#ops-06) | Implement immediate ACL revocation and index projections | [OPS-06.01](../tasks/OPS-06.01.md) | PO | review |
 | [OPS-07.01](../tasks/OPS-07.01.md) | [OPS-07](../04-operations-assistant.md#ops-07) | Implement idempotent version-bound chunk and embedding jobs | [OPS-06.02](../tasks/OPS-06.02.md), [AI-03.03](../tasks/AI-03.03.md), [WF-05.03](../tasks/WF-05.03.md) | PO | pending |
 | [OPS-07.02](../tasks/OPS-07.02.md) | [OPS-07](../04-operations-assistant.md#ops-07) | Implement live-ACL vector retrieval and source validation | [OPS-07.01](../tasks/OPS-07.01.md) | PO | pending |
 | [OPS-08.01](../tasks/OPS-08.01.md) | [OPS-08](../04-operations-assistant.md#ops-08) | Implement owner-specific conversation and retention storage | [FND-04.02](../tasks/FND-04.02.md), [AI-03.03](../tasks/AI-03.03.md) | PO | pending |

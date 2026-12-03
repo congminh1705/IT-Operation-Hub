@@ -18676,3 +18676,158 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - PO accepted OPS-05.01, OPS-05.02 and OPS-05.03 and requested the Parent PR. All three leaves moved from review to done.
 - Parent remains EPIC_IN_PROGRESS pending browser and integration closure in INT-02. Live S3 deployment verification was not run.
 - No new tests were run for this status update. [Backend verification](#shared-regression-evidence-for-ops-05-review) records 119 passed and 1 Linux-only skip, plus 13 targeted staging checks.
+
+
+<a id="task-ops-06-01-attempt-01"></a>
+
+### OPS-06.01 - Attempt 01 - 2026-12-03T23:12:18.4395106+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-06.01/attempt-01
+- Task: [Task specification](../tasks/OPS-06.01.md)
+- Parent / phase: OPS-06 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-03T23:12:18.4395106+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none. First implementation on the merged OPS-05 baseline.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Scoped author/publisher publication and retirement.
+- Delivered: Separate live grant checks, immutable published versions, optimistic revision check and current-grant editorial access. Retirement denies new writes and reader access.
+- Incomplete scope / deviations: browser and index consumption have their own task owners.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| sources.py, organization/http.py and migration 0042 | Lifecycle | Scoped KB backend and contract |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| OPS-06.01 | Scoped author/publisher publication and retirement | Two concurrent publishes returned 200 and 409. Unprivileged Admin was denied editorial access. The database rejected edits to published content. | pass | [PostgreSQL tests](../../../src/backend/tests/test_knowledge_sources.py) |
+| External integration | Browser and real embedding execution | Deferred to INT-05 and OPS-07 | not-run | [Coverage](../package-task-coverage.md#ops-06) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short tests/test_knowledge_sources.py with isolated local PostgreSQL | Publication, concurrency and ACL assertions succeed | 2 passed | pass |
+| src/backend | .venv/Scripts/python.exe -m pytest -q tests/test_runtime_openapi.py | Runtime and published contract align without draft leak | 5 passed after adding ReaderRole schema referenced by the new contract | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Passed | pass |
+| repo root | pnpm.cmd --dir src/frontend typecheck | TS accepts generated KB types | Passed | pass |
+| Local stack | Gemini, embeddings, real browser API wiring | Integration scope | Not run in this delivery | not-run |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex.
+- Findings / resolution: The runtime contract referenced ReaderRole. Added the missing static schema and reran contract checks. Safe validation responses omit the draft content.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: No known backend blocker. Real embedding consumption and browser wiring are later task scopes.
+- Required resolution / owner: PO accepts both leaves. OPS-07 implements embeddings. INT-05 owns integrated UI closure.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-06.01.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: no screenshots. Automated commands and assertions are listed above.
+- Commit / build / environment: 85d4a48 on phase-b/ops-06-knowledge-publishing, baseline df771f4 after PR #76.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review, PO retains owner.
+- Current context: updated with the report links.
+- Parent state: EPIC_IN_PROGRESS, backend awaiting PO and INT-05.
+
+#### 10. Next step
+
+- Next eligible task / resume step: joint PO review.
+- Eligibility / remaining prerequisite: accept both current leaves and merge their delivery before starting OPS-07. INT-05 remains open.
+
+
+<a id="task-ops-06-02-attempt-01"></a>
+
+### OPS-06.02 - Attempt 01 - 2026-12-03T23:12:18.4395106+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-06.02/attempt-01
+- Task: [Task specification](../tasks/OPS-06.02.md)
+- Parent / phase: OPS-06 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-03T23:12:18.4395106+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none. First implementation on the merged OPS-05 baseline.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Update live ACL, preserve version citations and separate index state.
+- Delivered: Atomic index/revocation intents with metadata only. Search, detail and counts use current ACL. New revisions reject completion from older index jobs.
+- Incomplete scope / deviations: browser and index consumption have their own task owners.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| sources.py, retrieval.py, docs/api/openapi.json and generated TypeScript | ACL and index | Scoped KB backend and contract |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| OPS-06.02 | Update live ACL, preserve version citations and separate index state | Revocation during generation suppressed results. Old index outcome was rejected. Retired source URL and counts were denied, and index state changed independently of publication. | pass | [PostgreSQL tests](../../../src/backend/tests/test_knowledge_sources.py) |
+| External integration | Browser and real embedding execution | Deferred to INT-05 and OPS-07 | not-run | [Coverage](../package-task-coverage.md#ops-06) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short tests/test_knowledge_sources.py with isolated local PostgreSQL | Publication, concurrency and ACL assertions succeed | 2 passed | pass |
+| src/backend | .venv/Scripts/python.exe -m pytest -q tests/test_runtime_openapi.py | Runtime and published contract align without draft leak | 5 passed after adding ReaderRole schema referenced by the new contract | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Passed | pass |
+| repo root | pnpm.cmd --dir src/frontend typecheck | TS accepts generated KB types | Passed | pass |
+| Local stack | Gemini, embeddings, real browser API wiring | Integration scope | Not run in this delivery | not-run |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex.
+- Findings / resolution: The runtime contract referenced ReaderRole. Added the missing static schema and reran contract checks. Safe validation responses omit the draft content.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: No known backend blocker. Real embedding consumption and browser wiring are later task scopes.
+- Required resolution / owner: PO accepts both leaves. OPS-07 implements embeddings. INT-05 owns integrated UI closure.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-06.02.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: no screenshots. Automated commands and assertions are listed above.
+- Commit / build / environment: ca3767f on phase-b/ops-06-knowledge-publishing, baseline df771f4 after PR #76.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review, PO retains owner.
+- Current context: updated with the report links.
+- Parent state: EPIC_IN_PROGRESS, backend awaiting PO and INT-05.
+
+#### 10. Next step
+
+- Next eligible task / resume step: joint PO review.
+- Eligibility / remaining prerequisite: accept both current leaves and merge their delivery before starting OPS-07. INT-05 remains open.
+
+
+#### Shared OPS-06 regression evidence
+
+- Full suite from src/backend: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-dir> -q --tb=short` with local PostgreSQL and Redis returned 123 passed, 1 Linux-only skipped and 1 Starlette deprecation warning in 140.08s. This run preceded the final safe validation test. The final targeted runtime OpenAPI suite passed all 5 checks.
+- Frontend typecheck passed. `pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts` passed 14 checks.
+- No live Gemini, real embedding, browser acceptance or production deployment was performed.

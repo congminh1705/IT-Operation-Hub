@@ -315,3 +315,25 @@ IDs are opaque UUIDs. Object paths and public links are never returned.
 The local API test uses a private temporary directory. The S3 contract test
 uses an injected client fixture. A deployed S3 bucket and browser integration
 are separate environment checks.
+
+
+### Knowledge publication and live access (OPS-06)
+
+Apply migration 0042 before using the knowledge endpoints. Existing published
+sources remain searchable through live ACL. The separate index state starts as
+NotIndexed until an index operation is requested.
+
+- GET /api/v1/knowledge/{id}/editorial shows version history to a currently
+  granted author or publisher. ACL details require a current access grant.
+- POST /api/v1/knowledge/{id}/retire requires a live publish grant, expected
+  revision, reason and normal command headers. Retirement removes the article
+  from reader search, counts and citation lookup immediately.
+- Publish, ACL updates on published content and retirement persist
+  knowledge.index_lifecycle outbox intents. Intent metadata identifies the
+  article revision and active version without source text or reader identities.
+  OPS-07 owns consumption, embeddings and vector writes. It must check the
+  index revision and current publication using record_index_outcome in the
+  transaction that persists version-bound results.
+- Search and citation results expose publication state, separate index state,
+  published version and an authorized resource reference. The citation
+  endpoint always rechecks reader ACL. INT-05 owns browser wiring.

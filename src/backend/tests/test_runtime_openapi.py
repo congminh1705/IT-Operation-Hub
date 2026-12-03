@@ -35,6 +35,7 @@ def test_selected_validation_errors_use_public_envelope() -> None:
         "/api/v1/tickets?page_size=invalid-value",
         "/api/v1/tickets/invalid-value",
         "/api/v1/notifications?page_size=invalid-value",
+        "/api/v1/knowledge/invalid-value/editorial",
     ):
         response = client.get(url)
         assert response.status_code == 422
@@ -61,3 +62,15 @@ def test_notification_read_validation_is_safe() -> None:
     assert set(response.json()) == {"code", "message", "request_id"}
     assert "invalid-value" not in response.text
     assert response.headers["Cache-Control"] == "no-store"
+
+
+def test_knowledge_validation_does_not_echo_draft_body() -> None:
+    client = TestClient(create_app(settings=AuthSettings(frozenset())))
+    private = "synthetic private text " * 5000
+    response = client.post(
+        "/api/v1/knowledge/00000000-0000-0000-0000-000000000001/versions",
+        json={"content": private, "expectedVersion": 1},
+    )
+    assert response.status_code == 422
+    assert "synthetic private text" not in response.text
+    assert set(response.json()) == {"code", "message", "request_id"}
