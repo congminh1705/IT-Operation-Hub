@@ -151,11 +151,11 @@ This **work-package/epic registry** retains all 88 stable scope IDs. The registr
 | [AI-05](03-ai-automation.md#ai-05) | Generate and commit valid sourced AI plans | [AI-04](03-ai-automation.md#ai-04), [WF-08](02-workflows.md#wf-08) | EPIC_IN_PROGRESS |
 | [AI-06](03-ai-automation.md#ai-06) | Rank eligible candidates and assign through services | [AI-05](03-ai-automation.md#ai-05), [WF-04](02-workflows.md#wf-04) | EPIC_IN_PROGRESS |
 | [AI-07](03-ai-automation.md#ai-07) | Replan after absence, blocker and risk events | [AI-06](03-ai-automation.md#ai-06), [WF-09](02-workflows.md#wf-09), [WF-10](02-workflows.md#wf-10) | EPIC_IN_PROGRESS |
-| [AI-08](03-ai-automation.md#ai-08) | Validate fixed M3 scenarios with a real model | [AI-07](03-ai-automation.md#ai-07) | EPIC_IN_PROGRESS |
+| [AI-08](03-ai-automation.md#ai-08) | Validate fixed M3 scenarios with a real model | [AI-07](03-ai-automation.md#ai-07) | EPIC_DONE |
 | [OPS-01](04-operations-assistant.md#ops-01) | Complete asset records, scoped lookup and history | [AI-02](03-ai-automation.md#ai-02), [FND-10](01-foundation.md#fnd-10) | EPIC_READY |
 | [OPS-02](04-operations-assistant.md#ops-02) | Implement asset issue, return, state changes and ticket links | [OPS-01](04-operations-assistant.md#ops-01) | EPIC_READY |
 | [OPS-03](04-operations-assistant.md#ops-03) | Complete SLA displays and independent alert scans | [FND-13](01-foundation.md#fnd-13), [WF-05](02-workflows.md#wf-05) | EPIC_READY |
-| [OPS-04](04-operations-assistant.md#ops-04) | Deliver authorized in-app notifications | [OPS-03](04-operations-assistant.md#ops-03), [WF-05](02-workflows.md#wf-05) | EPIC_READY |
+| [OPS-04](04-operations-assistant.md#ops-04) | Deliver authorized in-app notifications | [OPS-03](04-operations-assistant.md#ops-03), [WF-05](02-workflows.md#wf-05) | EPIC_IN_PROGRESS |
 | [OPS-05](04-operations-assistant.md#ops-05) | Implement private attachments and recovery | [FND-12](01-foundation.md#fnd-12) | EPIC_READY |
 | [OPS-06](04-operations-assistant.md#ops-06) | Complete KB authoring, publishing and ACL UI | [AI-01](03-ai-automation.md#ai-01) | EPIC_READY |
 | [OPS-07](04-operations-assistant.md#ops-07) | Build pgvector indexing and authorized retrieval | [OPS-06](04-operations-assistant.md#ops-06), [AI-03](03-ai-automation.md#ai-03), [WF-05](02-workflows.md#wf-05) | EPIC_READY |

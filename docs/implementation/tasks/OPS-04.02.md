@@ -73,18 +73,16 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Planning state:** no implementation attempt/report, application test, review, commit or build evidence exists for this task. Application checks are **NOT RUN**. Replace this planning statement with actual evidence when work occurs.
+- Current status: done following [PO acceptance](../workflow/task-history.md#ai08-ops04-po-acceptance). The prior evidence below records the state at verification.
 
-**Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
-
-- Latest Report ID: none; no implementation attempt yet.
-- Latest history entry: none; add the exact existing report anchor after actual work.
-- Delivered result / incomplete scope:
-- Actual changed paths / key symbols:
-- Acceptance and check summary: pass/fail/not-run; link full expected/actual results and exact commands in the report.
-- Review type / findings / resolution:
-- Remaining blockers / decisions / defects:
-- Commit/build if available:
-- Next eligible task / resume step:
-
-Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
+- Status: review; backend complete, PO acceptance pending.
+- Latest Report ID: OPS-04.02/attempt-01.
+- Latest history entry: [Report and acceptance evidence](../workflow/task-history.md#task-ops-04-02-attempt-01).
+- Delivered: own paginated inbox/total/unread_count, idempotent read_at, current target authorization on list and read replay. Revoked access produces generic content and no resource link. No recipient impersonation.
+- Main paths: notifications/read.py, organization/http.py, main.py validation; static OpenAPI, contract generator and frontend generated types; test_notifications.py and test_runtime_openapi.py.
+- Checks: full backend 105 passed / 1 Linux-only skipped, then final affected suite 12 passed (including an additional validation check). Ruff/mypy, 23-operation contract check, frontend typecheck and 14 API adapter tests passed.
+- API: GET /api/v1/notifications; POST /api/v1/notifications/{id}/read. Existing session/CSRF/Origin/idempotency required as applicable. Own scope for all four human roles. Errors 401/403/404/409/422/503, safe no-store responses.
+- Review: Codex self-review; PO has not accepted OPS-04 yet. No known scoped backend blocker.
+- Limits: no persistent DEMO account/server created; synthetic test sessions are removed with each schema. Browser binding and Parent closure remain INT-02/INT-06. Migration downgrade and production deployment not run.
+- Git: phase-b/ops-04-authorized-notifications; final SHA/push in current-context delivery record.
+- Next: joint PO acceptance and Parent delivery, then separately authorized next work. INT-02.01 also requires OPS-05.03; do not treat OPS-04 alone as enough.

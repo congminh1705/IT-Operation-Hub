@@ -189,8 +189,8 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [AI-06.02](../tasks/AI-06.02.md) | [AI-06](../03-ai-automation.md#ai-06) | Commit source-current AI assignments or shortage exceptions | [AI-06.01](../tasks/AI-06.01.md) | PO | done |
 | [AI-07.01](../tasks/AI-07.01.md) | [AI-07](../03-ai-automation.md#ai-07) | Generate event-scoped replanning proposals | [AI-06.02](../tasks/AI-06.02.md), [WF-09.02](../tasks/WF-09.02.md), [WF-10.02](../tasks/WF-10.02.md) | PO | done |
 | [AI-07.02](../tasks/AI-07.02.md) | [AI-07](../03-ai-automation.md#ai-07) | Execute guarded reassignment or exception path | [AI-07.01](../tasks/AI-07.01.md) | PO | done |
-| [AI-08.01](../tasks/AI-08.01.md) | [AI-08](../03-ai-automation.md#ai-08) | Prepare verified live-model test entry and fixed cases | [AI-07.02](../tasks/AI-07.02.md) | PO | review |
-| [AI-08.02](../tasks/AI-08.02.md) | [AI-08](../03-ai-automation.md#ai-08) | Execute bounded M3 real-model scenario evidence | [AI-08.01](../tasks/AI-08.01.md) | PO | in-progress |
+| [AI-08.01](../tasks/AI-08.01.md) | [AI-08](../03-ai-automation.md#ai-08) | Prepare verified live-model test entry and fixed cases | [AI-07.02](../tasks/AI-07.02.md) | PO | done |
+| [AI-08.02](../tasks/AI-08.02.md) | [AI-08](../03-ai-automation.md#ai-08) | Execute bounded M3 real-model scenario evidence | [AI-08.01](../tasks/AI-08.01.md) | PO | done |
 | [OPS-01.01](../tasks/OPS-01.01.md) | [OPS-01](../04-operations-assistant.md#ops-01) | Implement complete asset metadata and scoped search | [AI-02.02](../tasks/AI-02.02.md), [FND-10.02](../tasks/FND-10.02.md) | PO | done |
 | [OPS-01.02](../tasks/OPS-01.02.md) | [OPS-01](../04-operations-assistant.md#ops-01) | Implement authorized asset detail and assignment history | [OPS-01.01](../tasks/OPS-01.01.md) | PO | done |
 | [OPS-02.01](../tasks/OPS-02.01.md) | [OPS-02](../04-operations-assistant.md#ops-02) | Implement atomic eligible asset issue | [OPS-01.02](../tasks/OPS-01.02.md) | PO | done |
@@ -199,8 +199,8 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [OPS-03.01](../tasks/OPS-03.01.md) | [OPS-03](../04-operations-assistant.md#ops-03) | Expose shared two-clock SLA projection | [FND-13.02](../tasks/FND-13.02.md), [WF-05.03](../tasks/WF-05.03.md) | PO | done |
 | [OPS-03.02](../tasks/OPS-03.02.md) | [OPS-03](../04-operations-assistant.md#ops-03) | Persist deduplicated scan thresholds and recipient intents | [OPS-03.01](../tasks/OPS-03.01.md) | PO | done |
 | [OPS-03.03](../tasks/OPS-03.03.md) | [OPS-03](../04-operations-assistant.md#ops-03) | Recover delayed scans with observable freshness | [OPS-03.02](../tasks/OPS-03.02.md) | PO | done |
-| [OPS-04.01](../tasks/OPS-04.01.md) | [OPS-04](../04-operations-assistant.md#ops-04) | Deliver current-authorized deduplicated notification intents | [OPS-03.03](../tasks/OPS-03.03.md) | PO | pending |
-| [OPS-04.02](../tasks/OPS-04.02.md) | [OPS-04](../04-operations-assistant.md#ops-04) | Implement own notification paging and idempotent read | [OPS-04.01](../tasks/OPS-04.01.md) | PO | pending |
+| [OPS-04.01](../tasks/OPS-04.01.md) | [OPS-04](../04-operations-assistant.md#ops-04) | Deliver current-authorized deduplicated notification intents | [OPS-03.03](../tasks/OPS-03.03.md) | PO | done |
+| [OPS-04.02](../tasks/OPS-04.02.md) | [OPS-04](../04-operations-assistant.md#ops-04) | Implement own notification paging and idempotent read | [OPS-04.01](../tasks/OPS-04.01.md) | PO | done |
 | [OPS-05.01](../tasks/OPS-05.01.md) | [OPS-05](../04-operations-assistant.md#ops-05) | Implement content-validated private staging | [FND-12.04](../tasks/FND-12.04.md) | PO | pending |
 | [OPS-05.02](../tasks/OPS-05.02.md) | [OPS-05](../04-operations-assistant.md#ops-05) | Finalize attachment ownership with domain outcome recovery | [OPS-05.01](../tasks/OPS-05.01.md) | PO | pending |
 | [OPS-05.03](../tasks/OPS-05.03.md) | [OPS-05](../04-operations-assistant.md#ops-05) | Implement current-parent authorized downloads | [OPS-05.02](../tasks/OPS-05.02.md) | PO | pending |

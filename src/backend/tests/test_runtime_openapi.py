@@ -34,6 +34,7 @@ def test_selected_validation_errors_use_public_envelope() -> None:
         "/api/v1/auth/csrf?purpose=invalid-value",
         "/api/v1/tickets?page_size=invalid-value",
         "/api/v1/tickets/invalid-value",
+        "/api/v1/notifications?page_size=invalid-value",
     ):
         response = client.get(url)
         assert response.status_code == 422
@@ -51,3 +52,12 @@ def test_dev_openapi_documents_the_dev_session_cookie() -> None:
         schema["components"]["securitySchemes"]["SessionCookie"]["name"]
         == "itoh_dev_session"
     )
+
+
+def test_notification_read_validation_is_safe() -> None:
+    client = TestClient(create_app(settings=AuthSettings(frozenset())))
+    response = client.post("/api/v1/notifications/invalid-value/read")
+    assert response.status_code == 422
+    assert set(response.json()) == {"code", "message", "request_id"}
+    assert "invalid-value" not in response.text
+    assert response.headers["Cache-Control"] == "no-store"

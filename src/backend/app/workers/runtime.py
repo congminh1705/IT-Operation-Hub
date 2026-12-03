@@ -31,6 +31,7 @@ if database_dsn:
     from app.infrastructure.database import Database, create_database_engine
     from app.modules.automation.intake import evaluate_ticket_event
     from app.modules.automation.re_evaluation import PURPOSE, affected_work_handler
+    from app.modules.notifications.service import PURPOSES, consume_notification
     from app.workers.sla import bind_sla_scan
     from app.workers.transport import Consumer, bind_delivery
 
@@ -47,6 +48,7 @@ if database_dsn:
                 "work_management.affected_work",
             )
         }
+        | {purpose: Consumer("sla", consume_notification) for purpose in PURPOSES}
         | {
             "ticket.intake_evaluation": Consumer(
                 "ai", lambda db, event: evaluate_ticket_event(db, event, utc_now)

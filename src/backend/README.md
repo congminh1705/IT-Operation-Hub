@@ -254,3 +254,33 @@ Run `python -m pytest -q tests/test_provider_budget.py` with a disposable
 PostgreSQL DSN in `ITOH_TEST_DATABASE_URL`. The transport in these tests uses
 synthetic replies. Live Gemini model, account, region, quotas, token limits and
 data-use eligibility need separate verification under D-48.
+
+### Authorized in-app notifications (OPS-04)
+
+Apply migration `0040_notifications` before restarting API and workers. With
+`ITOH_DATABASE_DSN` configured, the outbox dispatcher routes ticket assignment,
+comment/state and task assignment notifications to the `sla` queue. The existing
+60-second SLA sweep also drains up to 500 pending SLA recipient intents per run;
+remaining intents stay durable for later sweeps. No email delivery is configured.
+
+Notifications retain an opaque source key, recipient, target and read timestamp,
+never comment text or ticket titles. Unique source/recipient keys and transactional
+outbox receipts protect against duplicate delivery. SLA intent checkpoints commit
+with their notification effect. Current authorization is checked at delivery and
+again on every list/read response. Automated assignment treats the policy as the
+executor; a human grantor who is also assigned still receives the assignment.
+
+- `GET /api/v1/notifications?page=1&page_size=20`: authenticated recipient's own
+  page, total and unread count. There is no recipient impersonation parameter.
+- `POST /api/v1/notifications/{id}/read`: no body; normal session, Origin,
+  X-CSRF-Token and Idempotency-Key headers. Repeating the action preserves the first
+  read timestamp. Foreign and nonexistent IDs both return 404.
+- Both responses use `Cache-Control: no-store`. Revoked target access returns
+  `type=unavailable`, a generic summary and a null resource reference, including
+  idempotency replay. Referenced resources enforce their own authorization.
+
+Run `python -m pytest -q tests/test_notifications.py tests/test_notification_delivery.py` with
+`ITOH_TEST_DATABASE_URL` and `ITOH_TEST_REDIS_URL` pointing to disposable local
+services. Tests create and remove isolated PostgreSQL schemas and use a unique
+Redis key prefix. They do not provision persistent DEMO logins. Browser wiring and
+integrated acceptance remain with INT-02/INT-06.

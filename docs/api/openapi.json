@@ -10912,12 +10912,12 @@
     },
     "/notifications": {
       "get": {
-        "operationId": "listNotifications",
-        "summary": "Read notifications",
         "tags": [
+          "Administration",
           "Operations"
         ],
-        "description": "Current recipient only; safe/redacted content if underlying scope revoked. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "summary": "Notification List",
+        "operationId": "listNotifications",
         "security": [
           {
             "SessionCookie": []
@@ -10925,15 +10925,33 @@
         ],
         "parameters": [
           {
-            "$ref": "#/components/parameters/Page"
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
           },
           {
-            "$ref": "#/components/parameters/PageSize"
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Scoped response.",
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
@@ -10943,76 +10961,47 @@
             }
           },
           "401": {
-            "description": "Missing/expired/revoked session.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Unauthorized"
           },
           "403": {
-            "description": "Function or CSRF/Origin denied.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "404": {
-            "description": "Not found or outside scope; identical safe response.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Forbidden"
           },
           "422": {
-            "description": "Field/business validation failed; no partial effects.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Unprocessable Content"
           },
           "503": {
-            "description": "Dependency unavailable; no fabricated success.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Service Unavailable"
           }
         },
+        "x-implementation-status": "implemented",
         "x-contract-id": "API16",
         "x-required-roles": [
           "REQUESTER",
@@ -11021,19 +11010,19 @@
           "ADMIN"
         ],
         "x-data-scope": "Current recipient only; safe/redacted content if underlying scope revoked.",
-        "x-implementation-status": "not-started",
         "x-source-use-cases": "UC26/32/33, UC-OPS09",
-        "x-business-rules": "BR-12/22; recipient and MET scope"
+        "x-business-rules": "BR-12/22; recipient and MET scope",
+        "description": "Current authenticated recipient only. Current target authorization controls safe summaries and resource references, including read replay. No email delivery."
       }
     },
     "/notifications/{id}/read": {
       "post": {
-        "operationId": "readNotification",
-        "summary": "Mark notification read",
         "tags": [
+          "Administration",
           "Operations"
         ],
-        "description": "Own recipient only; does not mutate ticket. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "summary": "Notification Read",
+        "operationId": "readNotification",
         "security": [
           {
             "SessionCookie": []
@@ -11046,19 +11035,32 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "format": "uuid",
+              "title": "Id"
             }
           },
           {
-            "$ref": "#/components/parameters/Csrf"
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           },
           {
-            "$ref": "#/components/parameters/Idempotency"
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Committed successfully.",
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
@@ -11068,76 +11070,67 @@
             }
           },
           "401": {
-            "description": "Missing/expired/revoked session.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Unauthorized"
           },
           "403": {
-            "description": "Function or CSRF/Origin denied.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Forbidden"
           },
           "404": {
-            "description": "Not found or outside scope; identical safe response.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           },
           "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Conflict"
           },
           "422": {
-            "description": "Field/business validation failed; no partial effects.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Unprocessable Content"
           },
           "503": {
-            "description": "Dependency unavailable; no fabricated success.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Service Unavailable"
           }
         },
+        "x-implementation-status": "implemented",
         "x-contract-id": "API16",
         "x-required-roles": [
           "REQUESTER",
@@ -11146,9 +11139,9 @@
           "ADMIN"
         ],
         "x-data-scope": "Own recipient only; does not mutate ticket.",
-        "x-implementation-status": "not-started",
         "x-source-use-cases": "UC26/32/33, UC-OPS09",
-        "x-business-rules": "BR-12/22; recipient and MET scope"
+        "x-business-rules": "BR-12/22; recipient and MET scope",
+        "description": "Current authenticated recipient only. Current target authorization controls safe summaries and resource references, including read replay. No email delivery."
       }
     },
     "/reports": {
@@ -16531,17 +16524,19 @@
         "additionalProperties": false
       },
       "NotificationView": {
-        "type": "object",
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Id"
           },
           "type": {
-            "type": "string"
+            "type": "string",
+            "title": "Type"
           },
           "safe_summary": {
-            "type": "string"
+            "type": "string",
+            "title": "Safe Summary"
           },
           "resource_reference": {
             "anyOf": [
@@ -16551,28 +16546,32 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "title": "Resource Reference"
           },
           "read_at": {
             "anyOf": [
               {
                 "type": "string",
-                "description": "ISO8601 UTC, offset required.",
                 "format": "date-time"
               },
               {
                 "type": "null"
               }
-            ]
+            ],
+            "title": "Read At"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "id",
           "type",
           "safe_summary",
+          "resource_reference",
           "read_at"
         ],
-        "additionalProperties": false
+        "title": "NotificationView"
       },
       "ReportView": {
         "type": "object",
@@ -17273,34 +17272,47 @@
         "additionalProperties": false
       },
       "NotificationViewPage": {
-        "type": "object",
         "properties": {
           "items": {
-            "type": "array",
             "items": {
               "$ref": "#/components/schemas/NotificationView"
-            }
+            },
+            "type": "array",
+            "title": "Items"
           },
           "page": {
             "type": "integer",
-            "minimum": 1
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Page"
           },
           "page_size": {
             "type": "integer",
-            "minimum": 1
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Page Size"
           },
           "total": {
             "type": "integer",
-            "minimum": 0
+            "minimum": 0.0,
+            "title": "Total"
+          },
+          "unread_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Unread Count"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "items",
           "page",
           "page_size",
-          "total"
+          "total",
+          "unread_count"
         ],
-        "additionalProperties": false
+        "title": "NotificationViewPage"
       },
       "ReportViewPage": {
         "type": "object",

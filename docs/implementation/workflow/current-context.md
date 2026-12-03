@@ -14,17 +14,22 @@ authority: derived
 
 ## Latest task report
 
+- PO accepted AI-08.01, AI-08.02, OPS-04.01 and OPS-04.02. All four tasks are done. AI-08 is EPIC_DONE. OPS-04 remains EPIC_IN_PROGRESS until INT-02/INT-06 provide integrated acceptance. The AI-08 notification evidence and acceptance are delivered with the OPS-04 branch. [Acceptance](task-history.md#ai08-ops04-po-acceptance).
+
+
+- OPS-04 review follow-up: delayed alerts from obsolete SLA revisions are dropped. Eight affected checks passed on PostgreSQL and Redis. The AI-08 review matrix records the evidence level for each case and the remaining PO confirmation. [OPS-04 recheck](task-history.md#ops-04-sla-revision-recheck) and [AI-08 cross-check](task-history.md#ai-08-evidence-cross-check).
+
+- OPS-04.01 and OPS-04.02 are review on phase-b/ops-04-authorized-notifications. Baseline efe48e2 includes merged OPS-03 PR #74. Assignment/comment/state/SLA inbox effects, own paging/read receipts and current authorization are implemented. Full backend 105 passed / 1 Linux-only skipped; final affected checks 12 passed, frontend types and 14 adapter checks passed. [Delivery](task-history.md#task-ops-04-01-attempt-01), [API and final checks](task-history.md#task-ops-04-02-attempt-01). PO acceptance pending; Parent EPIC_IN_PROGRESS until INT-02/INT-06. Live TC-OPS01 passed; AI-08.02 is review with [attempt-03](task-history.md#task-ai-08-02-attempt-03). No new Parent started.
+- Git delivery: OPS-04.01 commit 32e02f5, OPS-04.02 commit 5c04224 and AI-08.02 follow-up bb0b564 pushed. Remote verified as bb0b564b30caa323300e7b0ea3339bd62e10eac9 after the follow-up push; this documentation update only records that verified result. No OPS-04 PR created yet: PO service acceptance and full Parent integration closure are distinct.
+
+
 - PR #73 merged into main at 7b317c9. OPS-03 implements separate SLA clocks, independent threshold scans and recovery telemetry. PO accepted all three leaves on 2026-12-01. All three are done. Backend regression passed 101 tests with one Linux-only skip. [Evidence](task-history.md#ops-03-service-review) and [PO acceptance](task-history.md#ops-03-po-acceptance). Recipient inbox delivery remains in OPS-04.01. INT-02 owns integrated closure.
 
 - PO accepted OPS-02.01, OPS-02.02 and OPS-02.03 on 2026-12-01. All three are done. OPS-02 remains EPIC_IN_PROGRESS pending INT-04. [PO acceptance](task-history.md#ops-02-po-acceptance).
 
 - PO accepted OPS-01.01 and OPS-01.02 on 2026-12-01. Both are done. OPS-01 remains EPIC_IN_PROGRESS pending INT-04 integration and Parent closure. [PO acceptance](task-history.md#ops-01-po-acceptance).
 
-- AI-08.01 review, AI-08.02 in-progress. Live onboarding plan and assignment, live ACL suppression, Redis recovery and Linux SIGKILL replay passed. Locked work skipped model generation and a successful Flash-Lite result could not reassign work after policy revocation (TC-OPS06/08). TC-OPS02/03/04/07/09 verified on PostgreSQL ([five-case evidence](task-history.md#ai08-five-cases)). PO authorized a partial AI-08 PR into main. AI-08.02 remains in-progress. The [OPS-04.01 handoff](../tasks/OPS-04.01.md) requires resuming TC-OPS01 after recipient delivery is implemented. [Latest evidence](task-history.md#task-ai-08-02-attempt-02).
-
-- AI-08 preflight is blocked on verified Gemini Free project access. AI-08.02 remains pending and A11 live evidence has not run. [Preflight and case matrix](task-history.md#task-ai-08-01-attempt-01).
-- AI-08 now pins gemini-3.5-flash-lite. Live smoke passed. The DEMO transport and its budgeted entry point are ready. The full run still needs verified project quota. [Attempt 02](task-history.md#task-ai-08-01-attempt-02).
-- PO approved Gemini 4 Hydrogen (gemini-4-hydrogen) as the primary AI-08 generation model on 2026-11-30. Use Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite) only if Hydrogen is unavailable for the verified Free project. Verify the selected model and project quota before dispatch. Pin one model per evidence run under D-48 and keep paid spend at USD 0.
+- AI-08.01 and AI-08.02 are review; Parent EPIC_IN_PROGRESS, PO acceptance pending. OPS-04 removed the notification dependency: live Flash-Lite planning/ranking now reaches exactly one authorized recipient, including replay. [Latest report](task-history.md#task-ai-08-02-attempt-03) retains prior fixed-case evidence and distinguishes controlled provider failures from live calls. INT-03.01 still requires PO to mark AI-08.02 done. Previous preflight/model-selection blockers in historical reports are superseded by the successful pinned-model runs.
 
 - AI-07 EPIC_IN_PROGRESS. PO accepted both backend leaves. Both are done. [Acceptance](task-history.md#ai-07-po-acceptance). Six scoped PostgreSQL checks passed. [AI-07.01](task-history.md#task-ai-07-01-attempt-01), [AI-07.02](task-history.md#task-ai-07-02-attempt-01). Default worker remains deterministic without a configured generator.
 

@@ -116,6 +116,17 @@ def append_comment(
         created_at=now,
     )
     db.add(comment)
+    enqueue_event(
+        db,
+        actor=Actor("user", actor.id),
+        target=Target("ticket_comment", comment.id),
+        event_type="ticket.comment_added",
+        schema_version=1,
+        aggregate_version=1,
+        correlation_id=row.id,
+        handlers=("ticket.comment_notification",),
+        clock=lambda: now,
+    )
     if (
         body.visibility == "PUBLIC"
         and internal
