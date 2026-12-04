@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops13-po-acceptance).
+- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops13-po-acceptance). Delivery: [PR #84](https://github.com/congminh1705/IT-Operation-Hub/pull/84) (open).
 - Latest report: [OPS-13.02/attempt-01](../workflow/task-history.md#task-ops-13-02-attempt-01).
 - Delivered result: GET outcome exposes the committed version and result to the card owner with current authority. A retry with either the same or a new idempotency key returns the same effect. Unsupported intent, stale content and revoked assignment are refused.
 - Evidence: [API fixtures](../../../src/backend/tests/test_assistant_task_actions.py), 11 passed. Implementation commit: 092f211.
