@@ -14,7 +14,7 @@ authority: derived
 
 ## Latest task report
 
-- OPS-10.01 and OPS-10.02 are review on phase-b/ops-10-ticket-assistance after PR #80 merged. Audience-scoped summaries/reply drafts and deliberate native-composer handoff passed scoped API checks. Full backend 130 passed and 1 Linux-only skip. Scoped suite 15 passed. Frontend typecheck and 14 adapter checks passed. PO acceptance and INT-05 remain open. [Generation](task-history.md#task-ops-10-01-attempt-01), [handoff](task-history.md#task-ops-10-02-attempt-01).
+- PO accepted OPS-10.01 and OPS-10.02. Both backend leaves are done on phase-b/ops-10-ticket-assistance after PR #80 merged. Audience-scoped summaries/reply drafts and deliberate native-composer handoff passed scoped API checks. Full backend 130 passed and 1 Linux-only skip. Scoped suite 15 passed. Frontend typecheck and 14 adapter checks passed. Parent remains EPIC_IN_PROGRESS pending INT-05 browser integration. [PO acceptance](task-history.md#ops10-po-acceptance), [generation](task-history.md#task-ops-10-01-attempt-01), [handoff](task-history.md#task-ops-10-02-attempt-01).
 
 - PO accepted OPS-09.01 and OPS-09.02. Both backend leaves are done on phase-b/ops-09-scoped-guidance, baseline c30714d after PR #79. Server-allowlisted scoped ticket/asset reads and source-current RAG answers. Full backend: 129 passed and 1 Linux-only skipped. Final focused checks: 10 passed. Frontend typecheck and 14 adapter checks passed. Parent remains EPIC_IN_PROGRESS pending INT-05 browser integration. [PO acceptance](task-history.md#ops09-po-acceptance), [scoped reads](task-history.md#task-ops-09-01-attempt-01), [output validation](task-history.md#task-ops-09-02-attempt-01).
 

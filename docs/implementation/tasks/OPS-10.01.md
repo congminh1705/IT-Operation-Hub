@@ -72,7 +72,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Backend and API checked with local PostgreSQL/pgvector and synthetic model fixtures. PO acceptance pending.
+- Status: done. PO accepted the backend and API. [Acceptance](../workflow/task-history.md#ops10-po-acceptance).
 - Latest report: [OPS-10.01/attempt-01](../workflow/task-history.md#task-ops-10-01-attempt-01).
 - PUBLIC payload includes only the public ticket and public comments. INTERNAL and reply drafting require current IT access. The provider receives bounded context for explicitly allowlisted synthetic tickets. Snapshot receipts are checked before dispatch, on completion and during history reads.
 - Public payload did not include the internal note. A requester could not draft a reply. Team revocation during generation blocked output. Pending status and first-response fields were untouched by generation.

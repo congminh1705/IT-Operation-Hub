@@ -72,7 +72,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Backend and API checked with local PostgreSQL/pgvector and synthetic model fixtures. PO acceptance pending.
+- Status: done. PO accepted the backend and API. [Acceptance](../workflow/task-history.md#ops10-po-acceptance).
 - Latest report: [OPS-10.02/attempt-01](../workflow/task-history.md#task-ops-10-02-attempt-01).
 - A separate POST prepares a read-only handoff for an empty editor. It rejects mismatched audience and existing text, and sends the expected empty editor value for browser comparison. Native comments are still edited and submitted by authorized humans.
 - Public handoff of an internal draft and overwrite of existing editor text returned 409. Successful handoff did not insert comments. Only the subsequent native public comment set first response. The old draft became unavailable after the source changed.
