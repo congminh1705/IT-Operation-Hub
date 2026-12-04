@@ -614,3 +614,27 @@ unknown after a committed effect until an applicable monitoring source is
 available. Polling and closing a private chat do not modify automation.
 INT-05 owns the real browser adapter, keyboard/mobile checks and visual
 verification. No migration is required.
+
+
+### Requester and Technician dashboards (OPS-16)
+
+- `GET /api/v1/dashboards/requester` exposes MET11 and MET12 for the current
+  Requester. Pending requests carry `REPLY`; Resolved requests carry
+  `ACCEPT` and `REOPEN`. The asset section uses current unended assignments
+  and retains devices under repair while their assignment is current.
+- `GET /api/v1/dashboards/technician` exposes MET13, MET14 and the two SLA
+  pressure lists for the Technician's current active teams. SLA pressure
+  uses native ticket clocks at `as_of`, counts each ticket once, and gives
+  a currently breached clock precedence over risk. Completed first-response
+  clocks are excluded. Assigned tasks use current effective plans, including
+  reviewed carryover, and exclude finished work.
+- Each section returns `items`, `total`, `page` and `page_size`. Use the
+  same section and its page parameter for drill-down. Requester parameters
+  are `request_page` and `asset_page`. Technician parameters are
+  `assigned_page`, `unclaimed_page`, `risk_page`, `breach_page` and
+  `task_page`. Counts and lists in a response share a PostgreSQL snapshot.
+  Separate requests refresh the scope and values. Both endpoints return
+  `Cache-Control: no-store`. A successful zero count is an empty state.
+  Auth, validation and unavailable errors return the standard error envelope.
+- INT-06 owns browser wiring, including loading, refresh/error presentation
+  and drill-down navigation. No migration is required.
