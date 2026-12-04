@@ -19698,3 +19698,12 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - Full backend from src/backend with local PostgreSQL/pgvector and Redis: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-dir> -q --tb=short` returned 133 passed, 1 Linux-only skip and 1 Starlette deprecation warning in 169.25s.
 - Final targeted run: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-dir> -q --tb=short tests/test_assistant_ticket_drafts.py tests/test_attachment_api.py tests/test_runtime_openapi.py` returned 11 passed in 14.19s. The ASGI fixture dropped the confirmation response after commit; GET outcome recovered exactly one saved ticket.
 - Used private local storage; no production S3, model calls or browser integration were exercised.
+
+
+<a id="ops11-po-acceptance"></a>
+
+### OPS-11 PO acceptance - 2026-12-04
+
+- PO accepted OPS-11.01 and OPS-11.02 and requested the Parent PR. Both tasks moved from review to done.
+- Parent remains EPIC_IN_PROGRESS pending INT-05. Production storage and browser integration were not tested.
+- No tests were rerun for this status update. [Regression evidence](#shared-ops-11-regression-evidence) records 133 passes, one Linux-only skip and 11 final targeted passes.

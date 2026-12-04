@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Scoped backend verified on local PostgreSQL and private local storage. PO acceptance pending.
+- Status: done. PO accepted the scoped backend. [Acceptance](../workflow/task-history.md#ops11-po-acceptance).
 - Latest report: [OPS-11.02/attempt-01](../workflow/task-history.md#task-ops-11-02-attempt-01).
 - Confirmation rechecks the exact preview and current intake/asset rights. The native ticket, outbox, attachment ownership and durable outcome commit together. Failure in the private store rolls back native effects and uses the existing cleanup path. Outcome lookup remains available to the owner after chat deletion.
 - Changed bytes and stale digest were rejected. Lost response recovered the saved ticket. Repeated confirms with the same and different keys returned one native ticket. Interrupted storage write left no ticket or object. Revoked asset entitlement blocked the confirmation.

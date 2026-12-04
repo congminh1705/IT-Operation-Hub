@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Scoped backend verified on local PostgreSQL and private local storage. PO acceptance pending.
+- Status: done. PO accepted the scoped backend. [Acceptance](../workflow/task-history.md#ops11-po-acceptance).
 - Latest report: [OPS-11.01/attempt-01](../workflow/task-history.md#task-ops-11-01-attempt-01).
 - A standalone PUBLIC chat can prepare or edit a preview. Native intake determines priority/team and checks the asset. Each validated file is represented by size and digest. The preview binds owner, conversation, revision, expiry, normalized fields and server intake facts.
 - User-supplied priority and spoofed files were rejected. No ticket, ticket event or stored file existed before confirmation. Editing made the previous digest unusable. Owner mismatch, closed chat and expired preview were denied.
