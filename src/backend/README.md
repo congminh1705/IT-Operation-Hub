@@ -434,3 +434,28 @@ specified through the lookup object.
 Guidance uses authorized current versions and declines results with fabricated
 citations, ranking payloads or plans. Source excerpts do not become tool or
 policy instructions. INT-05 owns wiring selected records and browser behavior.
+
+
+### Ticket assistance and reply handoff (OPS-10)
+
+For a ticket-bound assistant conversation, POST a message with ticket_action
+set to summary or reply_draft. The server builds context from the ticket and
+bounded recent comments for that conversation's audience. PUBLIC includes
+public comments only. INTERNAL and reply drafting require live internal
+ticket rights. The server-owned synthetic AssistantProfile must explicitly
+allowlist the ticket in demo_ticket_ids. No arbitrary ticket data is sent
+to a provider from the default configuration.
+
+The result is private, with a domain-version citation. Generation creates
+no comment, response-clock event or status change. History checks that the
+same audience, ticket and context remain current. The source receipt stores
+a digest and version, not a second copy of the source text.
+
+POST /api/v1/assistant/conversations/{id}/draft-handoff with turn_id,
+visibility and composer_text. An existing editor value or mismatched audience
+returns 409. The response is a preview, with expected_composer_text set to
+the empty string. Before inserting, the client must compare current composer
+text and audience with the response so a change made while waiting is never
+overwritten. The user can edit before sending. Final submission uses the
+existing ticket comments API and its native validation, permission checks,
+idempotency and SLA effects. INT-05 owns browser wiring for this contract.

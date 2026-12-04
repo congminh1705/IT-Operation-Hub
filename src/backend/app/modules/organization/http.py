@@ -70,6 +70,7 @@ from app.modules.assets.planning import (
 )
 from app.modules.assistant import service as assistant
 from app.modules.assistant import storage as chats
+from app.modules.assistant.ticket_assistance import DraftHandoff, DraftInsertion
 from app.modules.attachments import service as attachments
 from app.modules.attachments.storage import (
     MAX_BYTES,
@@ -644,6 +645,24 @@ def organization_router(
             return JSONResponse(
                 result.model_dump(mode="json"), headers={"Cache-Control": "no-store"}
             )
+        except (Rejected, TicketCommandRejected) as exc:
+            return error_response(exc.status, exc.code)
+        except SQLAlchemyError:
+            return error_response(503, "UNAVAILABLE")
+
+    @router.post(
+        "/assistant/conversations/{id}/draft-handoff",
+        operation_id="prepareReplyDraftHandoff",
+        response_model=DraftHandoff, tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)], responses=assistant_errors,
+        openapi_extra={"parameters": [header for header in COMMAND_HEADERS if header["name"] != "Idempotency-Key"]},
+    )
+    def assistant_draft_handoff(request: Request, id: UUID, body: DraftInsertion) -> Response:
+        try:
+            with configured().database.transaction() as db:
+                actor = authorize(db, request, write=True)
+                result = assistant.draft_handoff(db, actor, id, body, read_utc(configured().clock))
+                return JSONResponse(result.model_dump(mode="json"), headers={"Cache-Control": "no-store"})
         except (Rejected, TicketCommandRejected) as exc:
             return error_response(exc.status, exc.code)
         except SQLAlchemyError:

@@ -80,6 +80,7 @@ def create_app(
             "deleteConversation",
             "listConversationMessages",
             "sendAssistantMessage",
+            "prepareReplyDraftHandoff",
             "getAssistantSettings",
             "updateAssistantSettings",
             "listNotifications",
