@@ -20820,3 +20820,4 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - PO accepted OPS-17.01, OPS-17.02 and OPS-17.03 and requested the Parent PR. All three leaves moved from review to done.
 - Parent remains EPIC_IN_PROGRESS pending INT-06 browser integration.
 - This status update did not rerun tests. [Regression evidence](#shared-ops-17-regression-evidence) records 147 passes and one Linux-only skip.
+- Delivery: [PR #88](https://github.com/congminh1705/IT-Operation-Hub/pull/88) is open against main from phase-b/ops-17-management-reports. OPS-18 is pending this merge.
