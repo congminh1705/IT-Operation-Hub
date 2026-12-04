@@ -226,6 +226,10 @@ from app.modules.work_management.allocation import (
     set_assignment_lock,
     update_task_progress,
 )
+from app.modules.work_management.dashboard import (
+    TechnicianDashboard,
+    technician_dashboard,
+)
 from app.modules.work_management.feasibility import (
     CandidatePage,
     WorkAction,
@@ -493,6 +497,33 @@ def organization_router(
             request,
             lambda db, actor: requester_dashboard(
                 db, actor, read_utc(configured().clock), request_page, asset_page, page_size
+            ),
+            admin=False,
+            consistent_snapshot=True,
+        )
+
+    @router.get(
+        "/dashboards/technician",
+        operation_id="getTechnicianDashboard",
+        response_model=TechnicianDashboard,
+        tags=["Dashboards"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def read_technician_dashboard(
+        request: Request,
+        assigned_page: Annotated[int, Query(ge=1, le=1_000_000)] = 1,
+        unclaimed_page: Annotated[int, Query(ge=1, le=1_000_000)] = 1,
+        risk_page: Annotated[int, Query(ge=1, le=1_000_000)] = 1,
+        breach_page: Annotated[int, Query(ge=1, le=1_000_000)] = 1,
+        task_page: Annotated[int, Query(ge=1, le=1_000_000)] = 1,
+        page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: technician_dashboard(
+                db, actor, read_utc(configured().clock),
+                assigned_page, unclaimed_page, risk_page, breach_page, task_page, page_size,
             ),
             admin=False,
             consistent_snapshot=True,
