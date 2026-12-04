@@ -71,6 +71,7 @@ from app.modules.assets.planning import (
 )
 from app.modules.assistant import service as assistant
 from app.modules.assistant import storage as chats
+from app.modules.assistant import task_actions as task_cards
 from app.modules.assistant import ticket_actions as card_actions
 from app.modules.assistant import ticket_drafts as drafts
 from app.modules.assistant.ticket_assistance import DraftHandoff, DraftInsertion
@@ -758,6 +759,84 @@ def organization_router(
     def ticket_action_outcome(request: Request, id: UUID) -> Response:
         return query(
             request, lambda db, actor: card_actions.outcome(db, actor, id), admin=False
+        )
+
+    @router.post(
+        "/assistant/task-actions",
+        operation_id="createTaskActionPreview",
+        status_code=201,
+        response_model=task_cards.TaskActionView,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def prepare_task_action(
+        request: Request, body: task_cards.TaskActionCreate
+    ) -> Response:
+        clock = configured().clock
+        return change(
+            request,
+            "assistant.task_action.prepare",
+            body.model_dump(mode="json"),
+            lambda db, actor: task_cards.prepare(db, actor, body, read_utc(clock)),
+            lambda db, result: task_cards.preview(
+                db, authorize(db, request), result, read_utc(clock)
+            ),
+            status=201,
+            admin=False,
+        )
+
+    @router.patch(
+        "/assistant/task-actions/{id}",
+        operation_id="editTaskActionPreview",
+        response_model=task_cards.TaskActionView,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def edit_task_action(
+        request: Request, id: UUID, body: task_cards.TaskActionEdit
+    ) -> Response:
+        clock = configured().clock
+        return change(
+            request,
+            "assistant.task_action.edit",
+            {"id": str(id), **body.model_dump(mode="json")},
+            lambda db, actor: task_cards.edit(db, actor, id, body, read_utc(clock)),
+            lambda db, result: task_cards.preview(
+                db, authorize(db, request), result, read_utc(clock)
+            ),
+            status=200,
+            admin=False,
+        )
+
+    @router.post(
+        "/assistant/task-actions/{id}/confirm",
+        operation_id="confirmTaskAction",
+        response_model=task_cards.TaskActionOutcome,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def confirm_task_action(
+        request: Request, id: UUID, body: card_actions.ActionConfirm
+    ) -> Response:
+        clock = configured().clock
+        return change(
+            request,
+            "assistant.task_action.confirm",
+            {"id": str(id), **body.model_dump(mode="json")},
+            lambda db, actor: task_cards.confirm(
+                db, actor, id, body.expectedVersion, body.preview_digest, clock
+            ),
+            lambda db, result: task_cards.outcome(
+                db, authorize(db, request), result.id
+            ),
+            status=200,
+            admin=False,
         )
 
     @router.get(

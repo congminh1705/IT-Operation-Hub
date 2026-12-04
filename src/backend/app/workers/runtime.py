@@ -39,6 +39,7 @@ if database_dsn:
     bind_sla_scan(app, database, utc_now)
 
     from app.modules.assistant.storage import purge
+    from app.modules.assistant.task_actions import purge_expired_task_actions
     from app.modules.assistant.ticket_actions import purge_expired_actions
     from app.modules.assistant.ticket_drafts import purge_expired_drafts
 
@@ -47,6 +48,7 @@ if database_dsn:
             now = utc_now()
             purge_expired_drafts(db, now)
             purge_expired_actions(db, now)
+            purge_expired_task_actions(db, now)
             purge(db, now)
 
     app.task(name="itoh.sla.purge_assistant_history")(purge_assistant_history)
