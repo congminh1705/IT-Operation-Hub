@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Backend acceptance checks passed. PO acceptance pending.
+- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops17-po-acceptance).
 - Latest report: [OPS-17.03/attempt-01](../workflow/task-history.md#task-ops-17-03-attempt-01).
 - Delivered result: Warranty due today and on day 30 are included. Expired and undated assets have separate drill-downs. The selected bucket and its total share a snapshot, and asset serials remain outside the report.
 - Evidence: [API fixtures](../../../src/backend/tests/test_management_reports.py), 11 passed, 1 warning. Implementation commit: 72ec6c1.

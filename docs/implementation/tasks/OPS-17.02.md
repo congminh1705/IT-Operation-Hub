@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Backend acceptance checks passed. PO acceptance pending.
+- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops17-po-acceptance).
 - Latest report: [OPS-17.02/attempt-01](../workflow/task-history.md#task-ops-17-02-attempt-01).
 - Delivered result: Duration uses the native event boundaries for Pending/resume and reopen/resolve. Mean is computed over all measured tickets, with sample count and null for no samples. Workload groups current unfinished tickets by assignee and retains an explicit unassigned bucket.
 - Evidence: [API fixtures](../../../src/backend/tests/test_management_reports.py), 9 passed, 1 warning. Implementation commit: 41cb54d.
