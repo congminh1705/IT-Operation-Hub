@@ -85,6 +85,7 @@ class AssistantMessage(BaseModel):
     content: str = Field(min_length=1, max_length=200)
     expectedVersion: int = Field(ge=1, strict=True)
     lookup: AssistantLookup | None = None
+    ticket_action: Literal["summary", "reply_draft"] | None = None
 
 
 class Citation(BaseModel):
@@ -101,7 +102,7 @@ class AssistantResult(BaseModel):
     content: str
     question: str | None
     citations: list[Citation]
-    outcome: Literal["ANSWER", "NEEDS_INFORMATION", "REFUSED"]
+    outcome: Literal["ANSWER", "DRAFT", "NEEDS_INFORMATION", "REFUSED"]
 
 
 class AssistantResultPage(BaseModel):
