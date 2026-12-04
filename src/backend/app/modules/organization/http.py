@@ -3042,6 +3042,8 @@ def organization_router(
         operation_id="assignTicket",
         response_model=TicketPublic | TicketInternal,
         tags=["Tickets"],
+        dependencies=[session_cookie_dependency(settings)],
+        openapi_extra={"parameters": COMMAND_HEADERS},
     )
     def ticket_assignment(
         id: UUID, request: Request, body: TicketAssignment

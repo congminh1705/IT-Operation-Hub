@@ -50,10 +50,10 @@ class Form:
 
 
 FORMS: dict[ManagementIntent, Form] = {
-    ManagementIntent.TICKET_ASSIGN: Form("tickets"),
-    ManagementIntent.TASK_ASSIGN: Form("tasks"),
-    ManagementIntent.TASK_LOCK: Form("tasks"),
-    ManagementIntent.APPROVAL_DECIDE: Form("approvals"),
+    ManagementIntent.TICKET_ASSIGN: Form("tickets", operation="assignTicket"),
+    ManagementIntent.TASK_ASSIGN: Form("tasks", operation="assignTask"),
+    ManagementIntent.TASK_LOCK: Form("tasks", operation="lockTaskAssignment"),
+    ManagementIntent.APPROVAL_DECIDE: Form("approvals", operation="decideApproval"),
     ManagementIntent.ASSET_CREATE: Form("assets"),
     ManagementIntent.ASSET_EDIT: Form("assets"),
     ManagementIntent.ASSET_ASSIGN: Form("assets"),
