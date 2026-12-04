@@ -55,9 +55,12 @@ class TicketTransition(BaseModel):
     public_message: str | None = Field(default=None, max_length=10000)
 
 
-def transition_ticket(
-    db: Session, actor: Account, ticket_id: UUID, body: TicketTransition, clock: Clock
-) -> CommandResult:
+def validate_transition(
+    db: Session,
+    actor: Account,
+    ticket_id: UUID,
+    body: TicketTransition,
+) -> tuple[Ticket, TicketStatus, str, CommentCreate | None]:
     target = body.target_status
     requester_action = target in (
         TicketStatus.CLOSED,
@@ -97,7 +100,7 @@ def transition_ticket(
     ):
         raise TicketCommandRejected(422, "UNEXPECTED_PUBLIC_MESSAGE")
 
-    now = read_utc(clock)
+    comment: CommentCreate | None = None
     if target in (TicketStatus.PENDING, TicketStatus.RESOLVED):
         try:
             comment = CommentCreate(
@@ -110,6 +113,16 @@ def transition_ticket(
                 else "SOLUTION_REQUIRED"
             )
             raise TicketCommandRejected(422, error) from None
+    return row, source, event_type, comment
+
+
+def transition_ticket(
+    db: Session, actor: Account, ticket_id: UUID, body: TicketTransition, clock: Clock
+) -> CommandResult:
+    row, source, event_type, comment = validate_transition(db, actor, ticket_id, body)
+    target = body.target_status
+    now = read_utc(clock)
+    if comment is not None:
         append_comment(db, actor, row, comment, now, internal=True)
     if target == TicketStatus.CANCELLED and row.first_response_at is None:
         row.response_used_seconds = max(0, int((now - row.created_at).total_seconds()))
