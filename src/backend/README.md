@@ -582,3 +582,35 @@ account fields or confirmation are accepted by the assistant form resolver.
 Enter provisioning values only in the secure Users form and submit directly
 to the D-29 native API. OPS-15.02 wires the workspace forms and INT-05 verifies
 the integrated browser behavior.
+
+
+### Independent AI Workspace (OPS-15)
+
+The workspace can poll `GET /api/v1/assistant/workspace/activity` without a
+conversation or a running model. Technician reads use the native assigned
+task scope. Management reads reuse task, automation run and approval
+authorization. A Requester may pass `ticket_id` for their own public status
+and record version. Requester activity has no internal run, task, approval
+or count fields. All reads are private and non-cacheable.
+
+`GET /api/v1/assistant/workspace/runs/{id}` provides a scoped management run,
+ordered progress steps and linked exception details. The details include the
+native before/after impact, proposed time slots, decision and execution
+states, source versions and links to the task and ticket. Use the native task
+and ticket detail APIs for current scheduling, lock, skill and SLA context.
+
+| Workspace surface | Existing or added contract |
+| --- | --- |
+| Suggestions and conversation | Keep suggestions immediately above the conversation. Send via the private conversation messages API and display the scoped result/citations. |
+| Ticket forms | Use the ticket draft and action preview/confirm/outcome APIs. |
+| Specialist progress forms | Use the task action card APIs. |
+| Management forms | Resolve stable native form bindings through OPS-14 and submit directly through the original domain API. |
+| Run and exception details | Poll aggregate activity and read the scoped run detail for the selected run. |
+
+Queued work has future effects. A persisted proposal and approval decision
+are distinct from the committed native effect. An effect without attributable
+evidence remains unknown even when evaluation finished. Monitoring also stays
+unknown after a committed effect until an applicable monitoring source is
+available. Polling and closing a private chat do not modify automation.
+INT-05 owns the real browser adapter, keyboard/mobile checks and visual
+verification. No migration is required.

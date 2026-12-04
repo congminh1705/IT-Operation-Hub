@@ -889,6 +889,19 @@ def organization_router(
         )
 
     @router.get(
+        "/assistant/workspace/runs/{id}",
+        operation_id="getAssistantWorkspaceRun",
+        response_model=workspace.WorkspaceRunDetail,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def assistant_workspace_run(request: Request, id: UUID) -> Response:
+        return query(
+            request, lambda db, actor: workspace.workspace_run(db, actor, id), admin=False
+        )
+
+    @router.get(
         "/admin/assistant",
         operation_id="getAssistantSettings",
         response_model=chats.AssistantSettings,

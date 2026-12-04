@@ -44,6 +44,8 @@ class ApprovalDecision(BaseModel):
 
 
 class ApprovalView(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     id: UUID
     version: int
     before: Impact
@@ -57,6 +59,8 @@ class ApprovalView(BaseModel):
 
 
 class ApprovalPage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     items: list[ApprovalView]
     page: int
     page_size: int
