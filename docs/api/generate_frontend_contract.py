@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DRAFT = ROOT / "docs/api/openapi.json"
 OUTPUT = ROOT / "src/frontend/src/lib/api/contract.generated.ts"
 OPERATIONS = {
+    ("/assistant/management-forms", "post"): "resolveAssistantManagementForm",
     ("/assistant/task-actions", "post"): "createTaskActionPreview",
     ("/assistant/task-actions/{id}", "patch"): "editTaskActionPreview",
     ("/assistant/task-actions/{id}/confirm", "post"): "confirmTaskAction",

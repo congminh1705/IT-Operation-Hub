@@ -95,6 +95,103 @@
     }
   ],
   "paths": {
+    "/assistant/management-forms": {
+      "post": {
+        "tags": [
+          "Administration",
+          "Assistant"
+        ],
+        "summary": "Assistant Management Form",
+        "operationId": "resolveAssistantManagementForm",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManagementFormRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManagementFormView"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ]
+      }
+    },
     "/assistant/task-actions": {
       "post": {
         "tags": [
@@ -15653,6 +15750,99 @@
       }
     },
     "schemas": {
+      "ManagementIntent": {
+        "type": "string",
+        "enum": [
+          "ticket.assign",
+          "task.assign",
+          "task.lock",
+          "approval.decide",
+          "asset.create",
+          "asset.edit",
+          "asset.assignment",
+          "asset.return",
+          "asset.transition",
+          "admin.user_create",
+          "admin.user_update",
+          "admin.user_handover",
+          "policy.edit",
+          "workforce.absence",
+          "knowledge.secure_form",
+          "task.assignment_compensation"
+        ],
+        "title": "ManagementIntent"
+      },
+      "ManagementFormRequest": {
+        "properties": {
+          "intent": {
+            "$ref": "#/components/schemas/ManagementIntent"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "intent"
+        ],
+        "title": "ManagementFormRequest"
+      },
+      "ManagementFormView": {
+        "properties": {
+          "form_key": {
+            "$ref": "#/components/schemas/ManagementIntent"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/Destination"
+          },
+          "render_mode": {
+            "type": "string",
+            "enum": [
+              "NATIVE_FORM",
+              "SECURE_HANDOFF",
+              "UNSUPPORTED_HANDOFF"
+            ],
+            "title": "Render Mode"
+          },
+          "operation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operation Id"
+          },
+          "confirmation_required": {
+            "type": "boolean",
+            "const": true,
+            "title": "Confirmation Required"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "form_key",
+          "destination",
+          "render_mode",
+          "operation_id",
+          "confirmation_required"
+        ],
+        "title": "ManagementFormView"
+      },
+      "Destination": {
+        "type": "string",
+        "enum": [
+          "tickets",
+          "tasks",
+          "approvals",
+          "assets",
+          "users",
+          "automation",
+          "workforce",
+          "knowledge"
+        ]
+      },
       "TaskAction": {
         "type": "string",
         "enum": [

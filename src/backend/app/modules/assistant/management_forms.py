@@ -54,13 +54,19 @@ FORMS: dict[ManagementIntent, Form] = {
     ManagementIntent.TASK_ASSIGN: Form("tasks", operation="assignTask"),
     ManagementIntent.TASK_LOCK: Form("tasks", operation="lockTaskAssignment"),
     ManagementIntent.APPROVAL_DECIDE: Form("approvals", operation="decideApproval"),
-    ManagementIntent.ASSET_CREATE: Form("assets"),
-    ManagementIntent.ASSET_EDIT: Form("assets"),
-    ManagementIntent.ASSET_ASSIGN: Form("assets"),
-    ManagementIntent.ASSET_RETURN: Form("assets"),
-    ManagementIntent.ASSET_TRANSITION: Form("assets"),
-    ManagementIntent.USER_CREATE: Form("users", admin_only=True, secure=True),
-    ManagementIntent.USER_UPDATE: Form("users", admin_only=True, secure=True),
+    ManagementIntent.ASSET_CREATE: Form(
+        "assets", operation="createPlanningInventoryAsset"
+    ),
+    ManagementIntent.ASSET_EDIT: Form("assets", operation="updateAsset"),
+    ManagementIntent.ASSET_ASSIGN: Form("assets", operation="assignAsset"),
+    ManagementIntent.ASSET_RETURN: Form("assets", operation="returnAsset"),
+    ManagementIntent.ASSET_TRANSITION: Form("assets", operation="transitionAsset"),
+    ManagementIntent.USER_CREATE: Form(
+        "users", admin_only=True, secure=True, operation="createUser"
+    ),
+    ManagementIntent.USER_UPDATE: Form(
+        "users", admin_only=True, secure=True, operation="updateUser"
+    ),
     ManagementIntent.USER_HANDOVER: Form("users", admin_only=True, secure=True),
     ManagementIntent.POLICY_EDIT: Form("automation"),
     ManagementIntent.WORKFORCE_ABSENCE: Form("workforce"),
@@ -80,7 +86,7 @@ class ManagementFormView(BaseModel):
     destination: Destination
     render_mode: Literal["NATIVE_FORM", "SECURE_HANDOFF", "UNSUPPORTED_HANDOFF"]
     operation_id: str | None
-    confirmation_required: Literal[True] = True
+    confirmation_required: Literal[True]
 
 
 def resolve_form(actor: Account, body: ManagementFormRequest) -> ManagementFormView:
@@ -99,4 +105,5 @@ def resolve_form(actor: Account, body: ManagementFormRequest) -> ManagementFormV
         destination=form.destination,
         render_mode=mode,
         operation_id=form.operation,
+        confirmation_required=True,
     )
