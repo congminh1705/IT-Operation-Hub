@@ -19547,3 +19547,154 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - PO accepted OPS-10.01 and OPS-10.02 and requested the Parent PR. Both leaves moved from review to done.
 - Parent remains EPIC_IN_PROGRESS pending INT-05 browser integration. Model fixtures were synthetic.
 - Status-only update. No tests were rerun. [Regression evidence](#shared-ops-10-regression-evidence) records 130 backend passes, one Linux-only skip and 15 scoped passes.
+
+
+<a id="task-ops-11-01-attempt-01"></a>
+
+### OPS-11.01 - Attempt 01 - 2026-12-04T13:54:29.9504739+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-11.01/attempt-01
+- Task: [Task specification](../tasks/OPS-11.01.md)
+- Parent / phase: OPS-11 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T13:54:29.9504739+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none; first implementation after PR #81.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Persist an owner-bound exact ticket preview with validation, revision and expiry.
+- Delivered this attempt: A standalone PUBLIC chat can prepare or edit a preview. Native intake determines priority/team and checks the asset. Each validated file is represented by size and digest. The preview binds owner, conversation, revision, expiry, normalized fields and server intake facts.
+- Incomplete scope / deviations: browser confirmation and unknown-response UX remain with INT-05. Confirmation uses the existing storage adapter; tests use local private storage.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/ticket_drafts.py, migrations/versions/0045_ticket_drafts.py and app/modules/organization/http.py | OPS-11.01 | Exact native ticket preview and confirmation |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| TC-AI07 and TC-AI08 | Persist an owner-bound exact ticket preview with validation, revision and expiry. | User-supplied priority and spoofed files were rejected. No ticket, ticket event or stored file existed before confirmation. Editing made the previous digest unusable. Owner mismatch, closed chat and expired preview were denied. | pass | [Draft and recovery fixtures](../../../src/backend/tests/test_assistant_ticket_drafts.py) |
+| External integration | Browser and deployment storage execution | Local API and private local store only | not-run | [Coverage](../package-task-coverage.md#ops-11) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short tests/test_assistant_ticket_drafts.py tests/test_ticket_intake.py tests/test_attachment_api.py tests/test_runtime_openapi.py with local PostgreSQL/pgvector | Draft, native intake, file handling and contract checks | 16 passed in initial scoped run. See shared evidence for final response-loss run. | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Passed | pass |
+| src/backend | .venv/Scripts/python.exe ../../docs/api/generate_frontend_contract.py --check | Existing reviewed TypeScript operations match | 40 reviewed operations match. New draft endpoints are separately checked for runtime OpenAPI parity. | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex.
+- Findings / resolution: The preview API stores file manifests without bytes. Confirmation revalidates bytes and uses an existing private-storage reservation. Confirmed receipts clear private preview fields and keep only the hashes and saved outcome needed for replay.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no scoped backend blocker. Real browser confirmation and deployment S3 were not run.
+- Required resolution / owner: PO reviews both leaves. INT-05 verifies browser integration.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-11.01.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: no screenshots. [API and migration notes](../../../src/backend/README.md#confirmed-conversational-ticket-creation-ops-11).
+- Commit / build / environment: 3d9330c. Branch phase-b/ops-11-confirmed-ticket from 412d447 after PR #81 merged.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review; owner PO.
+- Current context: updated with evidence links.
+- Parent state: EPIC_IN_PROGRESS pending PO and INT-05.
+
+#### 10. Next step
+
+- Next eligible task / resume step: joint PO review of OPS-11.01 and OPS-11.02.
+- Eligibility / remaining prerequisite: accept and merge delivery before starting the next assigned Parent.
+
+
+<a id="task-ops-11-02-attempt-01"></a>
+
+### OPS-11.02 - Attempt 01 - 2026-12-04T13:54:29.9504739+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-11.02/attempt-01
+- Task: [Task specification](../tasks/OPS-11.02.md)
+- Parent / phase: OPS-11 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T13:54:29.9504739+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none; first implementation after PR #81.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Confirm through native ticket creation and reconcile a saved outcome after response loss.
+- Delivered this attempt: Confirmation rechecks the exact preview and current intake/asset rights. The native ticket, outbox, attachment ownership and durable outcome commit together. Failure in the private store rolls back native effects and uses the existing cleanup path. Outcome lookup remains available to the owner after chat deletion.
+- Incomplete scope / deviations: browser confirmation and unknown-response UX remain with INT-05. Confirmation uses the existing storage adapter; tests use local private storage.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/ticket_drafts.py, app/modules/organization/http.py, docs/api/openapi.json and tests/test_assistant_ticket_drafts.py | OPS-11.02 | Exact native ticket preview and confirmation |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| TC-AI08 and TC-AI16 | Confirm through native ticket creation and reconcile a saved outcome after response loss. | Changed bytes and stale digest were rejected. Lost response recovered the saved ticket. Repeated confirms with the same and different keys returned one native ticket. Interrupted storage write left no ticket or object. Revoked asset entitlement blocked the confirmation. | pass | [Draft and recovery fixtures](../../../src/backend/tests/test_assistant_ticket_drafts.py) |
+| External integration | Browser and deployment storage execution | Local API and private local store only | not-run | [Coverage](../package-task-coverage.md#ops-11) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short tests/test_assistant_ticket_drafts.py tests/test_ticket_intake.py tests/test_attachment_api.py tests/test_runtime_openapi.py with local PostgreSQL/pgvector | Draft, native intake, file handling and contract checks | 16 passed in initial scoped run. See shared evidence for final response-loss run. | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Passed | pass |
+| src/backend | .venv/Scripts/python.exe ../../docs/api/generate_frontend_contract.py --check | Existing reviewed TypeScript operations match | 40 reviewed operations match. New draft endpoints are separately checked for runtime OpenAPI parity. | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex.
+- Findings / resolution: The preview API stores file manifests without bytes. Confirmation revalidates bytes and uses an existing private-storage reservation. Confirmed receipts clear private preview fields and keep only the hashes and saved outcome needed for replay.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no scoped backend blocker. Real browser confirmation and deployment S3 were not run.
+- Required resolution / owner: PO reviews both leaves. INT-05 verifies browser integration.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-11.02.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: no screenshots. [API and migration notes](../../../src/backend/README.md#confirmed-conversational-ticket-creation-ops-11).
+- Commit / build / environment: 512f896. Branch phase-b/ops-11-confirmed-ticket from 412d447 after PR #81 merged.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review; owner PO.
+- Current context: updated with evidence links.
+- Parent state: EPIC_IN_PROGRESS pending PO and INT-05.
+
+#### 10. Next step
+
+- Next eligible task / resume step: joint PO review of OPS-11.01 and OPS-11.02.
+- Eligibility / remaining prerequisite: accept and merge delivery before starting the next assigned Parent.
+
+
+#### Shared OPS-11 regression evidence
+
+- Full backend from src/backend with local PostgreSQL/pgvector and Redis: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-dir> -q --tb=short` returned 133 passed, 1 Linux-only skip and 1 Starlette deprecation warning in 169.25s.
+- Final targeted run: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-dir> -q --tb=short tests/test_assistant_ticket_drafts.py tests/test_attachment_api.py tests/test_runtime_openapi.py` returned 11 passed in 14.19s. The ASGI fixture dropped the confirmation response after commit; GET outcome recovered exactly one saved ticket.
+- Used private local storage; no production S3, model calls or browser integration were exercised.
