@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops16-po-acceptance).
+- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops16-po-acceptance). Delivery: [PR #87](https://github.com/congminh1705/IT-Operation-Hub/pull/87) (open).
 - Latest report: [OPS-16.02/attempt-01](../workflow/task-history.md#task-ops-16-02-attempt-01).
 - Delivered result: An active-team union returns assigned and unclaimed unfinished tickets and distinct risk/overdue sections. Breach takes precedence, a completed first response does not count, and an overdue Pending clock retains its pressure. Assigned tasks include reviewed carryover in the effective plan. Section counts and pages share one snapshot.
 - Evidence: [API fixtures](../../../src/backend/tests/test_personal_dashboards.py), 12 passed, 1 skipped (redis scanner variant deferred to full regression), 1 warning. Implementation commit: ac6a833.

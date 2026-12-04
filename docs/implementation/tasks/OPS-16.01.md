@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops16-po-acceptance).
+- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops16-po-acceptance). Delivery: [PR #87](https://github.com/congminh1705/IT-Operation-Hub/pull/87) (open).
 - Latest report: [OPS-16.01/attempt-01](../workflow/task-history.md#task-ops-16-01-attempt-01).
 - Delivered result: Only own Pending/Resolved requests appear with Reply or Accept/Reopen. Current assigned assets include devices under repair until the assignment ends. The response does not include organizational metrics.
 - Evidence: [API fixtures](../../../src/backend/tests/test_personal_dashboards.py), 4 passed, 1 warning. Implementation commit: 82564d9.
