@@ -19381,3 +19381,12 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - Full suite from src/backend with local PostgreSQL/pgvector and Redis: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-dir> -q --tb=short` returned 129 passed, 1 Linux-only skip and 1 Starlette deprecation warning in 156.03s.
 - Final focused suite on the delivered commits: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-dir> -q --tb=short tests/test_assistant_scoped_reads.py tests/test_private_assistant.py tests/test_knowledge_vectors.py tests/test_runtime_openapi.py` returned 10 passed in 11.97s, including the forged citation and unsupported ranking cases.
 - Frontend typecheck and 14 adapter tests passed. No live provider or browser checks were run.
+
+
+<a id="ops09-po-acceptance"></a>
+
+### OPS-09 PO acceptance - 2026-12-04
+
+- PO accepted OPS-09.01 and OPS-09.02 and requested the Parent PR. Both leaves moved from review to done.
+- OPS-09 remains EPIC_IN_PROGRESS pending INT-05 browser integration. No live provider or browser verification was performed.
+- No tests were rerun for this status update. [Regression evidence](#shared-ops-09-regression-evidence) records 129 backend passes, one Linux-only skip and 10 final focused passes.

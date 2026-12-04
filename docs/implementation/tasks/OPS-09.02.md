@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Backend and API verified with local PostgreSQL/pgvector, Redis and synthetic provider fixtures. PO acceptance pending.
+- Status: done. PO accepted the backend and API. [Acceptance](../workflow/task-history.md#ops09-po-acceptance).
 - Latest report: [OPS-09.02/attempt-01](../workflow/task-history.md#task-ops-09-02-attempt-01).
 - Read-only turns retain opaque references and re-project live facts on replay/history. KB generation rechecks current sources before rendering. Unsupported ranking/planning output and fabricated references are declined.
 - Team and asset-assignment revocation hid former results and citations. Replaying a formerly authorized lookup returned insufficient evidence. KB ACL revocation in generation hid the result. Unsupported actions, fabricated citations and unsafe external link output were rejected.

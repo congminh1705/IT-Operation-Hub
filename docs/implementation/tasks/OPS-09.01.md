@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Backend and API verified with local PostgreSQL/pgvector, Redis and synthetic provider fixtures. PO acceptance pending.
+- Status: done. PO accepted the backend and API. [Acceptance](../workflow/task-history.md#ops09-po-acceptance).
 - Latest report: [OPS-09.01/attempt-01](../workflow/task-history.md#task-ops-09-01-attempt-01).
 - Existing conversation message API accepts an optional typed ticket/asset ID. The server uses the existing scoped read services and returns only the record code, state and canonical internal citation. Ordinary guidance retains the authorized Published RAG path.
 - An accessible asset and ticket returned safe status. Foreign and absent IDs produced indistinguishable insufficient-evidence payloads. An unsupported tool name was rejected and no record details were sent to a provider.
