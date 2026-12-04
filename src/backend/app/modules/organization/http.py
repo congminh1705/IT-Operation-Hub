@@ -71,6 +71,7 @@ from app.modules.assets.planning import (
 )
 from app.modules.assistant import service as assistant
 from app.modules.assistant import storage as chats
+from app.modules.assistant import ticket_actions as card_actions
 from app.modules.assistant import ticket_drafts as drafts
 from app.modules.assistant.ticket_assistance import DraftHandoff, DraftInsertion
 from app.modules.attachments import service as attachments
@@ -669,6 +670,95 @@ def organization_router(
             return error_response(exc.status, exc.code)
         except SQLAlchemyError:
             return error_response(503, "UNAVAILABLE")
+
+    @router.post(
+        "/assistant/ticket-actions",
+        operation_id="createTicketActionPreview",
+        status_code=201,
+        response_model=card_actions.ActionView,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def prepare_ticket_action(
+        request: Request, body: card_actions.ActionCreate
+    ) -> Response:
+        clock = configured().clock
+        return change(
+            request,
+            "assistant.ticket_action.prepare",
+            body.model_dump(mode="json"),
+            lambda db, actor: card_actions.prepare(db, actor, body, read_utc(clock)),
+            lambda db, result: card_actions.preview(
+                db, authorize(db, request), result, read_utc(clock)
+            ),
+            status=201,
+            admin=False,
+        )
+
+    @router.patch(
+        "/assistant/ticket-actions/{id}",
+        operation_id="editTicketActionPreview",
+        response_model=card_actions.ActionView,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def edit_ticket_action(
+        request: Request, id: UUID, body: card_actions.ActionEdit
+    ) -> Response:
+        clock = configured().clock
+        return change(
+            request,
+            "assistant.ticket_action.edit",
+            {"id": str(id), **body.model_dump(mode="json")},
+            lambda db, actor: card_actions.edit(db, actor, id, body, read_utc(clock)),
+            lambda db, result: card_actions.preview(
+                db, authorize(db, request), result, read_utc(clock)
+            ),
+            status=200,
+            admin=False,
+        )
+
+    @router.post(
+        "/assistant/ticket-actions/{id}/confirm",
+        operation_id="confirmTicketAction",
+        response_model=card_actions.ActionOutcome,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+        openapi_extra={"parameters": COMMAND_HEADERS},
+    )
+    def confirm_ticket_action(
+        request: Request, id: UUID, body: card_actions.ActionConfirm
+    ) -> Response:
+        clock = configured().clock
+        return change(
+            request,
+            "assistant.ticket_action.confirm",
+            {"id": str(id), **body.model_dump(mode="json")},
+            lambda db, actor: card_actions.confirm(db, actor, id, body, clock),
+            lambda db, result: card_actions.outcome(
+                db, authorize(db, request), result.id
+            ),
+            status=200,
+            admin=False,
+        )
+
+    @router.get(
+        "/assistant/ticket-actions/{id}/outcome",
+        operation_id="getTicketActionOutcome",
+        response_model=card_actions.ActionOutcome,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def ticket_action_outcome(request: Request, id: UUID) -> Response:
+        return query(
+            request, lambda db, actor: card_actions.outcome(db, actor, id), admin=False
+        )
 
     @router.get(
         "/admin/assistant",

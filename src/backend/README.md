@@ -490,3 +490,30 @@ without creating a ticket, SLA, domain event or private object.
   Confirmed rows retain a small receipt and the ticket ID, with the preview
   text and raw file metadata cleared. INT-05 owns the browser confirmation
   and recovery UX. No model invocation is needed for these commands.
+
+
+### Confirmed ticket action cards (OPS-12)
+
+Apply migration 0046. The trusted registry accepts reply, note, wait,
+resolve, accept, reopen and cancel in a ticket-bound chat. The server
+chooses the native command and audience. It rejects unregistered actions,
+arbitrary endpoints and attempts to use an internal draft in a public chat.
+
+- POST /api/v1/assistant/ticket-actions prepares a preview from conversation_id,
+  kind, ticket_version and the applicable text/reason. A draft_turn_id can
+  bind an existing same-chat reply draft. PATCH /api/v1/assistant/ticket-actions/{id}
+  edits the content with the expected preview version and issues a new digest.
+- POST /api/v1/assistant/ticket-actions/{id}/confirm requires confirmed=true,
+  expectedVersion and preview_digest. Writes use the normal session, Origin,
+  CSRF and Idempotency-Key headers. Confirmation checks current role, ticket
+  state/version, audience, draft provenance and the 15-minute expiration
+  window. The original requester rule and Pending reply behavior remain in
+  the native ticket service.
+- GET /api/v1/assistant/ticket-actions/{id}/outcome recovers an already
+  committed effect from the same account with current ticket access. The
+  receipt identifies the comment or ticket effect, plus current ticket
+  status/version. It is separate from the private chat body. Failed or stale
+  confirmations do not commit partial effects.
+
+Preview and edit are read-only for the ticket. Preserve the user's local
+text when refreshing a stale card. INT-05 owns that browser interaction.
