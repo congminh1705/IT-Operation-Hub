@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Backend acceptance checks passed. PO acceptance pending.
+- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops15-po-acceptance).
 - Latest report: [OPS-15.01/attempt-01](../workflow/task-history.md#task-ops-15-01-attempt-01).
 - Delivered result: The activity API has separate public requester, assigned technician and management projections. The public requester response contains only an optionally selected own ticket status and version.
 - Evidence: [API fixtures](../../../src/backend/tests/test_assistant_workspace.py), 4 passed, 1 warning. Implementation commit: 4c40b98.

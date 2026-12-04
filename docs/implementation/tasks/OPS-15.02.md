@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Backend acceptance checks passed. PO acceptance pending.
+- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops15-po-acceptance).
 - Latest report: [OPS-15.02/attempt-01](../workflow/task-history.md#task-ops-15-02-attempt-01).
 - Delivered result: The run detail includes before/after data, proposed slots, task and ticket identifiers, source versions, decision status and execution status. Ordered steps expose current/future/committed/failed/unknown effects based on stored evidence. OpenAPI and generated TypeScript now include both workspace reads, alongside existing chat and trusted forms.
 - Evidence: [API fixtures](../../../src/backend/tests/test_assistant_workspace.py), 15 passed, 1 warning. Implementation commit: a7db6bf.
