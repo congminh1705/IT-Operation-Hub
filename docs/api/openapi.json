@@ -8597,6 +8597,123 @@
         "x-implementation-status": "implemented"
       }
     },
+    "/assistant/conversations/{id}/draft-handoff": {
+      "post": {
+        "tags": [
+          "Administration",
+          "Assistant"
+        ],
+        "summary": "Assistant Draft Handoff",
+        "operationId": "prepareReplyDraftHandoff",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftInsertion"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftHandoff"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
     "/assistant/conversations/{id}/messages": {
       "get": {
         "tags": [
@@ -16254,6 +16371,76 @@
         ],
         "title": "AssistantLookup"
       },
+      "DraftHandoff": {
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Ticket Id"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "PUBLIC",
+              "INTERNAL"
+            ],
+            "title": "Visibility"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          },
+          "expected_composer_text": {
+            "type": "string",
+            "const": "",
+            "title": "Expected Composer Text",
+            "default": ""
+          },
+          "submit_path": {
+            "type": "string",
+            "title": "Submit Path"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ticket_id",
+          "visibility",
+          "content",
+          "submit_path"
+        ],
+        "title": "DraftHandoff"
+      },
+      "DraftInsertion": {
+        "properties": {
+          "turn_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Turn Id"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "PUBLIC",
+              "INTERNAL"
+            ],
+            "title": "Visibility"
+          },
+          "composer_text": {
+            "type": "string",
+            "maxLength": 10000,
+            "title": "Composer Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "turn_id",
+          "visibility",
+          "composer_text"
+        ],
+        "title": "DraftInsertion"
+      },
       "AssistantMessage": {
         "properties": {
           "content": {
@@ -16276,6 +16463,21 @@
                 "type": "null"
               }
             ]
+          },
+          "ticket_action": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "summary",
+                  "reply_draft"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ticket Action"
           }
         },
         "additionalProperties": false,
@@ -16324,6 +16526,7 @@
             "type": "string",
             "enum": [
               "ANSWER",
+              "DRAFT",
               "NEEDS_INFORMATION",
               "REFUSED"
             ],

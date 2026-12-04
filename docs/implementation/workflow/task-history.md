@@ -19390,3 +19390,160 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - PO accepted OPS-09.01 and OPS-09.02 and requested the Parent PR. Both leaves moved from review to done.
 - OPS-09 remains EPIC_IN_PROGRESS pending INT-05 browser integration. No live provider or browser verification was performed.
 - No tests were rerun for this status update. [Regression evidence](#shared-ops-09-regression-evidence) records 129 backend passes, one Linux-only skip and 10 final focused passes.
+
+
+<a id="task-ops-10-01-attempt-01"></a>
+
+### OPS-10.01 - Attempt 01 - 2026-12-04T13:37:15.4457956+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-10.01/attempt-01
+- Task: [Task specification](../tasks/OPS-10.01.md)
+- Parent / phase: OPS-10 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T13:37:15.4457956+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none; first implementation after PR #80.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Generate audience-bound private ticket summaries and reply drafts.
+- Delivered this attempt: PUBLIC payload includes only the public ticket and public comments. INTERNAL and reply drafting require current IT access. The provider receives bounded context for explicitly allowlisted synthetic tickets. Snapshot receipts are checked before dispatch, on completion and during history reads.
+- Incomplete scope / deviations: UI composer wiring is assigned to INT-05. Provider is synthetic and explicitly allowlisted. No native ticket behavior or schema migration required.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/ticket_assistance.py, assistant/service.py and assistant/storage.py | OPS-10.01 | Audience-safe service and integration contract |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| TC-AI02, TC-AI03, TC-AI05 | Generate audience-bound private ticket summaries and reply drafts. | Public payload did not include the internal note. A requester could not draft a reply. Team revocation during generation blocked output. Pending status and first-response fields were untouched by generation. | pass | [Ticket assistance test](../../../src/backend/tests/test_ticket_assistance.py) |
+| External integration | Real composer and provider | Synthetic provider and API only | not-run | [Coverage](../package-task-coverage.md#ops-10) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short tests/test_ticket_assistance.py tests/test_ticket_lifecycle.py tests/test_private_assistant.py tests/test_assistant_scoped_reads.py tests/test_runtime_openapi.py with local PostgreSQL/pgvector and Redis | Ticket, assistant and contract checks pass | 15 passed | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Passed | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex.
+- Findings / resolution: native composer handoff requires the expected empty editor state. Draft expiration and context changes are checked again before serving it. The explicit pilot ticket allowlist defaults to empty.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: backend scoped criteria have evidence. Browser and live provider were not run.
+- Required resolution / owner: PO reviews both leaves. INT-05 verifies actual client insertion and native interaction.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-10.01.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: no screenshots. [Setup and API](../../../src/backend/README.md#ticket-assistance-and-reply-handoff-ops-10).
+- Commit / build / environment: 07c8666. Branch phase-b/ops-10-ticket-assistance from 436a46c after PR #80 merged.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review, owner PO.
+- Current context: updated with both reports.
+- Parent state: EPIC_IN_PROGRESS pending PO and INT-05 integration.
+
+#### 10. Next step
+
+- Next eligible task / resume step: joint PO review for OPS-10.01 and OPS-10.02.
+- Eligibility / remaining prerequisite: accept and merge this delivery before starting another assigned Parent.
+
+
+<a id="task-ops-10-02-attempt-01"></a>
+
+### OPS-10.02 - Attempt 01 - 2026-12-04T13:37:15.4457956+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-10.02/attempt-01
+- Task: [Task specification](../tasks/OPS-10.02.md)
+- Parent / phase: OPS-10 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T13:37:15.4457956+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none; first implementation after PR #80.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Prepare explicit audience-matched insertion into the native composer.
+- Delivered this attempt: A separate POST prepares a read-only handoff for an empty editor. It rejects mismatched audience and existing text, and sends the expected empty editor value for browser comparison. Native comments are still edited and submitted by authorized humans.
+- Incomplete scope / deviations: UI composer wiring is assigned to INT-05. Provider is synthetic and explicitly allowlisted. No native ticket behavior or schema migration required.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/organization/http.py, tests/test_ticket_assistance.py, docs/api/openapi.json and generated TypeScript | OPS-10.02 | Audience-safe service and integration contract |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| TC-AI03, TC-AI05, TC-AI06 | Prepare explicit audience-matched insertion into the native composer. | Public handoff of an internal draft and overwrite of existing editor text returned 409. Successful handoff did not insert comments. Only the subsequent native public comment set first response. The old draft became unavailable after the source changed. | pass | [Ticket assistance test](../../../src/backend/tests/test_ticket_assistance.py) |
+| External integration | Real composer and provider | Synthetic provider and API only | not-run | [Coverage](../package-task-coverage.md#ops-10) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short tests/test_ticket_assistance.py tests/test_ticket_lifecycle.py tests/test_private_assistant.py tests/test_assistant_scoped_reads.py tests/test_runtime_openapi.py with local PostgreSQL/pgvector and Redis | Ticket, assistant and contract checks pass | 15 passed | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Passed | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex.
+- Findings / resolution: native composer handoff requires the expected empty editor state. Draft expiration and context changes are checked again before serving it. The explicit pilot ticket allowlist defaults to empty.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: backend scoped criteria have evidence. Browser and live provider were not run.
+- Required resolution / owner: PO reviews both leaves. INT-05 verifies actual client insertion and native interaction.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-10.02.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: no screenshots. [Setup and API](../../../src/backend/README.md#ticket-assistance-and-reply-handoff-ops-10).
+- Commit / build / environment: 3e90e7a. Branch phase-b/ops-10-ticket-assistance from 436a46c after PR #80 merged.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review, owner PO.
+- Current context: updated with both reports.
+- Parent state: EPIC_IN_PROGRESS pending PO and INT-05 integration.
+
+#### 10. Next step
+
+- Next eligible task / resume step: joint PO review for OPS-10.01 and OPS-10.02.
+- Eligibility / remaining prerequisite: accept and merge this delivery before starting another assigned Parent.
+
+
+#### Shared OPS-10 regression evidence
+
+- Full backend from src/backend on local PostgreSQL/pgvector and Redis: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-dir> -q --tb=short` returned 130 passed, 1 Linux-only skip and 1 Starlette deprecation warning in 155.14s.
+- Final scoped PostgreSQL suite returned 15 passed in 25.60s. Frontend typecheck and 14 adapter tests passed. No live model, browser, or production deployment was exercised.
+
+
+<a id="ops10-po-acceptance"></a>
+
+### OPS-10 PO acceptance - 2026-12-04
+
+- PO accepted OPS-10.01 and OPS-10.02 and requested the Parent PR. Both leaves moved from review to done.
+- Parent remains EPIC_IN_PROGRESS pending INT-05 browser integration. Model fixtures were synthetic.
+- Status-only update. No tests were rerun. [Regression evidence](#shared-ops-10-regression-evidence) records 130 backend passes, one Linux-only skip and 15 scoped passes.
