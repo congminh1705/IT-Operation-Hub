@@ -20020,3 +20020,11 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 | src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops13Test -q --tb=short, Windows with local PostgreSQL/pgvector and Redis | Exit 0. 137 passed, 1 Linux worker SIGKILL test skipped, 1 Starlette test-client deprecation warning in 180.20s. | pass |
 | repository root | src/backend/.venv/Scripts/python.exe docs/api/generate_frontend_contract.py | First run rejected TaskActionOutcome because the schema was open. The DTO was closed and regeneration passed. | fail, then pass |
 | repository root | src/backend/.venv/Scripts/python.exe docs/api/generate_frontend_contract.py --check | 48 reviewed operations match. Runtime parity was checked by test_runtime_openapi.py in the backend suite. | pass |
+
+<a id="ops13-po-acceptance"></a>
+
+### OPS-13 PO acceptance - 2026-12-04
+
+- PO accepted OPS-13.01 and OPS-13.02 and requested the Parent PR. Both leaves moved from review to done.
+- Parent remains EPIC_IN_PROGRESS pending INT-05 browser integration.
+- No tests were rerun for this status update. [Regression evidence](#shared-ops-13-regression-evidence) records 137 passes and one Linux-only skip.

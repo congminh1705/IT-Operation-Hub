@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Backend acceptance checks passed. PO acceptance pending.
+- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops13-po-acceptance).
 - Latest report: [OPS-13.01/attempt-01](../workflow/task-history.md#task-ops-13-01-attempt-01).
 - Delivered result: Explicit current card confirmation is mandatory. Done requires a substantive result and explicit zero remaining effort. A Requester and a premature start are refused.
 - Evidence: [API fixtures](../../../src/backend/tests/test_assistant_task_actions.py), 2 passed. Implementation commit: 5ef0aa1.
