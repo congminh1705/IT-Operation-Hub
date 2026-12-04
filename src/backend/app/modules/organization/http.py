@@ -1,4 +1,5 @@
 import asyncio
+import json
 import os
 import re
 from base64 import b64decode
@@ -70,6 +71,7 @@ from app.modules.assets.planning import (
 )
 from app.modules.assistant import service as assistant
 from app.modules.assistant import storage as chats
+from app.modules.assistant import ticket_drafts as drafts
 from app.modules.assistant.ticket_assistance import DraftHandoff, DraftInsertion
 from app.modules.attachments import service as attachments
 from app.modules.attachments.storage import (
@@ -2390,6 +2392,223 @@ def organization_router(
         if not root:
             raise Rejected(503, "UNAVAILABLE")
         return LocalStorage(Path(root))
+
+    def draft_body_contract(model: type[BaseModel]) -> dict[str, Any]:
+        schema = model.model_json_schema()
+        defs = schema.pop("$defs", {})
+
+        def expand(value: Any) -> Any:
+            if isinstance(value, dict):
+                if "$ref" in value:
+                    return expand(defs[value["$ref"].split("/")[-1]])
+                return {key: expand(item) for key, item in value.items()}
+            if isinstance(value, list):
+                return [expand(item) for item in value]
+            return value
+
+        return {
+            "parameters": COMMAND_HEADERS,
+            "requestBody": {
+                "required": True,
+                "content": {"application/json": {"schema": expand(schema)}},
+            },
+        }
+
+    async def read_draft_body[T: BaseModel](request: Request, schema: type[T]) -> T:
+        def preflight() -> None:
+            with configured().database.transaction() as db:
+                authorize(db, request, write=True)
+            keys = request.headers.getlist("idempotency-key")
+            if len(keys) != 1 or not keys[0].strip() or len(keys[0]) > 128:
+                raise Rejected(422, "INVALID_IDEMPOTENCY_KEY")
+
+        await run_in_threadpool(preflight)
+        if (
+            request.headers.get("content-type", "").split(";")[0].strip().lower()
+            != "application/json"
+        ):
+            raise Rejected(422, "INVALID_INPUT")
+        payload = bytearray()
+        async for chunk in request.stream():
+            if len(payload) + len(chunk) > drafts.MAX_BODY_BYTES:
+                raise Rejected(413, "INVALID_INPUT")
+            payload.extend(chunk)
+        return await run_in_threadpool(schema.model_validate_json, bytes(payload))
+
+    draft_errors: dict[int | str, dict[str, Any]] = {
+        code: {"model": Error} for code in (401, 403, 404, 409, 413, 422, 503)
+    }
+
+    @router.post(
+        "/assistant/ticket-drafts",
+        operation_id="createTicketDraft",
+        response_model=drafts.DraftView,
+        status_code=201,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=draft_errors,
+        openapi_extra=draft_body_contract(drafts.DraftCreate),
+    )
+    async def create_ticket_preview(request: Request) -> Response:
+        try:
+            body = await read_draft_body(request, drafts.DraftCreate)
+            manifest = await run_in_threadpool(draft_manifest, body.files)
+            clock = configured().clock
+            return await run_in_threadpool(
+                change,
+                request,
+                "assistant.ticket_draft.create",
+                {
+                    "conversation_id": str(body.conversation_id),
+                    "ticket": body.ticket.model_dump(mode="json"),
+                    "files": json.dumps(manifest, separators=(",", ":")),
+                },
+                lambda db, actor: drafts.prepare(
+                    db, actor, body, manifest, read_utc(clock)
+                ),
+                lambda db, result: drafts.preview(
+                    db,
+                    authorize(db, request),
+                    result.id,
+                    read_utc(clock),
+                    result.version,
+                ),
+                status=201,
+                admin=False,
+            )
+        except Rejected as exc:
+            return error_response(exc.status, exc.code)
+        except (InvalidAttachment, ValueError):
+            return error_response(422, "INVALID_INPUT")
+        except SQLAlchemyError:
+            return error_response(503, "UNAVAILABLE")
+
+    def draft_manifest(items: list[drafts.FileInput]) -> drafts.Manifest:
+        if items:
+            private_storage()
+        return drafts.file_manifest(drafts.validated_files(items))
+
+    @router.patch(
+        "/assistant/ticket-drafts/{id}",
+        operation_id="editTicketDraft",
+        response_model=drafts.DraftView,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=draft_errors,
+        openapi_extra=draft_body_contract(drafts.DraftEdit),
+    )
+    async def edit_draft(request: Request, id: UUID) -> Response:
+        try:
+            body = await read_draft_body(request, drafts.DraftEdit)
+            manifest = await run_in_threadpool(draft_manifest, body.files)
+            clock = configured().clock
+            return await run_in_threadpool(
+                change,
+                request,
+                "assistant.ticket_draft.edit",
+                {
+                    "id": str(id),
+                    "version": body.expectedVersion,
+                    "ticket": body.ticket.model_dump(mode="json"),
+                    "files": json.dumps(manifest, separators=(",", ":")),
+                },
+                lambda db, actor: drafts.edit(
+                    db, actor, id, body, manifest, read_utc(clock)
+                ),
+                lambda db, result: drafts.preview(
+                    db, authorize(db, request), id, read_utc(clock), result.version
+                ),
+                status=200,
+                admin=False,
+            )
+        except Rejected as exc:
+            return error_response(exc.status, exc.code)
+        except (InvalidAttachment, ValueError):
+            return error_response(422, "INVALID_INPUT")
+        except SQLAlchemyError:
+            return error_response(503, "UNAVAILABLE")
+
+    @router.get(
+        "/assistant/ticket-drafts/{id}/outcome",
+        operation_id="getTicketDraftOutcome",
+        response_model=TicketPublic,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=draft_errors,
+    )
+    def draft_outcome(request: Request, id: UUID) -> Response:
+        return query(
+            request,
+            lambda db, actor: drafts.outcome(
+                db, actor, id, read_utc(configured().clock)
+            ),
+            admin=False,
+        )
+
+    @router.post(
+        "/assistant/ticket-drafts/{id}/confirm",
+        operation_id="confirmTicketDraft",
+        response_model=TicketPublic,
+        status_code=201,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=draft_errors,
+        openapi_extra=draft_body_contract(drafts.DraftConfirm),
+    )
+    async def confirm_draft(request: Request, id: UUID) -> Response:
+        try:
+            body = await read_draft_body(request, drafts.DraftConfirm)
+            files = await run_in_threadpool(drafts.validated_files, body.files)
+
+            def run() -> Response:
+                auth = configured()
+                now = read_utc(auth.clock)
+                reservation = None
+                if files:
+                    storage = private_storage()
+                    batch, objects = attachments.reserve(auth.database, files, now)
+                    reservation = (storage, batch, objects)
+                manifest = drafts.file_manifest(files)
+                try:
+                    return change(
+                        request,
+                        "assistant.ticket_draft.confirm",
+                        {
+                            "id": str(id),
+                            "version": body.expectedVersion,
+                            "preview_digest": body.preview_digest,
+                            "files": json.dumps(manifest, separators=(",", ":")),
+                        },
+                        lambda db, actor: drafts.confirm(
+                            db, actor, id, body, manifest, reservation, auth.clock
+                        ),
+                        lambda db, result: drafts.outcome(
+                            db,
+                            authorize(db, request),
+                            id,
+                            read_utc(auth.clock),
+                            result.id,
+                        ),
+                        status=201,
+                        admin=False,
+                    )
+                finally:
+                    if reservation is not None:
+                        try:
+                            attachments.reconcile(
+                                auth.database, reservation[0], now, batch=reservation[1]
+                            )
+                        except SQLAlchemyError:
+                            # Unbound reservations are recoverable by the existing sweep.
+                            pass
+
+            return await run_in_threadpool(run)
+        except Rejected as exc:
+            return error_response(exc.status, exc.code)
+        except (InvalidAttachment, ValueError):
+            return error_response(422, "INVALID_INPUT")
+        except SQLAlchemyError:
+            return error_response(503, "UNAVAILABLE")
 
     @router.post(
         "/tickets/{id}/attachments",
