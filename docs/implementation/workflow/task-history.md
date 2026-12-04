@@ -20424,3 +20424,156 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - Parent remains EPIC_IN_PROGRESS pending INT-05 browser integration.
 - This status update did not rerun tests. [Regression evidence](#shared-ops-15-regression-evidence) records 142 passes and one Linux-only skip.
 - Delivery: [PR #86](https://github.com/congminh1705/IT-Operation-Hub/pull/86) is open against main from phase-b/ops-15-independent-ai-workspace. OPS-16 is pending this merge.
+
+<a id="task-ops-16-01-attempt-01"></a>
+
+### OPS-16.01 - Attempt 01 - 2026-12-04T22:16:37+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-16.01/attempt-01
+- Task: [Task specification](../tasks/OPS-16.01.md)
+- Parent / phase: OPS-16 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T22:16:37+07:00
+- State before / after: pending / review.
+- Previous attempt / correction: first implementation from main at e74e58a after PR #86 merged.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Compute MET11/12 from the current Requester and provide actionable, paged drill-down populations with an as-of timestamp.
+- Delivered this attempt: Only own Pending/Resolved requests appear with Reply or Accept/Reopen. Current assigned assets include devices under repair until the assignment ends. The response does not include organizational metrics.
+- Incomplete scope / deviations: INT-06 owns real browser wiring, loading and error presentation and navigation checks.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/tickets/dashboard.py, src/backend/app/modules/work_management/dashboard.py and src/backend/app/modules/organization/http.py | Role projections and session-bound GET routes | Implement personal waiting-request and asset facts |
+| src/backend/tests/test_personal_dashboards.py | PostgreSQL API fixtures | verify source populations, scope and reconciliation |
+| docs/api/openapi.json and src/frontend/src/lib/api/contract.generated.ts | Dashboard read contracts | Publish the server response to frontend integration |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Requester scope, exact next actions and current asset custody | Compute MET11/12 from the current Requester and provide actionable, paged drill-down populations with an as-of timestamp. | Verified own Pending and Resolved, foreign and Closed exclusion, two exact pages and an empty page with unchanged total, current repair equipment, asset return, role denial and a non-cacheable timestamped response. | pass | [API fixtures](../../../src/backend/tests/test_personal_dashboards.py) |
+| Integrated browser behavior | Exercise real connected dashboards | Assigned to INT-06 | not-run | [Parent coverage](../package-task-coverage.md#ops-16) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops16Temp -q --tb=short tests/test_personal_dashboards.py tests/test_ticket_reads.py tests/test_asset_lifecycle.py | Scoped backend checks pass | 4 passed, 1 warning. | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Ruff passed. Mypy checked 99 source files. | pass |
+| repository root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Generated contract compiles and adapter checks pass | Typecheck and 14 checks passed. | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex. PO review pending.
+- Findings / resolution: Two first runs each had 1 fail and 3 passes. The synthetic Pending ticket required an assignee, then the asset expectation used values before native normalization. Corrected the fixtures and the final run passed.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no scoped backend blocker. Browser interaction was not tested.
+- Required resolution / owner: PO reviews both leaves. INT-06 verifies live rendering, freshness, loading/error presentation and drill-down.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-16.01.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: [API notes](../../../src/backend/README.md#requester-and-technician-dashboards-ops-16), [shared regression evidence](#shared-ops-16-regression-evidence).
+- Commit / build / environment: 82564d9 on phase-b/ops-16-personal-dashboards. Local PostgreSQL and Redis via WSL.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review, owner PO.
+- Current context: updated with both reports.
+- Parent state: EPIC_IN_PROGRESS pending PO acceptance and INT-06.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Joint PO review of OPS-16.01 and OPS-16.02 before opening the Parent PR.
+- Eligibility / remaining prerequisite: Verify Parent delivery merge before beginning OPS-17.01. Recheck its OPS-02.03 and OPS-03.03 prerequisites.
+
+<a id="task-ops-16-02-attempt-01"></a>
+
+### OPS-16.02 - Attempt 01 - 2026-12-04T22:16:37+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-16.02/attempt-01
+- Task: [Task specification](../tasks/OPS-16.02.md)
+- Parent / phase: OPS-16 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T22:16:37+07:00
+- State before / after: pending / review.
+- Previous attempt / correction: first implementation from main at e74e58a after PR #86 merged.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Compute MET13/14, current team SLA pressure and assigned work scope using current memberships and native clocks.
+- Delivered this attempt: An active-team union returns assigned and unclaimed unfinished tickets and distinct risk/overdue sections. Breach takes precedence, a completed first response does not count, and an overdue Pending clock retains its pressure. Assigned tasks include reviewed carryover in the effective plan. Section counts and pages share one snapshot.
+- Incomplete scope / deviations: INT-06 owns real browser wiring, loading and error presentation and navigation checks.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/tickets/dashboard.py, src/backend/app/modules/work_management/dashboard.py and src/backend/app/modules/organization/http.py | Role projections and session-bound GET routes | Implement Technician assigned and unclaimed team facts |
+| src/backend/tests/test_personal_dashboards.py | PostgreSQL API fixtures | verify source populations, scope and reconciliation |
+| docs/api/openapi.json and src/frontend/src/lib/api/contract.generated.ts | Dashboard read contracts | Publish the server response to frontend integration |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Multi-team union, membership loss, task scope, SLA and pagination | Compute MET13/14, current team SLA pressure and assigned work scope using current memberships and native clocks. | Verified two active teams, an outside ticket created by the Technician, a Resolved ticket, no duplicate counts, overdue Pending, current risk, completed response-clock exclusion and a carried task. Deactivating one membership removed its tickets, risks and tasks immediately on the next read. | pass | [API fixtures](../../../src/backend/tests/test_personal_dashboards.py) |
+| Integrated browser behavior | Exercise real connected dashboards | Assigned to INT-06 | not-run | [Parent coverage](../package-task-coverage.md#ops-16) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops16Temp -q --tb=short tests/test_personal_dashboards.py tests/test_ticket_reads.py tests/test_asset_lifecycle.py tests/test_plan_activation.py tests/test_sla_scanner.py | Scoped backend checks pass | 12 passed, 1 skipped (Redis scanner variant deferred to full regression), 1 warning. | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Ruff passed. Mypy checked 99 source files. | pass |
+| repository root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Generated contract compiles and adapter checks pass | Typecheck and 14 checks passed. | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex. PO review pending.
+- Findings / resolution: Reused organization team scope and native clock projections. The generated contract adds the two dashboard operations. Existing OpenAPI routes and schemas were compared and are unchanged.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no scoped backend blocker. Browser interaction was not tested.
+- Required resolution / owner: PO reviews both leaves. INT-06 verifies live rendering, freshness, loading/error presentation and drill-down.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-16.02.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: [API notes](../../../src/backend/README.md#requester-and-technician-dashboards-ops-16), [shared regression evidence](#shared-ops-16-regression-evidence).
+- Commit / build / environment: ac6a833 on phase-b/ops-16-personal-dashboards. Local PostgreSQL and Redis via WSL.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review, owner PO.
+- Current context: updated with both reports.
+- Parent state: EPIC_IN_PROGRESS pending PO acceptance and INT-06.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Joint PO review of OPS-16.01 and OPS-16.02 before opening the Parent PR.
+- Eligibility / remaining prerequisite: Verify Parent delivery merge before beginning OPS-17.01. Recheck its OPS-02.03 and OPS-03.03 prerequisites.
+
+#### Shared OPS-16 regression evidence
+
+| Working directory | Command / environment | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops16Temp -q --tb=short on Windows with PostgreSQL and Redis via isolated WSL test container | Exit 0. 144 passed, including the Redis SLA scanner variant, 1 Linux worker SIGKILL skip and 1 Starlette test-client deprecation warning in 167.51s. | pass |
+| repository root | src/backend/.venv/Scripts/python.exe docs/api/generate_frontend_contract.py --check | 53 reviewed operations match. Runtime parity ran in the backend suite. | pass |
