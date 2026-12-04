@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: review. Backend acceptance checks passed. PO acceptance pending.
+- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops14-po-acceptance).
 - Latest report: [OPS-14.03/attempt-01](../workflow/task-history.md#task-ops-14-03-attempt-01).
 - Delivered result: Five asset operations use native forms. Users provisioning and access changes use Admin-only secure handoff. The assistant resolver has no provisioning payload and accepts no credential, proof, account fields, or client dispatch override.
 - Evidence: [API tests](../../../src/backend/tests/test_assistant_management_forms.py), 26 passed, 1 warning. Implementation commit: bf69658.

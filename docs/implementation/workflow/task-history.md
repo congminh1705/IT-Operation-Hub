@@ -20253,3 +20253,11 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 | src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops14Temp -q --tb=short on Windows with PostgreSQL/pgvector and Redis through the isolated WSL bridge | Exit 0. 140 passed, 1 Linux worker SIGKILL test skipped and 1 Starlette deprecation warning in 179.58s. | pass |
 | src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops14Temp -q --tb=short tests/test_assistant_management_forms.py | 3 passed on final fixtures after strengthening the audit assertion to verify zero audit rows from metadata resolution and invalid inputs. | pass |
 | repository root | src/backend/.venv/Scripts/python.exe docs/api/generate_frontend_contract.py --check | 49 reviewed operations match. The backend suite ran runtime parity checks. | pass |
+
+<a id="ops14-po-acceptance"></a>
+
+### OPS-14 PO acceptance - 2026-12-04
+
+- PO accepted OPS-14.01, OPS-14.02 and OPS-14.03 and requested the Parent PR. All three moved from review to done.
+- Parent remains EPIC_IN_PROGRESS pending INT-05 browser integration. OPS-15.02 wires workspace forms.
+- This status update did not rerun tests. [Regression evidence](#shared-ops-14-regression-evidence) records 140 passes and one Linux-only skip. Linux worker recovery was not exercised in this delivery.
