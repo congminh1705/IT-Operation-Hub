@@ -81,6 +81,7 @@ def create_app(
             "listConversationMessages",
             "sendAssistantMessage",
             "prepareReplyDraftHandoff",
+            "resolveAssistantManagementForm",
             "createTicketDraft",
             "createTicketActionPreview",
             "editTicketActionPreview",

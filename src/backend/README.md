@@ -546,3 +546,39 @@ For unsupported actions such as assignment, refer authorized users to the
 native work-management workflow. For forbidden actions, deny without exposing
 task data. Browser handoff, editor recovery and receipt rendering belong to
 INT-05.
+
+
+### Trusted management forms (OPS-14)
+
+POST /api/v1/assistant/management-forms accepts exactly an intent key and
+requires the current management session. It returns no-store form metadata
+with a stable form key, destination, render mode and a server-owned native
+operation identifier when available. Resolving a form does not read or
+change its target. The trusted renderer lets the user select the target
+and obtain the current version through the native screen or API.
+
+| Intent | Native operation after user confirmation |
+| --- | --- |
+| ticket.assign | assignTicket |
+| task.assign | assignTask |
+| task.lock | lockTaskAssignment |
+| approval.decide | decideApproval |
+| asset.create / asset.edit | createPlanningInventoryAsset / updateAsset |
+| asset.assignment / asset.return / asset.transition | assignAsset / returnAsset / transitionAsset |
+| admin.user_create / admin.user_update | createUser / updateUser through an Admin-only secure handoff |
+
+Use the existing native request, Origin, CSRF, idempotency and version
+contracts. The approval response reports its decision separately from
+execution. The form resolver has no write dispatch route, and a native
+operation response is the source of committed outcomes. The form renderer
+must select the native command from its reviewed bindings, without using
+model-provided URLs, command bodies or actors.
+
+Policy edits, workforce absences, knowledge management, assignment
+compensation and account handover route users to their existing native
+areas without a command binding. Manager sessions cannot resolve Admin
+account forms. No prefill, credentials, provisioning proof, target role,
+account fields or confirmation are accepted by the assistant form resolver.
+Enter provisioning values only in the secure Users form and submit directly
+to the D-29 native API. OPS-15.02 wires the workspace forms and INT-05 verifies
+the integrated browser behavior.

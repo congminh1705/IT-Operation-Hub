@@ -69,6 +69,7 @@ from app.modules.assets.planning import (
     PlanningInventoryView,
     preview_inventory,
 )
+from app.modules.assistant import management_forms
 from app.modules.assistant import service as assistant
 from app.modules.assistant import storage as chats
 from app.modules.assistant import task_actions as task_cards
@@ -850,6 +851,21 @@ def organization_router(
     def task_action_outcome(request: Request, id: UUID) -> Response:
         return query(
             request, lambda db, actor: task_cards.outcome(db, actor, id), admin=False
+        )
+
+    @router.post(
+        "/assistant/management-forms",
+        operation_id="resolveAssistantManagementForm",
+        response_model=management_forms.ManagementFormView,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def assistant_management_form(
+        request: Request, body: management_forms.ManagementFormRequest
+    ) -> Response:
+        return query(
+            request, lambda _, actor: management_forms.resolve_form(actor, body), admin=False
         )
 
     @router.get(
@@ -3026,6 +3042,8 @@ def organization_router(
         operation_id="assignTicket",
         response_model=TicketPublic | TicketInternal,
         tags=["Tickets"],
+        dependencies=[session_cookie_dependency(settings)],
+        openapi_extra={"parameters": COMMAND_HEADERS},
     )
     def ticket_assignment(
         id: UUID, request: Request, body: TicketAssignment
