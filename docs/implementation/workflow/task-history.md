@@ -20577,3 +20577,11 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 | --- | --- | --- | --- |
 | src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops16Temp -q --tb=short on Windows with PostgreSQL and Redis via isolated WSL test container | Exit 0. 144 passed, including the Redis SLA scanner variant, 1 Linux worker SIGKILL skip and 1 Starlette test-client deprecation warning in 167.51s. | pass |
 | repository root | src/backend/.venv/Scripts/python.exe docs/api/generate_frontend_contract.py --check | 53 reviewed operations match. Runtime parity ran in the backend suite. | pass |
+
+<a id="ops16-po-acceptance"></a>
+
+### OPS-16 PO acceptance - 2026-12-04
+
+- PO accepted OPS-16.01 and OPS-16.02 and requested the Parent PR. Both leaves moved from review to done.
+- Parent remains EPIC_IN_PROGRESS pending INT-06 browser integration.
+- This status update did not rerun tests. [Regression evidence](#shared-ops-16-regression-evidence) records 144 passes and one Linux-only skip.
