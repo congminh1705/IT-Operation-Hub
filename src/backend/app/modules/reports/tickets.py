@@ -1,12 +1,14 @@
 """Management report populations sourced from native tickets and events."""
 
-from collections import Counter
+from collections import Counter, defaultdict
+from collections.abc import Iterator
 from datetime import date, datetime, time, timedelta
 from enum import StrEnum
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import func, select
+from sqlalchemy import Select, func, select
 from sqlalchemy.orm import Session
 
 from app.infrastructure.models import DomainEvent
@@ -29,6 +31,8 @@ class ReportMetric(StrEnum):
     COHORT = "MET05"
     CREATED = "MET06"
     RESOLVED = "MET07"
+    ACTIVE_RESOLUTION = "MET08"
+    WORKLOAD = "MET09"
     HISTORICAL_BREACH = "MET15"
 
 
@@ -37,8 +41,12 @@ QUEUE_METRICS = {
     ReportMetric.UNASSIGNED,
     ReportMetric.SLA_RISK,
     ReportMetric.SLA_BREACH,
+    ReportMetric.WORKLOAD,
 }
 DAILY_METRICS = {ReportMetric.CREATED, ReportMetric.RESOLVED}
+RESOLUTION_METRICS = {ReportMetric.RESOLVED, ReportMetric.ACTIVE_RESOLUTION}
+STOP_EVENTS = {"ticket.pending", "ticket.resolved", "ticket.cancelled"}
+RESUME_EVENTS = {"ticket.resumed", "ticket.reopened"}
 
 
 class ReportFilters(BaseModel):
@@ -50,6 +58,7 @@ class ReportFilters(BaseModel):
     team_id: UUID | None = None
     state: TicketStatus | None = None
     priority: Priority | None = None
+    assignee: UUID | Literal["unassigned"] | None = None
     page: int = Field(default=1, ge=1, le=1_000_000)
     page_size: int = Field(default=20, ge=1, le=100)
 
@@ -81,6 +90,16 @@ class ReportTicket(DashboardTicket):
     assignee_id: UUID | None
     created_at: datetime
     latest_resolved_at: datetime | None
+    active_resolution_seconds: int | None = None
+
+
+class WorkloadBucket(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    assignee_id: UUID | None
+    total: int = 0
+    in_progress: int = 0
+    pending: int = 0
+    overdue: int = 0
 
 
 class TicketMetricReport(BaseModel):
@@ -92,6 +111,9 @@ class TicketMetricReport(BaseModel):
     total: int
     groups: TicketCohortGroups | None = None
     days: list[ReportBucket] = Field(default_factory=list)
+    mean_active_seconds: float | None = None
+    sample_count: int | None = None
+    workload: list[WorkloadBucket] = Field(default_factory=list)
 
 
 def require_management(actor: Account) -> None:
@@ -118,6 +140,73 @@ def report_window(filters: ReportFilters, now: datetime) -> ReportWindow:
 
 def buckets(counts: Counter[str]) -> list[ReportBucket]:
     return [ReportBucket(key=key, total=total) for key, total in sorted(counts.items())]
+
+
+def active_resolution_seconds(
+    ticket: Ticket,
+    resolved_at: datetime,
+    events: list[tuple[str, datetime]],
+) -> int | None:
+    active_since: datetime | None = ticket.created_at
+    seconds = 0
+    latest = None
+    for event, occurred_at in events:
+        if occurred_at > resolved_at:
+            break
+        if occurred_at < ticket.created_at:
+            return None
+        if event in STOP_EVENTS:
+            if active_since is not None:
+                seconds += int((occurred_at - active_since).total_seconds())
+                active_since = None
+            elif event != "ticket.cancelled":
+                return None
+            if event == "ticket.resolved" and occurred_at == resolved_at:
+                latest = seconds
+        elif event in RESUME_EVENTS:
+            if active_since is not None:
+                return None
+            active_since = occurred_at
+    return latest
+
+
+def report_rows(
+    db: Session,
+    query: Select[Ticket, datetime],
+    metric: ReportMetric,
+    now: datetime,
+) -> Iterator[tuple[Ticket, datetime | None, int | None]]:
+    rows = db.execute(query.execution_options(yield_per=250))
+    if metric != ReportMetric.ACTIVE_RESOLUTION:
+        for ticket, resolved_at in rows:
+            yield ticket, resolved_at, None
+        return
+    for batch in rows.partitions():
+        history: dict[UUID, list[tuple[str, datetime]]] = defaultdict(list)
+        for identifier, kind, timestamp in db.execute(
+            select(
+                DomainEvent.aggregate_id,
+                DomainEvent.event_type,
+                DomainEvent.occurred_at,
+            )
+            .where(
+                DomainEvent.aggregate_type == "ticket",
+                DomainEvent.aggregate_id.in_([ticket.id for ticket, _ in batch]),
+                DomainEvent.event_type.in_(STOP_EVENTS | RESUME_EVENTS),
+                DomainEvent.occurred_at <= now,
+            )
+            .order_by(
+                DomainEvent.occurred_at, DomainEvent.aggregate_version, DomainEvent.id
+            )
+        ):
+            history[identifier].append((kind, timestamp))
+        for ticket, resolved_at in batch:
+            assert resolved_at is not None
+            yield (
+                ticket,
+                resolved_at,
+                active_resolution_seconds(ticket, resolved_at, history[ticket.id]),
+            )
 
 
 def ticket_report(
@@ -153,11 +242,15 @@ def ticket_report(
         query = query.where(Ticket.status == filters.state.value)
     if filters.priority is not None:
         query = query.where(Ticket.priority == filters.priority)
+    if filters.assignee == "unassigned":
+        query = query.where(Ticket.assignee_id.is_(None))
+    elif filters.assignee is not None:
+        query = query.where(Ticket.assignee_id == filters.assignee)
     if window is None:
         query = query.where(Ticket.status.in_(UNFINISHED_TICKETS))
     else:
         date_column = (
-            latest_resolution if metric == ReportMetric.RESOLVED else Ticket.created_at
+            latest_resolution if metric in RESOLUTION_METRICS else Ticket.created_at
         )
         start_at, end_before = window.start_at, window.end_before
         if filters.day is not None:
@@ -196,13 +289,13 @@ def ticket_report(
     states: Counter[str] = Counter()
     priorities: Counter[str] = Counter()
     teams: Counter[str] = Counter()
+    workload: dict[UUID | None, WorkloadBucket] = {}
+    duration_total = 0
+    samples = 0
     offset = (filters.page - 1) * filters.page_size
-    rows = db.execute(
-        query.order_by(Ticket.created_at.desc(), Ticket.id).execution_options(
-            yield_per=250
-        )
-    )
-    for ticket, resolved_at in rows:
+    for ticket, resolved_at, active_seconds in report_rows(
+        db, query.order_by(Ticket.created_at.desc(), Ticket.id), metric, now
+    ):
         if metric == ReportMetric.SLA_RISK and sla_pressure(ticket, now) != "AT_RISK":
             continue
         if (
@@ -220,6 +313,18 @@ def ticket_report(
             )
             assert event_at is not None
             day_counts[event_at.astimezone(BUSINESS_ZONE).date().isoformat()] += 1
+        if active_seconds is not None:
+            duration_total += active_seconds
+            samples += 1
+        if metric == ReportMetric.WORKLOAD:
+            assignee = ticket.assignee_id
+            if assignee not in workload:
+                workload[assignee] = WorkloadBucket(assignee_id=assignee)
+            bucket = workload[assignee]
+            bucket.total += 1
+            bucket.in_progress += int(ticket.status == "In Progress")
+            bucket.pending += int(ticket.status == "Pending")
+            bucket.overdue += int(sla_pressure(ticket, now) == "BREACHED")
         if offset <= result.total < offset + filters.page_size:
             result.items.append(
                 ReportTicket(
@@ -228,6 +333,7 @@ def ticket_report(
                     assignee_id=ticket.assignee_id,
                     created_at=ticket.created_at,
                     latest_resolved_at=resolved_at,
+                    active_resolution_seconds=active_seconds,
                 )
             )
         result.total += 1
@@ -238,4 +344,11 @@ def ticket_report(
             team=buckets(teams),
         )
     result.days = buckets(day_counts)
+    if metric == ReportMetric.ACTIVE_RESOLUTION:
+        result.sample_count = samples
+        result.mean_active_seconds = duration_total / samples if samples else None
+    result.workload = [
+        workload[key]
+        for key in sorted(workload, key=lambda value: (value is not None, str(value)))
+    ]
     return result

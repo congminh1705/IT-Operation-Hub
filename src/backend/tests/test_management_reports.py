@@ -160,3 +160,98 @@ def test_ticket_report_populations_and_local_drilldowns(database: Database) -> N
     ]
     assert population(read("MET07", day="2026-12-04")) == {ids["reopened"]}
     assert population(read("MET15")) == {ids["historical"]}
+
+
+def test_report_duration_and_workload_use_native_histories(database: Database) -> None:
+    category, _ = prepare_catalog(database)
+    app = create_app(AuthService(database, clock=lambda: NOW), SETTINGS)
+    admin, owner = [TestClient(app, base_url=ORIGIN) for _ in range(2)]
+    admin_id, _ = actor(database, admin, "ADMIN")
+    _, oh = actor(database, owner, "REQUESTER")
+    identifiers = {
+        key: UUID(create_ticket(owner, oh, category, f"Duration {key}")["id"])
+        for key in ("reopened", "early", "same_day", "unassigned")
+    }
+    local_start = datetime(2026, 12, 3, 17, tzinfo=UTC)
+    with database.transaction() as db:
+        reopened = db.get_one(Ticket, identifiers["reopened"])
+        reopened.created_at = local_start - timedelta(hours=5)
+        reopened.status = "In Progress"
+        reopened.assignee_id = admin_id
+        reopened.version = 8
+        reopened.resolution_started_at = local_start + timedelta(hours=4)
+        for version, hours, kind in [
+            (2, -3, "ticket.pending"),
+            (3, 0, "ticket.resumed"),
+            (4, 1, "ticket.resolved"),
+            (5, 2, "ticket.reopened"),
+            (6, 2.5, "ticket.resolved"),
+            (7, 4, "ticket.reopened"),
+        ]:
+            event(
+                db,
+                admin_id,
+                reopened.id,
+                version,
+                kind,
+                local_start + timedelta(hours=hours),
+            )
+
+        for key, started, duration in (
+            ("early", local_start - timedelta(hours=3), 3600),
+            ("same_day", local_start, 7200),
+        ):
+            row = db.get_one(Ticket, identifiers[key])
+            row.created_at = started
+            row.status = "Resolved"
+            row.version = 2
+            event(
+                db,
+                admin_id,
+                row.id,
+                2,
+                "ticket.resolved",
+                started + timedelta(seconds=duration),
+            )
+
+    def read(metric, **params):
+        response = admin.get(
+            REPORTS,
+            params={
+                "metric_id": metric,
+                "from_date": "2026-12-03",
+                "to_date": "2026-12-04",
+                **params,
+            },
+        )
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    actual = read("MET08")
+    assert actual["sample_count"] == actual["total"] == 3
+    assert actual["mean_active_seconds"] == 7800
+    assert {
+        UUID(item["id"]): item["active_resolution_seconds"] for item in actual["items"]
+    } == {
+        identifiers["reopened"]: 12600,
+        identifiers["early"]: 3600,
+        identifiers["same_day"]: 7200,
+    }
+    empty = read("MET08", from_date="2026-12-01", to_date="2026-12-01")
+    assert empty["total"] == empty["sample_count"] == 0
+    assert empty["mean_active_seconds"] is None
+
+    workload = read("MET09")
+    assert workload["total"] == 2 and workload["window"] is None
+    assert [
+        (row["assignee_id"], row["total"], row["in_progress"])
+        for row in workload["workload"]
+    ] == [(None, 1, 0), (str(admin_id), 1, 1)]
+    assert (
+        UUID(read("MET09", assignee="unassigned")["items"][0]["id"])
+        == identifiers["unassigned"]
+    )
+    assert (
+        UUID(read("MET09", assignee=str(admin_id))["items"][0]["id"])
+        == identifiers["reopened"]
+    )
