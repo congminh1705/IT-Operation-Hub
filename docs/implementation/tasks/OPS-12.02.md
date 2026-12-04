@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops12-po-acceptance).
+- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops12-po-acceptance). Delivery: [PR #83](https://github.com/congminh1705/IT-Operation-Hub/pull/83) (open).
 - Latest report: [OPS-12.02/attempt-01](../workflow/task-history.md#task-ops-12-02-attempt-01).
 - A preview is owner/version/digest/TTL bound. Edits issue a new digest. Confirm rechecks native rules and draft provenance, and commits a recoverable effect receipt. Outcome lookup does not depend on retaining the chat body.
 - Only the committed requester public reply resumed Pending. An internal draft could not cross to public. Old previews, revoked scope and expiration were blocked. The lost-response fixture recovered the saved effect and replay did not create another comment.

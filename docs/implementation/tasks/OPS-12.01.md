@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops12-po-acceptance).
+- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops12-po-acceptance). Delivery: [PR #83](https://github.com/congminh1705/IT-Operation-Hub/pull/83) (open).
 - Latest report: [OPS-12.01/attempt-01](../workflow/task-history.md#task-ops-12-01-attempt-01).
 - The server registry chooses a native comment or transition, fixed audience, and matching ticket. It uses validation extracted from the same native services. Unregistered tool names and arbitrary endpoint fields are rejected.
 - The PostgreSQL workflow exercised all seven registered kinds, blocked an unsupported endpoint, blocked reopen from Pending, and rejected Admin closure on behalf of the requester.
