@@ -185,6 +185,7 @@ from app.modules.tickets.conversation import (
     create_comment,
     list_comments,
 )
+from app.modules.tickets.dashboard import RequesterDashboard, requester_dashboard
 from app.modules.tickets.intake import (
     IntakeRejected,
     TicketCreate,
@@ -454,9 +455,12 @@ def organization_router(
         callback: Callable[[Session, Account], BaseModel],
         *,
         admin: bool = True,
+        consistent_snapshot: bool = False,
     ) -> Response:
         try:
             with configured().database.transaction() as db:
+                if consistent_snapshot:
+                    db.connection(execution_options={"isolation_level": "REPEATABLE READ"})
                 result = callback(db, authorize(db, request, admin=admin))
                 return JSONResponse(
                     result.model_dump(mode="json"),
@@ -470,6 +474,29 @@ def organization_router(
     assistant_errors: dict[int | str, dict[str, Any]] = {
         code: {"model": Error} for code in (401, 403, 404, 409, 422, 503)
     }
+
+    @router.get(
+        "/dashboards/requester",
+        operation_id="getRequesterDashboard",
+        response_model=RequesterDashboard,
+        tags=["Dashboards"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def read_requester_dashboard(
+        request: Request,
+        request_page: Annotated[int, Query(ge=1, le=1_000_000)] = 1,
+        asset_page: Annotated[int, Query(ge=1, le=1_000_000)] = 1,
+        page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: requester_dashboard(
+                db, actor, read_utc(configured().clock), request_page, asset_page, page_size
+            ),
+            admin=False,
+            consistent_snapshot=True,
+        )
 
     @router.get(
         "/assistant/conversations",

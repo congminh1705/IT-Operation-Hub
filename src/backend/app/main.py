@@ -83,6 +83,7 @@ def create_app(
             "prepareReplyDraftHandoff",
             "resolveAssistantManagementForm",
             "getAssistantWorkspaceActivity",
+            "getRequesterDashboard",
             "getAssistantWorkspaceRun",
             "createTicketDraft",
             "createTicketActionPreview",
