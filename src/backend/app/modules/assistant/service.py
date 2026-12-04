@@ -32,6 +32,7 @@ from app.modules.knowledge.sources import Article
 from app.modules.knowledge.vector_retrieval import KnowledgeAnswer, generate_from_index
 from app.modules.tickets.assignment import TicketCommandRejected
 
+from .scoped_reads import lookup
 from .storage import (
     CHAT_RETENTION,
     AssistantConfig,
@@ -197,12 +198,45 @@ def source_rights(
     }
 
 
+def insufficient(
+    chat: Conversation, turn: ChatTurn, *, question: str | None
+) -> AssistantResult:
+    return AssistantResult(
+        message_id=turn.id,
+        conversation_id=chat.id,
+        content="Insufficient evidence.",
+        question=question,
+        citations=[],
+        outcome="NEEDS_INFORMATION",
+    )
+
+
 def project_turn(
     db: Session,
     actor: Account,
     chat: Conversation,
     turn: ChatTurn,
 ) -> AssistantResult:
+    if turn.state == "lookup":
+        kind, identifier = turn.references[0]
+        if kind == "ticket" or kind == "asset":
+            current = lookup(db, actor, kind, UUID(str(identifier)), chat.ticket_id)
+            if current is not None and safe_text(current.text):
+                return AssistantResult(
+                    message_id=turn.id,
+                    conversation_id=chat.id,
+                    content=current.text,
+                    question=turn.question,
+                    citations=[
+                        Citation(
+                            source_reference=current.path,
+                            source_version=current.version,
+                            label="Ticket" if kind == "ticket" else "Asset",
+                        )
+                    ],
+                    outcome="ANSWER",
+                )
+        return insufficient(chat, turn, question=None)
     allowed = turn.state == "answered" and source_rights(db, actor, chat, turn)
     if allowed:
         cited = set(turn.citations)
@@ -226,6 +260,8 @@ def project_turn(
             citations=citations,
             outcome="ANSWER",
         )
+    if turn.state == "lookup_denied":
+        return insufficient(chat, turn, question=None)
     if turn.state == "insufficient_evidence":
         return AssistantResult(
             message_id=turn.id,
@@ -295,7 +331,7 @@ def start_turn(
     chat = own_conversation(db, actor, identifier, lock=True)
     require_scope(db, actor, chat.visibility, chat.ticket_id)
     key_hash = sha256(key.encode()).hexdigest()
-    request_hash = sha256(body.model_dump_json().encode()).hexdigest()
+    request_hash = sha256(body.model_dump_json(exclude_none=True).encode()).hexdigest()
     existing = db.scalar(
         select(ChatTurn).where(
             ChatTurn.conversation_id == chat.id,
@@ -319,6 +355,29 @@ def start_turn(
         raise TicketCommandRejected(409, "STALE_VERSION")
     if not safe_text(body.content):
         raise TicketCommandRejected(422, "INVALID_INPUT")
+    if body.lookup is not None:
+        kind, target = body.lookup.kind, body.lookup.id
+        turn = ChatTurn(
+            id=uuid4(),
+            conversation_id=chat.id,
+            request_key=key_hash,
+            request_hash=request_hash,
+            question=body.content,
+            state="lookup",
+            references=[[kind, str(target)]],
+            citations=[],
+            created_at=now,
+            version=chat.version + 1,
+            settings_version=0,
+        )
+        projected = project_turn(db, actor, chat, turn)
+        if projected.outcome != "ANSWER":
+            turn.state = "lookup_denied"
+            turn.references = []
+            turn.question = ""
+        chat.version += 1
+        db.add(turn)
+        return TurnStart(turn.id, chat.visibility, projected)
     config = db.get_one(AssistantConfig, 1)
     if (
         profile is None

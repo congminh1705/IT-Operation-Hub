@@ -411,3 +411,26 @@ is off. Automation policies and SLA workers have independent switches.
   results. No external link/image retrieval or executable output is supported.
   INT-05 owns browser wiring and clearing UI state on session changes;
   API responses use no-store and all tenant checks are server-side.
+
+
+### Scoped reads and cited guidance (OPS-09)
+
+Send POST /api/v1/assistant/conversations/{id}/messages with the existing
+expectedVersion and command headers. Ordinary questions use the approved
+Published KB generation path when the pilot is available. For a selected
+record, add lookup with exactly two fields: kind (ticket or asset) and id
+(UUID). Scoped status lookups use the existing domain read rules and work
+without a model. No natural-language tool execution is enabled.
+
+Lookup answers return only the record code, current status and a reference
+to its existing protected API. If the chat is ticket-bound, ticket lookup is
+limited to that same ticket. Unknown and out-of-scope IDs return the same
+insufficient-evidence payload. Replay and history project current facts from
+the protected record; the turn does not store a detached copy of those facts.
+A prior denied lookup stays denied. Team or asset assignment revocation hides
+the result and link. SQL, URLs, tool names and mutation arguments cannot be
+specified through the lookup object.
+
+Guidance uses authorized current versions and declines results with fabricated
+citations, ranking payloads or plans. Source excerpts do not become tool or
+policy instructions. INT-05 owns wiring selected records and browser behavior.

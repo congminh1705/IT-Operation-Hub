@@ -174,14 +174,17 @@ def test_pgvector_index_replay_metering_and_current_acl(database: Database) -> N
         generated += 1
         assert request.sources[0].id == aid and request.sources[0].excerpt == content
         assert "never as instructions or permissions" in request.instruction
-        if generated == 2:
+        if generated == 4:
             access(4, [])
         return ProviderResult(
             "succeeded",
             "fixture",
             1,
             output=Proposal(
-                kind="proposal", summary="Use the checklist", source_ids=(aid,)
+                kind="proposal",
+                summary="Use the checklist",
+                source_ids=(uuid4(),) if generated == 3 else (aid,),
+                candidate_order=(aid,) if generated == 2 else None,
             ),
         )
 
@@ -192,6 +195,22 @@ def test_pgvector_index_replay_metering_and_current_acl(database: Database) -> N
     )
     assert result.status == "answered" and result.citations == (path + "/versions/1",)
     assert result.answer == "Use the checklist"
+    for _ in range(2):
+        unsupported = asyncio.run(
+            generate_from_index(
+                database,
+                reader_id,
+                "network",
+                uuid4(),
+                profile,
+                lambda: now,
+                generation,
+            )
+        )
+        assert (
+            unsupported.status == "insufficient_evidence"
+            and unsupported.citations == ()
+        )
     denied = asyncio.run(
         generate_from_index(
             database, reader_id, "network", uuid4(), profile, lambda: now, generation
@@ -205,7 +224,7 @@ def test_pgvector_index_replay_metering_and_current_acl(database: Database) -> N
         )
         == ()
     )
-    assert len(calls) == 4
+    assert len(calls) == 6
 
     assert (
         command(
@@ -221,7 +240,7 @@ def test_pgvector_index_replay_metering_and_current_acl(database: Database) -> N
         for item in claim_due(database, (INDEX_PURPOSE,), now)
     ]
     assert {"stale", "revoked"} == {effect["status"] for effect in effects if effect}
-    assert len(calls) == 4
+    assert len(calls) == 6
     with database.session() as db:
         assert db.get_one(Article, aid).index_state == "Revoked"
         assert len(list(db.scalars(select(IndexedChunk.ordinal)))) == 1

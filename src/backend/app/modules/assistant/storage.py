@@ -74,10 +74,17 @@ class ConversationView(BaseModel):
     version: int
 
 
+class AssistantLookup(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["ticket", "asset"]
+    id: UUID
+
+
 class AssistantMessage(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     content: str = Field(min_length=1, max_length=200)
     expectedVersion: int = Field(ge=1, strict=True)
+    lookup: AssistantLookup | None = None
 
 
 class Citation(BaseModel):

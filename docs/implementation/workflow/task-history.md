@@ -19230,3 +19230,163 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - PO accepted OPS-08.01 through OPS-08.03 and requested the Parent PR. All three leaves moved from review to done.
 - OPS-08 remains EPIC_IN_PROGRESS pending INT-05 browser integration. Provider verification used synthetic fixtures. Production retention and live provider configuration remain outside this acceptance.
 - Status-only update. No tests rerun. [Backend and contract evidence](#shared-ops-08-regression-evidence) records 128 backend passes and one Linux-only skip.
+
+
+<a id="task-ops-09-01-attempt-01"></a>
+
+### OPS-09.01 - Attempt 01 - 2026-12-04T13:16:01.6793666+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-09.01/attempt-01
+- Task: [Task specification](../tasks/OPS-09.01.md)
+- Parent / phase: OPS-09 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T13:16:01.6793666+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none; first implementation after PR #79.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Allowlisted current ticket/asset status and cited guidance.
+- Delivered this attempt: Existing conversation message API accepts an optional typed ticket/asset ID. The server uses the existing scoped read services and returns only the record code, state and canonical internal citation. Ordinary guidance retains the authorized Published RAG path.
+- Incomplete scope / deviations: the INT integration passes a typed selected record; natural-language tool dispatch is not enabled. Browser and live model verification were not run.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/scoped_reads.py, assistant/storage.py, assistant/service.py, docs/api/openapi.json and generated TypeScript | OPS-09.01 | Authorized read and citation handling |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| TC-AI01 and TC-AI12 | Allowlisted current ticket/asset status and cited guidance. | An accessible asset and ticket returned safe status. Foreign and absent IDs produced indistinguishable insufficient-evidence payloads. An unsupported tool name was rejected and no record details were sent to a provider. | pass | [Scoped read test](../../../src/backend/tests/test_assistant_scoped_reads.py), [KB tests](../../../src/backend/tests/test_knowledge_vectors.py) |
+| External integration | Live model and browser execution | Local synthetic transports and service/API assertions | not-run | [Coverage](../package-task-coverage.md#ops-09) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short tests/test_assistant_scoped_reads.py tests/test_private_assistant.py tests/test_knowledge_vectors.py tests/test_runtime_openapi.py on disposable PostgreSQL/pgvector | Scoped reads, replay, KB gating, API parity | Initial focused suite: 10 passed; see shared evidence for final rerun | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Passed | pass |
+| repo root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Typecheck and adapter checks pass | Typecheck and 14 adapter checks passed | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex.
+- Findings / resolution: the request hash omits the new optional null field so existing untyped turn replays retain their digest. A denied lookup stores no target reference and cannot become a cached authorized result later.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no known scoped backend blocker. Browser and live provider acceptance remain separate.
+- Required resolution / owner: PO reviews both leaves. INT-05 owns UI integration.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-09.01.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: no screenshots. [Backend API notes](../../../src/backend/README.md#scoped-reads-and-cited-guidance-ops-09).
+- Commit / build / environment: e8f53cb. Branch phase-b/ops-09-scoped-guidance based on c30714d after PR #79 merged.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review; owner remains PO.
+- Current context: updated with both report links.
+- Parent state: EPIC_IN_PROGRESS pending PO and INT-05.
+
+#### 10. Next step
+
+- Next eligible task / resume step: joint PO review of OPS-09.01 and OPS-09.02.
+- Eligibility / remaining prerequisite: accept and merge Parent delivery before starting another assigned Parent.
+
+
+<a id="task-ops-09-02-attempt-01"></a>
+
+### OPS-09.02 - Attempt 01 - 2026-12-04T13:16:01.6793666+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-09.02/attempt-01
+- Task: [Task specification](../tasks/OPS-09.02.md)
+- Parent / phase: OPS-09 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T13:16:01.6793666+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none; first implementation after PR #79.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Validate citations, output and history against current authority.
+- Delivered this attempt: Read-only turns retain opaque references and re-project live facts on replay/history. KB generation rechecks current sources before rendering. Unsupported ranking/planning output and fabricated references are declined.
+- Incomplete scope / deviations: the INT integration passes a typed selected record; natural-language tool dispatch is not enabled. Browser and live model verification were not run.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/service.py, knowledge/vector_retrieval.py, tests/test_assistant_scoped_reads.py and tests/test_knowledge_vectors.py | OPS-09.02 | Authorized read and citation handling |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| TC-AI01, TC-AI02, TC-AI04 and TC-AI12 | Validate citations, output and history against current authority. | Team and asset-assignment revocation hid former results and citations. Replaying a formerly authorized lookup returned insufficient evidence. KB ACL revocation in generation hid the result. Unsupported actions, fabricated citations and unsafe external link output were rejected. | pass | [Scoped read test](../../../src/backend/tests/test_assistant_scoped_reads.py), [KB tests](../../../src/backend/tests/test_knowledge_vectors.py) |
+| External integration | Live model and browser execution | Local synthetic transports and service/API assertions | not-run | [Coverage](../package-task-coverage.md#ops-09) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short tests/test_assistant_scoped_reads.py tests/test_private_assistant.py tests/test_knowledge_vectors.py tests/test_runtime_openapi.py on disposable PostgreSQL/pgvector | Scoped reads, replay, KB gating, API parity | Initial focused suite: 10 passed; see shared evidence for final rerun | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Passed | pass |
+| repo root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Typecheck and adapter checks pass | Typecheck and 14 adapter checks passed | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex.
+- Findings / resolution: the request hash omits the new optional null field so existing untyped turn replays retain their digest. A denied lookup stores no target reference and cannot become a cached authorized result later.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no known scoped backend blocker. Browser and live provider acceptance remain separate.
+- Required resolution / owner: PO reviews both leaves. INT-05 owns UI integration.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-09.02.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: no screenshots. [Backend API notes](../../../src/backend/README.md#scoped-reads-and-cited-guidance-ops-09).
+- Commit / build / environment: 3937747. Branch phase-b/ops-09-scoped-guidance based on c30714d after PR #79 merged.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review; owner remains PO.
+- Current context: updated with both report links.
+- Parent state: EPIC_IN_PROGRESS pending PO and INT-05.
+
+#### 10. Next step
+
+- Next eligible task / resume step: joint PO review of OPS-09.01 and OPS-09.02.
+- Eligibility / remaining prerequisite: accept and merge Parent delivery before starting another assigned Parent.
+
+
+#### Shared OPS-09 regression evidence
+
+- Full suite from src/backend with local PostgreSQL/pgvector and Redis: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-dir> -q --tb=short` returned 129 passed, 1 Linux-only skip and 1 Starlette deprecation warning in 156.03s.
+- Final focused suite on the delivered commits: `.venv/Scripts/python.exe -m pytest --basetemp <unique-temp-dir> -q --tb=short tests/test_assistant_scoped_reads.py tests/test_private_assistant.py tests/test_knowledge_vectors.py tests/test_runtime_openapi.py` returned 10 passed in 11.97s, including the forged citation and unsupported ranking cases.
+- Frontend typecheck and 14 adapter tests passed. No live provider or browser checks were run.
+
+
+<a id="ops09-po-acceptance"></a>
+
+### OPS-09 PO acceptance - 2026-12-04
+
+- PO accepted OPS-09.01 and OPS-09.02 and requested the Parent PR. Both leaves moved from review to done.
+- OPS-09 remains EPIC_IN_PROGRESS pending INT-05 browser integration. No live provider or browser verification was performed.
+- No tests were rerun for this status update. [Regression evidence](#shared-ops-09-regression-evidence) records 129 backend passes, one Linux-only skip and 10 final focused passes.

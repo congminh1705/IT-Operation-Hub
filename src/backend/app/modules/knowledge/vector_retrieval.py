@@ -184,6 +184,8 @@ async def generate_from_index(
     allowed = {s.article_id for s in sources}
     if (
         proposal.kind != "proposal"
+        or proposal.plan is not None
+        or proposal.candidate_order is not None
         or not chosen
         or not chosen <= allowed
         or not sources_still_indexed(database, actor_id, profile, sources)
