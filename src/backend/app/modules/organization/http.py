@@ -840,6 +840,19 @@ def organization_router(
         )
 
     @router.get(
+        "/assistant/task-actions/{id}/outcome",
+        operation_id="getTaskActionOutcome",
+        response_model=task_cards.TaskActionOutcome,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def task_action_outcome(request: Request, id: UUID) -> Response:
+        return query(
+            request, lambda db, actor: task_cards.outcome(db, actor, id), admin=False
+        )
+
+    @router.get(
         "/admin/assistant",
         operation_id="getAssistantSettings",
         response_model=chats.AssistantSettings,

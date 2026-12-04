@@ -10,6 +10,10 @@ ROOT = Path(__file__).resolve().parents[2]
 DRAFT = ROOT / "docs/api/openapi.json"
 OUTPUT = ROOT / "src/frontend/src/lib/api/contract.generated.ts"
 OPERATIONS = {
+    ("/assistant/task-actions", "post"): "createTaskActionPreview",
+    ("/assistant/task-actions/{id}", "patch"): "editTaskActionPreview",
+    ("/assistant/task-actions/{id}/confirm", "post"): "confirmTaskAction",
+    ("/assistant/task-actions/{id}/outcome", "get"): "getTaskActionOutcome",
     ("/assistant/ticket-actions", "post"): "createTicketActionPreview",
     ("/assistant/ticket-actions/{id}", "patch"): "editTicketActionPreview",
     ("/assistant/ticket-actions/{id}/confirm", "post"): "confirmTicketAction",

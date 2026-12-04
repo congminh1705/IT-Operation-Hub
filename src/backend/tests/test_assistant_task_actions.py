@@ -2,6 +2,8 @@ from uuid import UUID
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import func, select
+from starlette.types import Message, Receive, Scope, Send
 from test_assistant_ticket_actions import confirm_body, ticket_chat
 from test_manual_allocation import allocation, patch
 from test_manual_work import TASKS, manual_input
@@ -11,6 +13,7 @@ from test_ticket_lifecycle import command
 from test_ticket_reads import TICKETS, create_ticket
 
 from app.infrastructure.database import Database
+from app.infrastructure.models import DomainEvent
 from app.main import create_app
 from app.modules.auth.service import AuthService
 from app.modules.organization.models import TeamMember
@@ -117,6 +120,7 @@ def work(database: Database):
         )
 
     return {
+        "app": app,
         "admin": admin,
         "ah": ah,
         "tech": tech,
@@ -201,3 +205,124 @@ def test_specialist_cards_use_native_workflow(database: Database, work) -> None:
     assert (
         work["requester"].get(f"{TICKETS}/{work['tid']}").json()["status"] != "Resolved"
     )
+
+
+def test_outcome_replays_saved_effect_and_rechecks_assignment(
+    database: Database, work
+) -> None:
+    prepare, ready = work["prepare"], work["ready"]
+    task_id, tech, th = work["task_id"], work["tech"], work["th"]
+    assert prepare("assign_colleague", 2).status_code == 422
+    assert ready(2).status_code == 200
+    made = prepare("start", 3)
+    assert made.status_code == 201, made.text
+    start = made.json()
+    assert (
+        command(
+            tech, f"{ACTIONS}/{start['id']}/confirm", th, confirm_body(start)
+        ).status_code
+        == 200
+    )
+
+    made = prepare("progress", 4, remaining_minutes=25, result="Initial check")
+    assert made.status_code == 201, made.text
+    old = made.json()
+    url = f"{ACTIONS}/{old['id']}"
+    assert tech.get(url + "/outcome").status_code == 404
+    edited = patch(
+        tech,
+        th,
+        url,
+        {
+            "expectedVersion": old["version"],
+            "task_version": 4,
+            "remaining_minutes": 15,
+            "result": "Confirmed cable issue",
+        },
+    )
+    assert edited.status_code == 200, edited.text
+    assert command(tech, url + "/confirm", th, confirm_body(old)).status_code == 409
+
+    async def drop_reply(scope: Scope, receive: Receive, send: Send) -> None:
+        async def discard(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                assert message["status"] == 200
+                raise TimeoutError("Fixture response dropped after commit")
+
+        await work["app"](scope, receive, discard)
+
+    key = {**th, "Idempotency-Key": "one-progress-effect"}
+    latest = confirm_body(edited.json())
+    lost = TestClient(drop_reply, base_url=ORIGIN, cookies=dict(tech.cookies))
+    with pytest.raises(TimeoutError, match="response dropped"):
+        lost.post(url + "/confirm", headers=key, json=latest)
+    saved = tech.get(url + "/outcome")
+    assert saved.status_code == 200, saved.text
+    receipt = saved.json()
+    assert receipt["task_id"] == task_id
+    assert receipt["ticket_id"] == str(work["tid"])
+    assert receipt["task_version"] == 5
+    assert receipt["remaining_minutes"] == 15
+    assert receipt["result"] == "Confirmed cable issue"
+    assert tech.post(url + "/confirm", headers=key, json=latest).json() == receipt
+    assert command(tech, url + "/confirm", th, latest).json() == receipt
+    assert work["admin"].get(url + "/outcome").status_code == 404
+
+    stale = prepare("result", 5, result="Keep this draft").json()
+    updated = command(
+        tech,
+        f"{TASKS}/{task_id}/progress",
+        th,
+        {
+            "expectedVersion": 5,
+            "remaining_minutes": 10,
+            "result": "Native update",
+        },
+    )
+    assert updated.status_code == 200, updated.text
+    stale_url = f"{ACTIONS}/{stale['id']}"
+    assert (
+        command(tech, stale_url + "/confirm", th, confirm_body(stale)).json()["code"]
+        == "STALE_VERSION"
+    )
+    refreshed = patch(
+        tech,
+        th,
+        stale_url,
+        {
+            "expectedVersion": stale["version"],
+            "task_version": 6,
+            "result": stale["result"],
+        },
+    )
+    assert refreshed.status_code == 200, refreshed.text
+    assert refreshed.json()["result"] == "Keep this draft"
+    assert tech.get(url + "/outcome").json() == receipt
+
+    with database.transaction() as db:
+        task = db.get_one(WorkTask, UUID(task_id))
+        task.assignee_id = None
+        task.version += 1
+    assert (
+        command(
+            tech, stale_url + "/confirm", th, confirm_body(refreshed.json())
+        ).status_code
+        == 403
+    )
+    assert tech.get(url + "/outcome").status_code == 403
+    assert tech.post(url + "/confirm", headers=key, json=latest).status_code == 403
+    with database.session() as db:
+        task = db.get_one(WorkTask, UUID(task_id))
+        assert task.version == 7
+        assert task.result == "Native update"
+        assert (
+            db.scalar(
+                select(func.count())
+                .select_from(DomainEvent)
+                .where(
+                    DomainEvent.aggregate_id == task.id,
+                    DomainEvent.event_type == "task.progressed",
+                )
+            )
+            == 2
+        )

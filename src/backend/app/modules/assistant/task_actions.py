@@ -92,6 +92,7 @@ class TaskActionView(TaskActionFields):
 
 
 class TaskActionOutcome(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     id: UUID
     task_id: UUID
     ticket_id: UUID

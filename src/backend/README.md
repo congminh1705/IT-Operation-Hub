@@ -517,3 +517,32 @@ arbitrary endpoints and attempts to use an internal draft in a public chat.
 
 Preview and edit are read-only for the ticket. Preserve the user's local
 text when refreshing a stale card. INT-05 owns that browser interaction.
+
+
+### Confirmed specialist task action cards (OPS-13)
+
+Apply migration 0047. In a private internal conversation bound to the task's
+ticket, the current assignee, IT Manager or Admin can prepare and explicitly
+confirm one of: start, block, progress, result or done.
+
+- POST /api/v1/assistant/task-actions takes the conversation, task, action and
+  current task version. PATCH /api/v1/assistant/task-actions/{id} takes the
+  expected card version plus the revised task version and fields. These
+  operations do not update native task progress.
+- POST /api/v1/assistant/task-actions/{id}/confirm requires confirmed=true,
+  expectedVersion and preview_digest. The 15-minute card and exact edits are
+  checked against current permissions, effective plan and native task rules.
+  Done requires an explicit human result and remaining_minutes=0 on the card.
+  Allocation increases belong in the native planning workflow.
+- GET /api/v1/assistant/task-actions/{id}/outcome returns a typed receipt for
+  the committed task version, ticket, status, remaining minutes and result.
+  After an uncertain response, read the receipt before retrying. A matching
+  retry cannot advance the task twice. Current performer and internal ticket
+  access are still required. Expired unconfirmed cards are cleaned up with
+  chat retention.
+
+Writes require the normal session, Origin, CSRF and Idempotency-Key headers.
+For unsupported actions such as assignment, refer authorized users to the
+native work-management workflow. For forbidden actions, deny without exposing
+task data. Browser handoff, editor recovery and receipt rendering belong to
+INT-05.
