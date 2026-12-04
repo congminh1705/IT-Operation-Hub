@@ -150,6 +150,8 @@ class PlanView(BaseModel):
 
 
 class TaskPage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     items: list[TaskView]
     total: int
     page: int

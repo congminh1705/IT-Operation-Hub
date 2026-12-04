@@ -69,7 +69,7 @@ from app.modules.assets.planning import (
     PlanningInventoryView,
     preview_inventory,
 )
-from app.modules.assistant import management_forms
+from app.modules.assistant import management_forms, workspace
 from app.modules.assistant import service as assistant
 from app.modules.assistant import storage as chats
 from app.modules.assistant import task_actions as task_cards
@@ -866,6 +866,39 @@ def organization_router(
     ) -> Response:
         return query(
             request, lambda _, actor: management_forms.resolve_form(actor, body), admin=False
+        )
+
+    @router.get(
+        "/assistant/workspace/activity",
+        operation_id="getAssistantWorkspaceActivity",
+        response_model=workspace.WorkspaceActivity,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def assistant_workspace_activity(
+        request: Request,
+        page: Annotated[int, Query(ge=1, le=1_000_000)] = 1,
+        page_size: Annotated[int, Query(ge=1, le=50)] = 20,
+        ticket_id: UUID | None = None,
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: workspace.workspace_activity(db, actor, page, page_size, ticket_id),
+            admin=False,
+        )
+
+    @router.get(
+        "/assistant/workspace/runs/{id}",
+        operation_id="getAssistantWorkspaceRun",
+        response_model=workspace.WorkspaceRunDetail,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def assistant_workspace_run(request: Request, id: UUID) -> Response:
+        return query(
+            request, lambda db, actor: workspace.workspace_run(db, actor, id), admin=False
         )
 
     @router.get(

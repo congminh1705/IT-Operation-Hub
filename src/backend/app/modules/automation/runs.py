@@ -3,7 +3,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from sqlalchemy import and_, false, func, or_, select, true
 from sqlalchemy.orm import Session
 from sqlalchemy.sql.elements import ColumnElement
@@ -37,6 +37,8 @@ SAFE_ERRORS = {
 
 
 class RunAction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     id: UUID
     target_id: UUID
     type: str
@@ -48,12 +50,16 @@ class RunAction(BaseModel):
 
 
 class RunApproval(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     id: UUID
     decision_status: str
     execution_status: str
 
 
 class RunView(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     id: UUID
     version: int
     event_id: UUID
@@ -69,6 +75,8 @@ class RunView(BaseModel):
 
 
 class RunViewPage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     items: list[RunView]
     total: int
     page: int

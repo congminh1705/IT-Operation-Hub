@@ -20262,3 +20262,165 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - Parent remains EPIC_IN_PROGRESS pending INT-05 browser integration. OPS-15.02 wires workspace forms.
 - This status update did not rerun tests. [Regression evidence](#shared-ops-14-regression-evidence) records 140 passes and one Linux-only skip. Linux worker recovery was not exercised in this delivery.
 - Delivery: [PR #85](https://github.com/congminh1705/IT-Operation-Hub/pull/85) is open against main from phase-b/ops-14-trusted-management-forms. OPS-15 is pending this merge.
+
+<a id="task-ops-15-01-attempt-01"></a>
+
+### OPS-15.01 - Attempt 01 - 2026-12-04T21:51:48+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-15.01/attempt-01
+- Task: [Task specification](../tasks/OPS-15.01.md)
+- Parent / phase: OPS-15 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T21:51:48+07:00
+- State before / after: pending / review.
+- Previous attempt / correction: first implementation from main at 5caef3a after PR #85 merged.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Poll native activity and progress using the active session and domain scope, independently of private chat and assistant availability.
+- Delivered this attempt: The activity API has separate public requester, assigned technician and management projections. The public requester response contains only an optionally selected own ticket status and version.
+- Incomplete scope / deviations: Browser adapter, visual placement, keyboard, mobile and reduced-motion acceptance belong to INT-05.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/workspace.py and src/backend/app/modules/organization/http.py | Workspace projections and session-bound GET routes | Expose independent scoped workspace activity contract |
+| src/backend/tests/test_assistant_workspace.py | HTTP regression fixtures | Lock role isolation and persisted progress/effect behavior |
+| docs/api/openapi.json and src/frontend/src/lib/api/contract.generated.ts | Workspace contract | Describe the native response for integration |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Role scope and independent polling | Poll native activity and progress using the active session and domain scope, independently of private chat and assistant availability. | An empty authorized activity list worked without an active run or proposal. With the assistant left disabled, closing the chat did not remove queued activity and the next poll reflected its persisted progress. Requester saw no internal keys or counts and could not read a foreign ticket. | pass | [API fixtures](../../../src/backend/tests/test_assistant_workspace.py) |
+| Integrated browser behavior | Exercise real UI layout and controls | Assigned to INT-05 | not-run | [Parent coverage](../package-task-coverage.md#ops-15) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops15Temp -q --tb=short tests/test_assistant_workspace.py tests/test_private_assistant.py | Scoped backend checks pass | 4 passed, 1 warning. | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Ruff passed. Mypy checked 97 source files. | pass |
+| repository root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Generated contract compiles and adapter checks pass | Typecheck and 14 adapter checks passed. | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex. PO review pending.
+- Findings / resolution: Reused native authorization. The requester projection selects just three columns. Management run and proposal details retain their original current-scope rules.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no scoped backend blocker. No live UI or model run was conducted for these read contracts. Monitoring without a persisted source is unknown.
+- Required resolution / owner: PO reviews both leaves. INT-05 verifies the browser behavior and closes the related Parent acceptance.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-15.01.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: [API and integration notes](../../../src/backend/README.md#independent-ai-workspace-ops-15), [shared regression](#shared-ops-15-regression-evidence).
+- Commit / build / environment: 4c40b98 on phase-b/ops-15-independent-ai-workspace. PostgreSQL and Redis on local WSL.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review, owner PO.
+- Current context: updated with both reports.
+- Parent state: EPIC_IN_PROGRESS pending PO acceptance and INT-05.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Joint PO review of OPS-15.01 and OPS-15.02 before opening the Parent PR.
+- Eligibility / remaining prerequisite: Verify Parent delivery merge before starting OPS-16. The three direct dependencies of OPS-16.01 are done.
+
+<a id="task-ops-15-02-attempt-01"></a>
+
+### OPS-15.02 - Attempt 01 - 2026-12-04T21:51:48+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-15.02/attempt-01
+- Task: [Task specification](../tasks/OPS-15.02.md)
+- Parent / phase: OPS-15 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T21:51:48+07:00
+- State before / after: pending / review.
+- Previous attempt / correction: first implementation from main at 5caef3a after PR #85 merged.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Provide typed run steps and full available native exception detail for the existing workspace contracts.
+- Delivered this attempt: The run detail includes before/after data, proposed slots, task and ticket identifiers, source versions, decision status and execution status. Ordered steps expose current/future/committed/failed/unknown effects based on stored evidence. OpenAPI and generated TypeScript now include both workspace reads, alongside existing chat and trusted forms.
+- Incomplete scope / deviations: Browser adapter, visual placement, keyboard, mobile and reduced-motion acceptance belong to INT-05.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/workspace.py and src/backend/app/modules/organization/http.py | Workspace projections and session-bound GET routes | Wire trusted workspace forms and outcome projections |
+| src/backend/tests/test_assistant_workspace.py | HTTP regression fixtures | Lock role isolation and persisted progress/effect behavior |
+| docs/api/openapi.json and src/frontend/src/lib/api/contract.generated.ts | Workspace contract | Describe the native response for integration |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Normal, exception, unknown and approved-not-success outcomes | Provide typed run steps and full available native exception detail for the existing workspace contracts. | PostgreSQL API fixtures verified normal committed effect, unknown when no persisted effect exists, a pending decision with future effect, approval with execution still pending, a conflict, and a committed execution. Requester, Technician and Manager outside the run scope could not read detail. | pass | [API fixtures](../../../src/backend/tests/test_assistant_workspace.py) |
+| Integrated browser behavior | Exercise real UI layout and controls | Assigned to INT-05 | not-run | [Parent coverage](../package-task-coverage.md#ops-15) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops15Temp -q --tb=short tests/test_assistant_workspace.py tests/test_private_assistant.py tests/test_assistant_management_forms.py tests/test_exception_proposals.py tests/test_runtime_openapi.py | Scoped backend checks pass | 15 passed, 1 warning. | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Ruff passed. Mypy checked 97 source files. | pass |
+| repository root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Generated contract compiles and adapter checks pass | Typecheck and 14 adapter checks passed. | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex. PO review pending.
+- Findings / resolution: Initial scoped run: 1 failure and 14 passes. The synthetic effect event omitted required enqueue arguments. Corrected the fixture, including minute alignment of its window, and reran successfully. Aligned ApprovalView in OpenAPI to its already-required runtime fields.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no scoped backend blocker. No live UI or model run was conducted for these read contracts. Monitoring without a persisted source is unknown.
+- Required resolution / owner: PO reviews both leaves. INT-05 verifies the browser behavior and closes the related Parent acceptance.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-15.02.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: [API and integration notes](../../../src/backend/README.md#independent-ai-workspace-ops-15), [shared regression](#shared-ops-15-regression-evidence).
+- Commit / build / environment: a7db6bf on phase-b/ops-15-independent-ai-workspace. PostgreSQL and Redis on local WSL.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review, owner PO.
+- Current context: updated with both reports.
+- Parent state: EPIC_IN_PROGRESS pending PO acceptance and INT-05.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Joint PO review of OPS-15.01 and OPS-15.02 before opening the Parent PR.
+- Eligibility / remaining prerequisite: Verify Parent delivery merge before starting OPS-16. The three direct dependencies of OPS-16.01 are done.
+
+#### Shared OPS-15 regression evidence
+
+| Working directory | Command / environment | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops15Temp -q --tb=short on Windows with PostgreSQL and Redis through WSL | 142 passed, 1 Linux worker SIGKILL test skipped, 1 Starlette test-client deprecation warning in 169.83s. | pass |
+| repository root | src/backend/.venv/Scripts/python.exe docs/api/generate_frontend_contract.py --check | 51 reviewed operations match. The backend suite exercised runtime OpenAPI parity. | pass |
+
+<a id="ops15-po-acceptance"></a>
+
+### OPS-15 PO acceptance - 2026-12-04
+
+- PO accepted OPS-15.01 and OPS-15.02 and requested the Parent PR. Both leaves moved from review to done.
+- Parent remains EPIC_IN_PROGRESS pending INT-05 browser integration.
+- This status update did not rerun tests. [Regression evidence](#shared-ops-15-regression-evidence) records 142 passes and one Linux-only skip.
+- Delivery: [PR #86](https://github.com/congminh1705/IT-Operation-Hub/pull/86) is open against main from phase-b/ops-15-independent-ai-workspace. OPS-16 is pending this merge.

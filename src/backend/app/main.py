@@ -82,6 +82,8 @@ def create_app(
             "sendAssistantMessage",
             "prepareReplyDraftHandoff",
             "resolveAssistantManagementForm",
+            "getAssistantWorkspaceActivity",
+            "getAssistantWorkspaceRun",
             "createTicketDraft",
             "createTicketActionPreview",
             "editTicketActionPreview",

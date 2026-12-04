@@ -95,6 +95,235 @@
     }
   ],
   "paths": {
+    "/assistant/workspace/activity": {
+      "get": {
+        "tags": [
+          "Administration",
+          "Assistant"
+        ],
+        "summary": "Assistant Workspace Activity",
+        "operationId": "getAssistantWorkspaceActivity",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "ticket_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ticket Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkspaceActivity"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/assistant/workspace/runs/{id}": {
+      "get": {
+        "tags": [
+          "Administration",
+          "Assistant"
+        ],
+        "summary": "Assistant Workspace Run",
+        "operationId": "getAssistantWorkspaceRun",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkspaceRunDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
     "/assistant/management-forms": {
       "post": {
         "tags": [
@@ -15750,6 +15979,402 @@
       }
     },
     "schemas": {
+      "ApprovalPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ApprovalView"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "page",
+          "page_size",
+          "total"
+        ],
+        "title": "ApprovalPage"
+      },
+      "Impact": {
+        "properties": {
+          "assignee_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignee Id"
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Minutes"
+          },
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "assignee_id",
+          "minutes",
+          "team_id"
+        ],
+        "title": "Impact"
+      },
+      "ManagementWorkspaceActivity": {
+        "properties": {
+          "scope": {
+            "type": "string",
+            "const": "MANAGEMENT",
+            "title": "Scope",
+            "default": "MANAGEMENT"
+          },
+          "tasks": {
+            "$ref": "#/components/schemas/TaskPage"
+          },
+          "runs": {
+            "$ref": "#/components/schemas/RunViewPage"
+          },
+          "approvals": {
+            "$ref": "#/components/schemas/ApprovalPage"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tasks",
+          "runs",
+          "approvals"
+        ],
+        "title": "ManagementWorkspaceActivity"
+      },
+      "PositiveVersion": {
+        "type": "integer",
+        "exclusiveMinimum": 0.0
+      },
+      "RequesterWorkspaceActivity": {
+        "properties": {
+          "scope": {
+            "type": "string",
+            "const": "REQUESTER",
+            "title": "Scope",
+            "default": "REQUESTER"
+          },
+          "ticket": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkspaceTicketProgress"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ticket"
+        ],
+        "title": "RequesterWorkspaceActivity"
+      },
+      "SpecialistWorkspaceActivity": {
+        "properties": {
+          "scope": {
+            "type": "string",
+            "const": "TECHNICIAN",
+            "title": "Scope",
+            "default": "TECHNICIAN"
+          },
+          "tasks": {
+            "$ref": "#/components/schemas/TaskPage"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tasks"
+        ],
+        "title": "SpecialistWorkspaceActivity"
+      },
+      "TaskPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TaskView"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "TaskPage"
+      },
+      "TicketStatus": {
+        "type": "string",
+        "enum": [
+          "New",
+          "Open",
+          "In Progress",
+          "Pending",
+          "Resolved",
+          "Closed",
+          "Cancelled"
+        ],
+        "title": "TicketStatus"
+      },
+      "VersionReference": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "version": {
+            "$ref": "#/components/schemas/PositiveVersion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "version"
+        ],
+        "title": "VersionReference"
+      },
+      "WorkspaceActivity": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/RequesterWorkspaceActivity"
+          },
+          {
+            "$ref": "#/components/schemas/SpecialistWorkspaceActivity"
+          },
+          {
+            "$ref": "#/components/schemas/ManagementWorkspaceActivity"
+          }
+        ]
+      },
+      "WorkspaceException": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "before": {
+            "$ref": "#/components/schemas/Impact"
+          },
+          "after": {
+            "$ref": "#/components/schemas/Impact"
+          },
+          "impact": {
+            "type": "string",
+            "title": "Impact"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/VersionReference"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "snapshot_versions": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "format": "uuid"
+            },
+            "type": "object",
+            "title": "Snapshot Versions"
+          },
+          "decision_status": {
+            "type": "string",
+            "title": "Decision Status"
+          },
+          "execution_status": {
+            "type": "string",
+            "title": "Execution Status"
+          },
+          "ticket_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Ticket Id"
+          },
+          "task_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Task Id"
+          },
+          "proposed_slots": {
+            "items": {
+              "$ref": "#/components/schemas/Interval"
+            },
+            "type": "array",
+            "title": "Proposed Slots"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "before",
+          "after",
+          "impact",
+          "reason",
+          "sources",
+          "snapshot_versions",
+          "decision_status",
+          "execution_status",
+          "ticket_id",
+          "task_id",
+          "proposed_slots"
+        ],
+        "title": "WorkspaceException"
+      },
+      "WorkspaceRunDetail": {
+        "properties": {
+          "run": {
+            "$ref": "#/components/schemas/RunView"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/WorkspaceRunStep"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "exceptions": {
+            "items": {
+              "$ref": "#/components/schemas/WorkspaceException"
+            },
+            "type": "array",
+            "title": "Exceptions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run",
+          "steps",
+          "exceptions"
+        ],
+        "title": "WorkspaceRunDetail"
+      },
+      "WorkspaceRunStep": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "trigger",
+              "evaluation",
+              "proposal",
+              "decision",
+              "effect",
+              "monitor"
+            ],
+            "title": "Key"
+          },
+          "state": {
+            "$ref": "#/components/schemas/WorkspaceStepState"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "key",
+          "state"
+        ],
+        "title": "WorkspaceRunStep"
+      },
+      "WorkspaceStepState": {
+        "type": "string",
+        "enum": [
+          "COMMITTED",
+          "CURRENT",
+          "FUTURE",
+          "FAILED",
+          "UNKNOWN",
+          "NOT_APPLIED"
+        ]
+      },
+      "WorkspaceTicketProgress": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TicketStatus"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "version"
+        ],
+        "title": "WorkspaceTicketProgress"
+      },
       "ManagementIntent": {
         "type": "string",
         "enum": [
@@ -18156,6 +18781,7 @@
             "title": "Grantor Id"
           }
         },
+        "additionalProperties": false,
         "type": "object",
         "required": [
           "id",
@@ -18181,6 +18807,7 @@
             "title": "Execution Status"
           }
         },
+        "additionalProperties": false,
         "type": "object",
         "required": [
           "id",
@@ -18269,6 +18896,7 @@
             "title": "Usage Cost Usd"
           }
         },
+        "additionalProperties": false,
         "type": "object",
         "required": [
           "id",
@@ -18295,59 +18923,71 @@
         "additionalProperties": false
       },
       "ApprovalView": {
-        "type": "object",
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Id"
           },
           "version": {
             "type": "integer",
-            "minimum": 1
+            "title": "Version"
           },
           "before": {
-            "$ref": "#/components/schemas/ApprovalImpact"
+            "$ref": "#/components/schemas/Impact"
           },
           "after": {
-            "$ref": "#/components/schemas/ApprovalImpact"
+            "$ref": "#/components/schemas/Impact"
           },
           "impact": {
-            "type": "string"
+            "type": "string",
+            "title": "Impact"
           },
           "reason": {
-            "type": "string"
+            "type": "string",
+            "title": "Reason"
           },
           "sources": {
-            "type": "array",
             "items": {
-              "type": "object",
-              "properties": {
-                "id": {"type": "string", "format": "uuid"},
-                "version": {"type": "integer", "minimum": 1}
-              },
-              "required": ["id", "version"],
-              "additionalProperties": false
-            }
+              "$ref": "#/components/schemas/VersionReference"
+            },
+            "type": "array",
+            "title": "Sources"
           },
           "snapshot_versions": {
-            "$ref": "#/components/schemas/Snapshot"
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "format": "uuid"
+            },
+            "type": "object",
+            "title": "Snapshot Versions"
           },
           "decision_status": {
-            "type": "string"
+            "type": "string",
+            "title": "Decision Status"
           },
           "execution_status": {
-            "type": "string"
+            "type": "string",
+            "title": "Execution Status"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "id",
           "version",
+          "before",
+          "after",
+          "impact",
           "reason",
+          "sources",
           "snapshot_versions",
           "decision_status",
           "execution_status"
         ],
-        "additionalProperties": false
+        "title": "ApprovalView"
       },
       "ApprovalDecision": {
         "type": "object",
@@ -21070,6 +21710,7 @@
             "title": "Page Size"
           }
         },
+        "additionalProperties": false,
         "type": "object",
         "required": [
           "items",
