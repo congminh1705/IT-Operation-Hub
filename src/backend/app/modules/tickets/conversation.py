@@ -138,9 +138,12 @@ def append_comment(
     return comment
 
 
-def create_comment(
-    db: Session, actor: Account, ticket_id: UUID, body: CommentCreate, clock: Clock
-) -> CommandResult:
+def validate_comment(
+    db: Session,
+    actor: Account,
+    ticket_id: UUID,
+    body: CommentCreate,
+) -> tuple[Ticket, bool]:
     lock_ticket(db, ticket_id)
     row, internal = conversation_access(db, actor, ticket_id)
     if body.visibility == "INTERNAL" and not internal:
@@ -148,6 +151,23 @@ def create_comment(
     require_ticket_not_held(db, row.id)
     if row.status in ("Closed", "Cancelled"):
         raise TicketCommandRejected(409, "TICKET_READ_ONLY")
+    if (
+        row.status == TicketStatus.PENDING
+        and actor.id == row.requester_id
+        and body.visibility == "PUBLIC"
+        and (
+            row.assignee_id is None
+            or row.team_id not in effective_team_ids(db, row.assignee_id)
+        )
+    ):
+        raise TicketCommandRejected(409, "INELIGIBLE_ASSIGNEE")
+    return row, internal
+
+
+def create_comment(
+    db: Session, actor: Account, ticket_id: UUID, body: CommentCreate, clock: Clock
+) -> CommandResult:
+    row, internal = validate_comment(db, actor, ticket_id, body)
     now = read_utc(clock)
     previous_response = row.first_response_at
     comment = append_comment(db, actor, row, body, now, internal=internal)
@@ -156,10 +176,6 @@ def create_comment(
         and actor.id == row.requester_id
         and body.visibility == "PUBLIC"
     ):
-        if row.assignee_id is None or row.team_id not in effective_team_ids(
-            db, row.assignee_id
-        ):
-            raise TicketCommandRejected(409, "INELIGIBLE_ASSIGNEE")
         row.status = TicketStatus.IN_PROGRESS
         resume_resolution(row, now)
         before = SafeFacts(status=TicketStatus.PENDING, version=row.version)

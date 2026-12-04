@@ -19707,3 +19707,164 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - PO accepted OPS-11.01 and OPS-11.02 and requested the Parent PR. Both tasks moved from review to done.
 - Parent remains EPIC_IN_PROGRESS pending INT-05. Production storage and browser integration were not tested.
 - No tests were rerun for this status update. [Regression evidence](#shared-ops-11-regression-evidence) records 133 passes, one Linux-only skip and 11 final targeted passes.
+
+
+<a id="task-ops-12-01-attempt-01"></a>
+
+### OPS-12.01 - Attempt 01 - 2026-12-04T14:11:38.1771837+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-12.01/attempt-01
+- Task: [Task specification](../tasks/OPS-12.01.md)
+- Parent / phase: OPS-12 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T14:11:38.1771837+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none; first implementation after PR #82.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Register the native ticket reply/note/wait/resolve/accept/reopen/cancel actions.
+- Delivered this attempt: The server registry chooses a native comment or transition, fixed audience, and matching ticket. It uses validation extracted from the same native services. Unregistered tool names and arbitrary endpoint fields are rejected.
+- Incomplete scope / deviations: browser card and stale editor integration remain in INT-05. No model execution is needed by these user-authorized commands.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/ticket_actions.py, app/modules/tickets/conversation.py, app/modules/tickets/lifecycle.py and migration 0046 | OPS-12.01 | Native, current-content ticket card workflow |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Parent criterion 1 | Register the native ticket reply/note/wait/resolve/accept/reopen/cancel actions. | The PostgreSQL workflow exercised all seven registered kinds, blocked an unsupported endpoint, blocked reopen from Pending, and rejected Admin closure on behalf of the requester. | pass | [Card workflow fixture](../../../src/backend/tests/test_assistant_ticket_actions.py) |
+| Browser integration | Native card UI and preserved editor input | Backend contract available; no browser run | not-run | [Coverage](../package-task-coverage.md#ops-12) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short tests/test_assistant_ticket_actions.py tests/test_ticket_lifecycle.py tests/test_ticket_assistance.py tests/test_assistant_ticket_drafts.py tests/test_runtime_openapi.py | Card, native lifecycle and contract pass | First run 2 failures and 14 passes. Preview persistence included inherited wire keys. Fixed the field allowlist and reran. | fail |
+| src/backend | Same targeted command after the fix | All affected checks pass | 16 passed | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Passed | pass |
+| repo root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Generated frontend contract users still compile | Typecheck and 14 adapter checks passed | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex.
+- Findings / resolution: preview storage explicitly projects only text, reason and reason code. Reopen is restricted to Resolved or Closed even though the native target In Progress also serves other transitions.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no scoped backend blocker. Actual card UX was not exercised.
+- Required resolution / owner: PO reviews both leaves. INT-05 verifies UI integration, preserving edited text and recovery prompts.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-12.01.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: no screenshots. [API and migration notes](../../../src/backend/README.md#confirmed-ticket-action-cards-ops-12).
+- Commit / build / environment: 6fc8e9b. Branch phase-b/ops-12-confirmed-ticket-actions based on 81bb921 after PR #82.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review; owner PO.
+- Current context: updated with both evidence links.
+- Parent state: EPIC_IN_PROGRESS pending PO review and INT-05.
+
+#### 10. Next step
+
+- Next eligible task / resume step: joint PO review of OPS-12.01 and OPS-12.02.
+- Eligibility / remaining prerequisite: accept and merge this delivery before starting another assigned Parent.
+
+
+<a id="task-ops-12-02-attempt-01"></a>
+
+### OPS-12.02 - Attempt 01 - 2026-12-04T14:11:38.1771837+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-12.02/attempt-01
+- Task: [Task specification](../tasks/OPS-12.02.md)
+- Parent / phase: OPS-12 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T14:11:38.1771837+07:00
+- State before / after: pending / review
+- Previous attempt / correction: none; first implementation after PR #82.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Confirm exact edited card content against live scope, audience and ticket version.
+- Delivered this attempt: A preview is owner/version/digest/TTL bound. Edits issue a new digest. Confirm rechecks native rules and draft provenance, and commits a recoverable effect receipt. Outcome lookup does not depend on retaining the chat body.
+- Incomplete scope / deviations: browser card and stale editor integration remain in INT-05. No model execution is needed by these user-authorized commands.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/ticket_actions.py, app/modules/organization/http.py, docs/api/openapi.json and tests/test_assistant_ticket_actions.py | OPS-12.02 | Native, current-content ticket card workflow |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| TC-AI13, TC-AI14, TC-AI16 | Confirm exact edited card content against live scope, audience and ticket version. | Only the committed requester public reply resumed Pending. An internal draft could not cross to public. Old previews, revoked scope and expiration were blocked. The lost-response fixture recovered the saved effect and replay did not create another comment. | pass | [Card workflow fixture](../../../src/backend/tests/test_assistant_ticket_actions.py) |
+| Browser integration | Native card UI and preserved editor input | Backend contract available; no browser run | not-run | [Coverage](../package-task-coverage.md#ops-12) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short tests/test_assistant_ticket_actions.py tests/test_ticket_lifecycle.py tests/test_ticket_assistance.py tests/test_assistant_ticket_drafts.py tests/test_runtime_openapi.py | Card, native lifecycle and contract pass | First run 2 failures and 14 passes. Preview persistence included inherited wire keys. Fixed the field allowlist and reran. | fail |
+| src/backend | Same targeted command after the fix | All affected checks pass | 16 passed | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Passed | pass |
+| repo root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Generated frontend contract users still compile | Typecheck and 14 adapter checks passed | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex.
+- Findings / resolution: preview storage explicitly projects only text, reason and reason code. Reopen is restricted to Resolved or Closed even though the native target In Progress also serves other transitions.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no scoped backend blocker. Actual card UX was not exercised.
+- Required resolution / owner: PO reviews both leaves. INT-05 verifies UI integration, preserving edited text and recovery prompts.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-12.02.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: no screenshots. [API and migration notes](../../../src/backend/README.md#confirmed-ticket-action-cards-ops-12).
+- Commit / build / environment: baa8043. Branch phase-b/ops-12-confirmed-ticket-actions based on 81bb921 after PR #82.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review; owner PO.
+- Current context: updated with both evidence links.
+- Parent state: EPIC_IN_PROGRESS pending PO review and INT-05.
+
+#### 10. Next step
+
+- Next eligible task / resume step: joint PO review of OPS-12.01 and OPS-12.02.
+- Eligibility / remaining prerequisite: accept and merge this delivery before starting another assigned Parent.
+
+#### Shared OPS-12 regression evidence
+
+| Working directory | Command / environment | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short on Windows with PostgreSQL (pgvector) and Redis | Exit 0. 135 passed, 1 platform-specific test skipped, 1 Starlette test-client deprecation warning (164.91s). Includes the final card fixtures and runtime OpenAPI. | pass |
+
+<a id="ops12-po-acceptance"></a>
+
+### OPS-12 PO acceptance - 2026-12-04
+
+- PO accepted OPS-12.01 and OPS-12.02 and requested the Parent PR. Both tasks moved from review to done.
+- Parent remains EPIC_IN_PROGRESS pending INT-05 browser integration.
+- No tests were rerun for this status update. [Regression evidence](#shared-ops-12-regression-evidence) records 135 passes and one platform-specific skip.
+- Delivery: [PR #83](https://github.com/congminh1705/IT-Operation-Hub/pull/83) is open against main from phase-b/ops-12-confirmed-ticket-actions.
