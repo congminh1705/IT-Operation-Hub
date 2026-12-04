@@ -16230,6 +16230,30 @@
         ],
         "title": "Citation"
       },
+      "AssistantLookup": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ticket",
+              "asset"
+            ],
+            "title": "Kind"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "id"
+        ],
+        "title": "AssistantLookup"
+      },
       "AssistantMessage": {
         "properties": {
           "content": {
@@ -16242,6 +16266,16 @@
             "type": "integer",
             "minimum": 1.0,
             "title": "Expectedversion"
+          },
+          "lookup": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssistantLookup"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
