@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops14-po-acceptance).
+- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops14-po-acceptance). Delivery: [PR #85](https://github.com/congminh1705/IT-Operation-Hub/pull/85) (open).
 - Latest report: [OPS-14.02/attempt-01](../workflow/task-history.md#task-ops-14-02-attempt-01).
 - Delivered result: The four forms resolve to reviewed operations with the existing mutation headers. Native services retain role, version, reason, feasibility and lock checks. An approved proposal reports execution Pending until its separate workflow commits an effect.
 - Evidence: [API tests](../../../src/backend/tests/test_assistant_management_forms.py), 10 passed, 1 warning. Implementation commit: 3e1c60a.

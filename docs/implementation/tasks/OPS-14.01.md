@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops14-po-acceptance).
+- Status: done. PO accepted the backend delivery on 2026-12-04. [Acceptance record](../workflow/task-history.md#ops14-po-acceptance). Delivery: [PR #85](https://github.com/congminh1705/IT-Operation-Hub/pull/85) (open).
 - Latest report: [OPS-14.01/attempt-01](../workflow/task-history.md#task-ops-14-01-attempt-01).
 - Delivered result: Sixteen intent keys are inventoried. The resolver accepts only the intent and returns non-cacheable metadata. Unknown intents, endpoint/actor overrides and account or credential fields are rejected.
 - Evidence: [API tests](../../../src/backend/tests/test_assistant_management_forms.py), 1 passed, 1 warning. Implementation commit: 463723c.

@@ -20261,3 +20261,4 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - PO accepted OPS-14.01, OPS-14.02 and OPS-14.03 and requested the Parent PR. All three moved from review to done.
 - Parent remains EPIC_IN_PROGRESS pending INT-05 browser integration. OPS-15.02 wires workspace forms.
 - This status update did not rerun tests. [Regression evidence](#shared-ops-14-regression-evidence) records 140 passes and one Linux-only skip. Linux worker recovery was not exercised in this delivery.
+- Delivery: [PR #85](https://github.com/congminh1705/IT-Operation-Hub/pull/85) is open against main from phase-b/ops-14-trusted-management-forms. OPS-15 is pending this merge.
