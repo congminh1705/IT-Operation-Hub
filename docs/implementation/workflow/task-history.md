@@ -19868,3 +19868,164 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - Parent remains EPIC_IN_PROGRESS pending INT-05 browser integration.
 - No tests were rerun for this status update. [Regression evidence](#shared-ops-12-regression-evidence) records 135 passes and one platform-specific skip.
 - Delivery: [PR #83](https://github.com/congminh1705/IT-Operation-Hub/pull/83) is open against main from phase-b/ops-12-confirmed-ticket-actions.
+
+<a id="task-ops-13-01-attempt-01"></a>
+
+### OPS-13.01 - Attempt 01 - 2026-12-04T14:26:39+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-13.01/attempt-01
+- Task: [Task specification](../tasks/OPS-13.01.md)
+- Parent / phase: OPS-13 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T14:26:39+07:00
+- State before / after: pending / review.
+- Previous attempt / correction: first implementation from main at 79bc316 after PR #83 merged.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Five allowlisted internal card actions use the native task service under the current human actor.
+- Delivered this attempt: Explicit current card confirmation is mandatory. Done requires a substantive result and explicit zero remaining effort. A Requester and a premature start are refused.
+- Incomplete scope / deviations: Browser confirmation, editor recovery and receipt rendering belong to INT-05.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/task_actions.py and src/backend/app/modules/organization/http.py | Card registration, commands and receipt routing | Register and execute authorized specialist progress intents |
+| src/backend/migrations/versions/0047_task_actions.py and src/backend/tests/test_assistant_task_actions.py | Persistence and API fixtures | Exercise native scope, content confirmation and committed results |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| TC-AI15, TC-AI16 | Five allowlisted internal card actions use the native task service under the current human actor. | Requester progress, missing human result, missing explicit zero, and start blocked by a predecessor produced denials. The assignee completed the five allowed actions through the native transition and progress services. | pass | [API fixtures](../../../src/backend/tests/test_assistant_task_actions.py) |
+| Browser integration | Run actual confirmation and handoff in AI Workspace | Assigned to INT-05 | not-run | [Parent coverage](../package-task-coverage.md#ops-13) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops13Test -q --tb=short tests/test_assistant_task_actions.py tests/test_manual_task_lifecycle.py, PostgreSQL/pgvector and Redis | Related API, native and contract checks pass | 2 passed. | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Ruff passed. Mypy checked 95 source files. | pass |
+| repository root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Generated contract compiles and adapter checks pass | Typecheck passed, 14 adapter checks passed. | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex. PO review pending.
+- Findings / resolution: Allowlist and card input bind to the internal ticket and task. Native operations recheck plan and authorization before writing.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: backend scope delivered. No browser or provider test was conducted for this backend card.
+- Required resolution / owner: PO reviews the two backend leaves. INT-05 owns the browser flow and final Parent integration evidence.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-13.01.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: [API and migration notes](../../../src/backend/README.md#confirmed-specialist-task-action-cards-ops-13), [shared regression results](#shared-ops-13-regression-evidence).
+- Commit / build / environment: 5ef0aa1 on phase-b/ops-13-confirmed-task-progress. PostgreSQL and Redis on local WSL.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review, owner PO.
+- Current context: updated with both reports.
+- Parent state: EPIC_IN_PROGRESS pending PO acceptance and INT-05.
+
+#### 10. Next step
+
+- Next eligible task / resume step: OPS-13.02 implemented after these checks passed. Both leaves are ready for joint PO review.
+- Eligibility / remaining prerequisite: OPS-14.01 awaits DONE for OPS-13.02 and its other documented dependencies. Do not begin another Parent before acceptance and delivery merge.
+
+<a id="task-ops-13-02-attempt-01"></a>
+
+### OPS-13.02 - Attempt 01 - 2026-12-04T14:26:39+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-13.02/attempt-01
+- Task: [Task specification](../tasks/OPS-13.02.md)
+- Parent / phase: OPS-13 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T14:26:39+07:00
+- State before / after: pending / review.
+- Previous attempt / correction: first implementation from main at 79bc316 after PR #83 merged.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Expose a typed receipt from the committed native task and reauthorize repeated or unknown outcomes.
+- Delivered this attempt: GET outcome exposes the committed version and result to the card owner with current authority. A retry with either the same or a new idempotency key returns the same effect. Unsupported intent, stale content and revoked assignment are refused.
+- Incomplete scope / deviations: Browser confirmation, editor recovery and receipt rendering belong to INT-05.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/task_actions.py and src/backend/app/modules/organization/http.py | Card registration, commands and receipt routing | Expose committed task result and safe deny/handoff |
+| src/backend/migrations/versions/0047_task_actions.py and src/backend/tests/test_assistant_task_actions.py | Persistence and API fixtures | Exercise native scope, content confirmation and committed results |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| TC-AI16 and safe deny/handoff | Expose a typed receipt from the committed native task and reauthorize repeated or unknown outcomes. | Injected postcommit timeout recovered the saved receipt. Duplicate confirmation did not advance the task. An old digest and stale task version failed. The draft could be resubmitted with a current version. Revocation blocked both confirmation and outcome lookup. | pass | [API fixtures](../../../src/backend/tests/test_assistant_task_actions.py) |
+| Browser integration | Run actual confirmation and handoff in AI Workspace | Assigned to INT-05 | not-run | [Parent coverage](../package-task-coverage.md#ops-13) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops13Test -q --tb=short tests/test_assistant_task_actions.py tests/test_manual_task_lifecycle.py tests/test_assistant_ticket_actions.py tests/test_runtime_openapi.py, PostgreSQL/pgvector and Redis | Related API, native and contract checks pass | 11 passed. | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Ruff passed. Mypy checked 95 source files. | pass |
+| repository root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Generated contract compiles and adapter checks pass | Typecheck passed, 14 adapter checks passed. | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex. PO review pending.
+- Findings / resolution: Closed the output DTO after the contract generator rejected its initial schema. Backend returns the historical committed result after later native updates. Browser handoff remains assigned to INT-05.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: backend scope delivered. No browser or provider test was conducted for this backend card.
+- Required resolution / owner: PO reviews the two backend leaves. INT-05 owns the browser flow and final Parent integration evidence.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-13.02.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: [API and migration notes](../../../src/backend/README.md#confirmed-specialist-task-action-cards-ops-13), [shared regression results](#shared-ops-13-regression-evidence).
+- Commit / build / environment: 092f211 on phase-b/ops-13-confirmed-task-progress. PostgreSQL and Redis on local WSL.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review, owner PO.
+- Current context: updated with both reports.
+- Parent state: EPIC_IN_PROGRESS pending PO acceptance and INT-05.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Joint PO review of OPS-13.01 and OPS-13.02 before opening the Parent PR.
+- Eligibility / remaining prerequisite: OPS-14.01 awaits DONE for OPS-13.02 and its other documented dependencies. Do not begin another Parent before acceptance and delivery merge.
+
+#### Shared OPS-13 regression evidence
+
+| Working directory | Command / environment | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops13Test -q --tb=short, Windows with local PostgreSQL/pgvector and Redis | Exit 0. 137 passed, 1 Linux worker SIGKILL test skipped, 1 Starlette test-client deprecation warning in 180.20s. | pass |
+| repository root | src/backend/.venv/Scripts/python.exe docs/api/generate_frontend_contract.py | First run rejected TaskActionOutcome because the schema was open. The DTO was closed and regeneration passed. | fail, then pass |
+| repository root | src/backend/.venv/Scripts/python.exe docs/api/generate_frontend_contract.py --check | 48 reviewed operations match. Runtime parity was checked by test_runtime_openapi.py in the backend suite. | pass |
+
+<a id="ops13-po-acceptance"></a>
+
+### OPS-13 PO acceptance - 2026-12-04
+
+- PO accepted OPS-13.01 and OPS-13.02 and requested the Parent PR. Both leaves moved from review to done.
+- Parent remains EPIC_IN_PROGRESS pending INT-05 browser integration.
+- No tests were rerun for this status update. [Regression evidence](#shared-ops-13-regression-evidence) records 137 passes and one Linux-only skip.
+- Delivery: [PR #84](https://github.com/congminh1705/IT-Operation-Hub/pull/84) is open against main from phase-b/ops-13-confirmed-task-progress.
