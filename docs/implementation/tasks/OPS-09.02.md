@@ -73,18 +73,12 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Planning state:** no implementation attempt/report, application test, review, commit or build evidence exists for this task. Application checks are **NOT RUN**. Replace this planning statement with actual evidence when work occurs.
+- Status: review. Backend and API verified with local PostgreSQL/pgvector, Redis and synthetic provider fixtures. PO acceptance pending.
+- Latest report: [OPS-09.02/attempt-01](../workflow/task-history.md#task-ops-09-02-attempt-01).
+- Read-only turns retain opaque references and re-project live facts on replay/history. KB generation rechecks current sources before rendering. Unsupported ranking/planning output and fabricated references are declined.
+- Team and asset-assignment revocation hid former results and citations. Replaying a formerly authorized lookup returned insufficient evidence. KB ACL revocation in generation hid the result. Unsupported actions, fabricated citations and unsafe external link output were rejected.
+- Limits: no live provider or browser wiring. INT-05 owns integration.
 
 **Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
-
-- Latest Report ID: none; no implementation attempt yet.
-- Latest history entry: none; add the exact existing report anchor after actual work.
-- Delivered result / incomplete scope:
-- Actual changed paths / key symbols:
-- Acceptance and check summary: pass/fail/not-run; link full expected/actual results and exact commands in the report.
-- Review type / findings / resolution:
-- Remaining blockers / decisions / defects:
-- Commit/build if available:
-- Next eligible task / resume step:
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
