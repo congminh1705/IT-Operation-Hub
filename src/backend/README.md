@@ -459,3 +459,34 @@ text and audience with the response so a change made while waiting is never
 overwritten. The user can edit before sending. Final submission uses the
 existing ticket comments API and its native validation, permission checks,
 idempotency and SLA effects. INT-05 owns browser wiring for this contract.
+
+
+### Confirmed conversational ticket creation (OPS-11)
+
+Apply migration 0045 before using the ticket preview endpoints. An owner
+uses a standalone PUBLIC conversation. Creating or editing a preview
+validates the native intake, current asset eligibility and every attachment
+without creating a ticket, SLA, domain event or private object.
+
+- POST /api/v1/assistant/ticket-drafts creates a preview from conversation_id,
+  ticket and optional files. PATCH /api/v1/assistant/ticket-drafts/{id}
+  takes expectedVersion, ticket and optional files. The owner gets the
+  normalized ticket fields, derived priority/team, file manifest and a
+  server-generated 15-minute preview digest. A saved edit invalidates the
+  previous version and digest.
+- POST /api/v1/assistant/ticket-drafts/{id}/confirm takes expectedVersion,
+  preview_digest, confirmed=true and the same file batch. File items use
+  filename, media_type and content_base64. Confirmed commands use the
+  existing ticket service and atomically persist the ticket and attachment
+  ownership in PostgreSQL. Existing private-storage reconciliation handles
+  partial object writes. POST/PATCH require session, Origin, CSRF and
+  Idempotency-Key.
+- After an uncertain response, first use GET
+  /api/v1/assistant/ticket-drafts/{id}/outcome from the same account. This
+  returns the saved native ticket even after preview expiry or chat deletion.
+  A matching retry cannot create another ticket. Quiesce retry on conflict
+  and present a refreshed preview when the prior inputs are stale.
+- The chat-retention job removes unconfirmed expired or cancelled previews.
+  Confirmed rows retain a small receipt and the ticket ID, with the preview
+  text and raw file metadata cleared. INT-05 owns the browser confirmation
+  and recovery UX. No model invocation is needed for these commands.

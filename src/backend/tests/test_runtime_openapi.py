@@ -74,3 +74,28 @@ def test_knowledge_validation_does_not_echo_draft_body() -> None:
     assert response.status_code == 422
     assert "synthetic private text" not in response.text
     assert set(response.json()) == {"code", "message", "request_id"}
+
+
+def test_ticket_preview_openapi_parity() -> None:
+    published = json.loads(
+        (Path(__file__).resolve().parents[3] / "docs/api/openapi.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    runtime = create_app(settings=AuthSettings(frozenset())).openapi()
+    for suffix in ("", "/{id}", "/{id}/confirm", "/{id}/outcome"):
+        path = "/assistant/ticket-drafts" + suffix
+        actual = runtime["paths"]["/api/v1" + path]
+        expected = published["paths"][path]
+        assert set(expected) == set(actual)
+        for method, operation in actual.items():
+            assert {
+                key: value
+                for key, value in expected[method].items()
+                if not key.startswith("x-")
+            } == operation
+    for shape in ("DraftView", "FilePreview", "TicketCreate", "IntakeContext"):
+        assert (
+            published["components"]["schemas"][shape]
+            == runtime["components"]["schemas"][shape]
+        )

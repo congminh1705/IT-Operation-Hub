@@ -39,10 +39,13 @@ if database_dsn:
     bind_sla_scan(app, database, utc_now)
 
     from app.modules.assistant.storage import purge
+    from app.modules.assistant.ticket_drafts import purge_expired_drafts
 
     def purge_assistant_history() -> None:
         with database.transaction() as db:
-            purge(db, utc_now())
+            now = utc_now()
+            purge_expired_drafts(db, now)
+            purge(db, now)
 
     app.task(name="itoh.sla.purge_assistant_history")(purge_assistant_history)
     app.conf.beat_schedule["assistant-history-retention"] = {

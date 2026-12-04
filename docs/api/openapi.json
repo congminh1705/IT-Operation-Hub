@@ -8984,140 +8984,14 @@
         "x-implementation-status": "implemented"
       }
     },
-    "/assistant/ticket-drafts": {
-      "post": {
-        "operationId": "createTicketDraft",
-        "summary": "Create ticket draft",
+    "/assistant/ticket-drafts/{id}": {
+      "patch": {
         "tags": [
-          "Ticket confirmation"
+          "Administration",
+          "Assistant"
         ],
-        "description": "Owner preview only, no ticket/SLA created yet. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
-        "security": [
-          {
-            "SessionCookie": []
-          }
-        ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/Csrf"
-          },
-          {
-            "$ref": "#/components/parameters/Idempotency"
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": "Committed successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DraftView"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing/expired/revoked session.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Function or CSRF/Origin denied.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found or outside scope; identical safe response.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Field/business validation failed; no partial effects.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Dependency unavailable; no fabricated success.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "x-contract-id": "API13",
-        "x-required-roles": [
-          "REQUESTER",
-          "TECHNICIAN",
-          "IT_MANAGER",
-          "ADMIN"
-        ],
-        "x-data-scope": "Owner preview only, no ticket/SLA created yet.",
-        "x-implementation-status": "not-started",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/DraftCreate"
-              }
-            }
-          }
-        },
-        "x-source-use-cases": "UC-AI03, UC-OPS03",
-        "x-business-rules": "BR-02/20; preview digest/TTL/idempotency"
-      }
-    },
-    "/assistant/ticket-drafts/{id}/confirm": {
-      "post": {
-        "operationId": "confirmTicketDraft",
-        "summary": "Confirm ticket creation",
-        "tags": [
-          "Ticket confirmation"
-        ],
-        "description": "Owner digest/version/TTL confirmed; same Ticket service and idempotency, requester from session. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "summary": "Edit Draft",
+        "operationId": "editTicketDraft",
         "security": [
           {
             "SessionCookie": []
@@ -9130,19 +9004,371 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "format": "uuid",
+              "title": "Id"
             }
           },
           {
-            "$ref": "#/components/parameters/Csrf"
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           },
           {
-            "$ref": "#/components/parameters/Idempotency"
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
           }
         ],
         "responses": {
-          "201": {
-            "description": "Committed successfully.",
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftView"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Content Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "ticket": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "title": {
+                        "maxLength": 180,
+                        "minLength": 5,
+                        "title": "Title",
+                        "type": "string"
+                      },
+                      "description": {
+                        "maxLength": 10000,
+                        "minLength": 10,
+                        "title": "Description",
+                        "type": "string"
+                      },
+                      "type": {
+                        "enum": [
+                          "INCIDENT",
+                          "SERVICE_REQUEST"
+                        ],
+                        "title": "Type",
+                        "type": "string"
+                      },
+                      "category_id": {
+                        "format": "uuid",
+                        "title": "Category Id",
+                        "type": "string"
+                      },
+                      "impact": {
+                        "enum": [
+                          "HIGH",
+                          "MEDIUM",
+                          "LOW"
+                        ],
+                        "type": "string"
+                      },
+                      "urgency": {
+                        "enum": [
+                          "HIGH",
+                          "MEDIUM",
+                          "LOW"
+                        ],
+                        "type": "string"
+                      },
+                      "asset_id": {
+                        "anyOf": [
+                          {
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Asset Id"
+                      },
+                      "workflow_context": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "workflow_version_id": {
+                                "anyOf": [
+                                  {
+                                    "format": "uuid",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "title": "Workflow Version Id"
+                              },
+                              "workflow_type": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 120,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "title": "Workflow Type"
+                              },
+                              "goal": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 2000,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "title": "Goal"
+                              },
+                              "deadline": {
+                                "anyOf": [
+                                  {
+                                    "format": "date-time",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "title": "Deadline"
+                              },
+                              "machine_count": {
+                                "anyOf": [
+                                  {
+                                    "minimum": 1,
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "title": "Machine Count"
+                              },
+                              "employees": {
+                                "anyOf": [
+                                  {
+                                    "items": {
+                                      "maxLength": 120,
+                                      "minLength": 1,
+                                      "type": "string"
+                                    },
+                                    "maxItems": 10000,
+                                    "type": "array"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "title": "Employees"
+                              },
+                              "device_configuration": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 120,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "title": "Device Configuration"
+                              }
+                            },
+                            "title": "IntakeContext",
+                            "type": "object"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "description",
+                      "type",
+                      "category_id",
+                      "impact",
+                      "urgency"
+                    ],
+                    "title": "TicketCreate",
+                    "type": "object"
+                  },
+                  "files": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "filename": {
+                          "maxLength": 255,
+                          "title": "Filename",
+                          "type": "string"
+                        },
+                        "media_type": {
+                          "maxLength": 32,
+                          "title": "Media Type",
+                          "type": "string"
+                        },
+                        "content_base64": {
+                          "maxLength": 13333336,
+                          "title": "Content Base64",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "filename",
+                        "media_type",
+                        "content_base64"
+                      ],
+                      "title": "FileInput",
+                      "type": "object"
+                    },
+                    "maxItems": 5,
+                    "title": "Files",
+                    "type": "array"
+                  },
+                  "expectedVersion": {
+                    "minimum": 1,
+                    "title": "Expectedversion",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "ticket",
+                  "expectedVersion"
+                ],
+                "title": "DraftEdit",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "x-implementation-status": "implemented"
+      }
+    },
+    "/assistant/ticket-drafts/{id}/outcome": {
+      "get": {
+        "tags": [
+          "Administration",
+          "Assistant"
+        ],
+        "summary": "Draft Outcome",
+        "operationId": "getTicketDraftOutcome",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
@@ -9152,72 +9378,623 @@
             }
           },
           "401": {
-            "description": "Missing/expired/revoked session.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Unauthorized"
           },
           "403": {
-            "description": "Function or CSRF/Origin denied.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Forbidden"
           },
           "404": {
-            "description": "Not found or outside scope; identical safe response.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Not Found"
           },
           "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Content Too Large"
           },
           "422": {
-            "description": "Field/business validation failed; no partial effects.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Unprocessable Content"
           },
           "503": {
-            "description": "Dependency unavailable; no fabricated success.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-implementation-status": "implemented"
+      }
+    },
+    "/assistant/ticket-drafts": {
+      "post": {
+        "tags": [
+          "Administration",
+          "Assistant"
+        ],
+        "summary": "Create Ticket Preview",
+        "operationId": "createTicketDraft",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftView"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Content Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "ticket": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "title": {
+                        "maxLength": 180,
+                        "minLength": 5,
+                        "title": "Title",
+                        "type": "string"
+                      },
+                      "description": {
+                        "maxLength": 10000,
+                        "minLength": 10,
+                        "title": "Description",
+                        "type": "string"
+                      },
+                      "type": {
+                        "enum": [
+                          "INCIDENT",
+                          "SERVICE_REQUEST"
+                        ],
+                        "title": "Type",
+                        "type": "string"
+                      },
+                      "category_id": {
+                        "format": "uuid",
+                        "title": "Category Id",
+                        "type": "string"
+                      },
+                      "impact": {
+                        "enum": [
+                          "HIGH",
+                          "MEDIUM",
+                          "LOW"
+                        ],
+                        "type": "string"
+                      },
+                      "urgency": {
+                        "enum": [
+                          "HIGH",
+                          "MEDIUM",
+                          "LOW"
+                        ],
+                        "type": "string"
+                      },
+                      "asset_id": {
+                        "anyOf": [
+                          {
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Asset Id"
+                      },
+                      "workflow_context": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "workflow_version_id": {
+                                "anyOf": [
+                                  {
+                                    "format": "uuid",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "title": "Workflow Version Id"
+                              },
+                              "workflow_type": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 120,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "title": "Workflow Type"
+                              },
+                              "goal": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 2000,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "title": "Goal"
+                              },
+                              "deadline": {
+                                "anyOf": [
+                                  {
+                                    "format": "date-time",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "title": "Deadline"
+                              },
+                              "machine_count": {
+                                "anyOf": [
+                                  {
+                                    "minimum": 1,
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "title": "Machine Count"
+                              },
+                              "employees": {
+                                "anyOf": [
+                                  {
+                                    "items": {
+                                      "maxLength": 120,
+                                      "minLength": 1,
+                                      "type": "string"
+                                    },
+                                    "maxItems": 10000,
+                                    "type": "array"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "title": "Employees"
+                              },
+                              "device_configuration": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 120,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "title": "Device Configuration"
+                              }
+                            },
+                            "title": "IntakeContext",
+                            "type": "object"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "description",
+                      "type",
+                      "category_id",
+                      "impact",
+                      "urgency"
+                    ],
+                    "title": "TicketCreate",
+                    "type": "object"
+                  },
+                  "files": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "filename": {
+                          "maxLength": 255,
+                          "title": "Filename",
+                          "type": "string"
+                        },
+                        "media_type": {
+                          "maxLength": 32,
+                          "title": "Media Type",
+                          "type": "string"
+                        },
+                        "content_base64": {
+                          "maxLength": 13333336,
+                          "title": "Content Base64",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "filename",
+                        "media_type",
+                        "content_base64"
+                      ],
+                      "title": "FileInput",
+                      "type": "object"
+                    },
+                    "maxItems": 5,
+                    "title": "Files",
+                    "type": "array"
+                  },
+                  "conversation_id": {
+                    "format": "uuid",
+                    "title": "Conversation Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ticket",
+                  "conversation_id"
+                ],
+                "title": "DraftCreate",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "x-contract-id": "API13",
+        "x-required-roles": [
+          "REQUESTER",
+          "TECHNICIAN",
+          "IT_MANAGER",
+          "ADMIN"
+        ],
+        "x-data-scope": "Owner preview only, no ticket/SLA created yet.",
+        "x-implementation-status": "implemented",
+        "x-source-use-cases": "UC-AI03, UC-OPS03",
+        "x-business-rules": "BR-02/20; preview digest/TTL/idempotency"
+      }
+    },
+    "/assistant/ticket-drafts/{id}/confirm": {
+      "post": {
+        "tags": [
+          "Administration",
+          "Assistant"
+        ],
+        "summary": "Confirm Draft",
+        "operationId": "confirmTicketDraft",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketPublic"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Content Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "expectedVersion": {
+                    "minimum": 1,
+                    "title": "Expectedversion",
+                    "type": "integer"
+                  },
+                  "preview_digest": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "title": "Preview Digest",
+                    "type": "string"
+                  },
+                  "confirmed": {
+                    "const": true,
+                    "title": "Confirmed",
+                    "type": "boolean"
+                  },
+                  "files": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "filename": {
+                          "maxLength": 255,
+                          "title": "Filename",
+                          "type": "string"
+                        },
+                        "media_type": {
+                          "maxLength": 32,
+                          "title": "Media Type",
+                          "type": "string"
+                        },
+                        "content_base64": {
+                          "maxLength": 13333336,
+                          "title": "Content Base64",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "filename",
+                        "media_type",
+                        "content_base64"
+                      ],
+                      "title": "FileInput",
+                      "type": "object"
+                    },
+                    "maxItems": 5,
+                    "title": "Files",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "expectedVersion",
+                  "preview_digest",
+                  "confirmed"
+                ],
+                "title": "DraftConfirm",
+                "type": "object"
               }
             }
           }
@@ -9230,17 +10007,7 @@
           "ADMIN"
         ],
         "x-data-scope": "Owner digest/version/TTL confirmed; same Ticket service and idempotency, requester from session.",
-        "x-implementation-status": "not-started",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/DraftConfirm"
-              }
-            }
-          }
-        },
+        "x-implementation-status": "implemented",
         "x-source-use-cases": "UC-AI03, UC-OPS03",
         "x-business-rules": "BR-02/20; preview digest/TTL/idempotency"
       }
@@ -14396,89 +15163,63 @@
         ]
       },
       "TicketCreate": {
-        "type": "object",
         "properties": {
           "title": {
             "type": "string",
+            "maxLength": 180,
             "minLength": 5,
-            "maxLength": 180
+            "title": "Title"
           },
           "description": {
             "type": "string",
+            "maxLength": 10000,
             "minLength": 10,
-            "maxLength": 10000
+            "title": "Description"
           },
           "type": {
             "type": "string",
             "enum": [
               "INCIDENT",
               "SERVICE_REQUEST"
-            ]
+            ],
+            "title": "Type"
           },
           "category_id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Category Id"
           },
           "impact": {
-            "type": "string",
-            "enum": [
-              "HIGH",
-              "MEDIUM",
-              "LOW"
-            ]
+            "$ref": "#/components/schemas/Severity"
           },
           "urgency": {
-            "type": "string",
-            "enum": [
-              "HIGH",
-              "MEDIUM",
-              "LOW"
-            ]
+            "$ref": "#/components/schemas/Severity"
           },
           "asset_id": {
-            "type": "string",
-            "format": "uuid"
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asset Id"
           },
           "workflow_context": {
-            "type": "object",
-            "properties": {
-              "workflow_type": {
-                "type": "string"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IntakeContext"
               },
-              "goal": {
-                "type": "string"
-              },
-              "deadline": {
-                "type": "string",
-                "description": "ISO8601 UTC, offset required.",
-                "format": "date-time"
-              },
-              "workflow_version_id": {"type": ["string", "null"], "format": "uuid"},
-              "demo_employee_references": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "employees": {
-                "type": ["array", "null"],
-                "maxItems": 10000,
-                "items": {"type": "string", "minLength": 1, "maxLength": 120}
-              },
-              "device_configuration": {
-                "type": ["string", "null"],
-                "minLength": 1,
-                "maxLength": 120
-              },
-              "machine_count": {
-                "type": "integer",
-                "minimum": 1
+              {
+                "type": "null"
               }
-            },
-            "required": [],
-            "additionalProperties": false
+            ]
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "title",
           "description",
@@ -14487,7 +15228,7 @@
           "impact",
           "urgency"
         ],
-        "additionalProperties": false
+        "title": "TicketCreate"
       },
       "ClockLabel": {
         "type": "string",
@@ -16545,68 +17286,681 @@
         ],
         "title": "AssistantResult"
       },
-      "DraftCreate": {
-        "type": "object",
+      "DraftEdit": {
+        "additionalProperties": false,
         "properties": {
-          "conversation_id": {
-            "type": "string",
-            "format": "uuid"
-          },
           "ticket": {
-            "$ref": "#/components/schemas/TicketCreate"
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "maxLength": 180,
+                "minLength": 5,
+                "title": "Title",
+                "type": "string"
+              },
+              "description": {
+                "maxLength": 10000,
+                "minLength": 10,
+                "title": "Description",
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "INCIDENT",
+                  "SERVICE_REQUEST"
+                ],
+                "title": "Type",
+                "type": "string"
+              },
+              "category_id": {
+                "format": "uuid",
+                "title": "Category Id",
+                "type": "string"
+              },
+              "impact": {
+                "enum": [
+                  "HIGH",
+                  "MEDIUM",
+                  "LOW"
+                ],
+                "type": "string"
+              },
+              "urgency": {
+                "enum": [
+                  "HIGH",
+                  "MEDIUM",
+                  "LOW"
+                ],
+                "type": "string"
+              },
+              "asset_id": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Asset Id"
+              },
+              "workflow_context": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "workflow_version_id": {
+                        "anyOf": [
+                          {
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Workflow Version Id"
+                      },
+                      "workflow_type": {
+                        "anyOf": [
+                          {
+                            "maxLength": 120,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Workflow Type"
+                      },
+                      "goal": {
+                        "anyOf": [
+                          {
+                            "maxLength": 2000,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Goal"
+                      },
+                      "deadline": {
+                        "anyOf": [
+                          {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Deadline"
+                      },
+                      "machine_count": {
+                        "anyOf": [
+                          {
+                            "minimum": 1,
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Machine Count"
+                      },
+                      "employees": {
+                        "anyOf": [
+                          {
+                            "items": {
+                              "maxLength": 120,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "maxItems": 10000,
+                            "type": "array"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Employees"
+                      },
+                      "device_configuration": {
+                        "anyOf": [
+                          {
+                            "maxLength": 120,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Device Configuration"
+                      }
+                    },
+                    "title": "IntakeContext",
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "title",
+              "description",
+              "type",
+              "category_id",
+              "impact",
+              "urgency"
+            ],
+            "title": "TicketCreate",
+            "type": "object"
+          },
+          "files": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "filename": {
+                  "maxLength": 255,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "media_type": {
+                  "maxLength": 32,
+                  "title": "Media Type",
+                  "type": "string"
+                },
+                "content_base64": {
+                  "maxLength": 13333336,
+                  "title": "Content Base64",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "media_type",
+                "content_base64"
+              ],
+              "title": "FileInput",
+              "type": "object"
+            },
+            "maxItems": 5,
+            "title": "Files",
+            "type": "array"
+          },
+          "expectedVersion": {
+            "minimum": 1,
+            "title": "Expectedversion",
+            "type": "integer"
           }
         },
         "required": [
-          "conversation_id",
-          "ticket"
+          "ticket",
+          "expectedVersion"
         ],
-        "additionalProperties": false
+        "title": "DraftEdit",
+        "type": "object"
+      },
+      "DraftCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "ticket": {
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "maxLength": 180,
+                "minLength": 5,
+                "title": "Title",
+                "type": "string"
+              },
+              "description": {
+                "maxLength": 10000,
+                "minLength": 10,
+                "title": "Description",
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "INCIDENT",
+                  "SERVICE_REQUEST"
+                ],
+                "title": "Type",
+                "type": "string"
+              },
+              "category_id": {
+                "format": "uuid",
+                "title": "Category Id",
+                "type": "string"
+              },
+              "impact": {
+                "enum": [
+                  "HIGH",
+                  "MEDIUM",
+                  "LOW"
+                ],
+                "type": "string"
+              },
+              "urgency": {
+                "enum": [
+                  "HIGH",
+                  "MEDIUM",
+                  "LOW"
+                ],
+                "type": "string"
+              },
+              "asset_id": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Asset Id"
+              },
+              "workflow_context": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "workflow_version_id": {
+                        "anyOf": [
+                          {
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Workflow Version Id"
+                      },
+                      "workflow_type": {
+                        "anyOf": [
+                          {
+                            "maxLength": 120,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Workflow Type"
+                      },
+                      "goal": {
+                        "anyOf": [
+                          {
+                            "maxLength": 2000,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Goal"
+                      },
+                      "deadline": {
+                        "anyOf": [
+                          {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Deadline"
+                      },
+                      "machine_count": {
+                        "anyOf": [
+                          {
+                            "minimum": 1,
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Machine Count"
+                      },
+                      "employees": {
+                        "anyOf": [
+                          {
+                            "items": {
+                              "maxLength": 120,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "maxItems": 10000,
+                            "type": "array"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Employees"
+                      },
+                      "device_configuration": {
+                        "anyOf": [
+                          {
+                            "maxLength": 120,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Device Configuration"
+                      }
+                    },
+                    "title": "IntakeContext",
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "title",
+              "description",
+              "type",
+              "category_id",
+              "impact",
+              "urgency"
+            ],
+            "title": "TicketCreate",
+            "type": "object"
+          },
+          "files": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "filename": {
+                  "maxLength": 255,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "media_type": {
+                  "maxLength": 32,
+                  "title": "Media Type",
+                  "type": "string"
+                },
+                "content_base64": {
+                  "maxLength": 13333336,
+                  "title": "Content Base64",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "media_type",
+                "content_base64"
+              ],
+              "title": "FileInput",
+              "type": "object"
+            },
+            "maxItems": 5,
+            "title": "Files",
+            "type": "array"
+          },
+          "conversation_id": {
+            "format": "uuid",
+            "title": "Conversation Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket",
+          "conversation_id"
+        ],
+        "title": "DraftCreate",
+        "type": "object"
+      },
+      "FilePreview": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "media_type": {
+            "type": "string",
+            "title": "Media Type"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "filename",
+          "media_type",
+          "size_bytes",
+          "sha256"
+        ],
+        "title": "FilePreview"
+      },
+      "IntakeContext": {
+        "properties": {
+          "workflow_version_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Workflow Version Id"
+          },
+          "workflow_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Workflow Type"
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal"
+          },
+          "deadline": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline"
+          },
+          "machine_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Machine Count"
+          },
+          "employees": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "minLength": 1
+                },
+                "type": "array",
+                "maxItems": 10000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Employees"
+          },
+          "device_configuration": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Configuration"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "IntakeContext"
       },
       "DraftView": {
-        "type": "object",
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Id"
           },
           "version": {
             "type": "integer",
-            "minimum": 1
+            "title": "Version"
           },
           "preview_digest": {
-            "type": "string"
+            "type": "string",
+            "title": "Preview Digest"
           },
           "expires_at": {
             "type": "string",
-            "description": "ISO8601 UTC, offset required.",
-            "format": "date-time"
+            "format": "date-time",
+            "title": "Expires At"
           },
           "ticket": {
             "$ref": "#/components/schemas/TicketCreate"
+          },
+          "priority": {
+            "type": "string",
+            "title": "Priority"
+          },
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/FilePreview"
+            },
+            "type": "array",
+            "title": "Files"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "id",
           "version",
           "preview_digest",
           "expires_at",
-          "ticket"
+          "ticket",
+          "priority",
+          "team_id",
+          "files"
         ],
-        "additionalProperties": false
+        "title": "DraftView"
       },
       "DraftConfirm": {
-        "type": "object",
+        "additionalProperties": false,
         "properties": {
           "expectedVersion": {
-            "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "title": "Expectedversion",
+            "type": "integer"
           },
           "preview_digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Preview Digest",
             "type": "string"
           },
           "confirmed": {
-            "type": "boolean",
-            "const": true
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "files": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "filename": {
+                  "maxLength": 255,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "media_type": {
+                  "maxLength": 32,
+                  "title": "Media Type",
+                  "type": "string"
+                },
+                "content_base64": {
+                  "maxLength": 13333336,
+                  "title": "Content Base64",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "media_type",
+                "content_base64"
+              ],
+              "title": "FileInput",
+              "type": "object"
+            },
+            "maxItems": 5,
+            "title": "Files",
+            "type": "array"
           }
         },
         "required": [
@@ -16614,7 +17968,8 @@
           "preview_digest",
           "confirmed"
         ],
-        "additionalProperties": false
+        "title": "DraftConfirm",
+        "type": "object"
       },
       "AssetKey": {
         "type": "string",
