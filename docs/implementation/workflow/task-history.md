@@ -20029,3 +20029,227 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - Parent remains EPIC_IN_PROGRESS pending INT-05 browser integration.
 - No tests were rerun for this status update. [Regression evidence](#shared-ops-13-regression-evidence) records 137 passes and one Linux-only skip.
 - Delivery: [PR #84](https://github.com/congminh1705/IT-Operation-Hub/pull/84) is open against main from phase-b/ops-13-confirmed-task-progress.
+
+<a id="task-ops-14-01-attempt-01"></a>
+
+### OPS-14.01 - Attempt 01 - 2026-12-04T21:31:28+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-14.01/attempt-01
+- Task: [Task specification](../tasks/OPS-14.01.md)
+- Parent / phase: OPS-14 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T21:31:28+07:00
+- State before / after: pending / review.
+- Previous attempt / correction: first implementation from main at b87d932 after PR #84 merged.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Resolve a closed inventory of management intents into trusted form metadata or a documented native handoff.
+- Delivered this attempt: Sixteen intent keys are inventoried. The resolver accepts only the intent and returns non-cacheable metadata. Unknown intents, endpoint/actor overrides and account or credential fields are rejected.
+- Incomplete scope / deviations: Workspace UI wiring belongs to OPS-15.02. Browser acceptance belongs to INT-05.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/management_forms.py and src/backend/app/modules/organization/http.py | Form registry and authenticated metadata resolver | Inventory management intents and secure form ownership |
+| src/backend/tests/test_assistant_management_forms.py | API verification | Test authorization, reviewed mappings and absence of private form data |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Registry completeness and secret-field exclusion | Resolve a closed inventory of management intents into trusted form metadata or a documented native handoff. | Admin could resolve every catalog key. IT Manager could resolve management keys but could not resolve account creation. Requester and Technician were denied. Extra fields and arbitrary intents did not produce a chat turn or domain event. | pass | [API tests](../../../src/backend/tests/test_assistant_management_forms.py) |
+| Integrated browser behavior | Verify actual workspace form and native effect | Assigned to OPS-15.02 and INT-05 | not-run | [Parent coverage](../package-task-coverage.md#ops-14) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops14Temp -q --tb=short tests/test_assistant_management_forms.py | Scoped API and native regressions pass | 1 passed, 1 warning. | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Ruff passed. Mypy checked 96 source files. | pass |
+| repository root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Generated contract compiles and adapter checks pass | Typecheck and 14 adapter checks passed. | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex. PO review pending.
+- Findings / resolution: First test failed because the default validation response echoed the rejected value. Added the route to the standard redacted validation envelope and reran successfully.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: No scoped backend blocker. Browser form and real UI effect were not tested.
+- Required resolution / owner: PO reviews the three backend leaves. OPS-15.02 wires workspace forms and INT-05 verifies integrated behavior.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-14.01.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: [Integration notes](../../../src/backend/README.md#trusted-management-forms-ops-14), [shared regression](#shared-ops-14-regression-evidence).
+- Commit / build / environment: 463723c on phase-b/ops-14-trusted-management-forms. PostgreSQL and Redis on local WSL.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review, owner PO.
+- Current context: updated with all three reports.
+- Parent state: EPIC_IN_PROGRESS pending PO acceptance and INT-05.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Joint PO review of OPS-14.01, OPS-14.02 and OPS-14.03 before opening the Parent PR.
+- Eligibility / remaining prerequisite: OPS-15.01 requires done OPS-14.03, OPS-09.02 and WF-10.02. Confirm this delivery is merged before starting another Parent.
+
+<a id="task-ops-14-02-attempt-01"></a>
+
+### OPS-14.02 - Attempt 01 - 2026-12-04T21:31:28+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-14.02/attempt-01
+- Task: [Task specification](../tasks/OPS-14.02.md)
+- Parent / phase: OPS-14 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T21:31:28+07:00
+- State before / after: pending / review.
+- Previous attempt / correction: first implementation from main at b87d932 after PR #84 merged.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Bind confirmed ticket/task assignment, assignment lock and proposal decisions to their existing native operations.
+- Delivered this attempt: The four forms resolve to reviewed operations with the existing mutation headers. Native services retain role, version, reason, feasibility and lock checks. An approved proposal reports execution Pending until its separate workflow commits an effect.
+- Incomplete scope / deviations: Workspace UI wiring belongs to OPS-15.02. Browser acceptance belongs to INT-05.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/management_forms.py and src/backend/app/modules/organization/http.py | Form registry and authenticated metadata resolver | Execute bounded assignment, lock and approval cards |
+| src/backend/tests/test_assistant_management_forms.py | API verification | Test authorization, reviewed mappings and absence of private form data |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Forged role, stale approval, manual lock and capacity | Bind confirmed ticket/task assignment, assignment lock and proposal decisions to their existing native operations. | Requester/Technician could not obtain management cards. The real command suite rejected manual-lock violations, infeasible capacity, expired and superseded approvals. Approval and execution stayed separate. | pass | [API tests](../../../src/backend/tests/test_assistant_management_forms.py) |
+| Integrated browser behavior | Verify actual workspace form and native effect | Assigned to OPS-15.02 and INT-05 | not-run | [Parent coverage](../package-task-coverage.md#ops-14) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops14Temp -q --tb=short tests/test_assistant_management_forms.py tests/test_manual_allocation.py tests/test_exception_proposals.py tests/test_ticket_lifecycle.py | Scoped API and native regressions pass | 10 passed, 1 warning. | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Ruff passed. Mypy checked 96 source files. | pass |
+| repository root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Generated contract compiles and adapter checks pass | Typecheck and 14 adapter checks passed. | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex. PO review pending.
+- Findings / resolution: Initial run had 2 failures and 8 passes. Ticket assignment enforced mutation headers at runtime but omitted them from runtime OpenAPI. Declared them and recovered Redis connectivity on the isolated WSL bridge. Rerun passed.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: No scoped backend blocker. Browser form and real UI effect were not tested.
+- Required resolution / owner: PO reviews the three backend leaves. OPS-15.02 wires workspace forms and INT-05 verifies integrated behavior.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-14.02.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: [Integration notes](../../../src/backend/README.md#trusted-management-forms-ops-14), [shared regression](#shared-ops-14-regression-evidence).
+- Commit / build / environment: 3e1c60a on phase-b/ops-14-trusted-management-forms. PostgreSQL and Redis on local WSL.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review, owner PO.
+- Current context: updated with all three reports.
+- Parent state: EPIC_IN_PROGRESS pending PO acceptance and INT-05.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Joint PO review of OPS-14.01, OPS-14.02 and OPS-14.03 before opening the Parent PR.
+- Eligibility / remaining prerequisite: OPS-15.01 requires done OPS-14.03, OPS-09.02 and WF-10.02. Confirm this delivery is merged before starting another Parent.
+
+<a id="task-ops-14-03-attempt-01"></a>
+
+### OPS-14.03 - Attempt 01 - 2026-12-04T21:31:28+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-14.03/attempt-01
+- Task: [Task specification](../tasks/OPS-14.03.md)
+- Parent / phase: OPS-14 / Phase B
+- Executor: Codex
+- Started at: exact start time not captured.
+- Ended at: 2026-12-04T21:31:28+07:00
+- State before / after: pending / review.
+- Previous attempt / correction: first implementation from main at b87d932 after PR #84 merged.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Bind asset forms to their existing commands and D-29 provisioning to the Admin-only Users form.
+- Delivered this attempt: Five asset operations use native forms. Users provisioning and access changes use Admin-only secure handoff. The assistant resolver has no provisioning payload and accepts no credential, proof, account fields, or client dispatch override.
+- Incomplete scope / deviations: Workspace UI wiring belongs to OPS-15.02. Browser acceptance belongs to INT-05.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/management_forms.py and src/backend/app/modules/organization/http.py | Form registry and authenticated metadata resolver | Execute authorized asset and account native confirmations |
+| src/backend/tests/test_assistant_management_forms.py | API verification | Test authorization, reviewed mappings and absence of private form data |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Actor, stale/duplicate, provisioning and private inputs | Bind asset forms to their existing commands and D-29 provisioning to the Admin-only Users form. | Manager could resolve asset forms but could not get either Admin form or submit provisioning. Admin without valid proof was denied. A chat message with a labelled password was rejected without a stored turn. Native asset and provisioning tests included stale versions, duplicate requests and credential handling. | pass | [API tests](../../../src/backend/tests/test_assistant_management_forms.py) |
+| Integrated browser behavior | Verify actual workspace form and native effect | Assigned to OPS-15.02 and INT-05 | not-run | [Parent coverage](../package-task-coverage.md#ops-14) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops14Temp -q --tb=short tests/test_assistant_management_forms.py tests/test_asset_catalog.py tests/test_asset_lifecycle.py tests/test_planning_inventory.py tests/test_organization.py tests/test_access_lifecycle.py tests/test_private_assistant.py tests/test_runtime_openapi.py | Scoped API and native regressions pass | 26 passed, 1 warning. | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Ruff passed. Mypy checked 96 source files. | pass |
+| repository root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Generated contract compiles and adapter checks pass | Typecheck and 14 adapter checks passed. | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex. PO review pending.
+- Findings / resolution: Initial command used an incorrect inventory test filename and ran no tests. Corrected the path. Contract adds one resolver operation and does not add a management mutation endpoint.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: No scoped backend blocker. Browser form and real UI effect were not tested.
+- Required resolution / owner: PO reviews the three backend leaves. OPS-15.02 wires workspace forms and INT-05 verifies integrated behavior.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Task evidence](../tasks/OPS-14.03.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: [Integration notes](../../../src/backend/README.md#trusted-management-forms-ops-14), [shared regression](#shared-ops-14-regression-evidence).
+- Commit / build / environment: bf69658 on phase-b/ops-14-trusted-management-forms. PostgreSQL and Redis on local WSL.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated.
+- Execution-board task row: review, owner PO.
+- Current context: updated with all three reports.
+- Parent state: EPIC_IN_PROGRESS pending PO acceptance and INT-05.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Joint PO review of OPS-14.01, OPS-14.02 and OPS-14.03 before opening the Parent PR.
+- Eligibility / remaining prerequisite: OPS-15.01 requires done OPS-14.03, OPS-09.02 and WF-10.02. Confirm this delivery is merged before starting another Parent.
+
+#### Shared OPS-14 regression evidence
+
+| Working directory | Command / environment | Result | Outcome |
+| --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops14Temp -q --tb=short on Windows with PostgreSQL/pgvector and Redis through the isolated WSL bridge | Exit 0. 140 passed, 1 Linux worker SIGKILL test skipped and 1 Starlette deprecation warning in 179.58s. | pass |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $ops14Temp -q --tb=short tests/test_assistant_management_forms.py | 3 passed on final fixtures after strengthening the audit assertion to verify zero audit rows from metadata resolution and invalid inputs. | pass |
+| repository root | src/backend/.venv/Scripts/python.exe docs/api/generate_frontend_contract.py --check | 49 reviewed operations match. The backend suite ran runtime parity checks. | pass |

@@ -84,10 +84,7 @@ def test_form_inventory_rejects_inputs_and_is_read_only(database: Database) -> N
     with database.session() as db:
         assert db.scalar(select(func.count()).select_from(ChatTurn)) == 0
         assert db.scalar(select(func.count()).select_from(DomainEvent)) == 0
-        assert not any(
-            "synthetic-private-field" in str(row)
-            for row in db.scalars(select(AuditLog))
-        )
+        assert db.scalar(select(func.count()).select_from(AuditLog)) == 0
 
 
 def test_assignment_lock_and_approval_cards_resolve_native_commands(
