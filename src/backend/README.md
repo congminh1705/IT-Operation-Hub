@@ -638,3 +638,35 @@ verification. No migration is required.
   Auth, validation and unavailable errors return the standard error envelope.
 - INT-06 owns browser wiring, including loading, refresh/error presentation
   and drill-down navigation. No migration is required.
+
+
+### Management reports (OPS-17)
+
+`GET /api/v1/reports?metric_id=MET01` is available to IT Manager and Admin.
+The response returns a current `as_of`, filters, the source population
+total and a page from that population. It uses current scope and one
+PostgreSQL snapshot per request. Reuse the same inputs for drill-downs
+and refresh counts if the source has changed between requests.
+
+| Metrics | Source and filters |
+| --- | --- |
+| MET01–04 | Current unfinished queue across all creation dates. Current SLA uses unfinished clocks and gives overdue precedence. |
+| MET05–06 | Created-ticket cohort, current state/priority/team groups and local creation days, including zero-count days. |
+| MET07–08 | Latest persisted resolution through the query timestamp, including tickets reopened afterwards. MET08 uses active intervals through that resolution. It returns a separate measured sample count and a null mean for zero samples. |
+| MET09 | Current unfinished-ticket counts grouped by assignee, including an explicit unassigned group. Counts include active, Pending and current overdue subsets. |
+| MET10 | Non-retired warranty due dates from local today through day 30 inclusive. Expired and missing dates have separate counts and pages. |
+| MET15 | Created-ticket cohort with at least one persisted breach, independent of current SLA label. |
+
+`from_date` and `to_date` define an inclusive range of up to 31 local dates
+for cohorts. The response translates those dates to a half-open
+`Asia/Ho_Chi_Minh` interval. Current queue and warranty reports do not
+use cohort dates. Ticket drill-down supports current `team_id`, `state`,
+`priority` and `assignee` filters. Use `day` on MET06 or MET07,
+`assignee=unassigned` for the workload bucket, or
+`warranty_bucket=EXPIRING|EXPIRED|UNKNOWN` for MET10. Warranty supports a
+current team filter and carries no asset serials. Fields for unrelated
+ticket metrics are not included in the warranty response.
+
+The API returns private non-cacheable responses and does not invoke AI.
+INT-06 owns the live reports UI. Render a dash for a null active mean.
+No migration is required.

@@ -163,7 +163,13 @@ from app.modules.organization.handover import (
 )
 from app.modules.organization.models import Department, Team, TeamMember
 from app.modules.organization.team_scope import lock_team_configuration
-from app.modules.reports.tickets import ReportFilters, TicketMetricReport, ticket_report
+from app.modules.reports.tickets import (
+    ReportFilters,
+    ReportMetric,
+    TicketMetricReport,
+    ticket_report,
+)
+from app.modules.reports.warranty import WarrantyMetricReport, warranty_report
 from app.modules.sla.policy import (
     PolicyRevision,
     PolicyUpdate,
@@ -483,15 +489,16 @@ def organization_router(
     @router.get(
         "/reports",
         operation_id="getReports",
-        response_model=TicketMetricReport,
+        response_model=TicketMetricReport | WarrantyMetricReport,
         tags=["Operations"],
         dependencies=[session_cookie_dependency(settings)],
         responses=assistant_errors,
     )
     def read_report(request: Request, filters: Annotated[ReportFilters, Query()]) -> Response:
+        report = warranty_report if filters.metric_id == ReportMetric.WARRANTY else ticket_report
         return query(
             request,
-            lambda db, actor: ticket_report(db, actor, filters, read_utc(configured().clock)),
+            lambda db, actor: report(db, actor, filters, read_utc(configured().clock)),
             admin=False,
             consistent_snapshot=True,
         )

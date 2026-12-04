@@ -33,6 +33,7 @@ class ReportMetric(StrEnum):
     RESOLVED = "MET07"
     ACTIVE_RESOLUTION = "MET08"
     WORKLOAD = "MET09"
+    WARRANTY = "MET10"
     HISTORICAL_BREACH = "MET15"
 
 
@@ -59,6 +60,7 @@ class ReportFilters(BaseModel):
     state: TicketStatus | None = None
     priority: Priority | None = None
     assignee: UUID | Literal["unassigned"] | None = None
+    warranty_bucket: Literal["EXPIRING", "EXPIRED", "UNKNOWN"] | None = None
     page: int = Field(default=1, ge=1, le=1_000_000)
     page_size: int = Field(default=20, ge=1, le=100)
 
@@ -214,6 +216,8 @@ def ticket_report(
 ) -> TicketMetricReport:
     require_management(actor)
     metric = filters.metric_id
+    if metric == ReportMetric.WARRANTY or filters.warranty_bucket is not None:
+        raise TicketCommandRejected(422, "INVALID_REPORT_FILTER")
     window = None if metric in QUEUE_METRICS else report_window(filters, now)
     if filters.day is not None and (
         metric not in DAILY_METRICS

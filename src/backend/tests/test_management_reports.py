@@ -1,4 +1,4 @@
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
@@ -9,6 +9,7 @@ from test_ticket_reads import create_ticket
 from app.infrastructure.database import Database
 from app.infrastructure.events import Actor, Target, enqueue_event
 from app.main import create_app
+from app.modules.assets.inventory import InventoryAsset
 from app.modules.auth.service import AuthService
 from app.modules.tickets.models import Ticket, TicketSLABreach
 
@@ -255,3 +256,70 @@ def test_report_duration_and_workload_use_native_histories(database: Database) -
         UUID(read("MET09", assignee=str(admin_id))["items"][0]["id"])
         == identifiers["reopened"]
     )
+
+
+def test_warranty_local_bounds_scope_and_paging(database: Database) -> None:
+    _, team = prepare_catalog(database)
+    instant = datetime(2026, 12, 3, 17, 15, tzinfo=UTC)
+    app = create_app(AuthService(database, clock=lambda: instant), SETTINGS)
+    admin, manager, owner, tech = [TestClient(app, base_url=ORIGIN) for _ in range(4)]
+    admin_id, _ = actor(database, admin, "ADMIN")
+    actor(database, manager, "IT_MANAGER")
+    actor(database, owner, "REQUESTER")
+    actor(database, tech, "TECHNICIAN")
+    filters = {"metric_id": "MET10"}
+    assert owner.get(REPORTS, params=filters).status_code == 403
+    assert tech.get(REPORTS, params=filters).status_code == 403
+    assert (
+        admin.get(REPORTS, params={**filters, "warranty_bucket": "outside"}).status_code
+        == 422
+    )
+    assert admin.get(REPORTS, params={**filters, "priority": "P2"}).status_code == 422
+    today = date(2026, 12, 4)
+    end = today + timedelta(days=30)
+    with database.transaction() as db:
+        for code, expiry, state in (
+            ("TODAY", today, "In Use"),
+            ("LAST", end, "Under Repair"),
+            ("OUTSIDE", end + timedelta(days=1), "In Stock"),
+            ("EXPIRED", today - timedelta(days=1), "In Stock"),
+            ("UNKNOWN", None, "In Stock"),
+            ("RETIRED", today, "Retired"),
+        ):
+            db.add(
+                InventoryAsset(
+                    id=uuid4(),
+                    team_id=UUID(team),
+                    code=code,
+                    asset_type="LAPTOP",
+                    state=state,
+                    serial="INTERNAL-" + code,
+                    source_ref="fixture",
+                    source_version=1,
+                    version=1,
+                    recorded_at=instant,
+                    recorded_by=admin_id,
+                    warranty_expiry=expiry,
+                )
+            )
+
+    def read(client=manager, **params):
+        response = client.get(REPORTS, params={**filters, **params})
+        assert response.status_code == 200, response.text
+        assert response.headers["cache-control"] == "no-store"
+        return response.json()
+
+    first = read(page_size=1, team_id=team)
+    next_page = read(client=admin, page_size=1, page=2, team_id=team)
+    assert datetime.fromisoformat(first["as_of"]) == instant
+    assert first["today"] == today.isoformat() and first["through"] == end.isoformat()
+    assert first["expiring_total"] == first["total"] == next_page["total"] == 2
+    assert first["expired_total"] == first["unknown_total"] == 1
+    assert {first["items"][0]["code"], next_page["items"][0]["code"]} == {
+        "TODAY",
+        "LAST",
+    }
+    assert "serial" not in first["items"][0]
+    assert read(warranty_bucket="EXPIRED")["items"][0]["code"] == "EXPIRED"
+    assert read(warranty_bucket="UNKNOWN")["items"][0]["code"] == "UNKNOWN"
+    assert read(team_id=str(uuid4()))["total"] == 0
