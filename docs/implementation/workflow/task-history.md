@@ -19859,3 +19859,11 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 | Working directory | Command / environment | Result | Outcome |
 | --- | --- | --- | --- |
 | src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short on Windows with PostgreSQL (pgvector) and Redis | Exit 0. 135 passed, 1 platform-specific test skipped, 1 Starlette test-client deprecation warning (164.91s). Includes the final card fixtures and runtime OpenAPI. | pass |
+
+<a id="ops12-po-acceptance"></a>
+
+### OPS-12 PO acceptance - 2026-12-04
+
+- PO accepted OPS-12.01 and OPS-12.02 and requested the Parent PR. Both tasks moved from review to done.
+- Parent remains EPIC_IN_PROGRESS pending INT-05 browser integration.
+- No tests were rerun for this status update. [Regression evidence](#shared-ops-12-regression-evidence) records 135 passes and one platform-specific skip.
