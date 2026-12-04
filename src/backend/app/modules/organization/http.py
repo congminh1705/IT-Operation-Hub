@@ -163,6 +163,7 @@ from app.modules.organization.handover import (
 )
 from app.modules.organization.models import Department, Team, TeamMember
 from app.modules.organization.team_scope import lock_team_configuration
+from app.modules.reports.tickets import ReportFilters, TicketMetricReport, ticket_report
 from app.modules.sla.policy import (
     PolicyRevision,
     PolicyUpdate,
@@ -478,6 +479,22 @@ def organization_router(
     assistant_errors: dict[int | str, dict[str, Any]] = {
         code: {"model": Error} for code in (401, 403, 404, 409, 422, 503)
     }
+
+    @router.get(
+        "/reports",
+        operation_id="getReports",
+        response_model=TicketMetricReport,
+        tags=["Operations"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def read_report(request: Request, filters: Annotated[ReportFilters, Query()]) -> Response:
+        return query(
+            request,
+            lambda db, actor: ticket_report(db, actor, filters, read_utc(configured().clock)),
+            admin=False,
+            consistent_snapshot=True,
+        )
 
     @router.get(
         "/dashboards/requester",
