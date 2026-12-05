@@ -85,6 +85,7 @@ def create_app(
             "getAssistantWorkspaceActivity",
             "getRequesterDashboard",
             "getReports",
+            "getCoordinationReport",
             "getTechnicianDashboard",
             "getAssistantWorkspaceRun",
             "createTicketDraft",

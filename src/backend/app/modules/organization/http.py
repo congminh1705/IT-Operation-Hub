@@ -163,6 +163,11 @@ from app.modules.organization.handover import (
 )
 from app.modules.organization.models import Department, Team, TeamMember
 from app.modules.organization.team_scope import lock_team_configuration
+from app.modules.reports.coordination import (
+    CoordinationFilters,
+    CoordinationReport,
+    coordination_report,
+)
 from app.modules.reports.tickets import (
     ReportFilters,
     ReportMetric,
@@ -499,6 +504,24 @@ def organization_router(
         return query(
             request,
             lambda db, actor: report(db, actor, filters, read_utc(configured().clock)),
+            admin=False,
+            consistent_snapshot=True,
+        )
+
+    @router.get(
+        "/reports/coordination",
+        operation_id="getCoordinationReport",
+        response_model=CoordinationReport,
+        tags=["Operations"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def read_coordination_report(
+        request: Request, filters: Annotated[CoordinationFilters, Query()]
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: coordination_report(db, actor, filters, read_utc(configured().clock)),
             admin=False,
             consistent_snapshot=True,
         )

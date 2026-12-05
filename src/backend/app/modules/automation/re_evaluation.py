@@ -17,6 +17,7 @@ from app.infrastructure.database import Database
 from app.infrastructure.events import Actor, SafeFacts, Target, enqueue_event
 from app.infrastructure.models import DomainEvent
 from app.modules.auth.models import Account
+from app.modules.automation.action_outcomes import remember_assignment_refusal
 from app.modules.automation.affected_work import (
     RE_EVALUATION_EVENT,
     RISK_EVENTS,
@@ -333,9 +334,10 @@ def affected_work_handler(
                         or snapshot.policy_version != context.policy_version
                     ):
                         continue
+                    intent_id = intent_for(event, item, "assignment")
                     result = run_assignment_delivery(
                         database,
-                        intent_for(event, item, "assignment"),
+                        intent_id,
                         snapshot,
                         clock,
                         source_current=partial(
@@ -346,6 +348,11 @@ def affected_work_handler(
                     if result["status"] == "succeeded":
                         assigned += 1
                         continue
+                    if isinstance(status := result["status"], str):
+                        remember_assignment_refusal(
+                            database, intent_id, event.id, item.id, context.team_id,
+                            status, read_utc(clock),
+                        )
                 exceptions += request_review(database, event, item, context, clock)
             except TicketCommandRejected:
                 continue

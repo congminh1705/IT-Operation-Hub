@@ -50,19 +50,22 @@ STOP_EVENTS = {"ticket.pending", "ticket.resolved", "ticket.cancelled"}
 RESUME_EVENTS = {"ticket.resumed", "ticket.reopened"}
 
 
-class ReportFilters(BaseModel):
+class ReportPeriodFilters(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    metric_id: ReportMetric
     from_date: date | None = None
     to_date: date | None = None
-    day: date | None = None
     team_id: UUID | None = None
+    page: int = Field(default=1, ge=1, le=1_000_000)
+    page_size: int = Field(default=20, ge=1, le=100)
+
+
+class ReportFilters(ReportPeriodFilters):
+    metric_id: ReportMetric
+    day: date | None = None
     state: TicketStatus | None = None
     priority: Priority | None = None
     assignee: UUID | Literal["unassigned"] | None = None
     warranty_bucket: Literal["EXPIRING", "EXPIRED", "UNKNOWN"] | None = None
-    page: int = Field(default=1, ge=1, le=1_000_000)
-    page_size: int = Field(default=20, ge=1, le=100)
 
 
 class ReportWindow(BaseModel):
@@ -123,7 +126,7 @@ def require_management(actor: Account) -> None:
         raise TicketCommandRejected(403, "FORBIDDEN")
 
 
-def report_window(filters: ReportFilters, now: datetime) -> ReportWindow:
+def report_window(filters: ReportPeriodFilters, now: datetime) -> ReportWindow:
     today = now.astimezone(BUSINESS_ZONE).date()
     end = filters.to_date or today
     # Allow the same inclusive 31-day window as the report UI.
