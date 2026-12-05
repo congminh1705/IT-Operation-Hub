@@ -20974,3 +20974,158 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - Parent remains EPIC_IN_PROGRESS pending INT-06. Per-run or team usage, invoice cost and pricing estimates remain unavailable from the current ledger.
 - No tests were rerun for this documentation update. [Regression evidence](#shared-ops-18-regression-evidence) records 149 passes and one Linux-only skip.
 - Delivery: [PR #89](https://github.com/congminh1705/IT-Operation-Hub/pull/89) is open against main. OPS-19.01 awaits merge verification.
+
+
+<a id="task-ops-19-01-attempt-01"></a>
+
+### OPS-19.01 - Attempt 01 - 2026-12-06T01:26:52+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-19.01/attempt-01
+- Task: [task specification](../tasks/OPS-19.01.md)
+- Parent / phase: OPS-19 / Phase B
+- Executor: Codex
+- Started at: 2026-12-06T01:18:26+07:00 (Asia/Bangkok)
+- Ended at: 2026-12-06T01:26:52+07:00 (Asia/Bangkok)
+- State before / after: pending / review
+- Previous attempt / correction: none; first implementation.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Map authorized questions to existing metric/filter queries.
+- Delivered this attempt: Allowlisted organization metric IDs and selected question aliases route to native ticket, warranty, coordination and usage reports. Responses carry scope, source, filters, time and a drill-down link.
+- Incomplete scope / deviations: Browser wiring and real-model validation belong to later integration/acceptance. Intent vocabulary uses numeric IDs and bounded aliases. Query parameters use the existing period/team/pagination filter contract.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/report_facts.py | resolve_metric, read_report_facts | Reuse native calculations and access checks |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Parent criteria 1 and 2 | Authorized intent, no arbitrary SQL, R/T denied | Same API summaries for native filters and fixed clock, role checks and unsupported/ambiguous inputs passed | pass | [Parity and role tests](../../../src/backend/tests/test_assistant_report_facts.py) |
+| Integration closure | Live browser and provider evidence | Assigned to INT-05/06 and QA-04 | not-run | [Coverage](../package-task-coverage.md#ops-19) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest tests/test_assistant_report_facts.py tests/test_private_assistant.py tests/test_management_reports.py tests/test_usage_report.py tests/test_coordination_reports.py tests/test_runtime_openapi.py -q --tb=short | Authorization, metric parity, metered provider and response contracts | 20 passed, one Starlette warning | pass |
+| Repository root | [Shared regression evidence](#shared-ops-19-regression-evidence) | Regression and contract evidence | See results below | pass |
+
+#### 6. Review
+
+- Type / reviewer: Self-review / Codex. PO review pending.
+- Findings / resolution: MET22 stays Admin-only. The model may select a verified highlight, and unverified output falls back to native facts. No report data goes to a provider without the explicitly trusted isolated synthetic profile.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: None for Phase B review. INT-05/06 browser closure and QA-04 real-model evidence remain open.
+- Required resolution / owner: PO review for Phase B, respective INT/QA owners for application acceptance.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/OPS-19.01.md#6-evidence-and-handoff)
+- Logs / screenshots / reports: [Shared checks](#shared-ops-19-regression-evidence); no browser screenshots in this backend slice.
+- Commit / build / environment: 67ce1bd on phase-b/ops-19-assistant-report-explanations; PostgreSQL and Redis in local WSL under Windows.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: Updated with this report link.
+- Execution-board task row: review, owner PO.
+- Current context: Updated with the OPS-19 review summary and report links.
+- Parent state: EPIC_IN_PROGRESS pending PO and integration review.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Joint PO review for OPS-19.01 and OPS-19.02.
+- Eligibility / remaining prerequisite: Open the Parent PR on PO request. INT-05.01 also requires INT-03.03, INT-04.02 and OPS-15.02 done.
+
+
+<a id="task-ops-19-02-attempt-01"></a>
+
+### OPS-19.02 - Attempt 01 - 2026-12-06T01:26:52+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-19.02/attempt-01
+- Task: [task specification](../tasks/OPS-19.02.md)
+- Parent / phase: OPS-19 / Phase B
+- Executor: Codex
+- Started at: 2026-12-06T01:18:26+07:00 (Asia/Bangkok)
+- Ended at: 2026-12-06T01:26:52+07:00 (Asia/Bangkok)
+- State before / after: pending / review
+- Previous attempt / correction: none; first implementation.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Explain verified native facts and preserve no-data and unknown-cost meanings.
+- Delivered this attempt: Private assistant messages accept report_filters. Synthetic metered provider can choose a verified highlight. Native data stays authoritative and remains available when model output is rejected or unavailable. History requires current scope and stores the report selector rather than a report snapshot.
+- Incomplete scope / deviations: Browser wiring and real-model validation belong to later integration/acceptance. Intent vocabulary uses numeric IDs and bounded aliases. Query parameters use the existing period/team/pagination filter contract.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/assistant/service.py and storage.py | Report turn, sanitized provider request, source-current history | Existing chat endpoint |
+| docs/api/openapi.json and src/frontend/src/lib/api/contract.generated.ts | Optional report_filters | API contract |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Parent criterion 3, TC-AI09 and TC-AI17 backend coverage | Matching facts and links, explicit empty/unknown, revoked output withheld | Native API parity, null cost, private history and role downgrade, synthetic no-data and rejected fabricated number passed | pass | [Report API](../../../src/backend/tests/test_assistant_report_facts.py), [metered model](../../../src/backend/tests/test_private_assistant.py) |
+| Integration closure | Live browser and provider evidence | Assigned to INT-05/06 and QA-04 | not-run | [Coverage](../package-task-coverage.md#ops-19) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest tests/test_assistant_report_facts.py tests/test_private_assistant.py tests/test_management_reports.py tests/test_usage_report.py tests/test_coordination_reports.py tests/test_runtime_openapi.py -q --tb=short | Authorization, metric parity, metered provider and response contracts | 20 passed, one Starlette warning | pass |
+| Repository root | [Shared regression evidence](#shared-ops-19-regression-evidence) | Regression and contract evidence | See results below | pass |
+
+#### 6. Review
+
+- Type / reviewer: Self-review / Codex. PO review pending.
+- Findings / resolution: MET22 stays Admin-only. The model may select a verified highlight, and unverified output falls back to native facts. No report data goes to a provider without the explicitly trusted isolated synthetic profile.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: None for Phase B review. INT-05/06 browser closure and QA-04 real-model evidence remain open.
+- Required resolution / owner: PO review for Phase B, respective INT/QA owners for application acceptance.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/OPS-19.02.md#6-evidence-and-handoff)
+- Logs / screenshots / reports: [Shared checks](#shared-ops-19-regression-evidence); no browser screenshots in this backend slice.
+- Commit / build / environment: 67b49a8 on phase-b/ops-19-assistant-report-explanations; PostgreSQL and Redis in local WSL under Windows.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: Updated with this report link.
+- Execution-board task row: review, owner PO.
+- Current context: Updated with the OPS-19 review summary and report links.
+- Parent state: EPIC_IN_PROGRESS pending PO and integration review.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Joint PO review for OPS-19.01 and OPS-19.02.
+- Eligibility / remaining prerequisite: Open the Parent PR on PO request. INT-05.01 also requires INT-03.03, INT-04.02 and OPS-15.02 done.
+
+
+#### Shared OPS-19 regression evidence
+
+| Directory | Exact command / environment | Actual | Outcome |
+| --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short with PostgreSQL and Redis via WSL on Windows | 155 passed, 1 Linux-only SIGKILL skip, 1 Starlette deprecation warning. This full run began before the final missing-mean display adjustment in 7c21b98. | pass |
+| src/backend | .venv/Scripts/python.exe -m pytest tests/test_assistant_report_facts.py tests/test_private_assistant.py tests/test_management_reports.py tests/test_usage_report.py tests/test_coordination_reports.py tests/test_runtime_openapi.py -q --tb=short | Final run after 7c21b98 changes: 20 passed, 1 Starlette warning. Initial database recovery/connection errors cleared after waiting for pg_isready. | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/python.exe -m mypy app | Lint passed and 107 modules type-checked. Ruff format check for changed Python files passed after formatting the final assertion. | pass |
+| Repository root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Typecheck and all 14 adapter tests passed. | pass |
+| Repository root | src/backend/.venv/Scripts/python.exe docs/api/generate_frontend_contract.py --check | 56 operations match. Runtime OpenAPI parity passed in the focused pytest run. | pass |
+| Browser / provider | INT-05/06 connected flow and QA-04 live provider acceptance | Out of the Phase B backend slice. Synthetic transport exercised via the API. No live Gemini calls. | not-run |
