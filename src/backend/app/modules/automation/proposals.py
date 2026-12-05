@@ -85,22 +85,22 @@ class ExceptionProposal(Base):
 
 
 def lock_current_snapshot(
-    session: Session, snapshot: ExceptionSnapshot, now: datetime
+    session: Session, snapshot: ExceptionSnapshot, now: datetime, *, lock: bool = True
 ) -> tuple[AutomationPolicy, WorkTask]:
     policy = session.get(
         AutomationPolicy,
         snapshot.policy.id,
-        with_for_update=True,
+        with_for_update=lock,
         populate_existing=True,
     )
     ticket = session.get(
-        Ticket, snapshot.ticket.id, with_for_update=True, populate_existing=True
+        Ticket, snapshot.ticket.id, with_for_update=lock, populate_existing=True
     )
     plan = session.get(
-        PlanVersion, snapshot.plan.id, with_for_update=True, populate_existing=True
+        PlanVersion, snapshot.plan.id, with_for_update=lock, populate_existing=True
     )
     task = session.get(
-        WorkTask, snapshot.task.id, with_for_update=True, populate_existing=True
+        WorkTask, snapshot.task.id, with_for_update=lock, populate_existing=True
     )
     if (
         policy is None
@@ -144,16 +144,15 @@ def lock_current_snapshot(
     }
     if len(expected) != len(snapshot.workforce) or not people <= expected.keys():
         raise TicketCommandRejected(409, "INCOMPLETE_APPROVAL_SNAPSHOT")
-    current = {
-        row.account_id: row.version
-        for row in session.scalars(
-            select(WorkforceSkills)
-            .where(WorkforceSkills.account_id.in_(expected))
-            .order_by(WorkforceSkills.account_id)
-            .with_for_update()
-            .execution_options(populate_existing=True)
-        )
-    }
+    workforce = (
+        select(WorkforceSkills)
+        .where(WorkforceSkills.account_id.in_(expected))
+        .order_by(WorkforceSkills.account_id)
+        .execution_options(populate_existing=True)
+    )
+    if lock:
+        workforce = workforce.with_for_update()
+    current = {row.account_id: row.version for row in session.scalars(workforce)}
     if current != expected:
         raise TicketCommandRejected(409, "STALE_APPROVAL_SNAPSHOT")
     return policy, task

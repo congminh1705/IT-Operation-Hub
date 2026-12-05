@@ -670,3 +670,35 @@ ticket metrics are not included in the warranty response.
 The API returns private non-cacheable responses and does not invoke AI.
 INT-06 owns the live reports UI. Render a dash for a null active mean.
 No migration is required.
+
+
+### Coordination and provider usage reports (OPS-18)
+
+- `GET /api/v1/reports/coordination?metric_id=MET16` accepts MET16–MET21.
+  Admin reads active teams. IT Manager reads their current effective teams.
+  Current tasks include reviewed carryover in an effective plan. Risk lists
+  count a task once and include all evidenced reasons. Capacity uses daily
+  calendars, overlapping absence union and live allocation slots. Unknown
+  capacity and unallocated effort remain explicit.
+- Draft plans, current pending approvals, decision states and execution
+  states are separate. MET20 uses committed assignment effects, executed
+  approval events and redacted terminal refusal facts. A replay uses the
+  same intent. A later committed effect supersedes its refusal. Previously
+  unrecorded failures cannot be reconstructed. Alembic revision
+  `0048_assignment_refusal` adds the refusal source before worker startup.
+- MET21 measures intake to the first fully assigned effective plan from
+  activation and assignment events. It gives sample and censored counts,
+  median and nearest-rank p95. Missing assignment or activation evidence
+  remains censored.
+- `GET /api/v1/reports/usage` returns Admin-only MET22 data by reservation
+  date, quota window, mode, operation and requested/observed model. Each
+  ledger attempt contributes its actual charge, kept reservation or
+  unknown held quota. Provider wait is the recorded latency for the
+  attempt. Verified free cost reports the stored zero with its sample
+  count. No estimate is supplied without a pricing source. The ledger has
+  no reliable run/team linkage, billed invoice or cached/reasoning token
+  fields. Use period aggregates and keep those values unknown.
+
+Both endpoints use session authorization, private no-store responses,
+and a single PostgreSQL snapshot for counts and rows. Period filters use
+inclusive local dates, as in OPS-17. INT-06 owns the browser integration.

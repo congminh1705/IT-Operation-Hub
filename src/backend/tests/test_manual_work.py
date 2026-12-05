@@ -1,3 +1,4 @@
+from datetime import UTC, datetime
 from typing import Any, Never
 from uuid import UUID, uuid4
 
@@ -45,7 +46,8 @@ def test_manual_plan_persists_provenance_and_scopes_reads(
     database: Database, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     category, team = prepare_catalog(database)
-    app = create_app(AuthService(database), SETTINGS)
+    now = datetime.now(UTC)
+    app = create_app(AuthService(database, clock=lambda: now), SETTINGS)
     owner, admin, in_team, other_team = [
         TestClient(app, base_url=ORIGIN) for _ in range(4)
     ]
