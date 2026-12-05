@@ -171,9 +171,11 @@ from app.modules.reports.coordination import (
 from app.modules.reports.tickets import (
     ReportFilters,
     ReportMetric,
+    ReportPeriodFilters,
     TicketMetricReport,
     ticket_report,
 )
+from app.modules.reports.usage import UsageReport, usage_report
 from app.modules.reports.warranty import WarrantyMetricReport, warranty_report
 from app.modules.sla.policy import (
     PolicyRevision,
@@ -523,6 +525,23 @@ def organization_router(
             request,
             lambda db, actor: coordination_report(db, actor, filters, read_utc(configured().clock)),
             admin=False,
+            consistent_snapshot=True,
+        )
+
+    @router.get(
+        "/reports/usage",
+        operation_id="getProviderUsageReport",
+        response_model=UsageReport,
+        tags=["Operations"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def read_provider_usage_report(
+        request: Request, filters: Annotated[ReportPeriodFilters, Query()]
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: usage_report(db, actor, filters, read_utc(configured().clock)),
             consistent_snapshot=True,
         )
 
