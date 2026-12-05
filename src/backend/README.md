@@ -734,3 +734,27 @@ one verified highlight. If unavailable or the highlight fails validation,
 the assistant renders the native facts directly. Neither path accepts SQL
 or derives new metric values. INT-05 and INT-06 own the connected browser
 flow. No migration is required.
+
+
+### Integrated ticket lifecycle (INT-02)
+
+In real mode, the frontend uses the same-origin backend for `/tickets`,
+`/lookups`, `/attachments` and `/notifications`. The ticket-scoped
+`GET /api/v1/tickets/{id}/assignment-options` returns current active team
+and eligible member IDs and names for IT Manager and Admin. Submission
+still checks current eligibility and expected version transactionally.
+
+For local development, provide `ITOH_PRIVATE_ATTACHMENT_ROOT` as an
+absolute directory outside any public web root. The API can also be
+started with an injected private storage implementation. Downloads use
+current ticket or comment authorization. The integration harness supplies
+isolated local storage and a fresh PostgreSQL schema automatically.
+
+```powershell
+.venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-ticket.spec.ts
+```
+
+The harness generates a temporary DEMO password and uses the
+`requester@integration.invalid`, `technician@integration.invalid` and
+`it_manager@integration.invalid` accounts. It disposes its test data
+and storage on exit.

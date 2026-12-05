@@ -313,6 +313,20 @@ class NamedUpdate(BaseModel):
     reason_code: AuditReason | None = None
 
 
+class AssignmentOption(BaseModel):
+    id: UUID
+    name: str
+
+
+class AssignmentMemberOption(AssignmentOption):
+    team_id: UUID
+
+
+class AssignmentOptions(BaseModel):
+    teams: list[AssignmentOption]
+    members: list[AssignmentMemberOption]
+
+
 class NamedView(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: UUID
@@ -3193,6 +3207,45 @@ def organization_router(
             status=200,
             admin=False,
         )
+
+    @router.get(
+        "/tickets/{id}/assignment-options",
+        operation_id="listTicketAssignmentOptions",
+        response_model=AssignmentOptions,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 404, 422, 503)},
+        tags=["Tickets"],
+    )
+    def ticket_assignment_options(request: Request, id: UUID) -> Response:
+        def read(db: Session, actor: Account) -> AssignmentOptions:
+            if actor.role not in ("ADMIN", "IT_MANAGER"):
+                raise Rejected(403, "FORBIDDEN")
+            if db.get(Ticket, id) is None:
+                raise Rejected(404, "NOT_FOUND")
+            teams = db.scalars(
+                select(Team).where(Team.active.is_(True)).order_by(Team.name_key, Team.id)
+            )
+            members = db.execute(
+                select(TeamMember.team_id, Account.id, Account.display_name)
+                .join(Team, Team.id == TeamMember.team_id)
+                .join(Account, Account.id == TeamMember.account_id)
+                .where(
+                    Team.active.is_(True),
+                    TeamMember.active.is_(True),
+                    Account.active.is_(True),
+                    Account.role.in_(("ADMIN", "IT_MANAGER", "TECHNICIAN")),
+                )
+                .order_by(Account.display_name, Account.id)
+            )
+            return AssignmentOptions(
+                teams=[AssignmentOption(id=team.id, name=team.name) for team in teams],
+                members=[
+                    AssignmentMemberOption(team_id=team_id, id=account_id, name=name)
+                    for team_id, account_id, name in members
+                ],
+            )
+
+        return query(request, read, admin=False, consistent_snapshot=True)
 
     @router.post(
         "/tickets/{id}/assignment",

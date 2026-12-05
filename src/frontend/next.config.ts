@@ -19,12 +19,21 @@ const nextConfig: NextConfig = {
     ) {
       throw new Error("ITOH_BACKEND_ORIGIN must be an HTTP(S) origin.");
     }
-    return ["auth", "users", "departments", "categories", "teams", "sla"].map(
-      (resource) => ({
-        source: `/api/v1/${resource}/:path*`,
-        destination: `${backend.origin}/api/v1/${resource}/:path*`,
-      }),
-    );
+    return [
+      "auth",
+      "users",
+      "departments",
+      "categories",
+      "teams",
+      "sla",
+      "tickets",
+      "lookups",
+      "attachments",
+      "notifications",
+    ].map((resource) => ({
+      source: `/api/v1/${resource}/:path*`,
+      destination: `${backend.origin}/api/v1/${resource}/:path*`,
+    }));
   },
 };
 

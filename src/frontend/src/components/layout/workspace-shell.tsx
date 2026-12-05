@@ -4,8 +4,6 @@ import { useEffect, useId, useState, type ReactNode } from "react";
 import type { WorkspaceIdentity } from "@/lib/workspace-identity";
 import { SidebarContent } from "./sidebar";
 import { Topbar } from "./topbar";
-import { AccountMenu } from "./account-menu";
-import { Icon } from "./icon";
 import { Dialog } from "../ui/dialog";
 import "./workspace.css";
 
@@ -54,32 +52,14 @@ export function WorkspaceShell({
         />
       </aside>
       <div className="workspace-column">
-        {persona.demo ? (
-          <Topbar
-            persona={{ ...persona, demo: true }}
-            prefix={prefix}
-            query={query}
-            drawerId={drawerId}
-            drawerOpen={drawerOpen}
-            onOpenDrawer={() => setDrawerOpen(true)}
-          />
-        ) : (
-          <header className="workspace-topbar">
-            <button
-              className="shell-icon-button shell-menu-trigger"
-              type="button"
-              aria-label="Mở điều hướng"
-              aria-expanded={drawerOpen}
-              aria-controls={drawerId}
-              onClick={() => setDrawerOpen(true)}
-            >
-              <Icon name="menu" />
-            </button>
-            <div className="shell-top-actions">
-              <AccountMenu persona={persona} prefix={prefix} />
-            </div>
-          </header>
-        )}
+        <Topbar
+          persona={persona}
+          prefix={prefix}
+          query={query}
+          drawerId={drawerId}
+          drawerOpen={drawerOpen}
+          onOpenDrawer={() => setDrawerOpen(true)}
+        />
         <main id="workspace-main" tabIndex={-1} className="workspace-main">
           {children}
         </main>

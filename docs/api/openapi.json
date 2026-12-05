@@ -4553,6 +4553,95 @@
         "x-business-rules": "BR-02â€“05/08/09"
       }
     },
+    "/tickets/{id}/assignment-options": {
+        "get": {
+          "tags": [
+            "Administration",
+            "Tickets"
+          ],
+          "summary": "Ticket Assignment Options",
+          "operationId": "listTicketAssignmentOptions",
+          "security": [
+            {
+              "SessionCookie": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "uuid",
+                "title": "Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AssignmentOptions"
+                  }
+                }
+              }
+            },
+            "401": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              },
+              "description": "Unauthorized"
+            },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              },
+              "description": "Forbidden"
+            },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              },
+              "description": "Not Found"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              },
+              "description": "Unprocessable Content"
+            },
+            "503": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              },
+              "description": "Service Unavailable"
+            }
+          }
+        }
+      },
     "/tickets/{id}/assignment": {
       "post": {
         "operationId": "assignTicket",
@@ -20944,6 +21033,74 @@
         ],
         "title": "DraftInsertion"
       },
+      "AssignmentOption": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            },
+            "name": {
+              "type": "string",
+              "title": "Name"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "name"
+          ],
+          "title": "AssignmentOption"
+        },
+        "AssignmentMemberOption": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            },
+            "name": {
+              "type": "string",
+              "title": "Name"
+            },
+            "team_id": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Team Id"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "team_id"
+          ],
+          "title": "AssignmentMemberOption"
+        },
+        "AssignmentOptions": {
+          "properties": {
+            "teams": {
+              "items": {
+                "$ref": "#/components/schemas/AssignmentOption"
+              },
+              "type": "array",
+              "title": "Teams"
+            },
+            "members": {
+              "items": {
+                "$ref": "#/components/schemas/AssignmentMemberOption"
+              },
+              "type": "array",
+              "title": "Members"
+            }
+          },
+          "type": "object",
+          "required": [
+            "teams",
+            "members"
+          ],
+          "title": "AssignmentOptions"
+        },
       "AssistantMessage": {
         "properties": {
           "content": {
