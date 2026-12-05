@@ -20973,3 +20973,4 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - PO accepted the delivered Phase B backend and requested the Parent PR. OPS-18.01 and OPS-18.02 moved from review to done.
 - Parent remains EPIC_IN_PROGRESS pending INT-06. Per-run or team usage, invoice cost and pricing estimates remain unavailable from the current ledger.
 - No tests were rerun for this documentation update. [Regression evidence](#shared-ops-18-regression-evidence) records 149 passes and one Linux-only skip.
+- Delivery: [PR #89](https://github.com/congminh1705/IT-Operation-Hub/pull/89) is open against main. OPS-19.01 awaits merge verification.

@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: done. PO accepted the delivered backend scope on 2026-12-06. [Acceptance record](../workflow/task-history.md#ops18-po-acceptance).
+- Status: done. PO accepted the delivered backend scope on 2026-12-06. [Acceptance record](../workflow/task-history.md#ops18-po-acceptance). Delivery: [PR #89](https://github.com/congminh1705/IT-Operation-Hub/pull/89) (open).
 - Latest report: [OPS-18.01/attempt-01](../workflow/task-history.md#task-ops-18-01-attempt-01).
 - Delivered result: MET16?MET21 from effective work, calendar and absence facts, live allocations, current approvals, distinct action intents and plan assignment events.
 - Evidence: 11 targeted checks passed. Implementation commit: e3d1090.

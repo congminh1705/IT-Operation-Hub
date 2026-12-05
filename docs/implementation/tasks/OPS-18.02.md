@@ -73,7 +73,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Status: done. PO accepted the delivered backend scope on 2026-12-06. [Acceptance record](../workflow/task-history.md#ops18-po-acceptance).
+- Status: done. PO accepted the delivered backend scope on 2026-12-06. [Acceptance record](../workflow/task-history.md#ops18-po-acceptance). Delivery: [PR #89](https://github.com/congminh1705/IT-Operation-Hub/pull/89) (open).
 - Latest report: [OPS-18.02/attempt-01](../workflow/task-history.md#task-ops-18-02-attempt-01).
 - Delivered result: MET22 reports the shared quota ledger by period, mode, operation and model. Measured, reserved, released and unknown usage remain separate.
 - Evidence: 11 targeted checks passed. Implementation commit: 2435eb2.
