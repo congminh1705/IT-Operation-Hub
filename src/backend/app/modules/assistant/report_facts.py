@@ -72,6 +72,8 @@ class ReportFacts(BaseModel):
         ]
         highlights = self.highlights()
         lines.append(highlight if highlight in highlights else highlights[0])
+        if self.metric_id == "MET08" and self.facts["mean_active_seconds"] is None:
+            lines.append("Mean active resolution (seconds): —")
         if self.metric_id == "MET22":
             lines.append("Unavailable usage and cost fields are unknown.")
         lines.append(dumps(self.facts, ensure_ascii=False, indent=2, allow_nan=False))

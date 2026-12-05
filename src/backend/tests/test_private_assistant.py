@@ -362,6 +362,9 @@ def test_source_recheck_and_metered_assistant_replay(database: Database) -> None
         )
         assert report_response.status_code == 200, report_response.text
         assert "No data for the selected filters." in report_response.text
+        assert (
+            "Mean active resolution (seconds): —" in report_response.json()["content"]
+        )
         assert "Fabricated result" not in report_response.text
         assert '"mean_active_seconds": null' in report_response.json()["content"]
     assert report_calls == 2
