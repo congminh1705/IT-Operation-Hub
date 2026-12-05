@@ -12,6 +12,7 @@ from sqlalchemy.orm import Mapped, Session, mapped_column
 from app.infrastructure.commands import CommandResult
 from app.infrastructure.models import Base
 from app.modules.auth.models import Account
+from app.modules.reports.tickets import ReportPeriodFilters
 from app.modules.tickets.assignment import TicketCommandRejected
 from app.modules.tickets.conversation import conversation_access
 from app.modules.tickets.models import Ticket
@@ -86,6 +87,7 @@ class AssistantMessage(BaseModel):
     expectedVersion: int = Field(ge=1, strict=True)
     lookup: AssistantLookup | None = None
     ticket_action: Literal["summary", "reply_draft"] | None = None
+    report_filters: ReportPeriodFilters | None = None
 
 
 class Citation(BaseModel):

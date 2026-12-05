@@ -32,8 +32,10 @@ from app.modules.knowledge.indexing import (
 from app.modules.knowledge.retrieval import readable_sources
 from app.modules.knowledge.sources import Article
 from app.modules.knowledge.vector_retrieval import KnowledgeAnswer, generate_from_index
-from app.modules.tickets.assignment import TicketCommandRejected
+from app.modules.reports.tickets import ReportPeriodFilters
+from app.modules.tickets.assignment import MANAGEMENT, TicketCommandRejected
 
+from .report_facts import ReportFacts, read_report_facts
 from .scoped_reads import lookup
 from .storage import (
     CHAT_RETENTION,
@@ -81,6 +83,8 @@ class AssistantProfile:
     demo_accounts: frozenset[UUID]
     synthetic_only: bool
     demo_ticket_ids: frozenset[UUID] = frozenset()
+    # Trusted injection only for an isolated database containing synthetic report data.
+    synthetic_report_database: bool = False
 
 
 def provider_configured(
@@ -220,12 +224,57 @@ def insufficient(
     )
 
 
+def current_report(
+    db: Session, actor: Account, turn: ChatTurn, now: datetime
+) -> ReportFacts:
+    _, metric, filters = turn.references[0]
+    return read_report_facts(
+        db,
+        actor,
+        str(metric),
+        ReportPeriodFilters.model_validate_json(str(filters)),
+        now,
+    )
+
+
+def report_excerpt(report: ReportFacts) -> str:
+    return "\n".join((report.metric_id, *report.highlights()))
+
+
+def report_result(
+    chat: Conversation, turn: ChatTurn, report: ReportFacts
+) -> AssistantResult:
+    return AssistantResult(
+        message_id=turn.id,
+        conversation_id=chat.id,
+        content=report.explanation(turn.answer),
+        question=report.metric_id,
+        citations=[
+            Citation(
+                source_reference=report.report_path,
+                source_version=1,
+                label=report.source,
+            )
+        ],
+        outcome="ANSWER",
+    )
+
+
 def project_turn(
     db: Session,
     actor: Account,
     chat: Conversation,
     turn: ChatTurn,
+    now: datetime | None = None,
 ) -> AssistantResult:
+    if turn.state == "report":
+        if actor.role not in MANAGEMENT:
+            return insufficient(chat, turn, question=None)
+        try:
+            report = current_report(db, actor, turn, now or turn.created_at)
+        except TicketCommandRejected:
+            return insufficient(chat, turn, question=None)
+        return report_result(chat, turn, report)
     if turn.state == "lookup":
         kind, identifier = turn.references[0]
         if kind == "ticket" or kind == "asset":
@@ -332,7 +381,7 @@ def history(
         .limit(page_size)
     )
     return AssistantResultPage(
-        items=[project_turn(db, actor, chat, row) for row in turns],
+        items=[project_turn(db, actor, chat, row, now) for row in turns],
         page=page,
         page_size=page_size,
         total=total,
@@ -376,14 +425,54 @@ def start_turn(
             existing.state = "unavailable"
             existing.question = ""
         return TurnStart(
-            existing.id, chat.visibility, project_turn(db, actor, chat, existing)
+            existing.id, chat.visibility, project_turn(db, actor, chat, existing, now)
         )
     if chat.version != body.expectedVersion:
         raise TicketCommandRejected(409, "STALE_VERSION")
     if not safe_text(body.content):
         raise TicketCommandRejected(422, "INVALID_INPUT")
-    if body.lookup is not None and body.ticket_action is not None:
+    if (
+        sum(
+            value is not None
+            for value in (body.lookup, body.ticket_action, body.report_filters)
+        )
+        > 1
+    ):
         raise TicketCommandRejected(422, "INVALID_INPUT")
+    if body.report_filters is not None:
+        if chat.ticket_id is not None:
+            raise TicketCommandRejected(422, "INVALID_REPORT_CONTEXT")
+        report = read_report_facts(db, actor, body.content, body.report_filters, now)
+        config = db.get_one(AssistantConfig, 1)
+        use_model = (
+            profile is not None
+            and profile.synthetic_report_database
+            and actor.id in profile.demo_accounts
+            and config.enabled
+            and provider_configured(db, profile, now)
+        )
+        turn = ChatTurn(
+            id=uuid4(),
+            conversation_id=chat.id,
+            request_key=key_hash,
+            request_hash=request_hash,
+            question="",
+            state="pending" if use_model else "report",
+            references=[
+                ["report", report.metric_id, body.report_filters.model_dump_json()]
+            ],
+            citations=[],
+            created_at=now,
+            version=chat.version + 1,
+            settings_version=config.version if use_model else 0,
+        )
+        chat.version += 1
+        db.add(turn)
+        return TurnStart(
+            turn.id,
+            chat.visibility,
+            None if use_model else report_result(chat, turn, report),
+        )
     if body.lookup is not None:
         kind, target = body.lookup.kind, body.lookup.id
         turn = ChatTurn(
@@ -481,6 +570,12 @@ async def generate(
                     and validated_snapshot(db, actor, chat, turn) is None
                 ):
                     return ProviderResult("unavailable", None, 0)
+                if turn.references and turn.references[0][0] == "report":
+                    if not profile.synthetic_report_database:
+                        return ProviderResult("unavailable", None, 0)
+                    current = current_report(db, actor, turn, turn.created_at)
+                    if request.sources[0].excerpt != report_excerpt(current):
+                        return ProviderResult("unavailable", None, 0)
             except TicketCommandRejected:
                 return ProviderResult("unavailable", None, 0)
         try:
@@ -499,7 +594,22 @@ async def generate(
 
     with database.session() as db:
         turn = db.get_one(ChatTurn, identifier)
-        if turn.references:
+        if turn.references and turn.references[0][0] == "report":
+            actor = db.get(Account, actor_id)
+            if (
+                actor is None
+                or not actor.active
+                or not profile.synthetic_report_database
+            ):
+                return KnowledgeAnswer("unavailable")
+            try:
+                own_conversation(db, actor, turn.conversation_id)
+                report = current_report(db, actor, turn, turn.created_at)
+            except TicketCommandRejected:
+                return KnowledgeAnswer("unavailable")
+        else:
+            report = None
+        if turn.references and report is None:
             current_actor = db.get(Account, actor_id)
             if current_actor is None or not current_actor.active:
                 return KnowledgeAnswer("unavailable")
@@ -518,6 +628,34 @@ async def generate(
         else:
             context = None
             action = None
+    if report is not None:
+        reply = await call(
+            ProviderInput(
+                mode="assistant",
+                operation="generation",
+                instruction=(
+                    "Choose the most useful explanation from the verified report highlights. "
+                    "Copy one highlight exactly as the summary and cite the provided source. "
+                    "Never calculate new statistics."
+                ),
+                sources=(
+                    SourceInput(
+                        id=identifier, version=1, excerpt=report_excerpt(report)
+                    ),
+                ),
+            )
+        )
+        if (
+            reply.status == "succeeded"
+            and isinstance(reply.output, Proposal)
+            and reply.output.kind == "proposal"
+            and reply.output.source_ids == (identifier,)
+            and reply.output.plan is None
+            and reply.output.candidate_order is None
+            and reply.output.summary in report.highlights()
+        ):
+            return KnowledgeAnswer("answered", reply.output.summary)
+        return KnowledgeAnswer("unavailable")
     if context is not None:
         purpose = (
             "Summarize the ticket"
@@ -590,6 +728,9 @@ def finish_turn(
         or not provider_configured(db, profile, now)
     ):
         turn.state = "unavailable"
+    elif turn.references and turn.references[0][0] == "report":
+        turn.state = "report"
+        turn.answer = answer.answer if answer.status == "answered" else None
     elif turn.references and turn.references[0][0] == "ticket_assist":
         if (
             answer.status == "answered"

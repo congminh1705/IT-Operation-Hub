@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
@@ -307,6 +308,67 @@ def test_source_recheck_and_metered_assistant_replay(database: Database) -> None
     )
     assert replay.json() == first.json() and calls == 1
 
+    report_calls = 0
+
+    async def explain_report(
+        model_id: str, request: ProviderInput, cap: int
+    ) -> TransportReply:
+        nonlocal report_calls
+        report_calls += 1
+        source = request.sources[0]
+        assert source.excerpt == "MET08\nNo data for the selected filters."
+        return TransportReply(
+            model_id,
+            json.dumps(
+                {
+                    "kind": "proposal",
+                    "summary": (
+                        "No data for the selected filters."
+                        if report_calls == 1
+                        else "Fabricated result: 999 seconds."
+                    ),
+                    "source_ids": [str(source.id)],
+                }
+            ),
+            Usage(20, 6),
+        )
+
+    report_pilot = create_app(
+        auth,
+        SETTINGS,
+        assistant_profile=replace(
+            profile,
+            transport=explain_report,
+            demo_accounts=frozenset({admin_id}),
+            synthetic_report_database=True,
+        ),
+    )
+    report_admin = TestClient(
+        report_pilot, base_url=ORIGIN, cookies=dict(admin.cookies)
+    )
+    report_chat = command(report_admin, CHATS, admin_headers, {"visibility": "PUBLIC"})
+    assert report_chat.status_code == 201, report_chat.text
+    report_url = f"{CHATS}/{report_chat.json()['id']}/messages"
+    for version in (1, 2):
+        report_response = command(
+            report_admin,
+            report_url,
+            admin_headers,
+            {
+                "expectedVersion": version,
+                "content": "mean resolution",
+                "report_filters": {},
+            },
+        )
+        assert report_response.status_code == 200, report_response.text
+        assert "No data for the selected filters." in report_response.text
+        assert (
+            "Mean active resolution (seconds): —" in report_response.json()["content"]
+        )
+        assert "Fabricated result" not in report_response.text
+        assert '"mean_active_seconds": null' in report_response.json()["content"]
+    assert report_calls == 2
+
     outage = command(
         reader,
         url,
@@ -344,7 +406,7 @@ def test_source_recheck_and_metered_assistant_replay(database: Database) -> None
 
     with database.session() as db:
         receipts = list(db.scalars(select(ProviderReservation)))
-        assert len(receipts) == 9 and all(r.window_id == window for r in receipts)
+        assert len(receipts) == 11 and all(r.window_id == window for r in receipts)
         assert sum(r.state == "unknown" for r in receipts) == 1
         assert all(r.cost_microusd in (None, 0) for r in receipts)
     now += timedelta(days=31)

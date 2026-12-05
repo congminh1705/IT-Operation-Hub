@@ -20981,6 +20981,16 @@
               }
             ],
             "title": "Ticket Action"
+          },
+          "report_filters": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReportPeriodFilters"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,

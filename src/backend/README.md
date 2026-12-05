@@ -702,3 +702,35 @@ No migration is required.
 Both endpoints use session authorization, private no-store responses,
 and a single PostgreSQL snapshot for counts and rows. Period filters use
 inclusive local dates, as in OPS-17. INT-06 owns the browser integration.
+
+
+### Assistant report explanations (OPS-19)
+
+Send an authenticated, CSRF-protected message to
+`POST /api/v1/assistant/conversations/{id}/messages` with the next
+`expectedVersion`, the normal `Idempotency-Key` header, and an optional
+`report_filters` object. Example body:
+
+```json
+{
+  "content": "What is the mean resolution?",
+  "expectedVersion": 1,
+  "report_filters": {"from_date": "2026-12-04", "to_date": "2026-12-04"}
+}
+```
+
+Use a private, general conversation and choose one intent. MET01-MET10,
+MET15-MET21, and MET22 are supported. The assistant uses the same authorized
+native report queries and returns their summary fields, filters, window and
+as-of timestamp with a citation linking to the native rows. IT Managers
+see their current scope. Only Admin may request shared-ledger MET22.
+Personal metrics MET11-MET14 remain in the role dashboards.
+
+The report turn stores the intent and filters. History and idempotent
+replays reapply authorization and project fresh facts. Unknown values stay
+null. The normal provider path is opt-in via a trusted synthetic-only
+profile on an isolated synthetic database. A configured provider can select
+one verified highlight. If unavailable or the highlight fails validation,
+the assistant renders the native facts directly. Neither path accepts SQL
+or derives new metric values. INT-05 and INT-06 own the connected browser
+flow. No migration is required.
