@@ -20965,3 +20965,11 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 | src/backend | .venv/Scripts/python.exe -m pytest --basetemp $opsTemp -q --tb=short with PostgreSQL and Redis via WSL on Windows | First complete run: 148 passed, 1 skip, 1 failure from an existing wall-clock SLA assertion crossing a second. Froze the test clock without changing the SLA service. Final run: 149 passed, 1 Linux-only SIGKILL skip and 1 Starlette deprecation warning in 166.36s. | fail then pass |
 | Repository root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Typecheck and 14 adapter checks passed. | pass |
 | Repository root | src/backend/.venv/Scripts/python.exe docs/api/generate_frontend_contract.py --check | 56 operations match. Runtime parity passed in pytest. | pass |
+
+<a id="ops18-po-acceptance"></a>
+
+### OPS-18 PO acceptance - 2026-12-06
+
+- PO accepted the delivered Phase B backend and requested the Parent PR. OPS-18.01 and OPS-18.02 moved from review to done.
+- Parent remains EPIC_IN_PROGRESS pending INT-06. Per-run or team usage, invoice cost and pricing estimates remain unavailable from the current ledger.
+- No tests were rerun for this documentation update. [Regression evidence](#shared-ops-18-regression-evidence) records 149 passes and one Linux-only skip.
