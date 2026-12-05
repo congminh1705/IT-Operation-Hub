@@ -243,9 +243,9 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [INT-01.01](../tasks/INT-01.01.md) | [INT-01](../07-integration.md#int-01) | Replace mock identity with real cookie-session adapter | [FND-07.02](../tasks/FND-07.02.md), [FND-17.03](../tasks/FND-17.03.md) | PO | done |
 | [INT-01.02](../tasks/INT-01.02.md) | [INT-01](../07-integration.md#int-01) | Connect profile, password and administrator flows | [INT-01.01](../tasks/INT-01.01.md) | PO | done |
 | [INT-01.03](../tasks/INT-01.03.md) | [INT-01](../07-integration.md#int-01) | Verify identity-scoped query and error lifecycle | [INT-01.02](../tasks/INT-01.02.md) | PO | done |
-| [INT-02.01](../tasks/INT-02.01.md) | [INT-02](../07-integration.md#int-02) | Connect real ticket search, create and native actions | [INT-01.03](../tasks/INT-01.03.md), [OPS-04.02](../tasks/OPS-04.02.md), [OPS-05.03](../tasks/OPS-05.03.md) | PO | pending |
-| [INT-02.02](../tasks/INT-02.02.md) | [INT-02](../07-integration.md#int-02) | Connect private attachment upload and outcome recovery | [INT-02.01](../tasks/INT-02.01.md) | PO | pending |
-| [INT-02.03](../tasks/INT-02.03.md) | [INT-02](../07-integration.md#int-02) | Connect real SLA and recipient notification projections | [INT-02.02](../tasks/INT-02.02.md) | PO | pending |
+| [INT-02.01](../tasks/INT-02.01.md) | [INT-02](../07-integration.md#int-02) | Connect real ticket search, create and native actions | [INT-01.03](../tasks/INT-01.03.md), [OPS-04.02](../tasks/OPS-04.02.md), [OPS-05.03](../tasks/OPS-05.03.md) | PO | in-progress |
+| [INT-02.02](../tasks/INT-02.02.md) | [INT-02](../07-integration.md#int-02) | Connect private attachment upload and outcome recovery | [INT-02.01](../tasks/INT-02.01.md) | PO | in-progress |
+| [INT-02.03](../tasks/INT-02.03.md) | [INT-02](../07-integration.md#int-02) | Connect real SLA and recipient notification projections | [INT-02.02](../tasks/INT-02.02.md) | PO | in-progress |
 | [INT-03.01](../tasks/INT-03.01.md) | [INT-03](../07-integration.md#int-03) | Connect real workforce, plans and task commands | [INT-01.03](../tasks/INT-01.03.md), [AI-08.02](../tasks/AI-08.02.md) | PO | pending |
 | [INT-03.02](../tasks/INT-03.02.md) | [INT-03](../07-integration.md#int-03) | Connect policies, exception decisions and live run activity | [INT-03.01](../tasks/INT-03.01.md) | PO | pending |
 | [INT-03.03](../tasks/INT-03.03.md) | [INT-03](../07-integration.md#int-03) | Verify independent background operational effects | [INT-03.02](../tasks/INT-03.02.md) | PO | pending |

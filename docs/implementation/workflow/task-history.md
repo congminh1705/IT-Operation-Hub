@@ -21139,3 +21139,231 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - Parent remains EPIC_IN_PROGRESS pending INT-05/06 browser closure. Live provider acceptance remains with QA-04.
 - No tests were rerun for the documentation closure. See [regression evidence](#shared-ops-19-regression-evidence).
 - Delivery: [PR #90](https://github.com/congminh1705/IT-Operation-Hub/pull/90) is open against main.
+
+
+<a id="task-int-02-01-attempt-01"></a>
+
+### INT-02.01 - Attempt 01 - 2026-12-06T01:49:53+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-02.01/attempt-01
+- Task: [task specification](../tasks/INT-02.01.md)
+- Parent / phase: INT-02 / Phase C
+- Executor: Codex
+- Started at: 2026-12-06T01:33:22+07:00 (Asia/Bangkok)
+- Ended at: 2026-12-06T01:49:53+07:00 (Asia/Bangkok)
+- State before / after: pending / in-progress
+- Previous attempt / correction: none; first slice.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Connect real ticket search, create and native actions.
+- Delivered this attempt: Real workspace lists, searches and opens scoped tickets; creates a ticket with native catalog data; submits comments, assignment, priority and transitions using native commands.
+- Incomplete scope / deviations: Demo-design parity of the real-mode list, form and detail remains unverified. Chrome completed the Open-through-Closed lifecycle.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/src/features/tickets/intake/; src/frontend/src/features/monitoring/; src/backend/app/ | real-ticket-list.tsx, real-ticket-form.tsx, real-ticket-detail.tsx; HTTP transport; native management assignment option read | Real rather than fixture transport under authenticated scope |
+| src/frontend/e2e/real-ticket.spec.ts; src/backend/tests/real_auth_browser.py | Real Chrome and isolated PostgreSQL test setup | Integration evidence |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| INT-02 criterion 1 | Connect real ticket search, create and native actions | Real browser reached the requester, technician and manager flows. PostgreSQL ticket suite passed 16 checks including simultaneous technician claim conflict. | pass | [Real browser scenario](../../../src/frontend/e2e/real-ticket.spec.ts) |
+| Remaining named/design checks | Exact task-card coverage and v1.3 parity | Demo-design parity of the real-mode list, form and detail remains unverified. Chrome completed the Open-through-Closed lifecycle. | not-run | [Task card](../tasks/INT-02.01.md) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend and repository root | [Shared checks](#shared-int-02-verification) | Actual browser and domain regression evidence | Results recorded below | pass |
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review. PO review pending.
+- Findings / resolution: The real workspace uses separate views with existing styling. Full comparison with approved v1.3 layouts remains open. Backend APIs enforce authorization and reject stale versions.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: Demo-design parity of the real-mode list, form and detail remains unverified. Chrome completed the Open-through-Closed lifecycle.
+- Required resolution / owner: Codex implementation and verification before PO review.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/INT-02.01.md#6-evidence-and-handoff)
+- Logs / screenshots / reports: [Shared checks](#shared-int-02-verification); no design acceptance screenshot set.
+- Commit / build / environment: phase-c/int-02-ticket-lifecycle, baseline 9de6bf5; local Chrome and isolated PostgreSQL.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: Updated with this report link.
+- Execution-board task row: in-progress, PO owner.
+- Current context: Updated with task links and remaining work.
+- Parent state: EPIC_IN_PROGRESS pending full verification and PO review.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Complete the remaining acceptance checks for INT-02 in dependency order.
+- Eligibility / remaining prerequisite: No downstream Parent started. INT-04 requires INT-02.03 done.
+
+
+<a id="task-int-02-02-attempt-01"></a>
+
+### INT-02.02 - Attempt 01 - 2026-12-06T01:49:53+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-02.02/attempt-01
+- Task: [task specification](../tasks/INT-02.02.md)
+- Parent / phase: INT-02 / Phase C
+- Executor: Codex
+- Started at: 2026-12-06T01:33:22+07:00 (Asia/Bangkok)
+- Ended at: 2026-12-06T01:49:53+07:00 (Asia/Bangkok)
+- State before / after: pending / in-progress
+- Previous attempt / correction: none; first slice.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Connect private attachments and recovery.
+- Delivered this attempt: Uses the native attachment batch upload, authorized download and ticket/comment listing. Retries retain the same command key after missing responses. Ticket create retry recovers the original record.
+- Incomplete scope / deviations: The first screen creates text, then attaches files on the existing ticket. Intake picker parity with the Phase A design and the full correction UX remain unverified.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/src/features/tickets/intake/; src/frontend/src/features/monitoring/; src/backend/app/ | real-ticket-attachments.tsx; browser attachment storage fixture; configured local attachment storage | Real rather than fixture transport under authenticated scope |
+| src/frontend/e2e/real-ticket.spec.ts; src/backend/tests/real_auth_browser.py | Real Chrome and isolated PostgreSQL test setup | Integration evidence |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| INT-02 criterion 2 | Connect private attachments and recovery | Real browser checked private PDF download allowed to the technician and denied to the requester, plus dropped upload/create responses and no duplicate. PostgreSQL attachment and staging suite passed 16. | pass | [Real browser scenario](../../../src/frontend/e2e/real-ticket.spec.ts) |
+| Remaining named/design checks | Exact task-card coverage and v1.3 parity | The first screen creates text, then attaches files on the existing ticket. Intake picker parity with the Phase A design and the full correction UX remain unverified. | not-run | [Task card](../tasks/INT-02.02.md) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend and repository root | [Shared checks](#shared-int-02-verification) | Actual browser and domain regression evidence | Results recorded below | pass |
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review. PO review pending.
+- Findings / resolution: The real workspace uses separate views with existing styling. Full comparison with approved v1.3 layouts remains open. Backend APIs enforce authorization and reject stale versions.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: The first screen creates text, then attaches files on the existing ticket. Intake picker parity with the Phase A design and the full correction UX remain unverified.
+- Required resolution / owner: Codex implementation and verification before PO review.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/INT-02.02.md#6-evidence-and-handoff)
+- Logs / screenshots / reports: [Shared checks](#shared-int-02-verification); no design acceptance screenshot set.
+- Commit / build / environment: phase-c/int-02-ticket-lifecycle, baseline 9de6bf5; local Chrome and isolated PostgreSQL.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: Updated with this report link.
+- Execution-board task row: in-progress, PO owner.
+- Current context: Updated with task links and remaining work.
+- Parent state: EPIC_IN_PROGRESS pending full verification and PO review.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Complete the remaining acceptance checks for INT-02 in dependency order.
+- Eligibility / remaining prerequisite: No downstream Parent started. INT-04 requires INT-02.03 done.
+
+
+<a id="task-int-02-03-attempt-01"></a>
+
+### INT-02.03 - Attempt 01 - 2026-12-06T01:49:53+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-02.03/attempt-01
+- Task: [task specification](../tasks/INT-02.03.md)
+- Parent / phase: INT-02 / Phase C
+- Executor: Codex
+- Started at: 2026-12-06T01:33:22+07:00 (Asia/Bangkok)
+- Ended at: 2026-12-06T01:49:53+07:00 (Asia/Bangkok)
+- State before / after: pending / in-progress
+- Previous attempt / correction: none; first slice.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Connect SLA, timeline and notifications.
+- Delivered this attempt: Uses server SLA snapshots and events. Notification bell and list use recipient API, support mark-read and re-read unread count. Ticket links re-enter the authorized ticket route.
+- Incomplete scope / deviations: Complete row-by-row TC-SLA01?12 verification in the integrated experience and design comparison remain open.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/src/features/tickets/intake/; src/frontend/src/features/monitoring/; src/backend/app/ | real-ticket-detail.tsx, real-notifications.tsx, notification-bell.tsx; same-origin notifications proxy | Real rather than fixture transport under authenticated scope |
+| src/frontend/e2e/real-ticket.spec.ts; src/backend/tests/real_auth_browser.py | Real Chrome and isolated PostgreSQL test setup | Integration evidence |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| INT-02 criterion 3 | Connect SLA, timeline and notifications | PostgreSQL/Redis SLA, notifications and OpenAPI suite passed 13; real browser delivered a notification while requester was off the ticket, then checked count/read parity. | pass | [Real browser scenario](../../../src/frontend/e2e/real-ticket.spec.ts) |
+| Remaining named/design checks | Exact task-card coverage and v1.3 parity | Complete row-by-row TC-SLA01?12 verification in the integrated experience and design comparison remain open. | not-run | [Task card](../tasks/INT-02.03.md) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend and repository root | [Shared checks](#shared-int-02-verification) | Actual browser and domain regression evidence | Results recorded below | pass |
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review. PO review pending.
+- Findings / resolution: The real workspace uses separate views with existing styling. Full comparison with approved v1.3 layouts remains open. Backend APIs enforce authorization and reject stale versions.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: Complete row-by-row TC-SLA01?12 verification in the integrated experience and design comparison remain open.
+- Required resolution / owner: Codex implementation and verification before PO review.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/INT-02.03.md#6-evidence-and-handoff)
+- Logs / screenshots / reports: [Shared checks](#shared-int-02-verification); no design acceptance screenshot set.
+- Commit / build / environment: phase-c/int-02-ticket-lifecycle, baseline 9de6bf5; local Chrome and isolated PostgreSQL.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: Updated with this report link.
+- Execution-board task row: in-progress, PO owner.
+- Current context: Updated with task links and remaining work.
+- Parent state: EPIC_IN_PROGRESS pending full verification and PO review.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Complete the remaining acceptance checks for INT-02 in dependency order.
+- Eligibility / remaining prerequisite: No downstream Parent started. INT-04 requires INT-02.03 done.
+
+
+#### Shared INT-02 verification
+
+| Directory | Exact check | Actual | Outcome |
+| --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-ticket.spec.ts with PostgreSQL and installed Chrome | 2 passed in 17.1s. Earlier browser attempts hit ambiguous test locators. Final includes Open, In Progress, Pending, requester resume, Resolved and Closed; manager assignment; separate public/internal drafts; denied private download; retained attachment and create command keys after lost responses; recipient count and bell parity. | pass |
+| src/backend | .venv/Scripts/python.exe -m pytest tests/test_ticket_intake.py tests/test_ticket_assignment.py tests/test_ticket_reads.py tests/test_ticket_lifecycle.py tests/test_ticket_priority.py -q --tb=short | 16 passed, including simultaneous claim 200 and 409. | pass |
+| src/backend | .venv/Scripts/python.exe -m pytest tests/test_attachment_api.py tests/test_attachment_staging.py -q --tb=short | 16 passed. | pass |
+| src/backend | .venv/Scripts/python.exe -m pytest tests/test_sla_scanner.py tests/test_notification_delivery.py tests/test_notifications.py tests/test_runtime_openapi.py -q --tb=short | 13 passed with PostgreSQL and Redis. | pass |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --tb=short with PostgreSQL and Redis | 155 passed, one Linux-only skip and one Starlette deprecation. | pass |
+| Repository root | pnpm.cmd --dir src/frontend typecheck; pnpm.cmd --dir src/frontend exec vitest run; scoped ESLint; Ruff; mypy | 135 Vitest checks and static checks passed. | pass |
+| src/frontend | pnpm.cmd exec playwright test e2e/ticket-list.spec.ts e2e/ticket-form.spec.ts e2e/ticket-detail.spec.ts e2e/ticket-routing.spec.ts e2e/ticket-lifecycle.spec.ts e2e/ticket-reply.spec.ts e2e/ticket-upload.spec.ts e2e/ticket-attachment-download.spec.ts e2e/ticket-sla.spec.ts e2e/notifications.spec.ts | DEMO: 39 passed, 14 comparison cases skipped. This does not establish real-mode v1.3 parity. | pass |
+| docs/api | generate_frontend_contract.py --check and assignment-options runtime/published operation comparison | 56 generated operations match; added route matched its published schema. | pass |
+| Real-mode acceptance | v1.3 enabled ticket screen comparison and named TC-SLA01-12 matrix | Remaining evidence and intake correction UX. | not-run |
