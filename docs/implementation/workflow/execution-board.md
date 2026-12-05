@@ -231,8 +231,8 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [OPS-17.01](../tasks/OPS-17.01.md) | [OPS-17](../04-operations-assistant.md#ops-17) | Implement current queue and cohort trend queries | [OPS-02.03](../tasks/OPS-02.03.md), [OPS-03.03](../tasks/OPS-03.03.md) | PO | done |
 | [OPS-17.02](../tasks/OPS-17.02.md) | [OPS-17](../04-operations-assistant.md#ops-17) | Implement active resolution and current workload facts | [OPS-17.01](../tasks/OPS-17.01.md) | PO | done |
 | [OPS-17.03](../tasks/OPS-17.03.md) | [OPS-17](../04-operations-assistant.md#ops-17) | Implement warranty window and report projection scope | [OPS-17.02](../tasks/OPS-17.02.md) | PO | done |
-| [OPS-18.01](../tasks/OPS-18.01.md) | [OPS-18](../04-operations-assistant.md#ops-18) | Implement work, capacity and action fact queries | [AI-07.02](../tasks/AI-07.02.md), [OPS-07.02](../tasks/OPS-07.02.md) | PO | pending |
-| [OPS-18.02](../tasks/OPS-18.02.md) | [OPS-18](../04-operations-assistant.md#ops-18) | Implement sourced AI usage and cost reporting | [OPS-18.01](../tasks/OPS-18.01.md) | PO | pending |
+| [OPS-18.01](../tasks/OPS-18.01.md) | [OPS-18](../04-operations-assistant.md#ops-18) | Implement work, capacity and action fact queries | [AI-07.02](../tasks/AI-07.02.md), [OPS-07.02](../tasks/OPS-07.02.md) | PO | review |
+| [OPS-18.02](../tasks/OPS-18.02.md) | [OPS-18](../04-operations-assistant.md#ops-18) | Implement sourced AI usage and cost reporting | [OPS-18.01](../tasks/OPS-18.01.md) | PO | review |
 | [OPS-19.01](../tasks/OPS-19.01.md) | [OPS-19](../04-operations-assistant.md#ops-19) | Implement allowlisted metric intent-to-query tool | [OPS-08.03](../tasks/OPS-08.03.md), [OPS-17.03](../tasks/OPS-17.03.md), [OPS-18.02](../tasks/OPS-18.02.md) | PO | pending |
 | [OPS-19.02](../tasks/OPS-19.02.md) | [OPS-19](../04-operations-assistant.md#ops-19) | Generate explanations with native fact parity | [OPS-19.01](../tasks/OPS-19.01.md) | PO | pending |
 

@@ -95,342 +95,6 @@
     }
   ],
   "paths": {
-    "/reports/coordination": {
-      "get": {
-        "tags": [
-          "Administration",
-          "Operations"
-        ],
-        "summary": "Read Coordination Report",
-        "operationId": "getCoordinationReport",
-        "security": [
-          {
-            "SessionCookie": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "from_date",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "From Date"
-            }
-          },
-          {
-            "name": "to_date",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "To Date"
-            }
-          },
-          {
-            "name": "team_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Team Id"
-            }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "maximum": 1000000,
-              "minimum": 1,
-              "default": 1,
-              "title": "Page"
-            }
-          },
-          {
-            "name": "page_size",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "maximum": 100,
-              "minimum": 1,
-              "default": 20,
-              "title": "Page Size"
-            }
-          },
-          {
-            "name": "metric_id",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "$ref": "#/components/schemas/CoordinationMetric"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CoordinationReport"
-                }
-              }
-            }
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Unauthorized"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Forbidden"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Not Found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Conflict"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Unprocessable Content"
-          },
-          "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Service Unavailable"
-          }
-        }
-      }
-    },
-    "/reports/usage": {
-      "get": {
-        "tags": [
-          "Administration",
-          "Operations"
-        ],
-        "summary": "Read Provider Usage Report",
-        "operationId": "getProviderUsageReport",
-        "security": [
-          {
-            "SessionCookie": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "from_date",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "From Date"
-            }
-          },
-          {
-            "name": "to_date",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "To Date"
-            }
-          },
-          {
-            "name": "team_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Team Id"
-            }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "maximum": 1000000,
-              "minimum": 1,
-              "default": 1,
-              "title": "Page"
-            }
-          },
-          {
-            "name": "page_size",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "maximum": 100,
-              "minimum": 1,
-              "default": 20,
-              "title": "Page Size"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UsageReport"
-                }
-              }
-            }
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Unauthorized"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Forbidden"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Not Found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Conflict"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Unprocessable Content"
-          },
-          "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Service Unavailable"
-          }
-        }
-      }
-    },
     "/dashboards/requester": {
       "get": {
         "tags": [
@@ -16688,6 +16352,342 @@
           }
         }
       }
+    },
+    "/reports/coordination": {
+      "get": {
+        "tags": [
+          "Administration",
+          "Operations"
+        ],
+        "summary": "Read Coordination Report",
+        "operationId": "getCoordinationReport",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "from_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From Date"
+            }
+          },
+          {
+            "name": "to_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To Date"
+            }
+          },
+          {
+            "name": "team_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Team Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "metric_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/CoordinationMetric"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoordinationReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/reports/usage": {
+      "get": {
+        "tags": [
+          "Administration",
+          "Operations"
+        ],
+        "summary": "Read Provider Usage Report",
+        "operationId": "getProviderUsageReport",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "from_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From Date"
+            }
+          },
+          {
+            "name": "to_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To Date"
+            }
+          },
+          {
+            "name": "team_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Team Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsageReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -16750,843 +16750,6 @@
       }
     },
     "schemas": {
-      "CoordinationMetric": {
-        "type": "string",
-        "enum": [
-          "MET16",
-          "MET17",
-          "MET18",
-          "MET19",
-          "MET20",
-          "MET21"
-        ],
-        "title": "CoordinationMetric"
-      },
-      "CoordinationReport": {
-        "properties": {
-          "as_of": {
-            "type": "string",
-            "format": "date-time",
-            "title": "As Of"
-          },
-          "filters": {
-            "$ref": "#/components/schemas/CoordinationFilters"
-          },
-          "window": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ReportWindow"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "total": {
-            "type": "integer",
-            "title": "Total"
-          },
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/CoordinationItem"
-            },
-            "type": "array",
-            "title": "Items"
-          },
-          "counts": {
-            "additionalProperties": {
-              "type": "integer"
-            },
-            "type": "object",
-            "title": "Counts"
-          },
-          "capacity": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/CapacitySummary"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "approvals": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ApprovalSummary"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "assignments": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AssignmentSummary"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "as_of",
-          "filters",
-          "window",
-          "total",
-          "items",
-          "counts"
-        ],
-        "title": "CoordinationReport"
-      },
-      "CoordinationFilters": {
-        "properties": {
-          "from_date": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "From Date"
-          },
-          "to_date": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "To Date"
-          },
-          "team_id": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Team Id"
-          },
-          "page": {
-            "type": "integer",
-            "maximum": 1000000.0,
-            "minimum": 1.0,
-            "title": "Page",
-            "default": 1
-          },
-          "page_size": {
-            "type": "integer",
-            "maximum": 100.0,
-            "minimum": 1.0,
-            "title": "Page Size",
-            "default": 20
-          },
-          "metric_id": {
-            "$ref": "#/components/schemas/CoordinationMetric"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "metric_id"
-        ],
-        "title": "CoordinationFilters"
-      },
-      "CoordinationItem": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/WorkFact"
-          },
-          {
-            "$ref": "#/components/schemas/CapacityFact"
-          },
-          {
-            "$ref": "#/components/schemas/ApprovalFact"
-          },
-          {
-            "$ref": "#/components/schemas/ActionFact"
-          },
-          {
-            "$ref": "#/components/schemas/AssignmentFact"
-          }
-        ]
-      },
-      "WorkFact": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
-          "ticket_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Ticket Id"
-          },
-          "effective_plan_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Effective Plan Id"
-          },
-          "team_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Team Id"
-          },
-          "status": {
-            "type": "string",
-            "title": "Status"
-          },
-          "assignee_id": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Assignee Id"
-          },
-          "remaining_minutes": {
-            "type": "integer",
-            "title": "Remaining Minutes"
-          },
-          "ends_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Ends At"
-          },
-          "risk_reasons": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Risk Reasons"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "id",
-          "ticket_id",
-          "effective_plan_id",
-          "team_id",
-          "status",
-          "assignee_id",
-          "remaining_minutes",
-          "ends_at",
-          "risk_reasons"
-        ],
-        "title": "WorkFact"
-      },
-      "CapacityFact": {
-        "properties": {
-          "account_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Account Id"
-          },
-          "local_date": {
-            "type": "string",
-            "format": "date",
-            "title": "Local Date"
-          },
-          "capacity_minutes": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Capacity Minutes"
-          },
-          "allocated_minutes": {
-            "type": "integer",
-            "title": "Allocated Minutes"
-          },
-          "free_minutes": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Free Minutes"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "account_id",
-          "local_date",
-          "capacity_minutes",
-          "allocated_minutes",
-          "free_minutes"
-        ],
-        "title": "CapacityFact"
-      },
-      "ApprovalFact": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
-          "ticket_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Ticket Id"
-          },
-          "decision_status": {
-            "type": "string",
-            "title": "Decision Status"
-          },
-          "execution_status": {
-            "type": "string",
-            "title": "Execution Status"
-          },
-          "current_pending": {
-            "type": "boolean",
-            "title": "Current Pending"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "id",
-          "ticket_id",
-          "decision_status",
-          "execution_status",
-          "current_pending"
-        ],
-        "title": "ApprovalFact"
-      },
-      "ActionFact": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
-          "task_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Task Id"
-          },
-          "at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "At"
-          },
-          "outcome": {
-            "type": "string",
-            "enum": [
-              "SUCCESS",
-              "FAILURE",
-              "CONFLICT"
-            ],
-            "title": "Outcome"
-          },
-          "source": {
-            "type": "string",
-            "enum": [
-              "POLICY_EFFECT",
-              "APPROVED_ASSIGNMENT",
-              "ASSIGNMENT_REFUSAL"
-            ],
-            "title": "Source"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "id",
-          "task_id",
-          "at",
-          "outcome",
-          "source"
-        ],
-        "title": "ActionFact"
-      },
-      "AssignmentFact": {
-        "properties": {
-          "ticket_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Ticket Id"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Created At"
-          },
-          "first_complete_assignment_at": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "First Complete Assignment At"
-          },
-          "elapsed_seconds": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Elapsed Seconds"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "ticket_id",
-          "created_at",
-          "first_complete_assignment_at",
-          "elapsed_seconds"
-        ],
-        "title": "AssignmentFact"
-      },
-      "CapacitySummary": {
-        "properties": {
-          "known_capacity_minutes": {
-            "type": "integer",
-            "title": "Known Capacity Minutes"
-          },
-          "allocated_minutes": {
-            "type": "integer",
-            "title": "Allocated Minutes"
-          },
-          "free_minutes": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Free Minutes"
-          },
-          "unknown_days": {
-            "type": "integer",
-            "title": "Unknown Days"
-          },
-          "unallocated_tasks": {
-            "type": "integer",
-            "title": "Unallocated Tasks"
-          },
-          "unallocated_minutes": {
-            "type": "integer",
-            "title": "Unallocated Minutes"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "known_capacity_minutes",
-          "allocated_minutes",
-          "free_minutes",
-          "unknown_days",
-          "unallocated_tasks",
-          "unallocated_minutes"
-        ],
-        "title": "CapacitySummary"
-      },
-      "ApprovalSummary": {
-        "properties": {
-          "current_pending": {
-            "type": "integer",
-            "title": "Current Pending"
-          },
-          "drafts": {
-            "type": "integer",
-            "title": "Drafts"
-          },
-          "decisions": {
-            "additionalProperties": {
-              "type": "integer"
-            },
-            "type": "object",
-            "title": "Decisions"
-          },
-          "executions": {
-            "additionalProperties": {
-              "type": "integer"
-            },
-            "type": "object",
-            "title": "Executions"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "current_pending",
-          "drafts",
-          "decisions",
-          "executions"
-        ],
-        "title": "ApprovalSummary"
-      },
-      "AssignmentSummary": {
-        "properties": {
-          "samples": {
-            "type": "integer",
-            "title": "Samples"
-          },
-          "censored": {
-            "type": "integer",
-            "title": "Censored"
-          },
-          "median_seconds": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Median Seconds"
-          },
-          "p95_seconds": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "P95 Seconds"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "samples",
-          "censored",
-          "median_seconds",
-          "p95_seconds"
-        ],
-        "title": "AssignmentSummary"
-      },
-      "UsageReport": {
-        "properties": {
-          "metric_id": {
-            "type": "string",
-            "const": "MET22",
-            "title": "Metric Id",
-            "default": "MET22"
-          },
-          "as_of": {
-            "type": "string",
-            "format": "date-time",
-            "title": "As Of"
-          },
-          "filters": {
-            "$ref": "#/components/schemas/ReportPeriodFilters"
-          },
-          "window": {
-            "$ref": "#/components/schemas/ReportWindow"
-          },
-          "source": {
-            "type": "string",
-            "const": "SHARED_PROVIDER_QUOTA_LEDGER",
-            "title": "Source",
-            "default": "SHARED_PROVIDER_QUOTA_LEDGER"
-          },
-          "totals": {
-            "$ref": "#/components/schemas/UsageTotals"
-          },
-          "total": {
-            "type": "integer",
-            "title": "Total"
-          },
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/UsageWindowFact"
-            },
-            "type": "array",
-            "title": "Items"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "as_of",
-          "filters",
-          "window",
-          "totals",
-          "total",
-          "items"
-        ],
-        "title": "UsageReport"
-      },
-      "ReportPeriodFilters": {
-        "properties": {
-          "from_date": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "From Date"
-          },
-          "to_date": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "To Date"
-          },
-          "team_id": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Team Id"
-          },
-          "page": {
-            "type": "integer",
-            "maximum": 1000000.0,
-            "minimum": 1.0,
-            "title": "Page",
-            "default": 1
-          },
-          "page_size": {
-            "type": "integer",
-            "maximum": 100.0,
-            "minimum": 1.0,
-            "title": "Page Size",
-            "default": 20
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "title": "ReportPeriodFilters"
-      },
-      "UsageTotals": {
-        "properties": {
-          "charged_requests": {
-            "type": "integer",
-            "title": "Charged Requests",
-            "default": 0
-          },
-          "charged_tokens": {
-            "type": "integer",
-            "title": "Charged Tokens",
-            "default": 0
-          },
-          "measured_attempts": {
-            "type": "integer",
-            "title": "Measured Attempts",
-            "default": 0
-          },
-          "measured_input_tokens": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Measured Input Tokens"
-          },
-          "measured_output_tokens": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Measured Output Tokens"
-          },
-          "reserved_attempts": {
-            "type": "integer",
-            "title": "Reserved Attempts",
-            "default": 0
-          },
-          "reserved_tokens": {
-            "type": "integer",
-            "title": "Reserved Tokens",
-            "default": 0
-          },
-          "unknown_attempts": {
-            "type": "integer",
-            "title": "Unknown Attempts",
-            "default": 0
-          },
-          "unknown_held_tokens": {
-            "type": "integer",
-            "title": "Unknown Held Tokens",
-            "default": 0
-          },
-          "released_attempts": {
-            "type": "integer",
-            "title": "Released Attempts",
-            "default": 0
-          },
-          "provider_wait_samples": {
-            "type": "integer",
-            "title": "Provider Wait Samples",
-            "default": 0
-          },
-          "provider_wait_total_ms": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Provider Wait Total Ms"
-          },
-          "verified_free_cost_samples": {
-            "type": "integer",
-            "title": "Verified Free Cost Samples",
-            "default": 0
-          },
-          "verified_free_cost_microusd": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Verified Free Cost Microusd"
-          },
-          "estimated_cost_microusd": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Estimated Cost Microusd"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "title": "UsageTotals"
-      },
-      "UsageWindowFact": {
-        "properties": {
-          "window_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Window Id"
-          },
-          "window_starts_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Window Starts At"
-          },
-          "window_expires_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Window Expires At"
-          },
-          "request_limit": {
-            "type": "integer",
-            "title": "Request Limit"
-          },
-          "token_limit": {
-            "type": "integer",
-            "title": "Token Limit"
-          },
-          "mode": {
-            "type": "string",
-            "title": "Mode"
-          },
-          "operation": {
-            "type": "string",
-            "title": "Operation"
-          },
-          "requested_model": {
-            "type": "string",
-            "title": "Requested Model"
-          },
-          "observed_model": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Observed Model"
-          },
-          "totals": {
-            "$ref": "#/components/schemas/UsageTotals"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "window_id",
-          "window_starts_at",
-          "window_expires_at",
-          "request_limit",
-          "token_limit",
-          "mode",
-          "operation",
-          "requested_model",
-          "observed_model",
-          "totals"
-        ],
-        "title": "UsageWindowFact"
-      },
       "ReportMetric": {
         "type": "string",
         "enum": [
@@ -26701,6 +25864,843 @@
           "allocations"
         ],
         "title": "CandidateAllocation"
+      },
+      "CoordinationMetric": {
+        "type": "string",
+        "enum": [
+          "MET16",
+          "MET17",
+          "MET18",
+          "MET19",
+          "MET20",
+          "MET21"
+        ],
+        "title": "CoordinationMetric"
+      },
+      "CoordinationReport": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/CoordinationFilters"
+          },
+          "window": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReportWindow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CoordinationItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Counts"
+          },
+          "capacity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapacitySummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "approvals": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assignments": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssignmentSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "as_of",
+          "filters",
+          "window",
+          "total",
+          "items",
+          "counts"
+        ],
+        "title": "CoordinationReport"
+      },
+      "CoordinationFilters": {
+        "properties": {
+          "from_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Date"
+          },
+          "to_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Date"
+          },
+          "team_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Id"
+          },
+          "page": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Page",
+            "default": 1
+          },
+          "page_size": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Page Size",
+            "default": 20
+          },
+          "metric_id": {
+            "$ref": "#/components/schemas/CoordinationMetric"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "metric_id"
+        ],
+        "title": "CoordinationFilters"
+      },
+      "CoordinationItem": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/WorkFact"
+          },
+          {
+            "$ref": "#/components/schemas/CapacityFact"
+          },
+          {
+            "$ref": "#/components/schemas/ApprovalFact"
+          },
+          {
+            "$ref": "#/components/schemas/ActionFact"
+          },
+          {
+            "$ref": "#/components/schemas/AssignmentFact"
+          }
+        ]
+      },
+      "WorkFact": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "ticket_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Ticket Id"
+          },
+          "effective_plan_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Effective Plan Id"
+          },
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "assignee_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignee Id"
+          },
+          "remaining_minutes": {
+            "type": "integer",
+            "title": "Remaining Minutes"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ends At"
+          },
+          "risk_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Risk Reasons"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "ticket_id",
+          "effective_plan_id",
+          "team_id",
+          "status",
+          "assignee_id",
+          "remaining_minutes",
+          "ends_at",
+          "risk_reasons"
+        ],
+        "title": "WorkFact"
+      },
+      "CapacityFact": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Account Id"
+          },
+          "local_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Local Date"
+          },
+          "capacity_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capacity Minutes"
+          },
+          "allocated_minutes": {
+            "type": "integer",
+            "title": "Allocated Minutes"
+          },
+          "free_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Free Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "account_id",
+          "local_date",
+          "capacity_minutes",
+          "allocated_minutes",
+          "free_minutes"
+        ],
+        "title": "CapacityFact"
+      },
+      "ApprovalFact": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "ticket_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Ticket Id"
+          },
+          "decision_status": {
+            "type": "string",
+            "title": "Decision Status"
+          },
+          "execution_status": {
+            "type": "string",
+            "title": "Execution Status"
+          },
+          "current_pending": {
+            "type": "boolean",
+            "title": "Current Pending"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "ticket_id",
+          "decision_status",
+          "execution_status",
+          "current_pending"
+        ],
+        "title": "ApprovalFact"
+      },
+      "ActionFact": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "task_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Task Id"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "SUCCESS",
+              "FAILURE",
+              "CONFLICT"
+            ],
+            "title": "Outcome"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "POLICY_EFFECT",
+              "APPROVED_ASSIGNMENT",
+              "ASSIGNMENT_REFUSAL"
+            ],
+            "title": "Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "task_id",
+          "at",
+          "outcome",
+          "source"
+        ],
+        "title": "ActionFact"
+      },
+      "AssignmentFact": {
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Ticket Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "first_complete_assignment_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Complete Assignment At"
+          },
+          "elapsed_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Elapsed Seconds"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ticket_id",
+          "created_at",
+          "first_complete_assignment_at",
+          "elapsed_seconds"
+        ],
+        "title": "AssignmentFact"
+      },
+      "CapacitySummary": {
+        "properties": {
+          "known_capacity_minutes": {
+            "type": "integer",
+            "title": "Known Capacity Minutes"
+          },
+          "allocated_minutes": {
+            "type": "integer",
+            "title": "Allocated Minutes"
+          },
+          "free_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Free Minutes"
+          },
+          "unknown_days": {
+            "type": "integer",
+            "title": "Unknown Days"
+          },
+          "unallocated_tasks": {
+            "type": "integer",
+            "title": "Unallocated Tasks"
+          },
+          "unallocated_minutes": {
+            "type": "integer",
+            "title": "Unallocated Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "known_capacity_minutes",
+          "allocated_minutes",
+          "free_minutes",
+          "unknown_days",
+          "unallocated_tasks",
+          "unallocated_minutes"
+        ],
+        "title": "CapacitySummary"
+      },
+      "ApprovalSummary": {
+        "properties": {
+          "current_pending": {
+            "type": "integer",
+            "title": "Current Pending"
+          },
+          "drafts": {
+            "type": "integer",
+            "title": "Drafts"
+          },
+          "decisions": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Decisions"
+          },
+          "executions": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Executions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "current_pending",
+          "drafts",
+          "decisions",
+          "executions"
+        ],
+        "title": "ApprovalSummary"
+      },
+      "AssignmentSummary": {
+        "properties": {
+          "samples": {
+            "type": "integer",
+            "title": "Samples"
+          },
+          "censored": {
+            "type": "integer",
+            "title": "Censored"
+          },
+          "median_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Seconds"
+          },
+          "p95_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P95 Seconds"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "samples",
+          "censored",
+          "median_seconds",
+          "p95_seconds"
+        ],
+        "title": "AssignmentSummary"
+      },
+      "UsageReport": {
+        "properties": {
+          "metric_id": {
+            "type": "string",
+            "const": "MET22",
+            "title": "Metric Id",
+            "default": "MET22"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/ReportPeriodFilters"
+          },
+          "window": {
+            "$ref": "#/components/schemas/ReportWindow"
+          },
+          "source": {
+            "type": "string",
+            "const": "SHARED_PROVIDER_QUOTA_LEDGER",
+            "title": "Source",
+            "default": "SHARED_PROVIDER_QUOTA_LEDGER"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/UsageTotals"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/UsageWindowFact"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "as_of",
+          "filters",
+          "window",
+          "totals",
+          "total",
+          "items"
+        ],
+        "title": "UsageReport"
+      },
+      "ReportPeriodFilters": {
+        "properties": {
+          "from_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Date"
+          },
+          "to_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Date"
+          },
+          "team_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Id"
+          },
+          "page": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Page",
+            "default": 1
+          },
+          "page_size": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Page Size",
+            "default": 20
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ReportPeriodFilters"
+      },
+      "UsageTotals": {
+        "properties": {
+          "charged_requests": {
+            "type": "integer",
+            "title": "Charged Requests",
+            "default": 0
+          },
+          "charged_tokens": {
+            "type": "integer",
+            "title": "Charged Tokens",
+            "default": 0
+          },
+          "measured_attempts": {
+            "type": "integer",
+            "title": "Measured Attempts",
+            "default": 0
+          },
+          "measured_input_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured Input Tokens"
+          },
+          "measured_output_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured Output Tokens"
+          },
+          "reserved_attempts": {
+            "type": "integer",
+            "title": "Reserved Attempts",
+            "default": 0
+          },
+          "reserved_tokens": {
+            "type": "integer",
+            "title": "Reserved Tokens",
+            "default": 0
+          },
+          "unknown_attempts": {
+            "type": "integer",
+            "title": "Unknown Attempts",
+            "default": 0
+          },
+          "unknown_held_tokens": {
+            "type": "integer",
+            "title": "Unknown Held Tokens",
+            "default": 0
+          },
+          "released_attempts": {
+            "type": "integer",
+            "title": "Released Attempts",
+            "default": 0
+          },
+          "provider_wait_samples": {
+            "type": "integer",
+            "title": "Provider Wait Samples",
+            "default": 0
+          },
+          "provider_wait_total_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Wait Total Ms"
+          },
+          "verified_free_cost_samples": {
+            "type": "integer",
+            "title": "Verified Free Cost Samples",
+            "default": 0
+          },
+          "verified_free_cost_microusd": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified Free Cost Microusd"
+          },
+          "estimated_cost_microusd": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Cost Microusd"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "UsageTotals"
+      },
+      "UsageWindowFact": {
+        "properties": {
+          "window_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Window Id"
+          },
+          "window_starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Window Starts At"
+          },
+          "window_expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Window Expires At"
+          },
+          "request_limit": {
+            "type": "integer",
+            "title": "Request Limit"
+          },
+          "token_limit": {
+            "type": "integer",
+            "title": "Token Limit"
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode"
+          },
+          "operation": {
+            "type": "string",
+            "title": "Operation"
+          },
+          "requested_model": {
+            "type": "string",
+            "title": "Requested Model"
+          },
+          "observed_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Model"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/UsageTotals"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "window_id",
+          "window_starts_at",
+          "window_expires_at",
+          "request_limit",
+          "token_limit",
+          "mode",
+          "operation",
+          "requested_model",
+          "observed_model",
+          "totals"
+        ],
+        "title": "UsageWindowFact"
       }
     }
   },

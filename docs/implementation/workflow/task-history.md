@@ -20821,3 +20821,147 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - Parent remains EPIC_IN_PROGRESS pending INT-06 browser integration.
 - This status update did not rerun tests. [Regression evidence](#shared-ops-17-regression-evidence) records 147 passes and one Linux-only skip.
 - Delivery: [PR #88](https://github.com/congminh1705/IT-Operation-Hub/pull/88) is open against main from phase-b/ops-17-management-reports. OPS-18 is pending this merge.
+
+<a id="task-ops-18-01-attempt-01"></a>
+
+### OPS-18.01 - Attempt 01 - 2026-12-06
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-18.01/attempt-01
+- Task: [Task specification](../tasks/OPS-18.01.md)
+- Parent / phase: OPS-18 / Phase B
+- Executor: Codex
+- State before / after: pending / review
+- Previous baseline: main f6f5d86 after PR #88 merged.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Coordination work, capacity and action facts.
+- Delivered result: MET16?MET21 from effective work, calendar and absence facts, live allocations, current approvals, distinct action intents and plan assignment events.
+- Incomplete scope: INT-06 owns browser integration.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/reports and src/backend/app/modules/organization/http.py | Scoped projections and authenticated report routes | Coordination work, capacity and action facts |
+| src/backend/tests/test_coordination_reports.py and src/backend/tests/test_usage_report.py | PostgreSQL fixtures | Reconcile source evidence |
+| docs/api/openapi.json and src/frontend/src/lib/api/contract.generated.ts | Add report contracts | Integration types |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Scoped source reconciliation | Match native persisted facts | Verified multi-team scope loss, overlapping absences, 30 allocated and 30 unallocated minutes, rejected approvals, draft separation, replay deduplication and intake-to-assignment samples. | pass | [API and sources](../../../src/backend/README.md#coordination-and-provider-usage-reports-ops-18) |
+| Browser integration | Connected reports and drill-down | Assigned to INT-06 | not-run | [Parent coverage](../package-task-coverage.md#ops-18) |
+
+#### 5. Verification results
+
+| Directory | Command | Expected | Actual | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $opsTemp -q --tb=short tests/test_coordination_reports.py tests/test_management_reports.py tests/test_plan_activation.py tests/test_exception_proposals.py | Scoped evidence passes | 11 passed, 1 warning | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Passed | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex. PO review pending.
+- Findings and resolution: First attempt could not start 11 DB fixtures because PostgreSQL was starting. Waited for readiness, then reran. Mypy variable type collision was corrected.
+
+#### 7. Remaining blockers and decisions
+
+- INT-06 owns live dashboard acceptance. No live provider calls were required.
+- Historical assignment refusals absent from the original sources remain unavailable.
+
+#### 8. Artifacts and evidence
+
+- [Task card](../tasks/OPS-18.01.md#6-evidence-and-handoff)
+- [Shared checks](#shared-ops-18-regression-evidence)
+- Commit: e3d1090 on phase-b/ops-18-coordination-usage-reports. PostgreSQL via local WSL.
+
+#### 9. Execution record synchronization
+
+- Task card, execution board and current context updated. Task is review, owner PO.
+- Parent is EPIC_IN_PROGRESS pending PO acceptance and INT-06.
+
+#### 10. Next step
+
+- Joint PO review of OPS-18.01 and OPS-18.02 before opening the Parent PR.
+- Verify merge and direct prerequisite states before beginning OPS-19.01.
+
+<a id="task-ops-18-02-attempt-01"></a>
+
+### OPS-18.02 - Attempt 01 - 2026-12-06
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: OPS-18.02/attempt-01
+- Task: [Task specification](../tasks/OPS-18.02.md)
+- Parent / phase: OPS-18 / Phase B
+- Executor: Codex
+- State before / after: pending / review
+- Previous baseline: main f6f5d86 after PR #88 merged.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Sourced AI usage and cost reporting.
+- Delivered result: MET22 reports the shared quota ledger by period, mode, operation and model. Measured, reserved, released and unknown usage remain separate.
+- Incomplete scope: INT-06 owns browser integration.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/reports and src/backend/app/modules/organization/http.py | Scoped projections and authenticated report routes | Sourced AI usage and cost reporting |
+| src/backend/tests/test_coordination_reports.py and src/backend/tests/test_usage_report.py | PostgreSQL fixtures | Reconcile source evidence |
+| docs/api/openapi.json and src/frontend/src/lib/api/contract.generated.ts | Add report contracts | Integration types |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Scoped source reconciliation | Match native persisted facts | Verified settled usage, unknown timeout, retry, missing usage, in-flight quota, released attempts, stored free-tier zero and redacted aggregate responses. | pass | [API and sources](../../../src/backend/README.md#coordination-and-provider-usage-reports-ops-18) |
+| Browser integration | Connected reports and drill-down | Assigned to INT-06 | not-run | [Parent coverage](../package-task-coverage.md#ops-18) |
+
+#### 5. Verification results
+
+| Directory | Command | Expected | Actual | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $opsTemp -q --tb=short tests/test_usage_report.py tests/test_provider_budget.py tests/test_coordination_reports.py tests/test_runtime_openapi.py | Scoped evidence passes | 11 passed, 1 warning | pass |
+| src/backend | .venv/Scripts/ruff.exe check app migrations tests and .venv/Scripts/mypy.exe app | No lint or type errors | Passed | pass |
+
+#### 6. Review
+
+- Type / reviewer: self-review / Codex. PO review pending.
+- Findings and resolution: Organization-wide usage is Admin-only because the ledger lacks trustworthy per-run or team links. Provider invoice, price estimates and cached/reasoning breakdown remain unavailable.
+
+#### 7. Remaining blockers and decisions
+
+- INT-06 owns live dashboard acceptance. No live provider calls were required.
+- Historical assignment refusals absent from the original sources remain unavailable.
+
+#### 8. Artifacts and evidence
+
+- [Task card](../tasks/OPS-18.02.md#6-evidence-and-handoff)
+- [Shared checks](#shared-ops-18-regression-evidence)
+- Commit: 2435eb2 on phase-b/ops-18-coordination-usage-reports. PostgreSQL via local WSL.
+
+#### 9. Execution record synchronization
+
+- Task card, execution board and current context updated. Task is review, owner PO.
+- Parent is EPIC_IN_PROGRESS pending PO acceptance and INT-06.
+
+#### 10. Next step
+
+- Joint PO review of OPS-18.01 and OPS-18.02 before opening the Parent PR.
+- Verify merge and direct prerequisite states before beginning OPS-19.01.
+
+#### Shared OPS-18 regression evidence
+
+| Directory | Command / environment | Actual | Outcome |
+| --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest --basetemp $opsTemp -q --tb=short with PostgreSQL and Redis via WSL on Windows | First complete run: 148 passed, 1 skip, 1 failure from an existing wall-clock SLA assertion crossing a second. Froze the test clock without changing the SLA service. Final run: 149 passed, 1 Linux-only SIGKILL skip and 1 Starlette deprecation warning in 166.36s. | fail then pass |
+| Repository root | pnpm.cmd --dir src/frontend typecheck and pnpm.cmd --dir src/frontend exec vitest run src/lib/api/http-account.test.ts | Typecheck and 14 adapter checks passed. | pass |
+| Repository root | src/backend/.venv/Scripts/python.exe docs/api/generate_frontend_contract.py --check | 56 operations match. Runtime parity passed in pytest. | pass |
