@@ -21138,3 +21138,4 @@ Hồ sơ `AI-08 budgeted live onboarding` ghi bằng chứng PO về Gemini Flas
 - PO accepted the Phase B backend, closed OPS-19.01 and OPS-19.02 as done and requested the Parent PR.
 - Parent remains EPIC_IN_PROGRESS pending INT-05/06 browser closure. Live provider acceptance remains with QA-04.
 - No tests were rerun for the documentation closure. See [regression evidence](#shared-ops-19-regression-evidence).
+- Delivery: [PR #90](https://github.com/congminh1705/IT-Operation-Hub/pull/90) is open against main.
