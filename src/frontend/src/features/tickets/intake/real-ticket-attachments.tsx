@@ -12,7 +12,7 @@ type Attachments = {
   items: { id: string; filename: string; size_bytes: number }[];
 };
 
-async function encodeFile(file: File) {
+export async function encodeTicketAttachment(file: File) {
   const bytes = new Uint8Array(await file.arrayBuffer());
   let binary = "";
   for (let start = 0; start < bytes.length; start += 8192) {
@@ -91,7 +91,7 @@ export function RealTicketAttachments({
     setBusy(true);
     setMessage("");
     try {
-      const encoded = await Promise.all(files.map(encodeFile));
+      const encoded = await Promise.all(files.map(encodeTicketAttachment));
       if (!active.current) return;
       const outcome = await gateway.ticket<Attachments>(path, {
         method: "POST",

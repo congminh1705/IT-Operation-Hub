@@ -209,6 +209,11 @@ test("lost create response replays the same ticket without a duplicate", async (
     .fill("Recover the committed ticket after a lost response");
   await page.getByLabel("Danh mục").selectOption({ label: "Network" });
   let firstKey: string | undefined;
+  await page.getByLabel("Tệp đính kèm", { exact: true }).setInputFiles({
+    name: "intake-evidence.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("%PDF-1.7\n%%EOF"),
+  });
   await page.route(
     "**/api/v1/tickets",
     async (route) => {
@@ -229,6 +234,9 @@ test("lost create response replays the same ticket without a duplicate", async (
   await page.getByRole("button", { name: "Gửi yêu cầu" }).click();
   expect((await retry).headers()["idempotency-key"]).toBe(firstKey);
   await expect(page).toHaveURL(/\/tickets\/[\da-f-]{36}$/);
+  await expect(
+    page.getByRole("link", { name: "intake-evidence.pdf" }),
+  ).toBeVisible();
   const result = await page.request.get(
     "/api/v1/tickets?scope=mine&q=INT-02+response+recovery+issue",
   );

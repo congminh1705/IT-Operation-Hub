@@ -9,17 +9,19 @@ export function TicketAttachmentPicker({
   files,
   onChange,
   disabled,
+  label = "Tệp đính kèm DEMO",
 }: {
   files: File[];
   onChange: (next: File[]) => void;
   disabled?: boolean;
+  label?: string;
 }) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [errors, setErrors] = useState<string[]>([]);
   return (
     <div className="ticket-attachment-picker">
-      <label htmlFor={id}>Tệp đính kèm DEMO</label>
+      <label htmlFor={id}>{label}</label>
       <input
         ref={input}
         id={id}
