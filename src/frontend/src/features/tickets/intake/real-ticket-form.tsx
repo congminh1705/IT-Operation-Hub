@@ -34,11 +34,12 @@ export function RealTicketForm({ user }: { user: UserView }) {
   const [files, setFiles] = useState<File[]>([]);
   const [savedId, setSavedId] = useState("");
   const [uploadUnconfirmed, setUploadUnconfirmed] = useState(false);
+  const [preview, setPreview] = useState<Record<
+    string,
+    FormDataEntryValue
+  > | null>(null);
   const uploadKey = useRef("");
-  const attempt = useRef<{
-    body: Record<string, FormDataEntryValue>;
-    key: string;
-  } | null>(null);
+  const [createKey, setCreateKey] = useState("");
   const active = useRef(false);
   useEffect(() => {
     active.current = true;
@@ -60,29 +61,26 @@ export function RealTicketForm({ user }: { user: UserView }) {
       await uploadFiles(savedId);
       return;
     }
-    const data = new FormData(event.currentTarget);
-    data.delete("files");
-    const body = Object.fromEntries(data);
-    const existing = attempt.current;
-    if (existing && JSON.stringify(existing.body) !== JSON.stringify(body)) {
-      setMessage(
-        "Lần gửi trước chưa có kết quả. Khôi phục nội dung lần gửi trước và kiểm tra lại.",
-      );
+    if (!preview) {
+      const data = new FormData(event.currentTarget);
+      data.delete("files");
+      setPreview(Object.fromEntries(data));
+      setMessage("");
       return;
     }
-    const key = existing?.key ?? crypto.randomUUID();
-    attempt.current = { body, key };
+    const key = createKey || crypto.randomUUID();
+    setCreateKey(key);
     setBusy(true);
     setMessage("");
     const result = await gateway.ticket<TicketPublic>("/api/v1/tickets", {
       method: "POST",
-      body,
+      body: preview,
       key,
     });
     if (!active.current) return;
     setBusy(false);
     if (result.kind === "success") {
-      attempt.current = null;
+      setCreateKey("");
       client.invalidate("tickets");
       if (files.length) {
         setSavedId(result.data.id);
@@ -102,7 +100,8 @@ export function RealTicketForm({ user }: { user: UserView }) {
       );
       return;
     }
-    attempt.current = null;
+    setCreateKey("");
+    setPreview(null);
     setMessage(`Không thể tạo yêu cầu (${result.error.code}).`);
   }
 
@@ -152,76 +151,132 @@ export function RealTicketForm({ user }: { user: UserView }) {
   if (categories.status !== "success" && categories.status !== "empty")
     return <Feedback kind="loading" />;
   return (
-    <form
-      className="directory-panel directory-card ticket-create-form"
-      onSubmit={submit}
-    >
-      <h2>Tạo yêu cầu</h2>
-      <fieldset disabled={busy || Boolean(savedId)}>
-        <label>
-          Tiêu đề
-          <input name="title" required minLength={5} maxLength={180} />
-        </label>
-        <label>
-          Mô tả
-          <textarea
-            name="description"
-            required
-            minLength={10}
-            maxLength={10000}
-          />
-        </label>
-        <label>
-          Loại yêu cầu
-          <select name="type">
-            <option value="INCIDENT">Sự cố</option>
-            <option value="SERVICE_REQUEST">Yêu cầu dịch vụ</option>
-          </select>
-        </label>
-        <label>
-          Danh mục
-          <select name="category_id" required defaultValue="">
-            <option value="" disabled>
-              Chọn danh mục
-            </option>
-            {categories.data.items.map((category) => (
-              <option key={category.id} value={category.id}>
-                {category.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Ảnh hưởng
-          <select name="impact" defaultValue="MEDIUM">
-            <option value="LOW">Thấp</option>
-            <option value="MEDIUM">Trung bình</option>
-            <option value="HIGH">Cao</option>
-          </select>
-        </label>
-        <label>
-          Khẩn cấp
-          <select name="urgency" defaultValue="MEDIUM">
-            <option value="LOW">Thấp</option>
-            <option value="MEDIUM">Trung bình</option>
-            <option value="HIGH">Cao</option>
-          </select>
-        </label>
-      </fieldset>
-      <TicketAttachmentPicker
-        label="Tệp đính kèm"
-        files={files}
-        onChange={setFiles}
-        disabled={busy || uploadUnconfirmed}
-      />
-      <p role="status">{message}</p>
-      {savedId && <Link href={`/tickets/${savedId}`}>Mở yêu cầu đã tạo</Link>}
-      <Button
-        type="submit"
-        disabled={busy || categories.data.items.length === 0}
+    <div className="directory-grid">
+      <form
+        className="directory-panel directory-card ticket-create-form"
+        onSubmit={submit}
       >
-        {savedId ? "Thử lại tệp đính kèm" : "Gửi yêu cầu"}
-      </Button>
-    </form>
+        <h2>Thông tin yêu cầu</h2>
+        <fieldset disabled={busy || Boolean(preview) || Boolean(savedId)}>
+          <div className="directory-pair">
+            <label>
+              Loại yêu cầu
+              <select name="type">
+                <option value="INCIDENT">Sự cố</option>
+                <option value="SERVICE_REQUEST">Yêu cầu dịch vụ</option>
+              </select>
+            </label>
+            <label>
+              Danh mục
+              <select name="category_id" required defaultValue="">
+                <option value="" disabled>
+                  Chọn danh mục
+                </option>
+                {categories.data.items.map((category) => (
+                  <option key={category.id} value={category.id}>
+                    {category.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <label>
+            Tiêu đề
+            <input name="title" required minLength={5} maxLength={180} />
+          </label>
+          <label>
+            Mô tả
+            <textarea
+              name="description"
+              required
+              minLength={10}
+              maxLength={10000}
+            />
+          </label>
+          <div className="directory-pair">
+            <label>
+              Ảnh hưởng
+              <select name="impact" defaultValue="MEDIUM">
+                <option value="LOW">Thấp</option>
+                <option value="MEDIUM">Trung bình</option>
+                <option value="HIGH">Cao</option>
+              </select>
+            </label>
+            <label>
+              Khẩn cấp
+              <select name="urgency" defaultValue="MEDIUM">
+                <option value="LOW">Thấp</option>
+                <option value="MEDIUM">Trung bình</option>
+                <option value="HIGH">Cao</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+        <TicketAttachmentPicker
+          label="Tệp đính kèm"
+          files={files}
+          onChange={setFiles}
+          disabled={busy || uploadUnconfirmed || (Boolean(preview) && !savedId)}
+        />
+        {preview && !savedId && (
+          <section
+            className="directory-preview access-result"
+            aria-label="Xem trước yêu cầu"
+          >
+            <h3>Xem trước yêu cầu</h3>
+            <p>{String(preview.title)}</p>
+            <p className="ticket-draft-description">
+              {String(preview.description)}
+            </p>
+            <div className="directory-actions">
+              {!createKey && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={busy}
+                  onClick={() => setPreview(null)}
+                >
+                  Quay lại chỉnh sửa
+                </Button>
+              )}
+            </div>
+          </section>
+        )}
+        <p role="status">{message}</p>
+        {savedId && <Link href={`/tickets/${savedId}`}>Mở yêu cầu đã tạo</Link>}
+        <div className="directory-actions">
+          {!savedId && !createKey && (
+            <Link
+              className="ui-button"
+              data-variant="secondary"
+              href="/tickets"
+            >
+              Hủy
+            </Link>
+          )}
+          <Button
+            type="submit"
+            disabled={busy || categories.data.items.length === 0}
+          >
+            {savedId
+              ? "Thử lại tệp đính kèm"
+              : preview
+                ? "Gửi yêu cầu"
+                : "Xem trước yêu cầu"}
+          </Button>
+        </div>
+      </form>
+      <aside className="directory-panel directory-card">
+        <h2>Trước khi gửi</h2>
+        <p>
+          Cho IT biết vấn đề bắt đầu khi nào, có thông báo lỗi gì và ảnh hưởng
+          đến ai.
+        </p>
+        <p>
+          Nhóm tiếp nhận do cấu hình hệ thống xác định. Không ghi mật khẩu hoặc
+          thông tin bí mật vào yêu cầu.
+        </p>
+      </aside>
+    </div>
   );
 }
