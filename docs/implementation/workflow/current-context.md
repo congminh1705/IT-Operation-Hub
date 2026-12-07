@@ -14,7 +14,7 @@ authority: derived
 
 ## Latest task report
 
-- INT-02 is in progress on phase-c/int-02-ticket-lifecycle from 9de6bf5 after PR #90 merged. Ticket commands, private files, SLA/events and recipient notifications now have real adapters and tested flows. Remaining: real-mode v1.3 parity, intake file correction verification and TC-SLA01-12 evidence. [Lifecycle](task-history.md#task-int-02-01-attempt-01), [Attachments](task-history.md#task-int-02-02-attempt-02), [SLA and notifications](task-history.md#task-int-02-03-attempt-01).
+- INT-02 is in progress on phase-c/int-02-ticket-lifecycle from 9de6bf5 after PR #90 merged. Ticket commands, private files, SLA/events and recipient notifications now have real adapters and tested flows. Remaining: real-mode v1.3 parity, TC-SLA01-12 evidence. Chrome now verifies intake file correction on the original ticket. [Lifecycle](task-history.md#task-int-02-01-attempt-01), [Attachments](task-history.md#task-int-02-02-attempt-03), [SLA and notifications](task-history.md#task-int-02-03-attempt-01).
 
 - PO accepted OPS-19.01 and OPS-19.02; both are done on phase-b/ops-19-assistant-report-explanations, based on 0ad5d74 after PR #89 merged. Assistant reports use native role-scoped metrics, keep empty and unknown values explicit, and recheck access on history. Focused PostgreSQL and API tests: 20 passed. Parent remains EPIC_IN_PROGRESS pending INT-05/06. [PR #90](https://github.com/congminh1705/IT-Operation-Hub/pull/90) is open against main. [Metric intent](task-history.md#task-ops-19-01-attempt-01), [Verified explanation](task-history.md#task-ops-19-02-attempt-01), [Checks](task-history.md#shared-ops-19-regression-evidence).
 

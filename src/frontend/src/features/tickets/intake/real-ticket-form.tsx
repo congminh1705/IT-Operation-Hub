@@ -152,7 +152,10 @@ export function RealTicketForm({ user }: { user: UserView }) {
   if (categories.status !== "success" && categories.status !== "empty")
     return <Feedback kind="loading" />;
   return (
-    <form className="ticket-form" onSubmit={submit}>
+    <form
+      className="directory-panel directory-card ticket-create-form"
+      onSubmit={submit}
+    >
       <h2>Tạo yêu cầu</h2>
       <fieldset disabled={busy || Boolean(savedId)}>
         <label>

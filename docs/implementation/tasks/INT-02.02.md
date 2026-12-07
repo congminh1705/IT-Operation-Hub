@@ -82,13 +82,13 @@ A future request authorizes the selected implementation (or this decision-refine
 
 **Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
 
-- Latest Report ID: INT-02.02/attempt-02.
-- Latest history entry: [Format version 1 report](../workflow/task-history.md#task-int-02-02-attempt-02).
+- Latest Report ID: INT-02.02/attempt-03.
+- Latest history entry: [Format version 1 report](../workflow/task-history.md#task-int-02-02-attempt-03).
 - Delivered result / incomplete scope: Uses the native attachment batch upload, authorized download and ticket/comment listing. Retries retain the same command key after missing responses. Ticket create retry recovers the original record.
 - Actual changed paths / key symbols: real-ticket-attachments.tsx; browser attachment storage fixture; configured local attachment storage.
 - Acceptance and check summary: Real browser checked private PDF download allowed to the technician and denied to the requester, plus dropped upload/create responses and no duplicate. PostgreSQL attachment and staging suite passed 16.
 - Review type / findings / resolution: Codex self-review. See remaining checks below.
-- Remaining blockers / decisions / defects: The real create form now reuses the file picker. Chrome verified upload after lost ticket response. Server-rejected intake file correction and complete design parity remain unverified.
+- Remaining blockers / decisions / defects: The real create form now reuses the file picker. Chrome verified upload after lost ticket response. Chrome verified correcting a server-rejected PDF on the original ticket; complete design parity remains open.
 - Commit/build if available: Branch phase-c/int-02-ticket-lifecycle; recorded test evidence linked above.
 - Next eligible task / resume step: Close the listed INT-02 acceptance gaps.
 

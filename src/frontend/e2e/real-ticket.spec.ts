@@ -198,7 +198,7 @@ test("requester creates and searches real ticket; technician sees own internal r
   }
 });
 
-test("lost create response replays the same ticket without a duplicate", async ({
+test("lost create response and rejected intake file recover on the same ticket", async ({
   page,
 }) => {
   await login(page, "requester@integration.invalid");
@@ -212,7 +212,7 @@ test("lost create response replays the same ticket without a duplicate", async (
   await page.getByLabel("Tệp đính kèm", { exact: true }).setInputFiles({
     name: "intake-evidence.pdf",
     mimeType: "application/pdf",
-    buffer: Buffer.from("%PDF-1.7\n%%EOF"),
+    buffer: Buffer.from("Rejected PDF body"),
   });
   await page.route(
     "**/api/v1/tickets",
@@ -233,7 +233,26 @@ test("lost create response replays the same ticket without a duplicate", async (
   );
   await page.getByRole("button", { name: "Gửi yêu cầu" }).click();
   expect((await retry).headers()["idempotency-key"]).toBe(firstKey);
+  await expect(
+    page.getByRole("status").filter({ hasText: "Không tải được tệp" }),
+  ).toBeVisible();
+  const savedPath = await page
+    .getByRole("link", { name: "Mở yêu cầu đã tạo" })
+    .getAttribute("href");
+  await expect(page.getByLabel("Tiêu đề")).toHaveValue(
+    "INT-02 response recovery issue",
+  );
+  await page
+    .getByRole("button", { name: "Bỏ tệp intake-evidence.pdf" })
+    .click();
+  await page.getByLabel("Tệp đính kèm", { exact: true }).setInputFiles({
+    name: "intake-evidence.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("%PDF-1.7\n%%EOF"),
+  });
+  await page.getByRole("button", { name: "Thử lại tệp đính kèm" }).click();
   await expect(page).toHaveURL(/\/tickets\/[\da-f-]{36}$/);
+  expect(new URL(page.url()).pathname).toBe(savedPath);
   await expect(
     page.getByRole("link", { name: "intake-evidence.pdf" }),
   ).toBeVisible();
