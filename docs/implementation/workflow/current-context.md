@@ -9,6 +9,7 @@ authority: derived
 
 # Current task context
 
+- Frontend presentation follows the [approved Mac/Teal v1.3 format](../../design/approved-format.md).
 - FE-09 accepted. [PR #11](https://github.com/congminh1705/IT-Operation-Hub/pull/11) merged at a863bdc and the phase branch was fast-forwarded.
 - FE-10 is EPIC_DONE following joint PO acceptance.
 
