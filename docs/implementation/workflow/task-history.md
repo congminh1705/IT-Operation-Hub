@@ -21767,3 +21767,4 @@ Chrome compared the owned live controls and layout against Mac/Teal v1.3. All ei
 - PO accepted INT-02.01, INT-02.02 and INT-02.03 and requested the Parent PR. All three tasks are done and Parent INT-02 is EPIC_DONE.
 - [Review evidence](#int-02-visual-and-sla-review-evidence) covers the real Chrome flows and all twelve named SLA cases. This closure changes workflow records only; no tests were rerun.
 - Verify merge into main before downstream delivery.
+- Delivery: [PR #91](https://github.com/congminh1705/IT-Operation-Hub/pull/91) is open against main.
