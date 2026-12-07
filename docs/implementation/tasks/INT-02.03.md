@@ -78,19 +78,19 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Current handoff:** Real-mode implementation in progress. PO review awaits the remaining checks.
+**Current handoff:** Technical checks complete. Ready for joint PO review.
 
 **Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
 
-- Latest Report ID: INT-02.03/attempt-01.
-- Latest history entry: [Format version 1 report](../workflow/task-history.md#task-int-02-03-attempt-01).
-- Delivered result / incomplete scope: Uses server SLA snapshots and events. Notification bell and list use recipient API, support mark-read and re-read unread count. Ticket links re-enter the authorized ticket route.
-- Actual changed paths / key symbols: real-ticket-detail.tsx, real-notifications.tsx, notification-bell.tsx; same-origin notifications proxy.
-- Acceptance and check summary: PostgreSQL/Redis SLA, notifications and OpenAPI suite passed 13; real browser delivered a notification while requester was off the ticket, then checked count/read parity.
-- Review type / findings / resolution: Codex self-review. See remaining checks below.
-- Remaining blockers / decisions / defects: Complete row-by-row TC-SLA01?12 verification in the integrated experience and design comparison remain open.
-- Commit/build if available: Branch phase-c/int-02-ticket-lifecycle; recorded test evidence linked above.
-- Next eligible task / resume step: Close the listed INT-02 acceptance gaps.
+- Latest Report ID: INT-02.03/attempt-02.
+- Latest history entry: [Format version 1 report](../workflow/task-history.md#task-int-02-03-attempt-02).
+- Delivered result / incomplete scope: SLA shows server clocks and breach history. Inbox restores All/Unread controls with server filtering before pagination. The bell and count reflect the same recipient.
+- Actual changed paths / key symbols: notifications/read.py and organization/http.py; real-notifications.tsx; OpenAPI and generated frontend contract; SLA integration tests.
+- Acceptance and check summary: All TC-SLA01-12 covered by passing named scenarios in the linked evidence. Browser verified delivery with the requester away, read count, and the filtered inbox.
+- Review type / findings / resolution: Codex self-review completed. PO acceptance pending.
+- Remaining blockers / decisions / defects: No open task-owned technical gate. The scheduled worker broker is tested by the backend suite. Browser notification delivery uses a separate invocation of the real delivery handler.
+- Commit/build if available: 2790393 on phase-c/int-02-ticket-lifecycle.
+- Next eligible task / resume step: Joint PO review of all INT-02 tasks, then Parent PR on request.
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
 
