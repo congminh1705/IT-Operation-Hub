@@ -94,8 +94,11 @@ export function RealTicketDetail({ id, user }: { id: string; user: UserView }) {
   const manager = user.role === "ADMIN" || user.role === "IT_MANAGER";
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  const [audience, setAudience] = useState<"PUBLIC" | "INTERNAL">("PUBLIC");
+  const [audience, setAudience] = useState<"PUBLIC" | "INTERNAL" | "history">(
+    "PUBLIC",
+  );
   const [drafts, setDrafts] = useState({ PUBLIC: "", INTERNAL: "" });
+  const [preview, setPreview] = useState<"PUBLIC" | "INTERNAL" | null>(null);
   const pending = useRef<{ hash: string; key: string } | null>(null);
   const mounted = useRef(false);
 
@@ -157,6 +160,7 @@ export function RealTicketDetail({ id, user }: { id: string; user: UserView }) {
       if (action === "comments") {
         const sentTo = body.visibility === "INTERNAL" ? "INTERNAL" : "PUBLIC";
         setDrafts((current) => ({ ...current, [sentTo]: "" }));
+        setPreview(null);
       }
       setMessage("Đã lưu thay đổi.");
     } else if (
@@ -189,269 +193,371 @@ export function RealTicketDetail({ id, user }: { id: string; user: UserView }) {
   if (ticket.status !== "success") return <Feedback kind="error" />;
   const row = ticket.data;
   const internal = "internal_context" in row;
-  const visibleAudience = internal ? audience : "PUBLIC";
+  const visibleAudience =
+    internal && audience === "INTERNAL" ? "INTERNAL" : "PUBLIC";
+  const showingHistory = audience === "history";
+  const confirmingReply = preview === visibleAudience;
   const isOwner = row.requester_id === user.id;
   const transitions = transitionOptions(row, user);
   return (
-    <section className="ticket-detail">
-      <header>
-        <h2>
-          {row.code} · {row.title}
-        </h2>
-        <p>
-          {row.status} · {row.priority}
-        </p>
-      </header>
-      <p>{row.description}</p>
-      <section className="ticket-sla" aria-label="Cam kết hỗ trợ">
-        <h3>Cam kết hỗ trợ</h3>
-        {(
-          [
-            ["Phản hồi đầu", row.sla.response],
-            ["Giải quyết", row.sla.resolution],
-          ] as const
-        ).map(([name, clock]) => (
-          <section
-            key={name}
-            className="ticket-sla-clock"
-            data-status={clock.label}
-          >
-            <h4>{name}</h4>
-            <strong>{clockLabels[clock.label]}</strong>
-            <p>
-              {Math.floor(clock.elapsed_seconds / 60)} /{" "}
-              {Math.floor(clock.budget_seconds / 60)} phút
-            </p>
-            {clock.breached && (
-              <p className="ticket-sla-breach">Đã ghi nhận quá hạn</p>
-            )}
-          </section>
-        ))}
-      </section>
-      {events.status === "success" && (
-        <section aria-label="Lịch sử yêu cầu">
-          <h3>Lịch sử yêu cầu</h3>
-          <ul>
-            {events.data.items
-              .filter((item) => internal || item.visibility === "PUBLIC")
-              .map((item) => (
-                <li key={item.id}>
-                  <time dateTime={item.occurred_at}>
-                    {new Date(item.occurred_at).toLocaleString("vi-VN")}
-                  </time>{" "}
-                  {item.safe_summary}
-                </li>
-              ))}
-          </ul>
-        </section>
-      )}
-      <RealTicketAttachments
-        id={id}
-        user={user}
-        canUpload={isOwner || internal}
-      />
-      {internal && <p>{row.internal_context}</p>}
-      <p role="status">{message}</p>
-      {comments.status === "success" && (
-        <ul>
-          {comments.data.items
-            .filter((comment) => internal || comment.visibility === "PUBLIC")
-            .map((comment) => (
-              <li key={comment.id}>
-                {comment.visibility === "INTERNAL" && (
-                  <strong>Nội bộ · </strong>
-                )}
-                {comment.content}
-                <RealTicketAttachments
-                  id={id}
-                  commentId={comment.id}
-                  user={user}
-                  canUpload={comment.author_id === user.id}
-                />
-              </li>
-            ))}
-        </ul>
-      )}
-      {comments.status === "error" && <Feedback kind="error" />}
-      <form
-        onSubmit={(event) =>
-          void command(event, "comments", {
-            content: drafts[visibleAudience],
-            visibility: visibleAudience,
-          })
-        }
-      >
-        <label>
-          Phản hồi
-          <textarea
-            name="content"
-            required
-            maxLength={10000}
-            disabled={busy}
-            value={drafts[visibleAudience]}
-            onChange={(event) =>
-              setDrafts({ ...drafts, [visibleAudience]: event.target.value })
-            }
-          />
-        </label>
-        <label>
-          Phạm vi
-          <select
-            name="visibility"
-            value={visibleAudience}
-            disabled={busy}
-            onChange={(event) =>
-              setAudience(
-                event.target.value === "INTERNAL" ? "INTERNAL" : "PUBLIC",
-              )
-            }
-          >
-            <option value="PUBLIC">Công khai</option>
-            {internal && <option value="INTERNAL">Nội bộ</option>}
-          </select>
-        </label>
-        <Button type="submit" disabled={busy}>
-          Gửi phản hồi
-        </Button>
-      </form>
-      {internal &&
-        !manager &&
-        row.assignee_id === null &&
-        (row.status === "New" || row.status === "Open") && (
-          <form
-            onSubmit={(event) =>
-              void command(event, "assignment", {
-                expectedVersion: row.version,
-                team_id: row.team_id,
-                assignee_id: user.id,
-              })
-            }
-          >
-            <Button type="submit" disabled={busy}>
-              Nhận yêu cầu
-            </Button>
-          </form>
-        )}
-      {manager && internal && (
-        <form
-          onSubmit={(event) => {
-            const fields = new FormData(event.currentTarget);
-            void command(event, "priority", {
-              ...Object.fromEntries(fields),
-              expectedVersion: row.version,
-            });
-          }}
+    <div className="ticket-detail-grid">
+      <div className="ticket-detail-stack">
+        <section
+          className="directory-panel directory-card"
+          aria-label="Thông tin yêu cầu"
         >
-          <label>
-            Ưu tiên
-            <select name="priority" defaultValue={row.priority}>
-              {["P1", "P2", "P3", "P4"].map((value) => (
-                <option key={value}>{value}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Lý do
-            <input name="reason" required minLength={10} />
-          </label>
-          <Button type="submit" disabled={busy}>
-            Lưu ưu tiên
-          </Button>
-        </form>
-      )}
-      {manager &&
-        internal &&
-        routing.status === "success" &&
-        row.status !== "Cancelled" && (
-          <form
-            onSubmit={(event) => {
-              const fields = new FormData(event.currentTarget);
-              void command(event, "assignment", {
-                team_id: fields.get("team_id"),
-                assignee_id: fields.get("assignee_id") || null,
-                reason: fields.get("reason"),
-                expectedVersion: row.version,
-              });
-            }}
+          <h2>
+            {row.code} · {row.title}
+          </h2>
+          <p className="ticket-detail-badges">
+            {row.status} · {row.priority}
+          </p>
+          <p className="ticket-draft-description">{row.description}</p>
+          {internal && <p>{row.internal_context}</p>}
+          <RealTicketAttachments
+            id={id}
+            user={user}
+            canUpload={isOwner || internal}
+          />
+        </section>
+        <section className="directory-panel directory-card ticket-reply">
+          <h3>Trao đổi</h3>
+          <div
+            className="ticket-history-controls"
+            aria-label="Phạm vi trao đổi"
           >
-            <label>
-              Nhóm phụ trách
-              <select
-                name="team_id"
-                value={teamId || row.team_id}
-                onChange={(event) => setTeamId(event.target.value)}
-                required
+            <Button
+              type="button"
+              variant="secondary"
+              aria-pressed={!showingHistory && visibleAudience === "PUBLIC"}
+              disabled={busy}
+              onClick={() => setAudience("PUBLIC")}
+            >
+              Trao đổi công khai
+            </Button>
+            {internal && (
+              <Button
+                type="button"
+                variant="secondary"
+                aria-pressed={visibleAudience === "INTERNAL"}
+                disabled={busy}
+                onClick={() => setAudience("INTERNAL")}
               >
-                {routing.data.teams.map((team) => (
-                  <option key={team.id} value={team.id}>
-                    {team.name}
-                  </option>
+                Ghi chú nội bộ
+              </Button>
+            )}
+            <Button
+              type="button"
+              variant="secondary"
+              aria-pressed={showingHistory}
+              disabled={busy}
+              onClick={() => setAudience("history")}
+            >
+              Lịch sử
+            </Button>
+          </div>
+          <p role="status">{message}</p>
+          {showingHistory ? (
+            events.status === "success" ? (
+              <ol className="ticket-history-events">
+                {events.data.items
+                  .filter((item) => internal || item.visibility === "PUBLIC")
+                  .map((item) => (
+                    <li key={item.id}>
+                      <time dateTime={item.occurred_at}>
+                        {new Date(item.occurred_at).toLocaleString("vi-VN")}
+                      </time>{" "}
+                      {item.safe_summary}
+                    </li>
+                  ))}
+              </ol>
+            ) : (
+              <Feedback
+                kind={events.status === "error" ? "error" : "loading"}
+              />
+            )
+          ) : (
+            <>
+              {comments.status === "success" && (
+                <ul className="ticket-history-events">
+                  {comments.data.items
+                    .filter((comment) => comment.visibility === visibleAudience)
+                    .map((comment) => (
+                      <li key={comment.id}>
+                        {comment.visibility === "INTERNAL" && (
+                          <strong>Nội bộ · </strong>
+                        )}
+                        {comment.content}
+                        <RealTicketAttachments
+                          id={id}
+                          commentId={comment.id}
+                          user={user}
+                          canUpload={comment.author_id === user.id}
+                        />
+                      </li>
+                    ))}
+                </ul>
+              )}
+              {comments.status === "error" && <Feedback kind="error" />}
+              <form
+                onSubmit={(event) => {
+                  if (!confirmingReply) {
+                    event.preventDefault();
+                    if (drafts[visibleAudience].trim())
+                      setPreview(visibleAudience);
+                    return;
+                  }
+                  void command(event, "comments", {
+                    content: drafts[visibleAudience],
+                    visibility: visibleAudience,
+                  });
+                }}
+              >
+                {confirmingReply ? (
+                  <section aria-label="Xem trước phản hồi">
+                    <h4>
+                      {visibleAudience === "INTERNAL"
+                        ? "Ghi chú nội bộ"
+                        : "Phản hồi công khai"}
+                    </h4>
+                    <p className="ticket-reply-preview">
+                      {drafts[visibleAudience]}
+                    </p>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      disabled={busy}
+                      onClick={() => setPreview(null)}
+                    >
+                      Quay lại chỉnh sửa
+                    </Button>
+                  </section>
+                ) : (
+                  <label>
+                    Phản hồi
+                    <textarea
+                      className="ticket-reply-input"
+                      name="content"
+                      required
+                      maxLength={10000}
+                      disabled={busy}
+                      value={drafts[visibleAudience]}
+                      onChange={(event) =>
+                        setDrafts({
+                          ...drafts,
+                          [visibleAudience]: event.target.value,
+                        })
+                      }
+                    />
+                  </label>
+                )}
+                <Button type="submit" disabled={busy}>
+                  {confirmingReply ? "Xác nhận gửi" : "Xem trước phản hồi"}
+                </Button>
+              </form>
+            </>
+          )}
+        </section>
+      </div>
+      <aside className="ticket-detail-stack">
+        <section
+          className="directory-panel directory-card ticket-sla"
+          aria-label="Cam kết hỗ trợ"
+        >
+          <h3>Cam kết hỗ trợ</h3>
+          {(
+            [
+              ["Phản hồi đầu", row.sla.response],
+              ["Giải quyết", row.sla.resolution],
+            ] as const
+          ).map(([name, clock]) => (
+            <section
+              key={name}
+              className="ticket-sla-clock"
+              data-status={clock.label === "at_risk" ? "risk" : clock.label}
+            >
+              <h4>{name}</h4>
+              <strong>{clockLabels[clock.label]}</strong>
+              <p>
+                {Math.floor(clock.elapsed_seconds / 60)} /{" "}
+                {Math.floor(clock.budget_seconds / 60)} phút
+              </p>
+              {clock.breached && (
+                <p className="ticket-sla-breach">Đã ghi nhận quá hạn</p>
+              )}
+            </section>
+          ))}
+          {row.sla.breach_history.length > 0 && (
+            <div>
+              <h4>Lịch sử quá hạn</h4>
+              <ul className="ticket-history-events">
+                {row.sla.breach_history.map((breach) => (
+                  <li
+                    key={`${breach.clock_type}:${breach.adjustment_revision}`}
+                  >
+                    {breach.clock_type === "response"
+                      ? "Phản hồi đầu"
+                      : "Giải quyết"}{" "}
+                    ·{" "}
+                    <time dateTime={breach.crossed_at ?? breach.detected_at}>
+                      {new Date(
+                        breach.crossed_at ?? breach.detected_at,
+                      ).toLocaleString("vi-VN")}
+                    </time>
+                  </li>
                 ))}
-              </select>
-            </label>
-            <label>
-              Người phụ trách
-              <select
-                name="assignee_id"
-                key={teamId || row.team_id}
-                defaultValue={
-                  (teamId || row.team_id) === row.team_id
-                    ? (row.assignee_id ?? "")
-                    : ""
+              </ul>
+            </div>
+          )}
+        </section>
+        <section
+          className="directory-panel directory-card"
+          aria-label="Thao tác"
+        >
+          <h3>Thao tác</h3>
+          {internal &&
+            !manager &&
+            row.assignee_id === null &&
+            (row.status === "New" || row.status === "Open") && (
+              <form
+                onSubmit={(event) =>
+                  void command(event, "assignment", {
+                    expectedVersion: row.version,
+                    team_id: row.team_id,
+                    assignee_id: user.id,
+                  })
                 }
               >
-                <option value="">Chưa phân công</option>
-                {routing.data.members
-                  .filter(
-                    (member) => member.team_id === (teamId || row.team_id),
-                  )
-                  .map((member) => (
-                    <option key={member.id} value={member.id}>
-                      {member.name}
-                    </option>
+                <Button type="submit" disabled={busy}>
+                  Nhận yêu cầu
+                </Button>
+              </form>
+            )}
+          {manager && internal && (
+            <form
+              onSubmit={(event) => {
+                const fields = new FormData(event.currentTarget);
+                void command(event, "priority", {
+                  ...Object.fromEntries(fields),
+                  expectedVersion: row.version,
+                });
+              }}
+            >
+              <label>
+                Ưu tiên
+                <select name="priority" defaultValue={row.priority}>
+                  {["P1", "P2", "P3", "P4"].map((value) => (
+                    <option key={value}>{value}</option>
                   ))}
-              </select>
-            </label>
-            <label>
-              Lý do phân công
-              <input name="reason" required minLength={10} />
-            </label>
-            <Button type="submit" disabled={busy}>
-              Lưu phân công
-            </Button>
-          </form>
-        )}
-      {transitions.length > 0 && (
-        <form
-          onSubmit={(event) => {
-            const fields = new FormData(event.currentTarget);
-            void command(event, "transitions", {
-              ...Object.fromEntries(fields),
-              expectedVersion: row.version,
-            });
-          }}
-        >
-          <label>
-            Trạng thái
-            <select name="target_status">
-              {transitions.map((value) => (
-                <option key={value}>{value}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Lý do
-            <input name="reason" />
-          </label>
-          <label>
-            Ghi chú công khai
-            <textarea name="public_message" />
-          </label>
-          <Button type="submit" disabled={busy}>
-            Cập nhật trạng thái
-          </Button>
-        </form>
-      )}
-    </section>
+                </select>
+              </label>
+              <label>
+                Lý do
+                <input name="reason" required minLength={10} />
+              </label>
+              <Button type="submit" disabled={busy}>
+                Lưu ưu tiên
+              </Button>
+            </form>
+          )}
+          {manager &&
+            internal &&
+            routing.status === "success" &&
+            row.status !== "Cancelled" && (
+              <form
+                onSubmit={(event) => {
+                  const fields = new FormData(event.currentTarget);
+                  void command(event, "assignment", {
+                    team_id: fields.get("team_id"),
+                    assignee_id: fields.get("assignee_id") || null,
+                    reason: fields.get("reason"),
+                    expectedVersion: row.version,
+                  });
+                }}
+              >
+                <label>
+                  Nhóm phụ trách
+                  <select
+                    name="team_id"
+                    value={teamId || row.team_id}
+                    onChange={(event) => setTeamId(event.target.value)}
+                    required
+                  >
+                    {routing.data.teams.map((team) => (
+                      <option key={team.id} value={team.id}>
+                        {team.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Người phụ trách
+                  <select
+                    name="assignee_id"
+                    key={teamId || row.team_id}
+                    defaultValue={
+                      (teamId || row.team_id) === row.team_id
+                        ? (row.assignee_id ?? "")
+                        : ""
+                    }
+                  >
+                    <option value="">Chưa phân công</option>
+                    {routing.data.members
+                      .filter(
+                        (member) => member.team_id === (teamId || row.team_id),
+                      )
+                      .map((member) => (
+                        <option key={member.id} value={member.id}>
+                          {member.name}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+                <label>
+                  Lý do phân công
+                  <input name="reason" required minLength={10} />
+                </label>
+                <Button type="submit" disabled={busy}>
+                  Lưu phân công
+                </Button>
+              </form>
+            )}
+          {transitions.length > 0 && (
+            <form
+              onSubmit={(event) => {
+                const fields = new FormData(event.currentTarget);
+                void command(event, "transitions", {
+                  ...Object.fromEntries(fields),
+                  expectedVersion: row.version,
+                });
+              }}
+            >
+              <label>
+                Trạng thái
+                <select name="target_status">
+                  {transitions.map((value) => (
+                    <option key={value}>{value}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Lý do
+                <input name="reason" />
+              </label>
+              <label>
+                Ghi chú công khai
+                <textarea
+                  className="ticket-reply-input"
+                  name="public_message"
+                />
+              </label>
+              <Button type="submit" disabled={busy}>
+                Cập nhật trạng thái
+              </Button>
+            </form>
+          )}
+        </section>
+      </aside>
+    </div>
   );
 }

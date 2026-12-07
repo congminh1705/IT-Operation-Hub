@@ -187,21 +187,45 @@ export function RealTicketList({
           <table className="ticket-list-table" aria-label="Danh sách yêu cầu">
             <thead>
               <tr>
-                <th>Mã</th>
-                <th>Tiêu đề</th>
-                <th>Trạng thái</th>
-                <th>Ưu tiên</th>
+                <th scope="col">Yêu cầu</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col">Ưu tiên</th>
+                <th scope="col">SLA</th>
               </tr>
             </thead>
             <tbody>
               {data.items.map((ticket) => (
                 <tr key={ticket.id}>
-                  <td>
+                  <th scope="row">
                     <Link href={`/tickets/${ticket.id}`}>{ticket.code}</Link>
+                    <span>{ticket.title}</span>
+                  </th>
+                  <td data-label="Trạng thái">
+                    <span
+                      className="ticket-state"
+                      data-state={statuses.indexOf(ticket.status)}
+                    >
+                      {ticket.status}
+                    </span>
                   </td>
-                  <td>{ticket.title}</td>
-                  <td>{ticket.status}</td>
-                  <td>{ticket.priority}</td>
+                  <td data-label="Ưu tiên">{ticket.priority}</td>
+                  <td data-label="SLA">
+                    {[ticket.sla.response, ticket.sla.resolution].some(
+                      (clock) => clock.label === "breached",
+                    )
+                      ? "Quá hạn"
+                      : [ticket.sla.response, ticket.sla.resolution].some(
+                            (clock) => clock.label === "at_risk",
+                          )
+                        ? "Sắp tới hạn"
+                        : ticket.sla.resolution.label === "paused"
+                          ? "Tạm dừng"
+                          : ["resolved", "stopped"].includes(
+                                ticket.sla.resolution.label,
+                              )
+                            ? "Đã dừng"
+                            : "Trong hạn"}
+                  </td>
                 </tr>
               ))}
             </tbody>
