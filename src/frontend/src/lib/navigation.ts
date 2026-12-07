@@ -279,7 +279,9 @@ export function activeNavigation(
 }
 
 export const isTicketDetail = (pathname: string) =>
-  /^\/tickets\/TKT-\d{6,}$/.test(pathname);
+  /^\/tickets\/(?:TKT-\d{6,}|[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12})$/i.test(
+    pathname,
+  );
 export const isKnownDestination = (pathname: string) =>
   knownDestinations.has(pathname) || isTicketDetail(pathname);
 export function canOpenDestination(

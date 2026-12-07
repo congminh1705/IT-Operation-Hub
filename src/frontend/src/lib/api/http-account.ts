@@ -178,6 +178,10 @@ async function failure(
 
 export type AdminPath =
   `/api/v1/${"users" | "teams" | "departments" | "categories" | "sla"}${"" | `/${string}` | `?${string}`}`;
+export type TicketPath =
+  | `/api/v1/tickets${"" | `/${string}` | `?${string}`}`
+  | `/api/v1/notifications${"" | `/${string}/read` | `?${string}`}`
+  | `/api/v1/lookups?kind=ticket_categories${"" | `&${string}`}`;
 export type AdminOutcome<T> =
   | ApiFailure
   | UnconfirmedOutcome
@@ -201,12 +205,15 @@ type RequestResult =
 /** Same-origin browser transport. The application integration chooses when to use it. */
 export function createHttpAccountGateway(
   fetcher: Fetch = globalThis.fetch.bind(globalThis),
-): HttpAccountGateway {
+): HttpAccountGateway & {
+  readTicket<T>(path: TicketPath, signal?: AbortSignal): Promise<ApiOutcome<T>>;
+  ticket<T>(path: TicketPath, options?: AdminRequest): Promise<AdminOutcome<T>>;
+} {
   async function request(
     operation:
       | Operation
       | {
-          path: AdminPath;
+          path: AdminPath | TicketPath;
           method: string;
           csrf: boolean;
           idempotency: boolean;
@@ -278,6 +285,24 @@ export function createHttpAccountGateway(
         );
   }
 
+  async function readObject<T>(
+    path: AdminPath | TicketPath,
+    options: AdminRequest = {},
+  ): Promise<AdminOutcome<T>> {
+    const method = options.method ?? "GET";
+    const result = await request(
+      { path, method, csrf: method !== "GET", idempotency: method !== "GET" },
+      options,
+    );
+    if ("outcome" in result) return result.outcome;
+    if (result.response.status !== 200 && result.response.status !== 201)
+      return failure(result.response, method);
+    const data = await json(result.response);
+    return isObject(data)
+      ? { kind: "success", status: result.response.status, data: data as T }
+      : unknown;
+  }
+
   return {
     login: ({ email, password }) =>
       readUser("login", {
@@ -285,21 +310,13 @@ export function createHttpAccountGateway(
       }),
     currentUser: (signal) => readUser("getCurrentUser", { signal }),
     logout: () => noContent("logout"),
-    admin: async <T>(
-      path: AdminPath,
-      options: AdminRequest = {},
-    ): Promise<AdminOutcome<T>> => {
-      const method = options.method ?? "GET";
-      const result = await request(
-        { path, method, csrf: method !== "GET", idempotency: method !== "GET" },
-        options,
-      );
-      if ("outcome" in result) return result.outcome;
-      if (result.response.status !== 200 && result.response.status !== 201)
-        return failure(result.response, method);
-      const data = await json(result.response);
-      return isObject(data)
-        ? { kind: "success", status: result.response.status, data: data as T }
+    admin: readObject,
+    ticket: readObject,
+    readTicket: async <T>(path: TicketPath, signal?: AbortSignal) => {
+      const result = await readObject<T>(path, { signal });
+      if (result.kind !== "success") return result;
+      return result.status === 200
+        ? ({ kind: "success", status: 200, data: result.data } as ApiOutcome<T>)
         : unknown;
     },
     updateOwnProfile: ({ expectedVersion, display_name }, command) =>

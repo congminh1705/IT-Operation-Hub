@@ -6,6 +6,7 @@ import subprocess
 import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from uuid import UUID, uuid4
 
 import uvicorn
@@ -19,6 +20,7 @@ sys.path.insert(0, str(BACKEND))
 
 from app.infrastructure.database import Database, create_database_engine
 from app.main import create_app
+from app.modules.attachments.storage import LocalStorage
 from app.modules.auth.http import AuthSettings
 from app.modules.auth.models import Account, AuthSession
 from app.modules.auth.service import AuthService
@@ -90,6 +92,7 @@ def serve() -> None:
                 active=True,
             )
         )
+    storage_root = os.environ.get("ITOH_REAL_E2E_ATTACHMENTS")
     application = create_app(
         auth,
         AuthSettings(
@@ -97,7 +100,21 @@ def serve() -> None:
             secure_cookies=False,
             blocked_passwords=frozenset({"blocked integration phrase"}),
         ),
+        attachment_storage=LocalStorage(Path(storage_root)) if storage_root else None,
     )
+    if os.environ.get("ITOH_REAL_E2E_TICKETS") == "1":
+        from test_ticket_intake import prepare_catalog
+
+        from app.modules.organization.models import TeamMember
+
+        _, team = prepare_catalog(db)
+        with db.transaction() as session:
+            technician = session.scalars(
+                select(Account.id).where(Account.role == "TECHNICIAN")
+            ).one()
+            session.add(
+                TeamMember(team_id=UUID(team), account_id=technician, active=True)
+            )
     uvicorn.run(application, host="127.0.0.1", port=8101, log_level="warning")
 
 
@@ -128,10 +145,16 @@ def run() -> int:
         "ITOH_REAL_E2E_PASSWORD": secrets.token_urlsafe(24),
         "ITOH_REAL_E2E_PYTHON": sys.executable,
         "ITOH_REAL_E2E_SCRIPT": str(Path(__file__).resolve()),
+        "ITOH_REAL_E2E_TICKETS": str(
+            int(any("real-ticket" in arg for arg in sys.argv[1:]))
+        ),
         "ITOH_AUTH_MODE": "real",
         "ITOH_BACKEND_ORIGIN": BACKEND_ORIGIN,
         "PLAYWRIGHT_BASE_URL": FRONTEND_ORIGIN,
     }
+    attachment_directory = TemporaryDirectory(prefix="itoh-int02-")
+    if env["ITOH_REAL_E2E_TICKETS"] == "1":
+        env["ITOH_REAL_E2E_ATTACHMENTS"] = attachment_directory.name
     worker = subprocess.Popen([sys.executable, __file__, "serve"], cwd=BACKEND, env=env)
     try:
         return subprocess.run(
@@ -152,6 +175,7 @@ def run() -> int:
         with control.begin() as connection:
             connection.execute(DropSchema(schema, cascade=True))
         control.dispose()
+        attachment_directory.cleanup()
 
 
 if __name__ == "__main__":
@@ -159,5 +183,9 @@ if __name__ == "__main__":
         serve()
     elif sys.argv[1:2] == ["expire"]:
         expire(sys.argv[2])
+    elif sys.argv[1:] == ["deliver-notifications"]:
+        from test_notifications import drain
+
+        drain(database(), datetime.now(UTC))
     else:
         raise SystemExit(run())

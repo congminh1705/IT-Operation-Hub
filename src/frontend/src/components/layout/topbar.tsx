@@ -2,7 +2,7 @@
 
 import { NotificationBell } from "@/features/monitoring/notification-bell";
 import { useRouter } from "next/navigation";
-import type { DemoPersona } from "@/lib/demo/fixtures";
+import type { WorkspaceIdentity } from "@/lib/workspace-identity";
 import { ticketSearchHref } from "@/lib/navigation";
 import { Icon } from "./icon";
 import { AccountMenu } from "./account-menu";
@@ -15,7 +15,7 @@ export function Topbar({
   drawerOpen,
   onOpenDrawer,
 }: {
-  persona: DemoPersona;
+  persona: WorkspaceIdentity;
   prefix?: string;
   query?: string;
   drawerId: string;

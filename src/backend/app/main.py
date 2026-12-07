@@ -12,7 +12,7 @@ from fastapi.responses import JSONResponse
 from app.health import router as health_router
 from app.infrastructure.database import Database, create_database_engine
 from app.modules.assistant.service import AssistantProfile
-from app.modules.attachments.storage import PrivateStorage
+from app.modules.attachments.storage import LocalStorage, PrivateStorage
 from app.modules.auth.http import AuthSettings, auth_router, failure
 from app.modules.auth.service import AuthService
 from app.modules.organization.http import error_response, organization_router
@@ -56,6 +56,12 @@ def create_app(
     )
     if engine is not None:
         service = AuthService(Database(engine))
+    local_attachment_root = os.getenv("ITOH_PRIVATE_ATTACHMENT_ROOT")
+    if attachment_storage is None and local_attachment_root:
+        root = Path(local_attachment_root)
+        if not root.is_absolute():
+            raise ValueError("ITOH_PRIVATE_ATTACHMENT_ROOT must be an absolute path.")
+        attachment_storage = LocalStorage(root)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:

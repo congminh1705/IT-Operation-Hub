@@ -3,12 +3,20 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { RealAdmin } from "@/features/administration/real-admin";
+import { RealTicketList } from "@/features/tickets/intake/real-ticket-list";
+import { RealTicketDetail } from "@/features/tickets/intake/real-ticket-detail";
+import { RealTicketForm } from "@/features/tickets/intake/real-ticket-form";
+import { RealNotifications } from "@/features/monitoring/real-notifications";
 import { Feedback } from "@/components/feedback/feedback";
 import {
   WorkspacePage,
   type WorkspaceSearch,
 } from "@/components/layout/workspace-page";
-import { canOpenDestination, isKnownDestination } from "@/lib/navigation";
+import {
+  canOpenDestination,
+  isKnownDestination,
+  isTicketDetail,
+} from "@/lib/navigation";
 import { workspaceIdentity } from "@/lib/workspace-identity";
 import { ProfileEditor } from "./profile-form";
 import { PasswordEditor } from "./password-form";
@@ -96,6 +104,37 @@ export function RealWorkspaceEntry({
       content={
         pathname === "/dashboard" ? (
           <p>Đã xác thực đăng nhập với {state.user.email}.</p>
+        ) : pathname === "/tickets" ? (
+          <RealTicketList user={state.user} search={search} />
+        ) : pathname === "/notifications" ? (
+          <RealNotifications
+            key={JSON.stringify([
+              state.user.id,
+              state.user.role,
+              state.user.version,
+            ])}
+            user={state.user}
+          />
+        ) : pathname === "/tickets/new" ? (
+          <RealTicketForm
+            key={JSON.stringify([
+              state.user.id,
+              state.user.role,
+              state.user.version,
+            ])}
+            user={state.user}
+          />
+        ) : isTicketDetail(pathname) ? (
+          <RealTicketDetail
+            key={JSON.stringify([
+              state.user.id,
+              state.user.role,
+              state.user.version,
+              pathname,
+            ])}
+            id={pathname.slice("/tickets/".length)}
+            user={state.user}
+          />
         ) : pathname === "/profile" ? (
           <ProfileEditor
             key={state.user.id}
