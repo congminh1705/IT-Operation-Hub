@@ -108,7 +108,7 @@ This **work-package/epic registry** retains all 88 stable scope IDs. The registr
 | [FE-18](06-frontend-first.md#fe-18) | Frontend DEMO acceptance and API handoff | FE-07 FE-15 FE-16 FE-17 | EPIC_DONE |
 | [INT-01](07-integration.md#int-01) | Connect identity, administration and shared transport | FE-18 FND-03 FND-04 FND-07 FND-08 FND-17 | EPIC_DONE |
 | [INT-02](07-integration.md#int-02) | Connect ticket lifecycle, attachments, SLA and notifications | INT-01 FND-13 OPS-03 OPS-04 OPS-05 | EPIC_DONE |
-| [INT-03](07-integration.md#int-03) | Connect workforce, plans, policy, approvals and runs | INT-01 FND-15 FND-16 WF-10 AI-08 | EPIC_READY |
+| [INT-03](07-integration.md#int-03) | Connect workforce, plans, policy, approvals and runs | INT-01 FND-15 FND-16 WF-10 AI-08 | EPIC_IN_PROGRESS |
 | [INT-04](07-integration.md#int-04) | Connect asset inventory and ticket references | INT-02 OPS-02 | EPIC_READY |
 | [INT-05](07-integration.md#int-05) | Connect knowledge, assistant and confirmed action forms | INT-02 INT-03 INT-04 OPS-15 OPS-19 | EPIC_READY |
 | [INT-06](07-integration.md#int-06) | Connect dashboards, report facts, notifications and audit | INT-02 INT-03 INT-04 INT-05 FND-18 OPS-16 OPS-18 | EPIC_READY |

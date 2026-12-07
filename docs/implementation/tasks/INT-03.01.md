@@ -78,19 +78,19 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Planning state:** no implementation attempt/report, application test, review, commit or build evidence exists for this task. Application checks are **NOT RUN**. Replace this planning statement with actual evidence when work occurs.
+**Current handoff:** Native integration partly implemented; in progress.
 
 **Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
 
-- Latest Report ID: none; no implementation attempt yet.
-- Latest history entry: none; add the exact existing report anchor after actual work.
-- Delivered result / incomplete scope:
-- Actual changed paths / key symbols:
-- Acceptance and check summary: pass/fail/not-run; link full expected/actual results and exact commands in the report.
-- Review type / findings / resolution:
-- Remaining blockers / decisions / defects:
-- Commit/build if available:
-- Next eligible task / resume step:
+- Latest Report ID: INT-03.01/attempt-01.
+- Latest history entry: [Format version 1 report](../workflow/task-history.md#task-int-03-01-attempt-01).
+- Delivered result / incomplete scope: Live scoped work listing, workforce availability, plan details and initial activation, and native task progress/transition/lock controls.
+- Actual changed paths / key symbols: RealWorkBoard, RealTicketPlans, RealWorkforceCalendar, scoped query refresh, and browser harness.
+- Acceptance and check summary: 16 focused PostgreSQL checks, 1 real Chrome scenario, 135 frontend unit checks, typecheck and scoped lint passed.
+- Review type / findings / resolution: Self-review; an initial Chrome activation check exposed a loading refresh remount. Keeping the scoped data during refresh fixed the lost confirmation.
+- Remaining blockers / decisions / defects: Management workforce and skills editing, capacity-backed assignment, plan creation/editing and protected replacement, full browser write coverage and visual comparison remain open.
+- Commit/build if available: d61da92 on phase-c/int-03-workforce-automation.
+- Next eligible task / resume step: Complete the remaining INT-03.01 scope before proceeding in dependency order.
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
 

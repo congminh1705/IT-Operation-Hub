@@ -21768,3 +21768,79 @@ Chrome compared the owned live controls and layout against Mac/Teal v1.3. All ei
 - [Review evidence](#int-02-visual-and-sla-review-evidence) covers the real Chrome flows and all twelve named SLA cases. This closure changes workflow records only; no tests were rerun.
 - Verify merge into main before downstream delivery.
 - Delivery: [PR #91](https://github.com/congminh1705/IT-Operation-Hub/pull/91) is open against main.
+
+
+<a id="task-int-03-01-attempt-01"></a>
+
+### INT-03.01 - Attempt 01 - 2026-12-08T01:02:54+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-03.01/attempt-01
+- Task: [task specification](../tasks/INT-03.01.md)
+- Parent / phase: INT-03 / Phase C
+- Executor: Codex
+- Started at: 2026-12-08T00:52:52+07:00 (Asia/Bangkok)
+- Ended at: 2026-12-08T01:02:54+07:00 (Asia/Bangkok)
+- State before / after: pending / in-progress
+- Previous attempt / correction: none, first implementation.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Connect the real workforce, plans and task commands.
+- Delivered this attempt: Live scoped work listing, workforce availability, plan details and initial activation, and native task progress/transition/lock controls.
+- Incomplete scope / deviations: Management workforce and skills editing, capacity-backed assignment, plan creation/editing and protected replacement, full browser write coverage and visual comparison remain open.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/src/features/work/real-work-board.tsx and real-ticket-plans.tsx | Native task board and ticket plan panel | Scoped reads, initial activation and task commands |
+| src/frontend/src/features/workforce/real-workforce-calendar.tsx | Self availability and capacity slots | Display server calendars and unknown capacity |
+| src/frontend/src/lib/api/query-client.ts and http-account.ts | Scope-preserving refresh and native API paths | Keep active view through confirmed write |
+| src/frontend/e2e/real-work.spec.ts and src/backend/tests/real_auth_browser.py | Real Chrome and isolated PostgreSQL | Verify scope, activation, rejected transition and calendar |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Scoped reads and initial activation | Real principal, team work, own work and calendar | Chrome verified plan activation, team versus own tasks, unknown calendar and ALLOCATION_REQUIRED from native backend. | pass | [Chrome test](../../../src/frontend/e2e/real-work.spec.ts) |
+| Full write and visual coverage | Workforce edits, assignment under capacity races and current membership, plan/DAG and transitions with browser evidence | Backend scenarios passed. Remaining forms and complete integrated UI acceptance are open. | not-run | [Task specification](../tasks/INT-03.01.md) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest tests/test_manual_task_lifecycle.py tests/test_manual_allocation.py tests/test_manual_work.py tests/test_plan_activation.py tests/test_workforce_calendar.py tests/test_workforce_skills.py -q --tb=short | PostgreSQL scoped tests | 16 passed, one Starlette deprecation warning | pass |
+| src/backend | .venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-work.spec.ts | Real browser against isolated PostgreSQL | 1 passed after resolving the activation feedback remount | pass |
+| Repository root | pnpm.cmd --dir src/frontend typecheck; pnpm.cmd --dir src/frontend exec vitest run; scoped ESLint; scoped Ruff | Static and frontend unit checks | Passed, 135 frontend tests | pass |
+| Repository root | Full backend regression and all-v1.3 browser comparison | Parent review evidence | Still open for INT-03 | not-run |
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review. PO review pending.
+- Findings / resolution: Native role and version checks remain on the server. Query refresh preserves the mounted form so a confirmed activation acknowledgement stays visible.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: Management workforce and skills editing, capacity-backed assignment, plan creation/editing and protected replacement, full browser write coverage and visual comparison remain open.
+- Required resolution / owner: Codex to finish implementation and run remaining cases.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/INT-03.01.md#6-evidence-and-handoff)
+- Logs / screenshots / reports: [Chrome source](../../../src/frontend/e2e/real-work.spec.ts); observed result table above.
+- Commit / build / environment: d61da92 on phase-c/int-03-workforce-automation, local PostgreSQL and Chrome.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: Updated with this report link.
+- Execution-board task row: in-progress, PO owner.
+- Current context: Updated with the new task summary.
+- Parent state: EPIC_IN_PROGRESS; tasks INT-03.02 and INT-03.03 remain pending.
+
+#### 10. Next step
+
+- Next eligible task / resume step: Complete the first task before starting INT-03.02.
+- Eligibility / remaining prerequisite: Finish native task assignment, workforce management and plan write acceptance.
