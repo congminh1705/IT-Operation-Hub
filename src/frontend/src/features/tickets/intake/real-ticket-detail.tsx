@@ -9,6 +9,7 @@ import { createHttpAccountGateway } from "@/lib/api/http-account";
 import { queryKey } from "@/lib/api/query-keys";
 import type { UserView } from "@/lib/api/types";
 import { RealTicketAttachments } from "./real-ticket-attachments";
+import { RealTicketPlans } from "@/features/work/real-ticket-plans";
 import "./ticket-detail.css";
 
 const gateway = createHttpAccountGateway();
@@ -360,6 +361,18 @@ export function RealTicketDetail({ id, user }: { id: string; user: UserView }) {
         </section>
       </div>
       <aside className="ticket-detail-stack">
+        {internal && (
+          <RealTicketPlans
+            id={id}
+            user={user}
+            ticketVersion={row.version}
+            onActivate={() =>
+              client.refresh(keys.ticket, (signal) =>
+                gateway.readTicket<TicketView>(path, signal),
+              )
+            }
+          />
+        )}
         <section
           className="directory-panel directory-card ticket-sla"
           aria-label="Cam kết hỗ trợ"

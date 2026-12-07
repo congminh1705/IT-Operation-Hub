@@ -7,6 +7,8 @@ import { RealTicketList } from "@/features/tickets/intake/real-ticket-list";
 import { RealTicketDetail } from "@/features/tickets/intake/real-ticket-detail";
 import { RealTicketForm } from "@/features/tickets/intake/real-ticket-form";
 import { RealNotifications } from "@/features/monitoring/real-notifications";
+import { RealWorkBoard } from "@/features/work/real-work-board";
+import { RealWorkforceCalendar } from "@/features/workforce/real-workforce-calendar";
 import { Feedback } from "@/components/feedback/feedback";
 import {
   WorkspacePage,
@@ -106,6 +108,18 @@ export function RealWorkspaceEntry({
           <p>Đã xác thực đăng nhập với {state.user.email}.</p>
         ) : pathname === "/tickets" ? (
           <RealTicketList user={state.user} search={search} />
+        ) : pathname === "/work" ? (
+          canOpenDestination(persona, pathname) ? (
+            <RealWorkBoard user={state.user} search={search} />
+          ) : (
+            <Feedback kind="forbidden" />
+          )
+        ) : pathname === "/workforce" ? (
+          canOpenDestination(persona, pathname) ? (
+            <RealWorkforceCalendar user={state.user} />
+          ) : (
+            <Feedback kind="forbidden" />
+          )
         ) : pathname === "/notifications" ? (
           <RealNotifications
             key={JSON.stringify([

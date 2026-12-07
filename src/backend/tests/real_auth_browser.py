@@ -146,7 +146,7 @@ def run() -> int:
         "ITOH_REAL_E2E_PYTHON": sys.executable,
         "ITOH_REAL_E2E_SCRIPT": str(Path(__file__).resolve()),
         "ITOH_REAL_E2E_TICKETS": str(
-            int(any("real-ticket" in arg for arg in sys.argv[1:]))
+            int(any("real-ticket" in arg or "real-work" in arg for arg in sys.argv[1:]))
         ),
         "ITOH_AUTH_MODE": "real",
         "ITOH_BACKEND_ORIGIN": BACKEND_ORIGIN,

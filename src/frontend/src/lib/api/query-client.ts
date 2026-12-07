@@ -84,6 +84,18 @@ export class QueryClient {
     return this.read(key, read, isEmpty);
   }
 
+  refresh<T>(
+    key: QueryKey,
+    read: (signal: AbortSignal) => Promise<ApiOutcome<T>>,
+  ): Promise<void> {
+    return this.read(
+      key,
+      read,
+      (data) => data === null || (Array.isArray(data) && data.length === 0),
+      true,
+    );
+  }
+
   private read<T>(
     key: QueryKey,
     read: (signal: AbortSignal) => Promise<ApiOutcome<T>>,
