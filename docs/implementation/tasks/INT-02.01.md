@@ -78,7 +78,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Current handoff:** Technical checks complete. Ready for joint PO review.
+**Current handoff:** PO accepted the task and closed it as done. [PO acceptance](../workflow/task-history.md#int02-po-acceptance).
 
 **Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
 
@@ -87,10 +87,10 @@ A future request authorizes the selected implementation (or this decision-refine
 - Delivered result / incomplete scope: Real list uses the approved table and responsive rows with current SLA. Detail restores the conversation audiences, history, reply preview, and separate SLA and action panels.
 - Actual changed paths / key symbols: real-ticket-list.tsx; real-ticket-detail.tsx.
 - Acceptance and check summary: Chrome exercised requester intake, technician claim, manager assignment, private/public replies, and Open to Closed. Real PostgreSQL previously confirmed the two-claim 200/409 outcome.
-- Review type / findings / resolution: Codex self-review completed. PO acceptance pending.
+- Review type / findings / resolution: Codex self-review completed. PO accepted on 2026-12-08.
 - Remaining blockers / decisions / defects: No open task-owned technical gate. Live list columns use the current authorized projection. Related asset and work cards are separately integrated.
 - Commit/build if available: d06d177 on phase-c/int-02-ticket-lifecycle.
-- Next eligible task / resume step: Joint PO review of all INT-02 tasks, then Parent PR on request.
+- Next eligible task / resume step: Parent PR requested. Confirm merge before downstream delivery.
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
 

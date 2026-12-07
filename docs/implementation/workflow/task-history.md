@@ -21758,3 +21758,12 @@ Chrome compared the owned live controls and layout against Mac/Teal v1.3. All ei
 
 - Next eligible task / resume step: Joint PO review of INT-02.01, INT-02.02, and INT-02.03.
 - Eligibility / remaining prerequisite: Parent PR on request after acceptance. INT-04.01 requires INT-02.03 done.
+
+
+<a id="int02-po-acceptance"></a>
+
+### INT-02 PO acceptance - 2026-12-08
+
+- PO accepted INT-02.01, INT-02.02 and INT-02.03 and requested the Parent PR. All three tasks are done and Parent INT-02 is EPIC_DONE.
+- [Review evidence](#int-02-visual-and-sla-review-evidence) covers the real Chrome flows and all twelve named SLA cases. This closure changes workflow records only; no tests were rerun.
+- Verify merge into main before downstream delivery.

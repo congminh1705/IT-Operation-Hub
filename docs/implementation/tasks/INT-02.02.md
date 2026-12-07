@@ -78,7 +78,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Current handoff:** Technical checks complete. Ready for joint PO review.
+**Current handoff:** PO accepted the task and closed it as done. [PO acceptance](../workflow/task-history.md#int02-po-acceptance).
 
 **Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
 
@@ -87,10 +87,10 @@ A future request authorizes the selected implementation (or this decision-refine
 - Delivered result / incomplete scope: Real intake restores the preview-before-send and approved field groups. The shared picker preserves the creation key on an unknown response and uploads against the original confirmed ticket.
 - Actual changed paths / key symbols: real-ticket-form.tsx; real-ticket.spec.ts.
 - Acceptance and check summary: Chrome confirmed lost create response replay, one ticket, replacement of a rejected PDF, dropped attachment acknowledgment recovery, and current private-note download rights.
-- Review type / findings / resolution: Codex self-review completed. PO acceptance pending.
+- Review type / findings / resolution: Codex self-review completed. PO accepted on 2026-12-08.
 - Remaining blockers / decisions / defects: No open task-owned technical gate. Local testing uses private local storage injected by the harness. No production storage was tested.
 - Commit/build if available: 209e8ef on phase-c/int-02-ticket-lifecycle.
-- Next eligible task / resume step: Joint PO review of all INT-02 tasks, then Parent PR on request.
+- Next eligible task / resume step: Parent PR requested. Confirm merge before downstream delivery.
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
 
