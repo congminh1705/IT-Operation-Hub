@@ -14,41 +14,42 @@ import "./monitoring.css";
 
 const gateway = createHttpAccountGateway();
 
-export function useRealNotifications(user: UserView, page = 1) {
+export function useRealNotifications(
+  user: UserView,
+  page = 1,
+  unreadOnly = false,
+) {
   const client = useQueryClient();
+  const path =
+    `/api/v1/notifications?page=${page}&unread_only=${unreadOnly}` as const;
   const key = useMemo(
     () =>
       queryKey(
         { userId: user.id, scope: `real:${user.role}:${user.version}` },
         "notifications",
-        { page: String(page) },
+        { path },
       ),
-    [user.id, user.role, user.version, page],
+    [user.id, user.role, user.version, path],
   );
   const state = useQueryState<NotificationViewPage>(key);
   const read = (signal: AbortSignal) =>
-    gateway.readTicket<NotificationViewPage>(
-      `/api/v1/notifications?page=${page}`,
-      signal,
-    );
+    gateway.readTicket<NotificationViewPage>(path, signal);
   useEffect(() => {
     const query = (signal: AbortSignal) =>
-      gateway.readTicket<NotificationViewPage>(
-        `/api/v1/notifications?page=${page}`,
-        signal,
-      );
+      gateway.readTicket<NotificationViewPage>(path, signal);
     void client.fetch(key, query);
     return client.poll(key, query);
-  }, [client, key, page]);
+  }, [client, key, path]);
   return { state, refresh: () => client.fetch(key, read) };
 }
 
 export function RealNotifications({ user }: { user: UserView }) {
   const [page, setPage] = useState(1);
+  const [unreadOnly, setUnreadOnly] = useState(false);
   const [pending, setPending] = useState("");
   const [feedback, setFeedback] = useState("");
   const intents = useRef(new Map<string, string>());
-  const { state, refresh } = useRealNotifications(user, page);
+  const { state, refresh } = useRealNotifications(user, page, unreadOnly);
   const first = useRealNotifications(user);
   if (state.status === "idle" || state.status === "pending")
     return <Feedback kind="loading" />;
@@ -75,31 +76,67 @@ export function RealNotifications({ user }: { user: UserView }) {
     if (result.kind === "success") intents.current.delete(id);
     else setFeedback("Chưa xác nhận thông báo đã đọc.");
     await Promise.all([refresh(), first.refresh()]);
+    if (
+      result.kind === "success" &&
+      unreadOnly &&
+      items.length === 1 &&
+      page > 1
+    )
+      setPage(page - 1);
     setPending("");
   }
 
   return (
-    <section aria-label="Thông báo">
-      <p>{unread_count} thông báo chưa đọc</p>
-      <p role="status">{feedback}</p>
+    <section
+      className="automation automation-panel monitoring"
+      aria-label="Thông báo"
+    >
+      <h2>Thông báo của bạn</h2>
+      <div className="automation-actions" aria-label="Lọc thông báo">
+        {[false, true].map((onlyUnread) => (
+          <Button
+            type="button"
+            key={String(onlyUnread)}
+            aria-pressed={unreadOnly === onlyUnread}
+            variant={unreadOnly === onlyUnread ? "primary" : "secondary"}
+            disabled={Boolean(pending)}
+            onClick={() => {
+              setUnreadOnly(onlyUnread);
+              setPage(1);
+            }}
+          >
+            {onlyUnread ? "Chưa đọc" : "Tất cả"}
+          </Button>
+        ))}
+      </div>
+      <p role="status">{unread_count} thông báo chưa đọc</p>
+      {feedback && <p role="status">{feedback}</p>}
       {items.length ? (
-        <ul>
+        <ul className="monitoring-list">
           {items.map((notice) => (
             <li key={notice.id}>
               <p>{notice.safe_summary}</p>
-              {notice.resource_reference &&
-                isTicketDetail(notice.resource_reference) && (
-                  <Link href={notice.resource_reference}>Mở yêu cầu</Link>
+              <div className="automation-actions">
+                {notice.resource_reference &&
+                  isTicketDetail(notice.resource_reference) && (
+                    <Link
+                      className="ui-button"
+                      data-variant="secondary"
+                      href={notice.resource_reference}
+                    >
+                      Mở yêu cầu
+                    </Link>
+                  )}
+                {!notice.read_at && (
+                  <Button
+                    type="button"
+                    disabled={Boolean(pending)}
+                    onClick={() => void mark(notice.id)}
+                  >
+                    Đánh dấu đã đọc
+                  </Button>
                 )}
-              {!notice.read_at && (
-                <Button
-                  type="button"
-                  disabled={Boolean(pending)}
-                  onClick={() => void mark(notice.id)}
-                >
-                  Đánh dấu đã đọc
-                </Button>
-              )}
+              </div>
             </li>
           ))}
         </ul>

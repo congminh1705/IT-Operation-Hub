@@ -53,21 +53,24 @@ def project(db: Session, actor: Account, row: Notification) -> NotificationView:
 
 
 def list_notifications(
-    db: Session, actor: Account, page: int, page_size: int
+    db: Session, actor: Account, page: int, page_size: int, *, unread_only: bool = False
 ) -> NotificationViewPage:
     own = Notification.recipient_id == actor.id
-    total = db.scalar(select(func.count()).select_from(Notification).where(own)) or 0
+    unread_filter = Notification.read_at.is_(None)
     unread = (
         db.scalar(
-            select(func.count())
-            .select_from(Notification)
-            .where(own, Notification.read_at.is_(None))
+            select(func.count()).select_from(Notification).where(own, unread_filter)
         )
         or 0
     )
+    total = (
+        unread
+        if unread_only
+        else (db.scalar(select(func.count()).select_from(Notification).where(own)) or 0)
+    )
     rows = db.scalars(
         select(Notification)
-        .where(own)
+        .where(own, *([unread_filter] if unread_only else []))
         .order_by(Notification.created_at.desc(), Notification.id.desc())
         .offset((page - 1) * page_size)
         .limit(page_size)

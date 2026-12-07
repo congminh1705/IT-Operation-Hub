@@ -19,6 +19,7 @@ from app.main import create_app
 from app.modules.auth.models import AuthSession
 from app.modules.auth.service import AuthService
 from app.modules.organization.models import TeamMember
+from app.modules.sla.scanner import SLAIntent, scan_sla
 from app.modules.tickets import lifecycle
 from app.modules.tickets.models import Ticket, TicketChangeReason
 
@@ -328,6 +329,15 @@ def test_reopen_preserves_usage_and_cancel_is_terminal(database: Database) -> No
         == 201
     )
     now += timedelta(hours=1)
+    scan_sla(database, lambda: now)
+    with database.session() as db:
+        threshold_query = select(SLAIntent.recipient_id, SLAIntent.detected_at).where(
+            SLAIntent.ticket_id == ticket_id,
+            SLAIntent.clock_type == "resolution",
+            SLAIntent.threshold == 100,
+        )
+        prior_alerts = dict(db.execute(threshold_query).all())
+        assert prior_alerts
     resolved = transition(admin, admin_headers, "Resolved", 3, public_message="Fixed")
     assert resolved.status_code == 200, resolved.text
     assert resolved.json()["sla"]["resolution_used_seconds"] == 9 * 3600
@@ -396,6 +406,14 @@ def test_reopen_preserves_usage_and_cancel_is_terminal(database: Database) -> No
     )
     assert reopened.status_code == 200, reopened.text
     assert reopened.json()["sla"]["resolution_used_seconds"] == 9 * 3600
+    assert reopened.json()["sla"]["resolution"]["budget_seconds"] == 8 * 3600
+    assert reopened.json()["sla"]["resolution"]["label"] == "breached"
+    scan_sla(database, lambda: now)
+    with database.session() as db:
+        current_alerts = dict(db.execute(threshold_query).all())
+        assert {
+            recipient: current_alerts[recipient] for recipient in prior_alerts
+        } == prior_alerts
     now += timedelta(hours=1)
     assert transition(owner, owner_headers, "Cancelled", 9).status_code == 403
     assert transition(admin, admin_headers, "Cancelled", 9).status_code == 422
@@ -459,10 +477,17 @@ def test_self_handled_ticket_keeps_no_first_response(database: Database) -> None
         == 200
     )
     ticket = create_ticket(manager, headers, category, "Self handled")
-    url = f"{TICKETS}/{ticket['id']}/transitions"
+    ticket_id = UUID(ticket["id"])
+    url = f"{TICKETS}/{ticket_id}/transitions"
     with database.transaction() as db:
+        db.execute(
+            update(AuthSession).values(
+                idle_until=now + timedelta(days=1),
+                expires_at=now + timedelta(days=1),
+            )
+        )
         db.add(TeamMember(team_id=UUID(team), account_id=manager_id, active=True))
-        row = db.get(Ticket, UUID(ticket["id"]))
+        row = db.get(Ticket, ticket_id)
         assert row is not None
         row.status = "In Progress"
         row.assignee_id = manager_id
@@ -509,6 +534,15 @@ def test_self_handled_ticket_keeps_no_first_response(database: Database) -> None
         manager, url, headers, {"target_status": "Closed", "expectedVersion": 4}
     )
     assert closed.status_code == 200
+    now += timedelta(hours=1)
+    scan_sla(database, lambda: now)
+    with database.session() as db:
+        assert (
+            db.scalar(
+                select(SLAIntent.ticket_id).where(SLAIntent.ticket_id == ticket_id)
+            )
+            is None
+        )
     reopened = command(
         manager,
         url,
@@ -522,4 +556,5 @@ def test_self_handled_ticket_keeps_no_first_response(database: Database) -> None
     assert reopened.status_code == 200, reopened.text
     assert reopened.json()["sla"]["first_response_at"] is None
     assert reopened.json()["sla"]["response_used_seconds"] == 0
+    assert reopened.json()["sla"]["response"]["elapsed_seconds"] == 3740
     assert reopened.json()["sla"]["resolution_used_seconds"] == 60

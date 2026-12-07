@@ -105,6 +105,10 @@ def test_recipient_rules_replay_and_revoked_projection(database: Database) -> No
         == first.json()["read_at"]
     )
     assert tech.get(URL).json()["unread_count"] == 2
+    unread = tech.get(URL, params={"unread_only": True, "page_size": 1}).json()
+    assert unread["total"] == unread["unread_count"] == 2
+    assert len(unread["items"]) == 1 and unread["items"][0]["read_at"] is None
+    assert unread["items"][0]["id"] != identifier
     assert requester.get(URL).json()["unread_count"] == 1
     assert len(tech.get(URL + "?page_size=1").json()["items"]) == 1
     assert tech.get(URL + "?page=0").status_code == 422

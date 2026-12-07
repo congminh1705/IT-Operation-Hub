@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 
 const password = process.env.ITOH_REAL_E2E_PASSWORD;
@@ -12,10 +12,33 @@ async function login(page: Page, email: string) {
   await expect(page).not.toHaveURL(/\/login(?:\?|$)/);
 }
 
+async function captureRealLayout(page: Page, info: TestInfo, name: string) {
+  const original = page.viewportSize();
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const root = document.documentElement;
+          return root.scrollWidth - root.clientWidth;
+        }),
+      )
+      .toBeLessThanOrEqual(1);
+    await page.screenshot({
+      path: info.outputPath(`${name}-${width}.png`),
+      fullPage: true,
+      animations: "disabled",
+    });
+  }
+  if (original) await page.setViewportSize(original);
+}
+
 test("requester creates and searches real ticket; technician sees own internal reply only", async ({
   page,
   browser,
-}) => {
+}, info) => {
+  test.setTimeout(60_000);
   await login(page, "requester@integration.invalid");
   await page.goto("/tickets/new");
   await page.getByLabel("Tiêu đề").fill("INT-02 synthetic network issue");
@@ -23,6 +46,8 @@ test("requester creates and searches real ticket; technician sees own internal r
     .getByLabel("Mô tả")
     .fill("Verify creation with native ticket data");
   await page.getByLabel("Danh mục").selectOption({ label: "Network" });
+  await captureRealLayout(page, info, "ticket-create");
+  await page.getByRole("button", { name: "Xem trước yêu cầu" }).click();
   await page.getByRole("button", { name: "Gửi yêu cầu" }).click();
   await expect(page).toHaveURL(/\/tickets\/[\da-f-]{36}$/);
   const detail = new URL(page.url()).pathname;
@@ -31,8 +56,9 @@ test("requester creates and searches real ticket; technician sees own internal r
   ).toBeVisible();
   await page.goto("/tickets?q=synthetic+network");
   await expect(
-    page.getByRole("cell", { name: "INT-02 synthetic network issue" }),
+    page.getByRole("rowheader", { name: /INT-02 synthetic network issue/ }),
   ).toBeVisible();
+  await captureRealLayout(page, info, "ticket-list");
 
   const context = await browser.newContext({
     baseURL: process.env.PLAYWRIGHT_BASE_URL,
@@ -43,19 +69,20 @@ test("requester creates and searches real ticket; technician sees own internal r
     await staff.goto(detail);
     await staff.getByRole("button", { name: "Nhận yêu cầu" }).click();
     await expect(staff.getByText("Đã lưu thay đổi.")).toBeVisible();
-    await staff.locator('select[name="visibility"]').selectOption("INTERNAL");
+    await staff.getByRole("button", { name: "Ghi chú nội bộ" }).click();
     await staff
       .getByRole("textbox", { name: "Phản hồi", exact: true })
       .fill("Private technician observation");
-    await staff.locator('select[name="visibility"]').selectOption("PUBLIC");
+    await staff.getByRole("button", { name: "Trao đổi công khai" }).click();
     await expect(
       staff.getByRole("textbox", { name: "Phản hồi", exact: true }),
     ).toHaveValue("");
-    await staff.locator('select[name="visibility"]').selectOption("INTERNAL");
+    await staff.getByRole("button", { name: "Ghi chú nội bộ" }).click();
     await expect(
       staff.getByRole("textbox", { name: "Phản hồi", exact: true }),
     ).toHaveValue("Private technician observation");
-    await staff.getByRole("button", { name: "Gửi phản hồi" }).click();
+    await staff.getByRole("button", { name: "Xem trước phản hồi" }).click();
+    await staff.getByRole("button", { name: "Xác nhận gửi" }).click();
     await expect(
       staff.getByText("Private technician observation"),
     ).toBeVisible();
@@ -106,14 +133,19 @@ test("requester creates and searches real ticket; technician sees own internal r
       0,
     );
     expect((await page.request.get(downloadPath)).status()).toBe(404);
-    await staff.locator('select[name="visibility"]').selectOption("PUBLIC");
+    await staff.getByRole("button", { name: "Trao đổi công khai" }).click();
     await staff
       .getByRole("textbox", { name: "Phản hồi", exact: true })
       .fill("The support team is checking the issue");
-    await staff.getByRole("button", { name: "Gửi phản hồi" }).click();
+    await staff.getByRole("button", { name: "Xem trước phản hồi" }).click();
+    await staff.getByRole("button", { name: "Xác nhận gửi" }).click();
     await expect(
       staff.getByText("The support team is checking the issue"),
     ).toBeVisible();
+    await expect(
+      staff.getByRole("button", { name: "Xem trước phản hồi" }),
+    ).toBeEnabled();
+    await captureRealLayout(staff, info, "ticket-detail");
     await page.goto("/dashboard");
     execFileSync(process.env.ITOH_REAL_E2E_PYTHON!, [
       process.env.ITOH_REAL_E2E_SCRIPT!,
@@ -125,9 +157,14 @@ test("requester creates and searches real ticket; technician sees own internal r
       "data-unread-count",
       "1",
     );
+    await captureRealLayout(page, info, "notifications");
+    await page.getByRole("button", { name: "Chưa đọc", exact: true }).click();
     await page.getByRole("button", { name: "Đánh dấu đã đọc" }).click();
     await expect(page.getByText("0 thông báo chưa đọc")).toBeVisible();
     await expect(page.locator("[data-unread-count]")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Mở yêu cầu" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Tất cả", exact: true }).click();
+    await expect(page.getByRole("link", { name: "Mở yêu cầu" })).toBeVisible();
     const routingUrl = `/api/v1${detail}/assignment-options`;
     expect((await page.request.get(routingUrl)).status()).toBe(403);
     expect((await staff.request.get(routingUrl)).status()).toBe(403);
@@ -183,7 +220,8 @@ test("requester creates and searches real ticket; technician sees own internal r
     await page
       .getByRole("textbox", { name: "Phản hồi", exact: true })
       .fill("The issue still occurs");
-    await page.getByRole("button", { name: "Gửi phản hồi" }).click();
+    await page.getByRole("button", { name: "Xem trước phản hồi" }).click();
+    await page.getByRole("button", { name: "Xác nhận gửi" }).click();
     await expect(page.getByText(/^In Progress · P[1-4]$/)).toBeVisible();
     await staff.goto(detail);
     await transition(
@@ -214,6 +252,7 @@ test("lost create response and rejected intake file recover on the same ticket",
     mimeType: "application/pdf",
     buffer: Buffer.from("Rejected PDF body"),
   });
+  await page.getByRole("button", { name: "Xem trước yêu cầu" }).click();
   await page.route(
     "**/api/v1/tickets",
     async (route) => {

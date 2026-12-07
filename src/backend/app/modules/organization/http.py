@@ -1178,11 +1178,13 @@ def organization_router(
         request: Request,
         page: Annotated[int, Query(ge=1, le=1_000_000)] = 1,
         page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+        unread_only: bool = False,
     ) -> Response:
         return query(
             request,
-            lambda db, actor: list_notifications(db, actor, page, page_size),
+            lambda db, actor: list_notifications(db, actor, page, page_size, unread_only=unread_only),
             admin=False,
+            consistent_snapshot=True,
         )
 
     @router.post(

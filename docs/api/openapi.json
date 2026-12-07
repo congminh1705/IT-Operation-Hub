@@ -13884,6 +13884,16 @@
               "default": 20,
               "title": "Page Size"
             }
+          },
+          {
+            "name": "unread_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Unread Only"
+            }
           }
         ],
         "responses": {
