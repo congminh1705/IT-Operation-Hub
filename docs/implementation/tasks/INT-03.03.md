@@ -78,12 +78,13 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Current handoff:** Independent operational effects and Parent regression verified; review pending joint PO acceptance.
+**Current handoff:** DONE after explicit joint PO acceptance on 2026-12-09; Parent EPIC_DONE. [Acceptance and PR delivery](../workflow/task-history.md#int03-po-acceptance).
 
 **Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
 
-- Latest Report ID: INT-03.03/attempt-01.
-- Latest history entry: [Format version 1 and Parent handoff](../workflow/task-history.md#task-int-03-03-attempt-01).
+- Latest acceptance / delivery: [INT-03.03/attempt-02](../workflow/task-history.md#int03-po-acceptance); supersedes pending-review/next-step statements below without changing the recorded technical evidence.
+- Latest Report ID: INT-03.03/attempt-02.
+- Latest history entry: [Format version 1, PO acceptance and Parent delivery](../workflow/task-history.md#int03-po-acceptance). Technical results below refer to [attempt-01](../workflow/task-history.md#task-int-03-03-attempt-01); pending-review statements are superseded by the acceptance entry.
 - Delivered result / incomplete scope: Production-registry Celery/Redis reassignment with all pages closed; broker replay and read-only polling; current-version risk monitoring with duplicate intents suppressed. Fixed retaining an invalid reservation after a partial absence, and the shared Workspace approval projection caller. No new Gemini call; accepted AI-08 evidence is reused as required.
 - Actual changed paths / key symbols: automation/re_evaluation.py keep_current_reservation; assistant/workspace.py view(db,...); test_exception_proposals.py; real-background.spec.ts; int03_browser_worker.py and int03_review.py; native review/test evidence under evidence/INT-03.03.
 - Acceptance and check summary: 158 backend tests passed, 1 Linux/SIGKILL skip; 135 frontend tests passed; 3 native Chrome scenarios passed across the Parent; real-mode production build, frontend types/lint, Ruff, mypy across 107 app files and 58-operation generated contract passed. Restored local production review and checked all four roles in Chrome.

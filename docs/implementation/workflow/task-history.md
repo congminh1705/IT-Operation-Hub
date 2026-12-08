@@ -22113,3 +22113,81 @@ Các lệnh gộp ở bảng thể hiện từng check độc lập, không ph�
 
 - Next eligible task / resume step: PO nghiệm thu chung INT-03.01/02/03; chưa bắt đầu task tiếp theo.
 - Eligibility / remaining prerequisite: sau PO chốt, đồng bộ DONE/Parent closure, tạo Parent PR khi được yêu cầu và xác nhận merge. INT-04 là Parent tiếp theo theo workflow sau các điều kiện đó; không tự triển khai.
+
+
+<a id="int03-po-acceptance"></a>
+<a id="task-int-03-03-attempt-02"></a>
+
+### INT-03.03 - Attempt 02 - 2026-12-09T02:47:31+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-03.03/attempt-02
+- Task: [INT-03.03](../tasks/INT-03.03.md); acceptance covers INT-03.01/02/03.
+- Parent / phase: INT-03 / C
+- Executor: Codex; accepting reviewer: PO.
+- Started at: 2026-12-09T02:46:13+07:00
+- Ended at: 2026-12-09T02:47:31+07:00 (acceptance synchronization; PR delivery appended below after verification)
+- State before / after: all three leaves review / done; Parent EPIC_IN_PROGRESS / EPIC_DONE.
+- Previous attempt / correction: [attempt-01](#task-int-03-03-attempt-01); preserves technical evidence and historical pending-review state.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: record PO's explicit acceptance and create one complete Parent PR; no new implementation.
+- Delivered this attempt: PO stated "chot done, tao PR"; all three task states and Parent registry synchronized. Source stays on the Parent branch until reviewed merge.
+- Incomplete scope / deviations: none in accepted INT-03; merge not authorized or performed. Next Parent not started.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| docs/implementation/tasks/INT-03.01.md, INT-03.02.md, INT-03.03.md | Current acceptance and delivery links | Record DONE without erasing past test evidence |
+| docs/implementation/README.md; 07-integration.md | EPIC_DONE and acceptance | Parent closure |
+| docs/implementation/workflow/execution-board.md, current-context.md, task-history.md | Three done rows, 209 done / 21 pending, acceptance report | Keep IDE and branch records consistent |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| INT-03.01 native workforce/plans/tasks | Real scoped data, guarded commands | Technical checks previously passed; PO now accepted | pass | [Leaf report](#task-int-03-01-attempt-02) |
+| INT-03.02 policy/approval/run | Native operations, decision separate from effect | Technical checks previously passed; PO now accepted | pass | [Leaf report](#task-int-03-02-attempt-01) |
+| INT-03.03 independent execution | Closed-page worker, read-only polls, no duplicate effect | Technical checks previously passed; PO now accepted | pass | [Leaf report](#task-int-03-03-attempt-01) |
+| Parent closure / PO review | Explicit PO acceptance of entire Parent | PO accepted and requested PR in this conversation | pass | This acceptance entry; not a claim of PR merge |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Repository root | git status --short; git fetch origin main; git log --oneline origin/main..HEAD; git diff --stat origin/main...HEAD | Clean start, scoped Parent diff | Clean start; INT-03-only implementation and evidence; base main 2502006 | pass |
+| Repository root | Compare three board rows, Parent registry and all current handoffs; git -c core.whitespace=cr-at-eol diff --check | Synchronized acceptance, no whitespace errors | Validated before acceptance commit | pass |
+| Existing technical evidence | Review prior JUnit, worker observations, browser reports | Accurate inherited checks | 158 backend pass / 1 Linux skip; 135 frontend pass; 3 Chrome scenarios pass; build/types/static/contract pass | pass |
+| Runtime checks this docs-only attempt | Rerun all tests | Required only if source changed | Not rerun: no application/test changes; prior results linked, not new runs | not-run |
+
+#### 6. Review
+
+- Type / reviewer: Codex checked delivery consistency; PO explicitly accepted all INT-03 tasks and Parent.
+- Findings / resolution: historical review reports retained; current registries changed to DONE. PO acceptance does not claim Linux or fresh model tests ran.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: none within accepted Parent scope. PR merge remains a separate PO action.
+- Required resolution / owner: PO review/merge the Parent PR. Linux-only skip, reused AI-08 provider evidence and QA-04 release gates remain explicitly documented in attempt-01; no new production-readiness claim.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [INT-03.03](../tasks/INT-03.03.md#6-evidence-and-handoff), linked .01/.02 cards.
+- Logs / screenshots / reports: [technical Parent report](#task-int-03-03-attempt-01), [JUnit](../evidence/INT-03.03/backend-junit.xml), [worker](../evidence/INT-03.03/worker-observations.json), [four-role Chrome smoke](../evidence/INT-03.03/review-smoke.json).
+- Commit / build / environment: phase-c/int-03-workforce-automation into main; technical handoff c610609, implementation c92025c / ed2ceb3 / b9756f5 / helper 4725f19. Acceptance documentation commit and verified PR are recorded in the subsequent delivery note, not fabricated in advance.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: all three cards now record accepted DONE with this link; old technical attempt text retained as historical evidence.
+- Execution-board task row: INT-03.01/02/03 done, owner PO; 209 done and 21 pending across 230 tasks.
+- Current context: accepted Parent, test limits, PR/merge boundary and this report.
+- Parent state: EPIC_DONE in README and integration handoff, reflecting PO acceptance.
+
+#### 10. Next step
+
+- Next eligible task / resume step: publish and verify one INT-03 Parent PR; PO reviews/merges.
+- Eligibility / remaining prerequisite: verify merge before the next separately assigned Parent INT-04. No next-Parent code in this delivery.

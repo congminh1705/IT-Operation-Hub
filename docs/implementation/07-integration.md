@@ -72,7 +72,7 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Child tasks:** [INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md).
 
-**Review handoff (2026-12-09):** All three leaves are `review`; technical scope and Parent regression are verified. Parent remains `EPIC_IN_PROGRESS` pending joint PO business/visual acceptance. [Final report, actual checks, limitations and local review instructions](workflow/task-history.md#task-int-03-03-attempt-01). No Parent PR exists yet; do not infer acceptance or merge from test results.
+**PO acceptance (2026-12-09):** PO explicitly accepted all three leaves and requested the Parent PR. INT-03.01/02/03 are `done`; Parent is `EPIC_DONE`. [Technical results and limitations](workflow/task-history.md#task-int-03-03-attempt-01), [acceptance and Git delivery](workflow/task-history.md#int03-po-acceptance). PO acceptance is separate from PR merge; main is unchanged until merge.
 
 **Handoff:** Verified outputs feed [INT-05](07-integration.md#int-05), [INT-06](07-integration.md#int-06), [QA-01](05-acceptance.md#qa-01) through the exact leaf dependencies. [Criterion owners and closure](package-task-coverage.md#int-03).
 

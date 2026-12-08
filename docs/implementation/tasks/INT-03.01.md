@@ -78,10 +78,11 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Current handoff:** Native integration verified; review pending joint PO acceptance.
+**Current handoff:** DONE after explicit joint PO acceptance on 2026-12-09; Parent EPIC_DONE. [Acceptance and PR delivery](../workflow/task-history.md#int03-po-acceptance).
 
 **Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
 
+- Latest acceptance / delivery: [INT-03.03/attempt-02](../workflow/task-history.md#int03-po-acceptance); supersedes pending-review/next-step statements below without changing the recorded technical evidence.
 - Latest Report ID: INT-03.01/attempt-02.
 - Latest history entry: [Format version 1 report](../workflow/task-history.md#task-int-03-01-attempt-02).
 - Delivered result / incomplete scope: Scoped calendar/budget/absence and skill verification/revocation forms, capacity-backed assignment, plan creation with dependencies, explicit protected carryover and real task lifecycle commands. Parent automation scope remains with INT-03.02/03.
