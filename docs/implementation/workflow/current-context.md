@@ -14,7 +14,7 @@ authority: derived
 
 ## Latest task report
 
-- INT-03.01 is in progress on phase-c/int-03-workforce-automation, based on main 2502006 after PR #91 merged. The native work board, ticket plan and self calendar were exercised through Chrome. Scope remains open and INT-03.02/03 stay pending. [Latest report](task-history.md#task-int-03-01-attempt-01).
+- INT-03.01 is review on phase-c/int-03-workforce-automation, based on main 2502006 after PR #91 merged. Native workforce writes, verified-skill revocation, capacity assignment with lost-response replay, protected plan replacement and task completion passed Chrome; 22 PostgreSQL/API checks plus 8 final membership/OpenAPI follow-ups and 135 frontend checks passed. Implementation c92025c. PO acceptance pending; continue INT-03.02 under the authorized whole-Parent sequence. INT-03.03 remains pending; Parent EPIC_IN_PROGRESS. [Latest report and visual differences](task-history.md#task-int-03-01-attempt-02).
 
 - INT-02.01, INT-02.02 and INT-02.03 are done after joint PO acceptance on phase-c/int-02-ticket-lifecycle. Chrome 2 passed, all 12 named SLA cases covered, PostgreSQL/Redis backend 157 passed and 1 Linux-only skip, frontend 135 passed. Parent is EPIC_DONE. [PO acceptance](task-history.md#int02-po-acceptance). [PR #91](https://github.com/congminh1705/IT-Operation-Hub/pull/91) merged into main at 2502006. [Lifecycle](task-history.md#task-int-02-01-attempt-02), [Attachments](task-history.md#task-int-02-02-attempt-04), [SLA and notifications](task-history.md#task-int-02-03-attempt-02), [Screens and results](task-history.md#int-02-visual-and-sla-review-evidence).
 

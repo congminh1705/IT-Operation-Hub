@@ -21844,3 +21844,84 @@ Chrome compared the owned live controls and layout against Mac/Teal v1.3. All ei
 
 - Next eligible task / resume step: Complete the first task before starting INT-03.02.
 - Eligibility / remaining prerequisite: Finish native task assignment, workforce management and plan write acceptance.
+
+<a id="task-int-03-01-attempt-02"></a>
+
+### INT-03.01 - Attempt 02 - 2026-12-08T22:52:20+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-03.01/attempt-02
+- Task: [task specification](../tasks/INT-03.01.md)
+- Parent / phase: INT-03 / Phase C
+- Executor: Codex
+- Started at: 2026-12-08T22:41:04+07:00 (first recorded clock in this continuation; earlier continuation work was not timed)
+- Ended at: 2026-12-08T22:52:20+07:00 (Asia/Bangkok)
+- State before / after: in-progress / review
+- Previous attempt / correction: [attempt 01](#task-int-03-01-attempt-01), resumed its uncommitted changes; no restart.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Hoàn thiện kết nối nhân sự, kế hoạch và công việc thật trong Parent INT-03 đã được giao.
+- Delivered this attempt: Chỉnh lịch/ngân sách/ngày nghỉ, ghi vắng mặt, xác minh/thu hồi kỹ năng; xem trước trước ghi; phân công theo candidate và workforce version; tạo phiên bản kế hoạch/DAG; xác nhận mang công việc cũ sang; vòng đời tiến độ/khóa/Done. Khi mất phản hồi phân công sau commit, thử lại dùng nguyên nội dung và key.
+- Incomplete scope / deviations: Chính sách/phê duyệt/run và worker độc lập thuộc INT-03.02/03. Không gọi model mới trong task này. PO chưa nghiệm thu.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/src/features/work/real-plan-editor.tsx; real-ticket-plans.tsx | RealPlanEditor, readPlans, carryover/version confirmation | Bản nháp, phụ thuộc và thay kế hoạch có bảo vệ công việc cũ |
+| src/frontend/src/features/work/real-task-assignment.tsx; real-work-board.tsx | RealTaskAssignment, task commands | Candidate thật, phiên bản, idempotency và vòng đời công việc |
+| src/frontend/src/features/workforce/real-workforce-calendar.tsx; real-workforce-editor.tsx | RealWorkforceEditor, paged workforce | Lịch, kỹ năng, vắng mặt, xem trước và phiên bản hiện tại |
+| src/backend/app/modules/workforce/skills.py; app/modules/work_management/feasibility.py; docs/api/openapi.json; src/frontend/src/lib/api/contract.generated.ts | display_name projections | Hiển thị tên cho nhân sự/candidate đã được server cho phép; không mở rộng ACL |
+| src/frontend/e2e/real-work.spec.ts; src/backend/tests/test_manual_allocation.py; test_workforce_skills.py | Real browser and current membership assertions | Bằng chứng thao tác thật và snapshot cũ sau thay đổi quyền |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Workforce/plan/task integration | API thật; dependencies/Done/remaining; capacity races và membership hiện tại | 22 kiểm tra PostgreSQL/API đạt. Bổ sung membership bị thu hồi sau preview: candidate cũ bị từ chối, technician mất quyền đọc; chạy lại allocation/OpenAPI 8 đạt. | pass | [Allocation checks](../../../src/backend/tests/test_manual_allocation.py), [Chrome](../../../src/frontend/e2e/real-work.spec.ts) |
+| Parent criteria 1/2 within this leaf | Dữ liệu thật; version và lock; không đồng nhất quyết định với hiệu lực | Chrome tạo/kích hoạt bản nháp, từ chối thiếu allocation, phân công, khóa; CARRYOVER_REQUIRED rồi xác nhận giữ nguyên và kích hoạt thành công; technician Ready → In Progress → progress → Done. | pass | [Chrome](../../../src/frontend/e2e/real-work.spec.ts) |
+| Source/transport/error boundary | Không đọc fixture trong real mode; không giả thành công khi mất phản hồi | Mất phản hồi sau backend commit dẫn tới trạng thái chưa xác nhận; replay dùng cùng key, nhận kết quả thành công. Kiểm tra scope team/mine, kỹ năng và vắng mặt bằng Chrome/API thật. | pass | [Real transports](../../../src/frontend/src/lib/api/http-account.ts) |
+| Owner visual review | PO nghiệm thu phần UI đã đối chiếu | Đã chụp và tự đối chiếu; PO chưa duyệt. | not-run | Captures dưới đây |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest tests/test_manual_task_lifecycle.py tests/test_manual_allocation.py tests/test_manual_work.py tests/test_plan_activation.py tests/test_workforce_calendar.py tests/test_workforce_skills.py tests/test_runtime_openapi.py -q --tb=short | Native PostgreSQL and contract behavior | 22 passed; 1 existing Starlette deprecation warning | pass |
+| src/backend | .venv/Scripts/python.exe -m pytest tests/test_manual_allocation.py tests/test_runtime_openapi.py -q --tb=short | Final current-membership and reviewed OpenAPI assertions | 8 passed after adding the membership-change scenario; not additional unique tests to add to the 22 count | pass |
+| src/backend | .venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-work.spec.ts | Chrome + isolated PostgreSQL, actual effects | 1 passed (12.9 s including setup); synthetic accounts/data; no model calls. Includes revocation and two absence writes. | pass |
+| src/frontend | pnpm.cmd typecheck; pnpm.cmd exec eslint src/features/work/real-*.tsx src/features/workforce/real-*.tsx src/features/auth/real-workspace-entry.tsx e2e/real-work.spec.ts; pnpm.cmd test | Types, lint and frontend regression | Passed; 135 unit tests | pass |
+| Repository root | src/backend/.venv/Scripts/ruff.exe check src/backend/app/modules/workforce/skills.py src/backend/app/modules/work_management/feasibility.py src/backend/tests/test_manual_allocation.py src/backend/tests/test_workforce_skills.py; git -c core.whitespace=cr-at-eol diff --check | Scoped static checks | Passed | pass |
+| Repository root | Full backend suite and whole-Parent browser/worker regression | Parent closure | Chưa chạy trong attempt này; thực hiện sau INT-03.02/03 | not-run |
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review; PO review pending.
+- Findings / resolution: Đã sửa payload thu hồi kỹ năng; tải lại workforce version sau ghi; nhãn select; form remount khi đổi trạng thái; giữ nguyên key/nội dung lúc outcome chưa rõ. Các lần Chrome lỗi trước khi sửa không được tính đạt.
+- Visual comparison: [work reference](../evidence/INT-03.01/work-reference.png), [actual](../evidence/INT-03.01/work-actual.png), [390 px](../evidence/INT-03.01/work-mobile.png), [workforce reference](../evidence/INT-03.01/workforce-reference.png), [actual](../evidence/INT-03.01/workforce-actual.png). Mac/Teal shell, card, trạng thái và form dùng style đã có. Dữ liệu/role khác mẫu tổng hợp; native workforce hiện xem người đã chọn và card công việc phân trang thay vì điền KPI/hàng ví dụ giả. Không tuyên bố giống từng pixel hoặc PO đã duyệt.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: PO visual/business acceptance pending. Không còn ca kiểm tra kỹ thuật bắt buộc riêng của leaf bị fail ở lần chạy cuối; các gate Parent chưa hoàn tất.
+- Required resolution / owner: Codex tiếp tục INT-03.02/03 theo thứ tự; PO nghiệm thu chung Parent như đã cho phép. Không tự đổi review thành done.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/INT-03.01.md#6-evidence-and-handoff)
+- Logs / screenshots / reports: Các bảng kết quả và ảnh liên kết ở trên được đưa vào nhánh; log console không phải tệp đính kèm riêng.
+- Commit / build / environment: c92025c on phase-c/int-03-workforce-automation, isolated PostgreSQL at local port 55433, installed Chrome. Push succeeded; git ls-remote confirmed c92025cd32c8dd57a5a4368a21efdcd4adb38306. No PR yet for incomplete Parent.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: Updated to attempt-02.
+- Execution-board task row: review, owner PO.
+- Current context: Updated result, gaps and exact report link.
+- Parent state: EPIC_IN_PROGRESS; INT-03.02/03 not yet complete.
+
+#### 10. Next step
+
+- Next eligible task / resume step: INT-03.02, nối chính sách/template/phê duyệt/run và kiểm tra đúng các trạng thái lỗi.
+- Eligibility / remaining prerequisite: Tiếp tục theo whole-Parent authorization và grouped PO acceptance; leaf 01 chỉ ở review, chưa được PO chốt done.

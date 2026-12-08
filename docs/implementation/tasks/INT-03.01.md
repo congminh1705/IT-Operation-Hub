@@ -78,19 +78,19 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Current handoff:** Native integration partly implemented; in progress.
+**Current handoff:** Native integration verified; review pending joint PO acceptance.
 
 **Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
 
-- Latest Report ID: INT-03.01/attempt-01.
-- Latest history entry: [Format version 1 report](../workflow/task-history.md#task-int-03-01-attempt-01).
-- Delivered result / incomplete scope: Live scoped work listing, workforce availability, plan details and initial activation, and native task progress/transition/lock controls.
-- Actual changed paths / key symbols: RealWorkBoard, RealTicketPlans, RealWorkforceCalendar, scoped query refresh, and browser harness.
-- Acceptance and check summary: 16 focused PostgreSQL checks, 1 real Chrome scenario, 135 frontend unit checks, typecheck and scoped lint passed.
-- Review type / findings / resolution: Self-review; an initial Chrome activation check exposed a loading refresh remount. Keeping the scoped data during refresh fixed the lost confirmation.
-- Remaining blockers / decisions / defects: Management workforce and skills editing, capacity-backed assignment, plan creation/editing and protected replacement, full browser write coverage and visual comparison remain open.
-- Commit/build if available: d61da92 on phase-c/int-03-workforce-automation.
-- Next eligible task / resume step: Complete the remaining INT-03.01 scope before proceeding in dependency order.
+- Latest Report ID: INT-03.01/attempt-02.
+- Latest history entry: [Format version 1 report](../workflow/task-history.md#task-int-03-01-attempt-02).
+- Delivered result / incomplete scope: Scoped calendar/budget/absence and skill verification/revocation forms, capacity-backed assignment, plan creation with dependencies, explicit protected carryover and real task lifecycle commands. Parent automation scope remains with INT-03.02/03.
+- Actual changed paths / key symbols: RealWorkBoard, RealTicketPlans, RealPlanEditor, RealTaskAssignment, RealWorkforceCalendar and RealWorkforceEditor; scoped workforce/candidate display_name projections and OpenAPI.
+- Acceptance and check summary: 22 PostgreSQL/API checks passed; final allocation/membership/OpenAPI follow-up 8 passed; real Chrome scenario passed (including loss after assignment commit, carryover, Done, skill revocation, two absences and 390 px); 135 frontend tests, typecheck, scoped ESLint/Ruff passed.
+- Review type / findings / resolution: Codex self-review. Fixed verification revocation payload, profile-version refresh, accessible labels and task remount on status changes. Saved reference/application captures; PO visual acceptance pending.
+- Remaining blockers / decisions / defects: No open task-owned technical check. Native selected-person calendar and paged task cards use real populations rather than specimen KPI/example rows; visual verdict remains with PO. INT-03.02/03 and Parent regression/closure remain open.
+- Commit/build if available: c92025c on phase-c/int-03-workforce-automation; delivery receipt is maintained in the linked report.
+- Next eligible task / resume step: INT-03.02 under PO-authorized sequential Parent delivery with grouped acceptance; do not mark this task done before PO acceptance.
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
 
