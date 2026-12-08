@@ -22191,3 +22191,8 @@ Các lệnh gộp ở bảng thể hiện từng check độc lập, không ph�
 
 - Next eligible task / resume step: publish and verify one INT-03 Parent PR; PO reviews/merges.
 - Eligibility / remaining prerequisite: verify merge before the next separately assigned Parent INT-04. No next-Parent code in this delivery.
+
+
+<a id="int03-pr-delivery"></a>
+
+**INT-03 PR delivery verification (2026-12-09, following acceptance attempt-02):** [PR #92](https://github.com/congminh1705/IT-Operation-Hub/pull/92) created and read back from GitHub; state open, merged=false, head phase-c/int-03-workforce-automation at 1549b3f1e5a5f5d1ff0bbedf58ed956fe5eab4ee, base main at 2502006e7724e9a3c239428d0986770e251671fd. Acceptance commit push succeeded. English title: feat(integration): Phase C | INT-03 | Integrate workforce planning and background automation. Vietnamese description has all eight required headings, a child/Parent outcome table, API/contract matrix, actual checks/evidence, PO acceptance, limits and Git handoff. Raw title/body and base/head matched the submitted payload. Initial HTML media response did not expose the expected rendered table field; GitHub Markdown rendering endpoint subsequently verified eight h2 headings and three tables. No new runtime tests in this docs-only delivery. All task cards, Parent handoff and current context now link this PR. PO must review/merge; do not start INT-04 until assigned and merge verified. This delivery-link synchronization is committed separately after PR creation; main remains unchanged.

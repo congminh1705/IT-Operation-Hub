@@ -82,6 +82,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 **Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
 
+- Parent PR: [#92](https://github.com/congminh1705/IT-Operation-Hub/pull/92), open into main; accepted DONE, not merged. Acceptance commit 1549b3f pushed; PR title/body and eight-heading rendered Markdown verified. PO to review/merge.
 - Latest acceptance / delivery: [INT-03.03/attempt-02](../workflow/task-history.md#int03-po-acceptance); supersedes pending-review/next-step statements below without changing the recorded technical evidence.
 - Latest Report ID: INT-03.01/attempt-02.
 - Latest history entry: [Format version 1 report](../workflow/task-history.md#task-int-03-01-attempt-02).
