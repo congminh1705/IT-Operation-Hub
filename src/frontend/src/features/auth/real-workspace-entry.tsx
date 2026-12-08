@@ -110,13 +110,28 @@ export function RealWorkspaceEntry({
           <RealTicketList user={state.user} search={search} />
         ) : pathname === "/work" ? (
           canOpenDestination(persona, pathname) ? (
-            <RealWorkBoard user={state.user} search={search} />
+            <RealWorkBoard
+              key={JSON.stringify([
+                state.user.id,
+                state.user.role,
+                state.user.version,
+              ])}
+              user={state.user}
+              search={search}
+            />
           ) : (
             <Feedback kind="forbidden" />
           )
         ) : pathname === "/workforce" ? (
           canOpenDestination(persona, pathname) ? (
-            <RealWorkforceCalendar user={state.user} />
+            <RealWorkforceCalendar
+              key={JSON.stringify([
+                state.user.id,
+                state.user.role,
+                state.user.version,
+              ])}
+              user={state.user}
+            />
           ) : (
             <Feedback kind="forbidden" />
           )

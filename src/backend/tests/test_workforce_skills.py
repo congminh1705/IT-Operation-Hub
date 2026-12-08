@@ -147,6 +147,7 @@ def test_skill_verification_and_minimal_current_scope(database: Database) -> Non
         assert missing_task_skills(db, task, tech_id, now) == {missing}
     assert set(tech.get(f"{URL}/{tech_id}").json()) == {
         "id",
+        "display_name",
         "version",
         "verified_skill_ids",
     }

@@ -8,6 +8,7 @@ import { createHttpAccountGateway } from "@/lib/api/http-account";
 import { queryKey } from "@/lib/api/query-keys";
 import type { UserView } from "@/lib/api/types";
 import "./workforce-screen.css";
+import { RealWorkforceEditor } from "./real-workforce-editor";
 
 type Availability = {
   days: {
@@ -38,13 +39,40 @@ function today() {
 
 export function RealWorkforceCalendar({ user }: { user: UserView }) {
   const client = useQueryClient();
+  const [selected, setSelected] = useState("");
+  const [people, setPeople] = useState<{ id: string; display_name: string }[]>(
+    [],
+  );
+  const [peoplePage, setPeoplePage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [peopleError, setPeopleError] = useState(false);
+  const management = user.role === "ADMIN" || user.role === "IT_MANAGER";
+  const accountId = management && selected ? selected : user.id;
+  useEffect(() => {
+    if (!management) return;
+    const controller = new AbortController();
+    void gateway
+      .readTicket<{ items: typeof people; total: number }>(
+        `/api/v1/workforce?page_size=100&page=${peoplePage}`,
+        controller.signal,
+      )
+      .then((result) => {
+        if (controller.signal.aborted) return;
+        setPeopleError(result.kind !== "success");
+        if (result.kind === "success") {
+          setPeople(result.data.items);
+          setTotal(result.data.total);
+        }
+      });
+    return () => controller.abort();
+  }, [management, user.id, peoplePage]);
   const [range, setRange] = useState(() => {
     const date = today();
     return { start_date: date, end_date: date };
   });
   const query = new URLSearchParams(range);
   const path =
-    `/api/v1/workforce/${encodeURIComponent(user.id)}/availability?${query}` as const;
+    `/api/v1/workforce/${encodeURIComponent(accountId)}/availability?${query}` as const;
   const key = useMemo(
     () =>
       queryKey(
@@ -73,7 +101,53 @@ export function RealWorkforceCalendar({ user }: { user: UserView }) {
 
   return (
     <section className="workforce workforce-panel" aria-label="Lịch của tôi">
-      <h2>Lịch của tôi</h2>
+      <h2>{management ? "Nhân sự và lịch" : "Lịch của tôi"}</h2>
+      {management && (
+        <label>
+          Nhân sự
+          <select
+            aria-label="Nhân sự"
+            value={accountId}
+            onChange={(event) => setSelected(event.target.value)}
+          >
+            <option value={user.id}>Của tôi</option>
+            {selected &&
+              selected !== user.id &&
+              !people.some((person) => person.id === selected) && (
+                <option value={selected}>Nhân sự đang xem</option>
+              )}
+            {people
+              .filter((person) => person.id !== user.id)
+              .map((person) => (
+                <option key={person.id} value={person.id}>
+                  {person.display_name}
+                </option>
+              ))}
+          </select>
+        </label>
+      )}
+      {management && (
+        <nav className="work-controls" aria-label="Phân trang nhân sự">
+          <Button
+            disabled={peoplePage === 1}
+            onClick={() => setPeoplePage((current) => current - 1)}
+          >
+            Nhân sự trang trước
+          </Button>
+          <span>Trang {peoplePage}</span>
+          <Button
+            disabled={peoplePage * 100 >= total}
+            onClick={() => setPeoplePage((current) => current + 1)}
+          >
+            Nhân sự trang sau
+          </Button>
+        </nav>
+      )}
+      {peopleError && (
+        <p role="alert">
+          Không tải được danh sách nhân sự. Hãy tải lại trang để thử lại.
+        </p>
+      )}
       <form className="work-controls" onSubmit={submit}>
         <label>
           Từ ngày
@@ -90,6 +164,18 @@ export function RealWorkforceCalendar({ user }: { user: UserView }) {
         </label>
         <Button type="submit">Xem lịch</Button>
       </form>
+      {management && (
+        <RealWorkforceEditor
+          key={accountId}
+          id={accountId}
+          canVerify={accountId !== user.id}
+          refresh={() =>
+            client.refresh(key, (signal) =>
+              gateway.readTicket<Availability>(path, signal),
+            )
+          }
+        />
+      )}
       {(state.status === "idle" || state.status === "pending") && (
         <Feedback kind="loading" />
       )}

@@ -15,6 +15,8 @@ import { createHttpAccountGateway } from "@/lib/api/http-account";
 import { queryKey } from "@/lib/api/query-keys";
 import type { UserView } from "@/lib/api/types";
 import "./work-board.css";
+import "../workforce/workforce-screen.css";
+import { RealTaskAssignment } from "./real-task-assignment";
 
 const gateway = createHttpAccountGateway();
 const taskLabels = {
@@ -149,7 +151,10 @@ function TaskCommands({
   return (
     <details>
       <summary>Cập nhật công việc</summary>
-      <form className="work-controls" onSubmit={(event) => void submit(event)}>
+      <form
+        className="workforce-editor"
+        onSubmit={(event) => void submit(event)}
+      >
         <fieldset disabled={busy || unconfirmed}>
           <label>
             Thao tác
@@ -291,11 +296,24 @@ export function RealWorkBoard({
         )}
         {data &&
           (data.items.length ? (
-            <ul>
+            <ul className="work-columns">
               {data.items.map((task) => (
                 <li key={task.id} className="work-card">
                   <h3>{task.title}</h3>
-                  <p className="work-state">{taskLabels[task.status]}</p>
+                  <p
+                    className="work-state"
+                    data-state={
+                      task.status === "In Progress"
+                        ? "active"
+                        : task.status === "Blocked"
+                          ? "blocked"
+                          : task.status === "Ready" || task.status === "Done"
+                            ? "ready"
+                            : "locked"
+                    }
+                  >
+                    {taskLabels[task.status]}
+                  </p>
                   <p>Còn {task.remaining_minutes} phút</p>
                   <p>
                     Hạn{" "}
@@ -305,6 +323,16 @@ export function RealWorkBoard({
                   </p>
                   {task.assignment_locked && <p>Đã khóa phân công</p>}
                   {task.result && <p>{task.result}</p>}
+                  {(user.role === "ADMIN" || user.role === "IT_MANAGER") && (
+                    <RealTaskAssignment
+                      task={task}
+                      refresh={() =>
+                        client.refresh(key, (signal) =>
+                          gateway.readTicket<TaskPage>(path, signal),
+                        )
+                      }
+                    />
+                  )}
                   <TaskCommands
                     task={task}
                     user={user}

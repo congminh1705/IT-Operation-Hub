@@ -167,6 +167,20 @@ def test_manual_capacity_concurrency_and_progress_revalidation(
     )
     assert tech.get(candidate_url, params={"action": "general"}).status_code == 403
     request["expected_workforce_version"] = proposal.workforce_version
+    # A candidate snapshot must not retain eligibility after current membership changes.
+    with database.transaction() as db:
+        membership = db.get(TeamMember, (UUID(team), tech_id))
+        assert membership is not None
+        membership.active = False
+    assert assign(admin, admin_headers, ids[0]).json()["code"] == "INELIGIBLE_ASSIGNEE"
+    assert tech.get(f"{TASKS}/{ids[0]}").status_code == 404
+    assert admin.get(candidate_url, params={"action": "general"}).json()[
+        "candidates"
+    ] == []
+    with database.transaction() as db:
+        membership = db.get(TeamMember, (UUID(team), tech_id))
+        assert membership is not None
+        membership.active = True
     ready = Barrier(2, timeout=10)
 
     def compete(data: tuple[TestClient, dict[str, str], str]) -> Response:

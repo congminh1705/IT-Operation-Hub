@@ -20080,6 +20080,10 @@
               "format": "uuid"
             },
             "type": "array"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
           }
         },
         "additionalProperties": false,
@@ -20087,7 +20091,8 @@
         "required": [
           "id",
           "version",
-          "verified_skill_ids"
+          "verified_skill_ids",
+          "display_name"
         ]
       },
       "WorkforceUpdate": {
@@ -24790,6 +24795,10 @@
               "$ref": "#/components/schemas/SkillRecord"
             },
             "type": "array"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
           }
         },
         "additionalProperties": false,
@@ -24798,7 +24807,8 @@
           "id",
           "version",
           "verified_skill_ids",
-          "skills"
+          "skills",
+          "display_name"
         ]
       },
       "AbsenceReference": {
@@ -26031,6 +26041,10 @@
             },
             "type": "array",
             "title": "Allocations"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
           }
         },
         "additionalProperties": false,
@@ -26038,7 +26052,8 @@
         "required": [
           "account_id",
           "workforce_version",
-          "allocations"
+          "allocations",
+          "display_name"
         ],
         "title": "CandidateAllocation"
       },
