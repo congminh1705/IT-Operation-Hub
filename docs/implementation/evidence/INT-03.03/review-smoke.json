@@ -1,0 +1,12 @@
+{
+  "observed_on": "2026-12-09",
+  "application": "http://127.0.0.1:3101",
+  "mode": "production frontend with native API and isolated synthetic review schema",
+  "verification": "Installed Chrome through Playwright, pnpm exec node --input-type=module",
+  "results": [
+    { "role": "ADMIN", "login": "pass", "scoped_view": "pass", "work_cards": 2 },
+    { "role": "IT_MANAGER", "login": "pass", "scoped_view": "pass", "approval_panels": 1 },
+    { "role": "TECHNICIAN", "login": "pass", "scoped_view": "pass", "own_work_cards": 1 },
+    { "role": "REQUESTER", "login": "pass", "scoped_view": "pass", "internal_work_cards": 0, "native_tasks_http_status": 403 }
+  ]
+}

@@ -151,6 +151,7 @@ def run() -> int:
                     "real-ticket" in arg
                     or "real-work" in arg
                     or "real-automation" in arg
+                    or "real-background" in arg
                     for arg in sys.argv[1:]
                 )
             )

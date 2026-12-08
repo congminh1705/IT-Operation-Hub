@@ -38,8 +38,10 @@ from app.modules.automation.provider import ProviderInput, ProviderResult
 from app.modules.organization.team_scope import lock_team_configuration
 from app.modules.tickets.assignment import TicketCommandRejected
 from app.modules.tickets.models import Ticket
+from app.modules.work_management.allocation import active_slots, validate_reservation
 from app.modules.work_management.feasibility import task_candidates
 from app.modules.work_management.models import PlanVersion, WorkTask
+from app.modules.workforce.calendar import Interval
 from app.workers.delivery import Effect, Handler
 
 PURPOSE = "automation.affected_work"
@@ -56,6 +58,7 @@ class Evaluation:
     recipient_id: UUID | None
     assignee_id: UUID | None
     candidates: tuple[UUID, ...]
+    keep_current_reservation: bool
 
 
 def current_evaluation(
@@ -117,6 +120,20 @@ def current_evaluation(
         recipient = (
             task.assignee_id if scope.reminder_recipient == "assignee" else actor.id
         )
+    keep_current_reservation = False
+    if task.assignee_id is not None and task.assignee_id in candidates:
+        existing = active_slots(db, task)
+        try:
+            validate_reservation(
+                db, task, task.assignee_id,
+                [Interval(starts_at=row.starts_at, ends_at=row.ends_at) for row in existing],
+                task.remaining_minutes, now, existing,
+            )
+        except TicketCommandRejected:
+            # Feasibility in a different slot does not preserve an invalid reservation.
+            pass
+        else:
+            keep_current_reservation = True
     return Evaluation(
         actor.id,
         policy.id,
@@ -127,6 +144,7 @@ def current_evaluation(
         recipient,
         task.assignee_id,
         candidates,
+        keep_current_reservation,
     )
 
 
@@ -318,7 +336,7 @@ def affected_work_handler(
                     and context.recipient_id is not None
                 ):
                     reminders += enqueue_reminder(database, event, item, context, clock)
-                if context.assignee_id in context.candidates:
+                if context.keep_current_reservation:
                     continue
                 if context.candidates:
                     snapshot = proposal_for_affected_task(

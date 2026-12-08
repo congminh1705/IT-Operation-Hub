@@ -1,0 +1,23 @@
+{
+  "format_version": 1,
+  "observed_at": "2026-12-08T17:11:49.735Z",
+  "worker": "Production delivery_consumers registry over isolated Redis/Celery",
+  "data": "Synthetic accounts and isolated PostgreSQL schema",
+  "external_model_called_in_this_test": false,
+  "inherited_live_model_evidence": "task-history.md#ai-08-evidence-cross-check",
+  "workspace_pages_open_at_reassignment": 0,
+  "task_version_before": 3,
+  "task_version_after": 4,
+  "assignment_actions": 1,
+  "task_version_after_broker_replay_and_polling": 4,
+  "run_reads_before_timer": 1,
+  "run_reads_after_two_polls": 3,
+  "browser_mutations_during_polling": [],
+  "risk_source": "Two controlled current-version ticket.sla_risk domain events",
+  "risk_runs_processed": 2,
+  "deadline_reminder_intents": 1,
+  "exception_review_intents": 1,
+  "locked_task_version_before_risk": 5,
+  "locked_task_version_after_risk": 5,
+  "current_ticket_version_after_risk": 2
+}

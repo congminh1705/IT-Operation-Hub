@@ -175,7 +175,7 @@ def workspace_run(db: Session, actor: Account, id: UUID) -> WorkspaceRunDetail:
         proposal, snapshot = scoped(db, actor, reference.id)
         exceptions.append(
             WorkspaceException(
-                **view(proposal, snapshot).model_dump(),
+                **view(db, proposal, snapshot).model_dump(),
                 ticket_id=snapshot.ticket.id,
                 task_id=snapshot.task.id,
                 proposed_slots=snapshot.proposed_slots,

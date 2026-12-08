@@ -811,6 +811,37 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
         ).first()
         assert assignment_event is not None
 
+    # The same assignee can still be feasible in another slot after a partial absence.
+    # Keeping the old invalid reservation would silently leave the task in conflict.
+    with database.transaction() as session:
+        partial_task = session.get_one(WorkTask, executable.task_id)
+        previous_version = partial_task.version
+        profile = session.get_one(WorkforceSkills, candidate_id)
+        profile.version += 1
+        session.add(CalendarDay(
+            account_id=candidate_id, local_date=date(2026, 11, 25),
+            workforce_version=profile.version, holiday=False, budget_minutes=60,
+            intervals=[{"starts_at": slot.starts_at.isoformat(), "ends_at": partial_task.ends_at.isoformat()}],
+        ))
+        session.add(WorkforceAbsence(
+            id=uuid4(), account_id=candidate_id, workforce_version=profile.version,
+            starts_at=slot.starts_at, ends_at=slot.starts_at + timedelta(minutes=10),
+        ))
+        partial_event = enqueue_event(
+            session, actor=Actor("user", admin_id), target=Target("workforce", candidate_id),
+            event_type="availability.changed", schema_version=1, aggregate_version=profile.version,
+            handlers=("workforce.affected_work",), correlation_id=uuid4(), clock=lambda: now,
+        )
+    with database.session() as session:
+        assert handle(session, session.get_one(DomainEvent, partial_event))["assigned"] == 1
+        adjusted = session.get_one(WorkTask, executable.task_id)
+        assert adjusted.assignee_id == candidate_id and adjusted.version == previous_version + 1
+        allocations = list(session.scalars(select(TaskAllocation).where(
+            TaskAllocation.task_id == adjusted.id, TaskAllocation.released_at.is_(None),
+        )))
+        assert allocations and min(row.starts_at for row in allocations) >= slot.starts_at + timedelta(minutes=10)
+        assert handle(session, session.get_one(DomainEvent, partial_event))["assigned"] == 0
+
     import os
     import time
 
