@@ -1,0 +1,29 @@
+{
+  "observed_at": "2026-12-08T19:28:45.029Z",
+  "application": "http://127.0.0.1:3101",
+  "mode": "Production frontend, native API and isolated synthetic review schema",
+  "verification": "Installed Chrome through Playwright",
+  "manager_view": "Selected current Pending proposal; expired fixture retained in history",
+  "results": [
+    {
+      "role": "ADMIN",
+      "login": "pass",
+      "scoped_view": "pass"
+    },
+    {
+      "role": "IT_MANAGER",
+      "login": "pass",
+      "scoped_view": "pass"
+    },
+    {
+      "role": "TECHNICIAN",
+      "login": "pass",
+      "scoped_view": "pass"
+    },
+    {
+      "role": "REQUESTER",
+      "login": "pass",
+      "scoped_view": "pass"
+    }
+  ]
+}

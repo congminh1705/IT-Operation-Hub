@@ -20,6 +20,7 @@ from app.modules.automation.proposals import (
     VersionReference,
     lock_current_snapshot,
 )
+from app.modules.organization.models import Team
 from app.modules.tickets.assignment import MANAGEMENT, TicketCommandRejected
 from app.modules.tickets.models import Ticket
 from app.modules.work_management.allocation import active_slots, validate_reservation
@@ -56,6 +57,10 @@ class ApprovalView(BaseModel):
     snapshot_versions: dict[UUID, int]
     decision_status: str
     execution_status: str
+    before_assignee_name: str | None = None
+    after_assignee_name: str | None = None
+    before_team_name: str | None = None
+    after_team_name: str | None = None
 
 
 class ApprovalPage(BaseModel):
@@ -89,7 +94,21 @@ def visible(db: Session, actor: Account, snapshot: ExceptionSnapshot) -> bool:
     )
 
 
-def view(row: ExceptionProposal, snapshot: ExceptionSnapshot) -> ApprovalView:
+def view(
+    db: Session, row: ExceptionProposal, snapshot: ExceptionSnapshot
+) -> ApprovalView:
+    before_person = (
+        db.get(Account, snapshot.before.assignee_id)
+        if snapshot.before.assignee_id
+        else None
+    )
+    after_person = (
+        db.get(Account, snapshot.proposed.assignee_id)
+        if snapshot.proposed.assignee_id
+        else None
+    )
+    before_team = db.get(Team, snapshot.before.team_id)
+    after_team = db.get(Team, snapshot.proposed.team_id)
     return ApprovalView(
         id=row.id,
         version=row.version,
@@ -101,6 +120,10 @@ def view(row: ExceptionProposal, snapshot: ExceptionSnapshot) -> ApprovalView:
         snapshot_versions=versions(snapshot),
         decision_status=row.decision_status,
         execution_status=row.execution_status,
+        before_assignee_name=before_person.display_name if before_person else None,
+        after_assignee_name=after_person.display_name if after_person else None,
+        before_team_name=before_team.name if before_team else None,
+        after_team_name=after_team.name if after_team else None,
     )
 
 
@@ -121,7 +144,7 @@ def scoped(
 
 
 def get_approval(db: Session, actor: Account, proposal_id: UUID) -> ApprovalView:
-    return view(*scoped(db, actor, proposal_id))
+    return view(db, *scoped(db, actor, proposal_id))
 
 
 def list_approvals(
@@ -137,7 +160,7 @@ def list_approvals(
     ):
         snapshot = ExceptionSnapshot.model_validate(row.snapshot)
         if visible(db, actor, snapshot):
-            items.append(view(row, snapshot))
+            items.append(view(db, row, snapshot))
     offset = (page - 1) * page_size
     return ApprovalPage(
         items=items[offset : offset + page_size],

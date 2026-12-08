@@ -37,6 +37,7 @@ class CandidateAllocation(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     account_id: UUID
+    display_name: str
     workforce_version: int
     allocations: list[Interval]
 
@@ -156,6 +157,7 @@ def propose_allocation(
             if remaining == 0:
                 return CandidateAllocation(
                     account_id=account.id,
+                    display_name=account.display_name,
                     workforce_version=aggregate.version,
                     allocations=allocations,
                 )

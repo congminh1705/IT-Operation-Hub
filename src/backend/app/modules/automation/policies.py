@@ -121,6 +121,14 @@ class AutomationPolicyView(BaseModel):
     scope: PolicyScope
 
 
+class AutomationPolicyPage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    items: list[AutomationPolicyView]
+    total: int
+    page: int
+    page_size: int
+
+
 def authority(db: Session, actor: Account, teams: list[UUID]) -> bool:
     if not actor.active or actor.role not in MANAGEMENT:
         return False
@@ -506,4 +514,38 @@ def get_policy(
         assistant_available=assistant_available,
         available=ready and live_grant(db, row, scope, read_utc(clock)),
         scope=scope,
+    )
+
+
+def list_policies(
+    db: Session,
+    actor: Account,
+    page: int,
+    page_size: int,
+    clock: Clock,
+    *,
+    assistant_available: bool = False,
+) -> AutomationPolicyPage:
+    if actor.role not in MANAGEMENT:
+        raise TicketCommandRejected(403, "FORBIDDEN")
+    query = select(AutomationPolicy).order_by(AutomationPolicy.id)
+    if actor.role != "ADMIN":
+        query = query.where(AutomationPolicy.grantor_id == actor.id)
+    visible = [
+        row
+        for row in db.scalars(query)
+        if actor.role == "ADMIN"
+        or authority(db, actor, PolicyScope.model_validate(row.scope).team_ids)
+    ]
+    offset = (page - 1) * page_size
+    return AutomationPolicyPage(
+        items=[
+            get_policy(
+                db, actor, row.id, clock, assistant_available=assistant_available
+            )
+            for row in visible[offset : offset + page_size]
+        ],
+        total=len(visible),
+        page=page,
+        page_size=page_size,
     )

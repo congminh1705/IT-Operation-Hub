@@ -12,6 +12,29 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.automation-status {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #edf0f4;
+  color: #4d5d73;
+}
+.automation-status[data-tone="done"] {
+  background: #e9f6ee;
+  color: #18643c;
+}
+.automation-status[data-tone="blocked"] {
+  background: #fff0f2;
+  color: #90283e;
+}
+.automation-status[data-tone="active"] {
+  background: #e9f1ff;
+  color: #184a85;
+}
+.automation-status[data-tone="waiting"] {
+  background: #fff6df;
+  color: #75470c;
+}
 .automation-notice {
   background: #eaf5f0;
   border-color: #cae5d9;

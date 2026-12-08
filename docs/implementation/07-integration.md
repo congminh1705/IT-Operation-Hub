@@ -72,6 +72,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Child tasks:** [INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md).
 
+**PO acceptance (2026-12-09):** PO explicitly accepted all three leaves and requested the Parent PR. INT-03.01/02/03 are `done`; Parent is `EPIC_DONE`. [Technical results and limitations](workflow/task-history.md#task-int-03-03-attempt-01), [acceptance and Git delivery](workflow/task-history.md#int03-po-acceptance). [PR #92](https://github.com/congminh1705/IT-Operation-Hub/pull/92) is open into main. PO acceptance is separate from PR merge; main is unchanged until merge.
+
 **Handoff:** Verified outputs feed [INT-05](07-integration.md#int-05), [INT-06](07-integration.md#int-06), [QA-01](05-acceptance.md#qa-01) through the exact leaf dependencies. [Criterion owners and closure](package-task-coverage.md#int-03).
 
 <a id="int-04"></a>

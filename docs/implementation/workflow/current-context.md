@@ -3,7 +3,7 @@ id: itoh-current-context
 title: "Current task context"
 type: planning
 owner: PO
-updated: 2026-11-21
+updated: 2026-12-09
 authority: derived
 ---
 
@@ -14,7 +14,14 @@ authority: derived
 
 ## Latest task report
 
-- INT-02.01, INT-02.02 and INT-02.03 are done after joint PO acceptance on phase-c/int-02-ticket-lifecycle. Chrome 2 passed, all 12 named SLA cases covered, PostgreSQL/Redis backend 157 passed and 1 Linux-only skip, frontend 135 passed. Parent is EPIC_DONE. [PO acceptance](task-history.md#int02-po-acceptance). [PR #91](https://github.com/congminh1705/IT-Operation-Hub/pull/91) is open against main. [Lifecycle](task-history.md#task-int-02-01-attempt-02), [Attachments](task-history.md#task-int-02-02-attempt-04), [SLA and notifications](task-history.md#task-int-02-03-attempt-02), [Screens and results](task-history.md#int-02-visual-and-sla-review-evidence).
+- **INT-03 accepted by PO on 2026-12-09:** INT-03.01/02/03 are `done`; Parent `EPIC_DONE`. PO requested the Parent PR into main. Backend 158 passed / 1 Linux-only skip, frontend 135 passed, three Chrome scenarios passed; no new Gemini call (accepted AI-08 evidence reused). [Acceptance and delivery](task-history.md#int03-po-acceptance), [technical report](task-history.md#task-int-03-03-attempt-01). [PR #92](https://github.com/congminh1705/IT-Operation-Hub/pull/92) is open into main, not merged; published title/body, base/head and eight-heading rendered Markdown verified. Acceptance commit 1549b3f pushed. PO to review/merge. INT-04 not started.
+- **Local review:** http://127.0.0.1:3101/login, real API at loopback 8101, isolated synthetic schema `int01_review_20261209_c03b`, Redis container `itoh-int03-review-c03b` on port 56433. Hidden background processes restored and four roles checked again. Accounts `admin@integration.invalid`, `it_manager@integration.invalid`, `technician@integration.invalid`, `requester@integration.invalid`; shared local DEMO password `Review-INT03!2026`. Calendar fixture 2026-12-10, 09:00–10:00 GMT+7. Current Pending approval: http://127.0.0.1:3101/approvals?id=9d678536-1262-4565-adac-8301fdab3226 (24-hour fixture created on 2026-12-09). Preserve these review records; helper `tests/int03_review.py serve` resumes without reseeding. No new Gemini call or provider/billing re-verification; reuse [accepted AI-08 evidence](task-history.md#ai-08-evidence-cross-check). Next: Parent PR delivery and verified merge before the next assigned Parent. PO joint acceptance is recorded above.
+
+- INT-03.02 implementation report: native workflows/policies/approval decisions/run recovery passed 15 PostgreSQL/API checks and 1 Chrome scenario, including stale edits with retained draft and duplicate retry. Implementation ed2ceb3 pushed. Proposal/failed-run setup is controlled persisted evidence. The final Parent report above supersedes its earlier next-step instructions. [Leaf report](task-history.md#task-int-03-02-attempt-01).
+
+- INT-03.01 implementation report: native workforce writes, verified-skill revocation, capacity assignment with lost-response replay, protected plan replacement and task completion passed Chrome; 22 PostgreSQL/API checks plus 8 final membership/OpenAPI follow-ups passed. Implementation c92025c, based on main 2502006 after PR #91 merged. The final Parent report above supersedes its earlier next-step instructions. [Leaf report and visual differences](task-history.md#task-int-03-01-attempt-02).
+
+- INT-02.01, INT-02.02 and INT-02.03 are done after joint PO acceptance on phase-c/int-02-ticket-lifecycle. Chrome 2 passed, all 12 named SLA cases covered, PostgreSQL/Redis backend 157 passed and 1 Linux-only skip, frontend 135 passed. Parent is EPIC_DONE. [PO acceptance](task-history.md#int02-po-acceptance). [PR #91](https://github.com/congminh1705/IT-Operation-Hub/pull/91) merged into main at 2502006. [Lifecycle](task-history.md#task-int-02-01-attempt-02), [Attachments](task-history.md#task-int-02-02-attempt-04), [SLA and notifications](task-history.md#task-int-02-03-attempt-02), [Screens and results](task-history.md#int-02-visual-and-sla-review-evidence).
 
 - PO accepted OPS-19.01 and OPS-19.02; both are done on phase-b/ops-19-assistant-report-explanations, based on 0ad5d74 after PR #89 merged. Assistant reports use native role-scoped metrics, keep empty and unknown values explicit, and recheck access on history. Focused PostgreSQL and API tests: 20 passed. Parent remains EPIC_IN_PROGRESS pending INT-05/06. [PR #90](https://github.com/congminh1705/IT-Operation-Hub/pull/90) merged into main at 9de6bf5. [Metric intent](task-history.md#task-ops-19-01-attempt-01), [Verified explanation](task-history.md#task-ops-19-02-attempt-01), [Checks](task-history.md#shared-ops-19-regression-evidence).
 

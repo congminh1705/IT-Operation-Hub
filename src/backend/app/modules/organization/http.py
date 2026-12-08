@@ -112,11 +112,13 @@ from app.modules.automation.approvals import (
     list_approvals,
 )
 from app.modules.automation.policies import (
+    AutomationPolicyPage,
     AutomationPolicyView,
     PolicyCreate,
     PolicyState,
     create_policy,
     get_policy,
+    list_policies,
     set_policy_state,
 )
 from app.modules.automation.run_recovery import RunAccepted, RunRecovery, recover_run
@@ -125,9 +127,11 @@ from app.modules.automation.workflows import (
     WorkflowDraft,
     WorkflowExecutionView,
     WorkflowPublish,
+    WorkflowVersionPage,
     WorkflowVersionView,
     create_draft,
     get_version,
+    list_versions,
     publish_version,
     task_workflow,
 )
@@ -1950,6 +1954,31 @@ def organization_router(
                 return error_response(409, f"APPROVAL_{state.upper()}")
         return response
 
+    @router.get(
+        "/automation/policies",
+        operation_id="listAutomationPolicies",
+        response_model=AutomationPolicyPage,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={status: {"model": Error} for status in (401, 403, 422, 503)},
+    )
+    def policy_list(
+        request: Request,
+        page: Annotated[int, Query(ge=1, le=10000)] = 1,
+        page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: list_policies(
+                db,
+                actor,
+                page,
+                page_size,
+                configured().clock,
+                assistant_available=interactive_readiness(db),
+            ),
+            admin=False,
+        )
+
     @router.post(
         "/automation/policies",
         operation_id="createAutomationPolicy",
@@ -2026,6 +2055,24 @@ def organization_router(
                 db, authorize(db, request, admin=False, write=True), result.id, clock
             ),
             status=200,
+            admin=False,
+        )
+
+    @router.get(
+        "/automation/workflows",
+        operation_id="listWorkflowVersions",
+        response_model=WorkflowVersionPage,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={status: {"model": Error} for status in (401, 403, 422, 503)},
+    )
+    def workflow_list(
+        request: Request,
+        page: Annotated[int, Query(ge=1, le=10000)] = 1,
+        page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+    ) -> Response:
+        return query(
+            request,
+            lambda db, actor: list_versions(db, actor, page, page_size),
             admin=False,
         )
 
@@ -3940,11 +3987,38 @@ def organization_router(
     @router.get("/lookups", operation_id="listAllowedLookups", response_model=NamedPage)
     def lookups(
         request: Request,
-        kind: Literal["own_department", "intake_teams", "ticket_categories"],
+        kind: Literal[
+            "own_department", "intake_teams", "ticket_categories", "automation_teams"
+        ],
         page: Annotated[int, Query(ge=1, le=1_000_000)] = 1,
         page_size: Annotated[int, Query(ge=1, le=100)] = 20,
     ) -> Response:
         def read(db: Session, account: Account) -> NamedPage:
+            if kind == "automation_teams":
+                from app.modules.organization.team_scope import effective_team_ids
+
+                if account.role not in ("ADMIN", "IT_MANAGER"):
+                    raise TicketCommandRejected(403, "FORBIDDEN")
+                statement = select(Team).where(Team.active.is_(True))
+                if account.role != "ADMIN":
+                    statement = statement.where(
+                        Team.id.in_(effective_team_ids(db, account.id))
+                    )
+                total = (
+                    db.scalar(select(func.count()).select_from(statement.subquery()))
+                    or 0
+                )
+                items = db.scalars(
+                    statement.order_by(Team.name_key, Team.id)
+                    .offset((page - 1) * page_size)
+                    .limit(page_size)
+                )
+                return NamedPage(
+                    items=[NamedView.model_validate(row) for row in items],
+                    total=total,
+                    page=page,
+                    page_size=page_size,
+                )
             if kind == "intake_teams":
                 intake = db.scalar(
                     select(Team).where(Team.intake.is_(True), Team.active.is_(True))

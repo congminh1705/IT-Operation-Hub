@@ -99,6 +99,7 @@ class WorkforceView(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: UUID
+    display_name: str
     version: int
     verified_skill_ids: list[UUID]
 
@@ -199,6 +200,7 @@ def project(
 ) -> WorkforceView:
     return WorkforceView(
         id=person.id,
+        display_name=person.display_name,
         version=version,
         verified_skill_ids=eligible_ids(skills, now, person.department_id),
     )

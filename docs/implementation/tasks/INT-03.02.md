@@ -78,19 +78,21 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Planning state:** no implementation attempt/report, application test, review, commit or build evidence exists for this task. Application checks are **NOT RUN**. Replace this planning statement with actual evidence when work occurs.
+**Current handoff:** DONE after explicit joint PO acceptance on 2026-12-09; Parent EPIC_DONE. [Acceptance and PR delivery](../workflow/task-history.md#int03-po-acceptance).
 
 **Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
 
-- Latest Report ID: none; no implementation attempt yet.
-- Latest history entry: none; add the exact existing report anchor after actual work.
-- Delivered result / incomplete scope:
-- Actual changed paths / key symbols:
-- Acceptance and check summary: pass/fail/not-run; link full expected/actual results and exact commands in the report.
-- Review type / findings / resolution:
-- Remaining blockers / decisions / defects:
-- Commit/build if available:
-- Next eligible task / resume step:
+- Parent PR: [#92](https://github.com/congminh1705/IT-Operation-Hub/pull/92), open into main; accepted DONE, not merged. Acceptance commit 1549b3f pushed; PR title/body and eight-heading rendered Markdown verified. PO to review/merge.
+- Latest acceptance / delivery: [INT-03.03/attempt-02](../workflow/task-history.md#int03-po-acceptance); supersedes pending-review/next-step statements below without changing the recorded technical evidence.
+- Latest Report ID: INT-03.02/attempt-01.
+- Latest history entry: [Format version 1 report](../workflow/task-history.md#task-int-03-02-attempt-01).
+- Delivered result / incomplete scope: Native workflow create/version/publish and plan-template selection; policy create/scope/state; proposal snapshot/diff/decision with approved-but-pending status; scoped run activity and versioned/idempotent retry. Independent background proof remains with INT-03.03.
+- Actual changed paths / key symbols: real-automation-* and real-approvals components, RealPlanEditor, native transport/rewrites; scoped policy/workflow lists, automation team lookup and current display-name projections in ApprovalView/WorkspaceException; OpenAPI/generated DTOs and real browser harness.
+- Acceptance and check summary: 15 focused PostgreSQL/API checks, 1 real Chrome scenario, 135 frontend tests, typecheck, scoped ESLint/Ruff and mypy passed. Chrome covers default-disabled policy, enable/disable, stale version with retained draft, native plan from published workflow, approved-not-executed and duplicate retry. Details and evidence levels are in the report.
+- Review type / findings / resolution: Codex self-review. Fixed missing list/lookup contracts and shared WorkspaceException projection drift; captures use the approved Mac/Teal patterns. PO visual review pending.
+- Remaining blockers / decisions / defects: No open leaf-owned technical failure. The browser proposal and failed delivery are controlled persisted setup. [INT-03.03 final evidence](../workflow/task-history.md#task-int-03-03-attempt-01) now supplies independent-worker proof, fixes the shared Workspace consumer and records Parent regression. Joint PO acceptance remains open.
+- Commit/build if available: ed2ceb3 on phase-c/int-03-workforce-automation; push verified against ed2ceb32315d6541c6fe1435028c21a1f34c2515.
+- Next eligible task / resume step: INT-03.03 under the authorized whole-Parent sequence and grouped PO acceptance.
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
 

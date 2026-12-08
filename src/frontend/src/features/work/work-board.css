@@ -75,6 +75,17 @@
   background: #fff0f2;
   color: #90283e;
 }
+.work-state[data-state="ready"] {
+  background: #e9f6ee;
+  color: #18643c;
+}
+.work-state[data-state="locked"] {
+  background: #edf0f4;
+  color: #4d5d73;
+}
+.work-columns > .work-card {
+  margin-block-start: 0;
+}
 .work-table {
   overflow: auto;
 }
