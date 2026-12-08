@@ -21925,3 +21925,84 @@ Chrome compared the owned live controls and layout against Mac/Teal v1.3. All ei
 
 - Next eligible task / resume step: INT-03.02, nối chính sách/template/phê duyệt/run và kiểm tra đúng các trạng thái lỗi.
 - Eligibility / remaining prerequisite: Tiếp tục theo whole-Parent authorization và grouped PO acceptance; leaf 01 chỉ ở review, chưa được PO chốt done.
+
+<a id="task-int-03-02-attempt-01"></a>
+
+### INT-03.02 - Attempt 01 - 2026-12-08T23:50:52+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-03.02/attempt-01
+- Task: [task specification](../tasks/INT-03.02.md)
+- Parent / phase: INT-03 / Phase C
+- Executor: Codex
+- Started at: 2026-12-08T22:52:20+07:00 (continued sequentially after INT-03.01)
+- Ended at: 2026-12-08T23:50:52+07:00 (Asia/Bangkok)
+- State before / after: pending / review
+- Previous attempt / correction: None; first implementation. Whole-Parent sequencing and grouped PO acceptance were authorized.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Nối policy/template/run/retry/approval thật với snapshot, diff, outcome và tách người thao tác khỏi người cấp quyền.
+- Delivered this attempt: Tạo/công bố phiên bản quy trình; dùng phiên bản đã công bố trong bản kế hoạch thật; tạo chính sách mặc định tắt, bật/tắt và sửa scope bằng expectedVersion; xem trước và quyết định đề xuất; hiển thị Approved/Pending riêng; đọc run và phục hồi bằng key ổn định. Server tiếp tục kiểm tra quyền và nguồn hiện tại.
+- Incomplete scope / deviations: Hiệu lực worker khi đóng workspace và hồi quy toàn Parent thuộc INT-03.03. Không gọi model thật trong leaf này. Có bổ sung API đọc vì backend trước đó chỉ đọc được từng policy/workflow bằng ID.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/src/features/automation/real-automation-policies.tsx; real-workflow-editor.tsx | RealAutomationPolicies, PolicyForm, RealWorkflowEditor | Quy trình versioned, chính sách và scope thật |
+| src/frontend/src/features/automation/real-approvals.tsx; real-automation-runs.tsx; real-automation-shared.tsx | RealApprovals, RealAutomationRuns, useAutomationCommand | Snapshot/diff/outcome, xác nhận và retry không giả thành công |
+| src/frontend/src/features/work/real-plan-editor.tsx; auth/real-workspace-entry.tsx; lib/api/http-account.ts; src/frontend/next.config.ts | Native routing, template binding and same-origin paths | Dùng real mode; chặn vai trò ngoài phạm vi quản lý ở các màn này |
+| src/backend/app/modules/automation/policies.py; workflows.py; approvals.py; organization/http.py | list_policies, list_versions, automation_teams lookup, current display names | Danh sách có phân trang/quyền hiện tại và diff dễ đọc; snapshot nghiệp vụ không đổi |
+| docs/api/openapi.json; generate_frontend_contract.py; src/frontend/src/lib/api/contract.generated.ts | New reviewed reads and additive DTO fields | Đồng bộ cả consumer WorkspaceException trong getAssistantWorkspaceRun |
+| src/backend/tests/test_integrated_automation_lists.py; tests/real_auth_browser.py; src/frontend/e2e/real-automation.spec.ts | Scope, controlled fixture and Chrome evidence | Kiểm tra cả hiệu lực thật của lệnh HTTP và mức bằng chứng của setup |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Native policy/template/run/retry/approval | Snapshot/diff/outcome, stale/disabled/locked/no-approval and duplicate retry | 15 kiểm tra PostgreSQL/API đạt. Chrome tạo/công bố workflow, chọn template trong kế hoạch thật, mặc định policy tắt, bật/tắt, conflict khi version cũ và giữ draft, Approved/Pending riêng và retry cùng key trả cùng run. | pass | [Chrome](../../../src/frontend/e2e/real-automation.spec.ts), [exception gates](../../../src/backend/tests/test_exception_proposals.py) |
+| Parent criteria 1/3 within leaf | Scoped endpoints, separate actor/grant, no polling mutations | API list chỉ trả policy/workflow đúng owner/grant; mất membership loại dữ liệu khỏi scope; requester bị chặn. Form không cho nhập grantor; actor lấy từ phiên hiện tại. Independent polling/worker proof remains assigned to INT-03.03. | pass | [Current-scope API checks](../../../src/backend/tests/test_integrated_automation_lists.py) |
+| Native transport and honest outcomes | API/browser thật; không giả thực thi từ quyết định hay HTTP 202 | Đề xuất đã duyệt vẫn Pending và task chưa có người thực hiện; phục hồi chỉ RetryScheduled, chưa Succeeded. Không đọc fixture frontend trong real mode. | pass | [Approved/pending](../evidence/INT-03.02/approved-pending-actual.png), [retry](../evidence/INT-03.02/run-queued-actual.png) |
+| PO visual acceptance | PO kiểm tra giao diện native | Chưa có PO nghiệm thu; Codex đã tự đối chiếu và lưu ảnh. | not-run | Visual notes below |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest tests/test_integrated_automation_lists.py tests/test_workflow_templates.py tests/test_automation_policies.py tests/test_automation_runs.py tests/test_exception_proposals.py tests/test_runtime_openapi.py -q --tb=short | Native PostgreSQL/version/ACL/retry and reviewed contracts | Final run 15 passed, 1 existing Starlette warning. Earlier shared DTO drift was fixed and rerun; it is not counted as a pass before correction. Redis branch inside exception test was not enabled here. | pass |
+| src/backend | .venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-automation.spec.ts | Browser against actual native API and PostgreSQL | 1 passed (16.2 s), desktop and 390 px with no horizontal page overflow. Proposal and failed delivery use controlled persisted setup through store_exception_snapshot/outbox; they are not a live model/worker run. Native workflow/policy/plan/decision/retry effects are real. | pass |
+| src/frontend | pnpm.cmd typecheck; pnpm.cmd exec eslint src/features/automation/real-*.tsx src/features/work/real-plan-editor.tsx src/features/auth/real-workspace-entry.tsx e2e/real-automation.spec.ts; pnpm.cmd test | Static/frontend regression | Passed, 135 unit tests | pass |
+| src/backend | .venv/Scripts/ruff.exe check app/modules/automation/policies.py app/modules/automation/workflows.py app/modules/automation/approvals.py app/modules/organization/http.py tests/real_auth_browser.py tests/test_integrated_automation_lists.py; .venv/Scripts/mypy.exe app/modules/automation/policies.py app/modules/automation/workflows.py app/modules/organization/http.py; .venv/Scripts/mypy.exe app/modules/automation/approvals.py | Scoped lint and typing | Passed (mypy 3 source files plus approval source); whitespace check passed | pass |
+| Repository root | Independent worker + Redis/browser read-only polling + whole-Parent regression | INT-03.03/Parent closure | Chưa chạy trong leaf này; phải hoàn thành ở INT-03.03 | not-run |
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review; PO visual/business acceptance pending.
+- Findings / resolution: Bổ sung GET /automation/policies, GET /automation/workflows và lookup kind=automation_teams theo quyền hiện tại. Bốn trường tên hiển thị optional được thêm cho ApprovalView và WorkspaceException; không sửa snapshot decision/version. API getAssistantWorkspaceRun bị ảnh hưởng DTO cộng thêm và đã được runtime contract kiểm tra lại.
+- Visual comparison: [Named final reference](../evidence/INT-03.02/ai-reference.png), [policies actual](../evidence/INT-03.02/policies-actual.png), [390 px](../evidence/INT-03.02/policies-mobile.png), [approved/pending actual](../evidence/INT-03.02/approved-pending-actual.png), [run actual](../evidence/INT-03.02/run-queued-actual.png). Dùng Mac/Teal, form và diff của Phase A; awaiting approval/retry là amber. Mẫu 05-ai là workspace tổng hợp, không có bản HTML riêng cho từng native policy/run page; không khẳng định ảnh giống từng pixel. Chat/workspace layout thuộc INT-05, không dựng lại trong leaf này.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: Không còn leaf-owned technical failure trong lần kiểm tra cuối. PO review chưa chạy; INT-03.03 và Parent regression/closure còn mở.
+- Required resolution / owner: Codex tiếp tục worker evidence, dùng lại bằng chứng AI-08 theo task card; PO nghiệm thu chung sau khi đủ scope. Không coi controlled fixture là provider/worker thật.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/INT-03.02.md#6-evidence-and-handoff)
+- Logs / screenshots / reports: Bảng kết quả và ảnh ở trên được đưa vào nhánh; console logs không được đính kèm thành tệp riêng.
+- Commit / build / environment: ed2ceb3 on phase-c/int-03-workforce-automation; isolated local PostgreSQL, installed Chrome. Push succeeded and git ls-remote confirmed ed2ceb32315d6541c6fe1435028c21a1f34c2515. Parent incomplete; no PR yet.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: Updated to attempt-01 with actual evidence levels.
+- Execution-board task row: review, owner PO; INT-03.01 remains review.
+- Current context: Updated with result, limits and exact report link.
+- Parent state: EPIC_IN_PROGRESS; INT-03.03 not yet complete.
+
+#### 10. Next step
+
+- Next eligible task / resume step: INT-03.03, kiểm chứng reassignment/monitoring khi workspace đóng, polling chỉ đọc và recovery không lặp effect đã thành công.
+- Eligibility / remaining prerequisite: INT-03.02 passed required technical checks; continue under whole-Parent/grouped acceptance authorization. PO has not marked these leaves done.

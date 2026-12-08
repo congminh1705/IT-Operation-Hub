@@ -247,7 +247,7 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [INT-02.02](../tasks/INT-02.02.md) | [INT-02](../07-integration.md#int-02) | Connect private attachment upload and outcome recovery | [INT-02.01](../tasks/INT-02.01.md) | PO | done |
 | [INT-02.03](../tasks/INT-02.03.md) | [INT-02](../07-integration.md#int-02) | Connect real SLA and recipient notification projections | [INT-02.02](../tasks/INT-02.02.md) | PO | done |
 | [INT-03.01](../tasks/INT-03.01.md) | [INT-03](../07-integration.md#int-03) | Connect real workforce, plans and task commands | [INT-01.03](../tasks/INT-01.03.md), [AI-08.02](../tasks/AI-08.02.md) | PO | review |
-| [INT-03.02](../tasks/INT-03.02.md) | [INT-03](../07-integration.md#int-03) | Connect policies, exception decisions and live run activity | [INT-03.01](../tasks/INT-03.01.md) | PO | pending |
+| [INT-03.02](../tasks/INT-03.02.md) | [INT-03](../07-integration.md#int-03) | Connect policies, exception decisions and live run activity | [INT-03.01](../tasks/INT-03.01.md) | PO | review |
 | [INT-03.03](../tasks/INT-03.03.md) | [INT-03](../07-integration.md#int-03) | Verify independent background operational effects | [INT-03.02](../tasks/INT-03.02.md) | PO | pending |
 | [INT-04.01](../tasks/INT-04.01.md) | [INT-04](../07-integration.md#int-04) | Connect scoped asset records and ticket pickers | [INT-02.03](../tasks/INT-02.03.md), [OPS-02.03](../tasks/OPS-02.03.md) | PO | pending |
 | [INT-04.02](../tasks/INT-04.02.md) | [INT-04](../07-integration.md#int-04) | Connect atomic issue, return and state outcomes | [INT-04.01](../tasks/INT-04.01.md) | PO | pending |
