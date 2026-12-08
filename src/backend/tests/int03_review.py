@@ -238,7 +238,9 @@ def seed() -> None:
                     {"expectedVersion": task["version"], "target_status": "Ready"},
                 )
             else:
-                automation_evidence(UUID(ticket["id"]), UUID(policy["id"]))
+                automation_evidence(
+                    UUID(ticket["id"]), UUID(policy["id"]), expires_hours=24
+                )
             result["fixtures"].append(
                 {
                     "ticket_id": ticket["id"],
@@ -258,5 +260,24 @@ if __name__ == "__main__":
         engine.dispose()
     elif sys.argv[1:] == ["seed"]:
         seed()
+    elif sys.argv[1:] == ["serve"]:
+        import uvicorn
+        from real_auth_browser import database
+
+        from app.main import create_app
+        from app.modules.auth.http import AuthSettings
+        from app.modules.auth.service import AuthService
+
+        uvicorn.run(
+            create_app(
+                AuthService(database()),
+                AuthSettings(frozenset({ORIGIN}), secure_cookies=False),
+            ),
+            host="127.0.0.1",
+            port=8101,
+            log_level="warning",
+        )
     else:
-        raise SystemExit("Use schema or seed for the isolated local review environment")
+        raise SystemExit(
+            "Use schema, seed or serve for the isolated local review environment"
+        )

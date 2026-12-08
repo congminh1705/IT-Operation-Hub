@@ -186,7 +186,9 @@ def run() -> int:
         attachment_directory.cleanup()
 
 
-def automation_evidence(ticket_id: UUID, policy_id: UUID) -> None:
+def automation_evidence(
+    ticket_id: UUID, policy_id: UUID, *, expires_hours: int = 1
+) -> None:
     """Controlled persisted setup for UI checks; never available as an application API."""
     import json
 
@@ -205,6 +207,7 @@ def automation_evidence(ticket_id: UUID, policy_id: UUID) -> None:
     from app.modules.workforce.models import WorkforceSkills
 
     assert os.environ["ITOH_REAL_E2E_SCHEMA"].startswith("int01_")
+    assert 1 <= expires_hours <= 24
     db = database()
     now = datetime.now(UTC)
     with db.transaction() as session:
@@ -247,7 +250,7 @@ def automation_evidence(ticket_id: UUID, policy_id: UUID) -> None:
                 reason="assignment",
                 impact_summary="Synthetic approval UI evidence",
             ),
-            now + timedelta(hours=1),
+            now + timedelta(hours=expires_hours),
         )
         event_id = enqueue_event(
             session,
