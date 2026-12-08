@@ -3,7 +3,7 @@ id: itoh-current-context
 title: "Current task context"
 type: planning
 owner: PO
-updated: 2026-11-21
+updated: 2026-12-09
 authority: derived
 ---
 
@@ -14,9 +14,12 @@ authority: derived
 
 ## Latest task report
 
-- INT-03.02 is review; INT-03.01 remains review, Parent EPIC_IN_PROGRESS. Native workflows/policies/approval decisions/run recovery passed 15 PostgreSQL/API checks and 1 Chrome scenario, with 135 frontend checks and scoped static verification. Chrome also exercises stale edits with retained draft and duplicate retry. Implementation ed2ceb3 pushed and remote SHA verified. Proposal/failed-run UI setup is controlled persisted evidence; no new model or independent-worker claim. Continue INT-03.03 under the authorized Parent sequence. [Latest report](task-history.md#task-int-03-02-attempt-01).
+- **INT-03 ready for joint PO review:** INT-03.01/02/03 are all `review`; Parent remains `EPIC_IN_PROGRESS`, PO acceptance pending. Native workforce/plans/tasks/policies/approvals/runs and independent worker effects are verified. Final backend: 158 passed, 1 Linux/SIGKILL skip; frontend: 135 passed; 3 native Chrome scenarios passed; production build, types/lint, 107-file mypy and 58-operation contract passed. Implementation commits c92025c, ed2ceb3, b9756f5; review helper 4725f19 pushed and remote SHA verified. No PR exists for this branch, checked through GitHub API. [Final report / evidence / PO steps](task-history.md#task-int-03-03-attempt-01).
+- **Local review:** http://127.0.0.1:3101/login, real API at loopback 8101, isolated synthetic schema `int01_review_20261209_c03b`, Redis container `itoh-int03-review-c03b` on port 56433. Hidden background processes restored and four roles checked again. Accounts `admin@integration.invalid`, `it_manager@integration.invalid`, `technician@integration.invalid`, `requester@integration.invalid`; shared local DEMO password `Review-INT03!2026`. Calendar fixture 2026-12-10, 09:00–10:00 GMT+7. Current Pending approval: http://127.0.0.1:3101/approvals?id=9d678536-1262-4565-adac-8301fdab3226 (24-hour fixture created on 2026-12-09). Preserve these review records; helper `tests/int03_review.py serve` resumes without reseeding. No new Gemini call or provider/billing re-verification; reuse [accepted AI-08 evidence](task-history.md#ai-08-evidence-cross-check). Next: PO joint acceptance, then Parent PR/delivery and verified merge before the next Parent.
 
-- INT-03.01 is review on phase-c/int-03-workforce-automation, based on main 2502006 after PR #91 merged. Native workforce writes, verified-skill revocation, capacity assignment with lost-response replay, protected plan replacement and task completion passed Chrome; 22 PostgreSQL/API checks plus 8 final membership/OpenAPI follow-ups and 135 frontend checks passed. Implementation c92025c. PO acceptance pending; continue INT-03.02 under the authorized whole-Parent sequence. INT-03.03 remains pending; Parent EPIC_IN_PROGRESS. [Latest report and visual differences](task-history.md#task-int-03-01-attempt-02).
+- INT-03.02 implementation report: native workflows/policies/approval decisions/run recovery passed 15 PostgreSQL/API checks and 1 Chrome scenario, including stale edits with retained draft and duplicate retry. Implementation ed2ceb3 pushed. Proposal/failed-run setup is controlled persisted evidence. The final Parent report above supersedes its earlier next-step instructions. [Leaf report](task-history.md#task-int-03-02-attempt-01).
+
+- INT-03.01 implementation report: native workforce writes, verified-skill revocation, capacity assignment with lost-response replay, protected plan replacement and task completion passed Chrome; 22 PostgreSQL/API checks plus 8 final membership/OpenAPI follow-ups passed. Implementation c92025c, based on main 2502006 after PR #91 merged. The final Parent report above supersedes its earlier next-step instructions. [Leaf report and visual differences](task-history.md#task-int-03-01-attempt-02).
 
 - INT-02.01, INT-02.02 and INT-02.03 are done after joint PO acceptance on phase-c/int-02-ticket-lifecycle. Chrome 2 passed, all 12 named SLA cases covered, PostgreSQL/Redis backend 157 passed and 1 Linux-only skip, frontend 135 passed. Parent is EPIC_DONE. [PO acceptance](task-history.md#int02-po-acceptance). [PR #91](https://github.com/congminh1705/IT-Operation-Hub/pull/91) merged into main at 2502006. [Lifecycle](task-history.md#task-int-02-01-attempt-02), [Attachments](task-history.md#task-int-02-02-attempt-04), [SLA and notifications](task-history.md#task-int-02-03-attempt-02), [Screens and results](task-history.md#int-02-visual-and-sla-review-evidence).
 

@@ -9,7 +9,7 @@ priority: 1
 status: planned
 owner: "Hoang Cong Minh"
 approval: needs-review
-updated: 2026-11-09
+updated: 2026-12-09
 authority: primary
 purpose: "Retain chronological task execution reports and evidence links in one append-only history."
 ---
@@ -22006,3 +22006,110 @@ Chrome compared the owned live controls and layout against Mac/Teal v1.3. All ei
 
 - Next eligible task / resume step: INT-03.03, kiểm chứng reassignment/monitoring khi workspace đóng, polling chỉ đọc và recovery không lặp effect đã thành công.
 - Eligibility / remaining prerequisite: INT-03.02 passed required technical checks; continue under whole-Parent/grouped acceptance authorization. PO has not marked these leaves done.
+
+<a id="task-int-03-03-attempt-01"></a>
+
+### INT-03.03 — Attempt 01 — 2026-12-09T02:29:50+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-03.03/attempt-01
+- Task: [Verify independent background operational effects](../tasks/INT-03.03.md)
+- Parent / phase: INT-03 / C
+- Executor: Codex
+- Started at: 2026-12-08T23:52:47+07:00
+- Ended at: 2026-12-09T02:29:50+07:00 (technical implementation, review-service restoration and final remote verification; documentation synchronization follows this observation)
+- State before / after: pending / review; passed through in-progress.
+- Previous attempt / correction: none; first INT-03.03 handoff. Parent predecessor reports: [INT-03.01](#task-int-03-01-attempt-02), [INT-03.02](#task-int-03-02-attempt-01).
+
+#### 2. Scope and delivered result
+
+- Authorized objective: hoàn thiện toàn bộ INT-03 theo thứ tự, kiểm tra từng task rồi gom nghiệm thu; riêng .03 chứng minh worker độc lập, polling chỉ đọc và recovery không lặp effect.
+- Delivered this attempt: Celery/Redis dùng production consumer registry xử lý vắng mặt khi mọi trang đã đóng; phân công được ghi thật vào PostgreSQL. Broker replay/polling không tăng version lần nữa. Hai sự kiện rủi ro cùng phiên bản được xử lý nhưng không nhân đôi reminder/review intents. Sửa giữ chỗ không hợp lệ khi vắng mặt một phần và caller projection approval trong Workspace.
+- Incomplete scope / deviations: không còn lỗi kỹ thuật thuộc scope sau hồi quy cuối; PO chưa nghiệm thu nghiệp vụ/giao diện. Không gọi Gemini mới; dùng lại bằng chứng AI-08 theo task card. Không mở rộng sang INT-04/05 hoặc gate A11 toàn hệ thống của QA-04.
+
+| Task / Parent | Chức năng bàn giao | Trạng thái thực tế |
+| --- | --- | --- |
+| INT-03.01 | Native workforce/calendar, kỹ năng, phân công theo năng lực, tạo/thay kế hoạch bảo vệ công việc đang chạy, tiến độ/Done | review; kiểm tra đạt, chờ PO |
+| INT-03.02 | Workflow version/publish, policy theo phạm vi, duyệt proposal và quan sát/retry run | review; kiểm tra đạt, chờ PO |
+| INT-03.03 | Worker độc lập, replay không lặp effect, polling chỉ đọc, giám sát rủi ro | review; kiểm tra đạt, chờ PO |
+| INT-03 | Luồng tích hợp workforce và automation của cả ba task | EPIC_IN_PROGRESS; chưa được PO chốt DONE |
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/automation/re_evaluation.py | keep_current_reservation kiểm tra reservation hiện tại trước khi giữ người phụ trách | Không bỏ qua lịch cũ bị vắng mặt một phần làm mất hiệu lực |
+| src/backend/app/modules/assistant/workspace.py | view(db, proposal, snapshot) | Sửa consumer dùng projection mới của .02 |
+| src/backend/tests/test_exception_proposals.py | Partial absence, reschedule/replay assertions | Chứng minh giữ người nhưng đổi lịch hợp lệ và không lặp effect |
+| src/backend/tests/int03_browser_worker.py | Production-registry worker, replay/risk controls | Kiểm tra broker và persisted effects thật với dữ liệu giả lập |
+| src/backend/tests/int03_review.py; tests/real_auth_browser.py | Guarded local seed/serve; thời hạn fixture tùy chọn | Cho PO xem production build, khởi động lại không reseed dữ liệu |
+| src/frontend/e2e/real-background.spec.ts | Closed pages, reassignment, read-only polls, risk/lock assertions | Kiểm chứng luồng browser và worker độc lập |
+| docs/implementation/evidence/INT-03.03/ | JUnit, ảnh, worker observations, smoke bốn vai trò | Bằng chứng kiểm tra thực tế |
+| docs/implementation/tasks/INT-03.01.md, INT-03.02.md, INT-03.03.md; workflow/task-history.md, current-context.md, execution-board.md; 07-integration.md | Báo cáo, liên kết và trạng thái | Đồng bộ bàn giao cả Parent |
+
+Các file UI chính của Parent đã bàn giao ở hai báo cáo trước: features/work/real-work-board.tsx, real-ticket-plans.tsx, real-plan-editor.tsx, real-task-assignment.tsx; features/workforce/real-workforce-calendar.tsx, real-workforce-editor.tsx; features/automation/real-automation-shared.tsx, real-automation-policies.tsx, real-workflow-editor.tsx, real-approvals.tsx, real-automation-runs.tsx. Chế độ real không fallback sang mock.
+
+API liên quan: .02 bổ sung GET /api/v1/automation/policies và GET /api/v1/automation/workflows theo quyền/phân trang; lookup kind=automation_teams chỉ cho quản lý trong phạm vi; tên hiển thị optional cộng thêm cho ApprovalView/WorkspaceException và workforce. Giữ nguyên snapshot quyết định, expected version, CSRF và idempotency. .03 sửa caller dùng DTO đó, không thêm endpoint/quyền mới. Contract generated và runtime đã kiểm tra lại.
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| .03 row 1: độc lập với chat | Vắng mặt kích hoạt reassignment dù đóng workspace | 0 trang mở; task version 3→4; 1 assignment action | pass | [Worker observations](../evidence/INT-03.03/worker-observations.json), [ảnh](../evidence/INT-03.03/independent-assignment-actual.png) |
+| .03 row 1: polling/recovery | GET chỉ đọc; replay không lặp thành công | Sau replay vẫn version 4; reads 1→3; browser mutations=[] | pass | Cùng observations; test_exception_proposals.py |
+| .03 rows 1–2: monitoring, Parent criteria 2–3 | Current-version risk không lặp intent, không vượt bảo vệ | 2 risk runs; 1 reminder + 1 review intent trong nguồn risk; locked task giữ v5, ticket giữ v2 | pass | [Risk actual](../evidence/INT-03.03/risk-monitoring-actual.png), observations |
+| .03 row 3: real transport/failure semantics | API/worker thật, không đánh đồng fixture và effect | Redis/Celery production registry + PostgreSQL; risk source được điều khiển; effect thật. Review intent không phải quyết định hay assignment đã commit | pass | real-background.spec.ts; JUnit |
+| .03 required AI-08 reuse | Tham chiếu bằng chứng đã nghiệm thu | [Cross-check AI-08](#ai-08-evidence-cross-check), [AI08/OPS04 acceptance](#ai08-ops04-po-acceptance); không gọi model mới | pass | Bằng chứng lịch sử, không phải chạy provider lần này |
+| Parent integration scope | Native workforce/plans/policies/approvals/runs và quyền đúng | Ba native Chrome scenarios đạt; requester nhận 403 task API, technician thấy phần mình, manager/admin theo quyền | pass | Báo cáo .01/.02 và [review smoke](../evidence/INT-03.03/review-smoke.json) |
+| PO business/visual review | PO duyệt cả ba task | Chưa có nghiệm thu INT-03; Codex chỉ self-review | not-run | Giữ cả ba task review, Parent EPIC_IN_PROGRESS |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | Hồi quy pytest với PostgreSQL + Redis cô lập, xuất --junitxml=../../docs/implementation/evidence/INT-03.03/backend-junit.xml | Không failure/error | 158 passed, 1 skipped; XML 159 cases, failures=0, errors=0. Một cảnh báo Starlette deprecation | pass |
+| src/backend | python tests/real_auth_browser.py e2e/real-work.spec.ts | Native workforce/plan/task flow | 1 Chrome scenario passed; 22 focused API tests + 8 follow-ups ở .01, có overlap, không cộng thành số case duy nhất | pass |
+| src/backend | python tests/real_auth_browser.py e2e/real-automation.spec.ts | Policy/workflow/approval/retry flow | 1 Chrome scenario passed, 16.2 s; 15 focused API tests ở .02 | pass |
+| src/backend | python tests/real_auth_browser.py e2e/real-background.spec.ts | Worker/replay/risk effects | 1 Chrome scenario passed, 16.0 s | pass |
+| src/frontend | pnpm test; pnpm typecheck; pnpm build (real-mode environment) | Unit, types và production build thành công | 135 tests passed; typecheck và build passed | pass |
+| src/frontend; src/backend | Scoped ESLint và Ruff trên file thay đổi; mypy app | Không lỗi kiểm tra tĩnh | Passed; mypy 107 source files không lỗi | pass |
+| Repository root | python docs/api/generate_frontend_contract.py --check; runtime OpenAPI checks | Contract generated khớp backend | 58 reviewed operations passed; runtime checks passed | pass |
+| Local production review | Chrome login lần lượt Admin/Manager/Technician/Requester; kiểm tra scoped view và requester task API | Bốn phiên/quyền đúng | 4 roles passed lúc 2026-12-09 02:28 GMT+7; requester API 403 | pass |
+| Windows test host | Linux-only SIGKILL test | Worker process kill thực trên Linux | Không chạy ở Windows; 1 skip có điều kiện. Bằng chứng Linux đã nghiệm thu trong AI-08 không được ghi thành chạy mới | not-run |
+| Provider | Fresh Gemini call/billing verification | Chỉ được nhận là mới nếu thực sự gọi | Không gọi mới; task yêu cầu tái sử dụng AI-08. Worker lần này dùng default deterministic routing | not-run |
+
+Các lệnh gộp ở bảng thể hiện từng check độc lập, không phải một command shell nối chuỗi. Backend full regression lần đầu gặp Workspace caller signature lỗi; đã sửa và chạy lại toàn bộ, kết quả cuối là 158 pass. Không ghi vòng thất bại đó thành đạt.
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review; PO acceptance pending.
+- Findings / resolution: Lịch cũ có thể bị vắng mặt một phần vô hiệu dù cùng người vẫn đủ năng lực ở slot khác; trước đây nhánh giữ người bỏ qua kiểm tra reservation. Đã kiểm tra active slots/Interval và validate_reservation trước khi skip. Manual assignment vẫn được bảo vệ khỏi auto overwrite; scenario auto-reassign tạo initial assignment qua prepare_assignment/execute_assignment hợp lệ, không sửa chính sách để ép test qua. Shared Workspace projection caller đã nhận đủ db argument; full regression đã chạy lại.
+- Visual comparison: giữ v1.3 Mac/Teal và component Phase A, không dựng lại giao diện. [Workforce reference/actual](#task-int-03-01-attempt-02), [automation reference/actual](#task-int-03-02-attempt-01), [review app actual](../evidence/INT-03.03/review-application.png). 05-ai.html là workspace tổng hợp, không có HTML riêng cho policy/run; dùng lại form/diff hiện hữu. Dữ liệu thật theo phạm vi không giả KPI/table rows để giống ảnh mẫu; không tuyên bố pixel-perfect hay PO đã duyệt.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: không còn task-owned technical failure trong kết quả cuối. Còn PO nghiệm thu nghiệp vụ/giao diện; Linux SIGKILL không chạy lại trên host này, không có live-model call mới.
+- Required resolution / owner: PO kiểm tra và chốt cả ba task; sau đó cập nhật DONE/Parent closure và PR theo workflow. Gate A11 đầy đủ do QA-04 sở hữu; chat/workspace binding thuộc INT-05, không phải phần thiếu bị bỏ khỏi INT-03.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [INT-03.03](../tasks/INT-03.03.md#6-evidence-and-handoff), [INT-03.01](../tasks/INT-03.01.md#6-evidence-and-handoff), [INT-03.02](../tasks/INT-03.02.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: [Backend JUnit](../evidence/INT-03.03/backend-junit.xml), [worker observations](../evidence/INT-03.03/worker-observations.json), [four-role smoke](../evidence/INT-03.03/review-smoke.json), [independent assignment](../evidence/INT-03.03/independent-assignment-actual.png), [risk monitoring](../evidence/INT-03.03/risk-monitoring-actual.png). Console logs không tạo report riêng; mọi ảnh là ứng dụng với dữ liệu giả lập.
+- Commit / build / environment: phase-c/int-03-workforce-automation, baseline main 2502006; c92025c (.01), ed2ceb3 (.02), b9756f5 (.03), 4725f19 (restartable review helper). Code đã push, remote SHA verified 4725f19b3e2e240d98c06020fcd963855aaf418e; tài liệu này được commit/push riêng sau báo cáo. GitHub API xác nhận chưa có PR cho nhánh. Không sửa main.
+- Link xem: http://127.0.0.1:3101/login; production frontend + native API 8101, synthetic schema int01_review_20261209_c03b; Redis itoh-int03-review-c03b. Đây là môi trường local, không phải deployment công khai. tests/int03_review.py serve giữ nguyên dữ liệu khi resume.
+- DEMO: admin@integration.invalid; it_manager@integration.invalid; technician@integration.invalid; requester@integration.invalid. Mật khẩu chung chỉ cho fixture local: Review-INT03!2026; không phải tài khoản/người dùng thật.
+- PO steps: (1) Admin mở công việc/kế hoạch, kiểm tra tạo/thay kế hoạch và phân công; Workforce chọn ngày 2026-12-10, lịch 09:00–10:00 GMT+7. (2) Mở workflows/policies, kiểm tra publish/version và policy mới mặc định disabled, stale edit giữ draft. (3) Manager mở http://127.0.0.1:3101/approvals?id=9d678536-1262-4565-adac-8301fdab3226, proposal Pending fixture 24 giờ tạo 2026-12-09 02:27 GMT+7; duyệt phải hiển thị Pending execution, không nhận là assignment đã thành công. /automation/activity có failed-run fixture bb0b784e-ef9e-405f-86b4-b8814b838b41 để retry; 202 chỉ là queued. (4) Để xem worker, trước khi sửa task kiểm tra task Kiểm tra kết nối mạng đang auto-assigned technician; thêm vắng mặt toàn 09:00–10:00 ngày trên, đóng trang và mở lại để thấy persisted reassignment nếu preconditions còn nguyên. Task Đối chiếu phương án phân công có policy không auto-assign, dùng cho proposal fixture. (5) Technician thấy việc được phép, Requester bị chặn màn nội bộ. Các thao tác là ghi thật trong schema giả lập và có thể thay đổi fixture; proposal cũ đã expired được giữ lịch sử, không dùng làm ca Pending hiện tại.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: cả ba card cập nhật kết quả/chờ PO; .03 liên kết report này.
+- Execution-board task row: INT-03.01/02/03 đều review, owner PO; tổng 230 tasks gồm 206 done, 3 review, 21 pending.
+- Current context: tóm tắt kết quả, môi trường local, giới hạn, report link; bỏ chỉ dẫn tiếp tục .03/pending đã lỗi thời.
+- Parent state: EPIC_IN_PROGRESS; 07-integration ghi technical handoff của cả ba task, chưa đóng Parent trước PO. README registry giữ trạng thái hiện tại, không giả đã DONE.
+
+#### 10. Next step
+
+- Next eligible task / resume step: PO nghiệm thu chung INT-03.01/02/03; chưa bắt đầu task tiếp theo.
+- Eligibility / remaining prerequisite: sau PO chốt, đồng bộ DONE/Parent closure, tạo Parent PR khi được yêu cầu và xác nhận merge. INT-04 là Parent tiếp theo theo workflow sau các điều kiện đó; không tự triển khai.

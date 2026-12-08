@@ -78,19 +78,19 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Planning state:** no implementation attempt/report, application test, review, commit or build evidence exists for this task. Application checks are **NOT RUN**. Replace this planning statement with actual evidence when work occurs.
+**Current handoff:** Independent operational effects and Parent regression verified; review pending joint PO acceptance.
 
 **Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
 
-- Latest Report ID: none; no implementation attempt yet.
-- Latest history entry: none; add the exact existing report anchor after actual work.
-- Delivered result / incomplete scope:
-- Actual changed paths / key symbols:
-- Acceptance and check summary: pass/fail/not-run; link full expected/actual results and exact commands in the report.
-- Review type / findings / resolution:
-- Remaining blockers / decisions / defects:
-- Commit/build if available:
-- Next eligible task / resume step:
+- Latest Report ID: INT-03.03/attempt-01.
+- Latest history entry: [Format version 1 and Parent handoff](../workflow/task-history.md#task-int-03-03-attempt-01).
+- Delivered result / incomplete scope: Production-registry Celery/Redis reassignment with all pages closed; broker replay and read-only polling; current-version risk monitoring with duplicate intents suppressed. Fixed retaining an invalid reservation after a partial absence, and the shared Workspace approval projection caller. No new Gemini call; accepted AI-08 evidence is reused as required.
+- Actual changed paths / key symbols: automation/re_evaluation.py keep_current_reservation; assistant/workspace.py view(db,...); test_exception_proposals.py; real-background.spec.ts; int03_browser_worker.py and int03_review.py; native review/test evidence under evidence/INT-03.03.
+- Acceptance and check summary: 158 backend tests passed, 1 Linux/SIGKILL skip; 135 frontend tests passed; 3 native Chrome scenarios passed across the Parent; real-mode production build, frontend types/lint, Ruff, mypy across 107 app files and 58-operation generated contract passed. Restored local production review and checked all four roles in Chrome.
+- Review type / findings / resolution: Codex self-review; actual worker and API effects verified on synthetic PostgreSQL/Redis. PO business/visual acceptance pending. Separate decision, queued work, review intent and committed assignment remain explicit.
+- Remaining blockers / decisions / defects: No open task-owned technical failure after final regression. Linux-only test was not rerun here; prior AI-08/Linux evidence is linked. This attempt uses production default deterministic background routing and inherited live-model evidence, not a new provider/billing verification. Full A11 release acceptance belongs to QA-04.
+- Commit/build if available: b9756f5 implementation and 4725f19 restartable review helper on phase-c/int-03-workforce-automation; both pushed. Remote SHA verified at 4725f19b3e2e240d98c06020fcd963855aaf418e.
+- Next eligible task / resume step: PO joint acceptance of INT-03.01/02/03. Parent remains EPIC_IN_PROGRESS; no PR exists yet, confirmed through GitHub API. INT-04 is the next Parent after current acceptance/delivery and verified merge; do not start it automatically.
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
 
