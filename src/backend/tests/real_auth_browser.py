@@ -146,7 +146,14 @@ def run() -> int:
         "ITOH_REAL_E2E_PYTHON": sys.executable,
         "ITOH_REAL_E2E_SCRIPT": str(Path(__file__).resolve()),
         "ITOH_REAL_E2E_TICKETS": str(
-            int(any("real-ticket" in arg or "real-work" in arg for arg in sys.argv[1:]))
+            int(
+                any(
+                    "real-ticket" in arg
+                    or "real-work" in arg
+                    or "real-automation" in arg
+                    for arg in sys.argv[1:]
+                )
+            )
         ),
         "ITOH_AUTH_MODE": "real",
         "ITOH_BACKEND_ORIGIN": BACKEND_ORIGIN,
@@ -178,6 +185,91 @@ def run() -> int:
         attachment_directory.cleanup()
 
 
+def automation_evidence(ticket_id: UUID, policy_id: UUID) -> None:
+    """Controlled persisted setup for UI checks; never available as an application API."""
+    import json
+
+    from app.infrastructure.events import Actor, Target, enqueue_event
+    from app.infrastructure.models import OutboxDelivery
+    from app.modules.automation.policies import AutomationPolicy
+    from app.modules.automation.proposals import (
+        ExceptionSnapshot,
+        Impact,
+        VersionReference,
+        store_exception_snapshot,
+    )
+    from app.modules.tickets.models import Ticket
+    from app.modules.work_management.feasibility import propose_allocation
+    from app.modules.work_management.models import PlanVersion, WorkTask
+    from app.modules.workforce.models import WorkforceSkills
+
+    assert os.environ["ITOH_REAL_E2E_SCHEMA"].startswith("int01_")
+    db = database()
+    now = datetime.now(UTC)
+    with db.transaction() as session:
+        ticket = session.get_one(Ticket, ticket_id)
+        policy = session.get_one(AutomationPolicy, policy_id)
+        plan = session.scalars(
+            select(PlanVersion).where(
+                PlanVersion.ticket_id == ticket_id, PlanVersion.state == "Effective"
+            )
+        ).one()
+        task = session.scalars(
+            select(WorkTask).where(WorkTask.plan_version_id == plan.id)
+        ).one()
+        person = session.scalars(
+            select(Account).where(Account.email == "technician@integration.invalid")
+        ).one()
+        workforce = session.get_one(WorkforceSkills, person.id)
+        candidate = propose_allocation(session, task, person, "general", now)
+        reference = VersionReference
+        proposal = store_exception_snapshot(
+            session,
+            ExceptionSnapshot(
+                ticket=reference(id=ticket.id, version=ticket.version),
+                plan=reference(id=plan.id, version=plan.version),
+                task=reference(id=task.id, version=task.version),
+                policy=reference(id=policy.id, version=policy.version),
+                workforce=(reference(id=person.id, version=workforce.version),),
+                sources=(reference(id=ticket.id, version=ticket.version),),
+                before=Impact(
+                    assignee_id=task.assignee_id,
+                    team_id=task.team_id,
+                    minutes=task.remaining_minutes,
+                ),
+                proposed=Impact(
+                    assignee_id=person.id,
+                    team_id=task.team_id,
+                    minutes=task.remaining_minutes,
+                ),
+                proposed_slots=tuple(candidate.allocations),
+                reason="assignment",
+                impact_summary="Synthetic approval UI evidence",
+            ),
+            now + timedelta(hours=1),
+        )
+        event_id = enqueue_event(
+            session,
+            actor=Actor("user", policy.grantor_id),
+            target=Target("ticket", ticket.id),
+            event_type="ticket.priority_changed",
+            schema_version=1,
+            aggregate_version=ticket.version,
+            correlation_id=uuid4(),
+            handlers=("automation.affected_work",),
+            clock=lambda: now,
+        )
+        session.flush()
+        delivery = session.scalars(
+            select(OutboxDelivery).where(OutboxDelivery.event_id == event_id)
+        ).one()
+        delivery.attempt = 5
+        delivery.dead_at = now
+        delivery.failure_code = "broker_unavailable"
+        result = {"approval_id": str(proposal.id), "run_id": str(delivery.id)}
+    print(json.dumps(result))
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["serve"]:
         serve()
@@ -187,5 +279,7 @@ if __name__ == "__main__":
         from test_notifications import drain
 
         drain(database(), datetime.now(UTC))
+    elif sys.argv[1:2] == ["automation-evidence"]:
+        automation_evidence(UUID(sys.argv[2]), UUID(sys.argv[3]))
     else:
         raise SystemExit(run())

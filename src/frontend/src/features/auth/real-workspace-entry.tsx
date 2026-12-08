@@ -9,6 +9,9 @@ import { RealTicketForm } from "@/features/tickets/intake/real-ticket-form";
 import { RealNotifications } from "@/features/monitoring/real-notifications";
 import { RealWorkBoard } from "@/features/work/real-work-board";
 import { RealWorkforceCalendar } from "@/features/workforce/real-workforce-calendar";
+import { RealAutomationPolicies } from "@/features/automation/real-automation-policies";
+import { RealAutomationRuns } from "@/features/automation/real-automation-runs";
+import { RealApprovals } from "@/features/automation/real-approvals";
 import { Feedback } from "@/components/feedback/feedback";
 import {
   WorkspacePage,
@@ -132,6 +135,44 @@ export function RealWorkspaceEntry({
               ])}
               user={state.user}
             />
+          ) : (
+            <Feedback kind="forbidden" />
+          )
+        ) : pathname === "/automation/policies" ||
+          pathname === "/automation/activity" ||
+          pathname === "/approvals" ? (
+          (state.user.role === "ADMIN" || state.user.role === "IT_MANAGER") &&
+          canOpenDestination(persona, pathname) ? (
+            pathname === "/automation/policies" ? (
+              <RealAutomationPolicies
+                key={JSON.stringify([
+                  state.user.id,
+                  state.user.role,
+                  state.user.version,
+                ])}
+                user={state.user}
+              />
+            ) : pathname === "/automation/activity" ? (
+              <RealAutomationRuns
+                key={JSON.stringify([
+                  state.user.id,
+                  state.user.role,
+                  state.user.version,
+                ])}
+                user={state.user}
+              />
+            ) : (
+              <RealApprovals
+                key={JSON.stringify([
+                  state.user.id,
+                  state.user.role,
+                  state.user.version,
+                  search.id,
+                ])}
+                user={state.user}
+                selected={typeof search.id === "string" ? search.id : undefined}
+              />
+            )
           ) : (
             <Feedback kind="forbidden" />
           )

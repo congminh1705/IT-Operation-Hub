@@ -2,7 +2,11 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
-import type { PlanView } from "@/lib/api/contract.generated";
+import type {
+  PlanView,
+  WorkflowVersionView,
+  WorkflowVersionPage,
+} from "@/lib/api/contract.generated";
 import { createHttpAccountGateway } from "@/lib/api/http-account";
 
 const gateway = createHttpAccountGateway();
@@ -42,6 +46,8 @@ export function RealPlanEditor({
 }) {
   const [rows, setRows] = useState<Row[]>(() => [blank()]);
   const [catalog, setCatalog] = useState<{ id: string; name: string }[]>([]);
+  const [workflows, setWorkflows] = useState<WorkflowVersionView[]>([]);
+  const [workflow, setWorkflow] = useState("");
   const [busy, setBusy] = useState(false);
   const [unknown, setUnknown] = useState(false);
   const [message, setMessage] = useState("");
@@ -50,6 +56,21 @@ export function RealPlanEditor({
   );
   useEffect(() => {
     const controller = new AbortController();
+    void (async () => {
+      const items: WorkflowVersionView[] = [];
+      for (let page = 1; ; page++) {
+        const result = await gateway.readTicket<WorkflowVersionPage>(
+          `/api/v1/automation/workflows?page=${page}&page_size=100`,
+          controller.signal,
+        );
+        if (result.kind !== "success" || controller.signal.aborted) return;
+        items.push(...result.data.items);
+        if (!result.data.items.length || items.length >= result.data.total)
+          break;
+      }
+      if (!controller.signal.aborted)
+        setWorkflows(items.filter((item) => item.published_at));
+    })();
     void gateway
       .readTicket<{ items: typeof catalog }>(
         "/api/v1/workforce/skills",
@@ -74,6 +95,7 @@ export function RealPlanEditor({
       body: {
         expectedVersion: version,
         plan_id: fields.get("plan") || null,
+        workflow_version_id: workflow || null,
         goal: String(fields.get("goal")),
         tasks: rows.map((row) => ({
           title: row.title,
@@ -127,6 +149,51 @@ export function RealPlanEditor({
         onSubmit={(event) => void submit(event)}
       >
         <fieldset disabled={busy || unknown}>
+          <label>
+            Quy trình đã công bố (tùy chọn)
+            <select
+              aria-label="Quy trình đã công bố"
+              value={workflow}
+              onChange={(event) => {
+                const id = event.target.value;
+                setWorkflow(id);
+                const selected = workflows.find((item) => item.id === id);
+                if (!selected) return;
+                const ids = selected.content.steps.map(() =>
+                  crypto.randomUUID(),
+                );
+                setRows(
+                  selected.content.steps.map((step, index) => ({
+                    id: ids[index],
+                    title: step.title,
+                    minutes: String(step.estimated_minutes),
+                    evidence: step.effort_evidence_ref,
+                    evidenceVersion: String(step.effort_evidence_version),
+                    skills: step.required_skill_ids,
+                    start: "",
+                    end: "",
+                    predecessors:
+                      selected.content.dependencies
+                        ?.filter((edge) => edge.task_index === index)
+                        .map((edge) => ids[edge.predecessor_index]) ?? [],
+                  })),
+                );
+              }}
+            >
+              <option value="">Kế hoạch thủ công</option>
+              {workflows.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.content.title} · v{item.version}
+                </option>
+              ))}
+            </select>
+          </label>
+          {workflow && (
+            <p>
+              Bản kế hoạch phải giữ nguyên các bước, ước tính, kỹ năng và phụ
+              thuộc của phiên bản quy trình. Server kiểm tra lại trước khi lưu.
+            </p>
+          )}
           <label>
             Kế hoạch
             <select name="plan">

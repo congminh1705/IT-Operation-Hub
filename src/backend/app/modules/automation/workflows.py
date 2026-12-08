@@ -3,7 +3,7 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import DateTime, ForeignKey, UniqueConstraint, select
+from sqlalchemy import DateTime, ForeignKey, UniqueConstraint, func, select
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
@@ -78,6 +78,38 @@ class WorkflowVersionView(BaseModel):
     verified_at: datetime
     published_at: datetime | None
     published_by: UUID | None
+
+
+class WorkflowVersionPage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    items: list[WorkflowVersionView]
+    total: int
+    page: int
+    page_size: int
+
+
+def list_versions(
+    db: Session, actor: Account, page: int, page_size: int
+) -> WorkflowVersionPage:
+    if actor.role not in MANAGEMENT:
+        raise TicketCommandRejected(403, "FORBIDDEN")
+    query = select(WorkflowVersion.id).join(
+        WorkflowTemplate, WorkflowTemplate.id == WorkflowVersion.template_id
+    )
+    if actor.role != "ADMIN":
+        query = query.where(WorkflowTemplate.owner_id == actor.id)
+    total = db.scalar(select(func.count()).select_from(query.subquery())) or 0
+    ids = db.scalars(
+        query.order_by(WorkflowVersion.verified_at.desc(), WorkflowVersion.id)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    )
+    return WorkflowVersionPage(
+        items=[get_version(db, actor, id) for id in ids],
+        total=total,
+        page=page,
+        page_size=page_size,
+    )
 
 
 def validate_draft(db: Session, actor: Account, body: WorkflowDraft) -> None:
