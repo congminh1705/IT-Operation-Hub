@@ -9,7 +9,7 @@ authority: derived
 
 # Current task context
 
-- **INT-05 đã được PO nghiệm thu: .01/.02/.03 done, Parent EPIC_DONE.** Đang tạo PR Parent vào main trên phase-c/int-05-assistant-knowledge-integration; chưa merge. [Nghiệm thu/bàn giao](task-history.md#int05-po-acceptance). Code4049779 và technical handoff c412365 đã push; không chạy lại ứng dụng cho thay đổi tài liệu, không bắt đầu INT-06.
+- **INT-05 đã được PO nghiệm thu: .01/.02/.03 done, Parent EPIC_DONE.** [PR #94](https://github.com/congminh1705/IT-Operation-Hub/pull/94) open vào main từ phase-c/int-05-assistant-knowledge-integration; chưa merge. Acceptance1fb9398 đã push/remote verified; title/body/render tám mục và DONE in đậm đã xác minh. [Nghiệm thu/bàn giao](task-history.md#int05-po-acceptance). Code4049779 và technical handoff c412365 đã push; không chạy lại ứng dụng cho thay đổi tài liệu, không bắt đầu INT-06.
 
 
 - FE-09 accepted. [PR #11](https://github.com/congminh1705/IT-Operation-Hub/pull/11) merged at a863bdc and the phase branch was fast-forwarded.
@@ -17,7 +17,7 @@ authority: derived
 
 ## Latest task report
 
-- **PO acceptance mới nhất:** INT-05 đã chốt done cả ba leaf và Parent; đang tạo PR. [Báo cáo nghiệm thu](task-history.md#int05-po-acceptance). Các phát biểu chờ PO ở báo cáo kỹ thuật bên dưới là lịch sử trước nghiệm thu.
+- **PO acceptance mới nhất:** INT-05 đã chốt done cả ba leaf và Parent; [PR #94](https://github.com/congminh1705/IT-Operation-Hub/pull/94) open, chưa merge. [Báo cáo nghiệm thu](task-history.md#int05-po-acceptance). Các phát biểu chờ PO ở báo cáo kỹ thuật bên dưới là lịch sử trước nghiệm thu.
 
 
 - **INT-05 đã hoàn thành scope kỹ thuật, chờ PO nghiệm thu:** .01/.02/.03 đều review; Parent EPIC_IN_PROGRESS. PostgreSQL/Redis160 pass/1 Linux-only skip; frontend136; 3 Chrome production flows, 4-role/mobile smoke, build/types/static/runtime72 đạt. Code4049779 đã push/remote verified trên phase-c/int-05-assistant-knowledge-integration. [FINAL REPORT đầy đủ](task-history.md#task-int-05-03-attempt-01). Không có Gemini live mới, app dùng provider synthetic; không tự nhận gate QA-04/INT-06. Chưa tạo PR hoặc triển khai Parent sau.

@@ -22815,3 +22815,7 @@ Ba leaf done, Parent EPIC_DONE; board214 done/16 pending trên230 tasks. Card/hi
 #### 10. Next step
 
 Tạo một PR INT-05 vào main, xác minh title/body/base/head, Markdown tám mục và evidence links; PO review/merge. Xác minh merge trước khi triển khai INT-06 khi được giao. Không tự bắt đầu Parent tiếp theo.
+
+<a id="int05-pr-delivery"></a>
+
+**INT-05 verified PR delivery — 2026-12-09:** [PR #94](https://github.com/congminh1705/IT-Operation-Hub/pull/94) đã tạo và đọc lại từ GitHub: open, merged=false, source phase-c/int-05-assistant-knowledge-integration tại acceptance1fb9398269b33226e6ced46378613b8751c4859a vào main. Title tiếng Anh: feat(assistant): Phase C | INT-05 | Integrate scoped knowledge and confirmed native actions. Body tiếng Việt khớp nội dung gửi, đủ tám mục theo workflow; bảng có ba leaf **DONE** và Parent **EPIC_DONE**, API operation matrix, kiểm tra/evidence/giới hạn, PO acceptance khác merge. GitHub Markdown renderer xác nhận tám h2 và DONE/EPIC_DONE in đậm. Ba card/current-context/Parent handoff đồng bộ PR link bằng commit tài liệu sau khi tạo. Không đổi code hoặc chạy lại ứng dụng trong bước link-only. PO review/merge; xác minh merge trước Parent tiếp theo được giao. Main chưa thay đổi.

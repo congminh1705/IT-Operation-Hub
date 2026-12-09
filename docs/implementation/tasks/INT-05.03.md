@@ -83,7 +83,7 @@ A future request authorizes the selected implementation (or this decision-refine
 - PO đã chốt done toàn bộ Parent và yêu cầu tạo PR. INT-05.03 done; INT-05 EPIC_DONE. Nghiệm thu khác merge PR.
 - Checks đã chạy: backend160 pass/1 Linux-only skip/1 Starlette warning; frontend136 pass; 3 Chrome production flows và smoke4 vai trò/mobile pass; build/types/static/runtime72 pass. Không chạy lại kiểm thử ứng dụng khi chỉ cập nhật nghiệm thu.
 - Delivered code4049779, final technical report c412365 trên phase-c/int-05-assistant-knowledge-integration. Giữ giới hạn provider synthetic/no fresh Gemini, QA-04 release gate và INT-06 reporting scope như báo cáo.
-- PR delivery: đang tạo một PR Parent vào main; cập nhật URL sau khi GitHub xác nhận. Không tự merge/main push.
+- PR delivery: [PR #94](https://github.com/congminh1705/IT-Operation-Hub/pull/94) open vào main, chưa merge; title/body/base/head đã đọc lại, render đủ tám mục và DONE/EPIC_DONE in đậm. Acceptance1fb9398 đã push/remote verified; đồng bộ link PR bằng commit tài liệu riêng. Không tự merge/main push.
 - Next: PO review/merge PR; chỉ bắt đầu INT-06 theo điều kiện/lệnh riêng.
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
