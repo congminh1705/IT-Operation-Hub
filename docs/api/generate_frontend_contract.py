@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DRAFT = ROOT / "docs/api/openapi.json"
 OUTPUT = ROOT / "src/frontend/src/lib/api/contract.generated.ts"
 OPERATIONS = {
+    ("/audit/{id}", "get"): "getAuditEntry",
+    ("/assistant/report-facts", "get"): "getAssistantReportFacts",
     ("/tasks", "get"): "listTasks",
     ("/assistant/availability", "get"): "getAssistantAvailability",
     ("/knowledge/editorial", "get"): "listKnowledgeManagement",
@@ -161,6 +163,8 @@ def contract(document: dict) -> dict:
 
 
 def ts_type(schema: dict, names: set[str]) -> str:
+    if not schema:
+        return "unknown"
     if "$ref" in schema:
         reference = schema["$ref"]
         if not reference.startswith("#/components/schemas/"):

@@ -75,6 +75,11 @@ from app.modules.assistant import storage as chats
 from app.modules.assistant import task_actions as task_cards
 from app.modules.assistant import ticket_actions as card_actions
 from app.modules.assistant import ticket_drafts as drafts
+from app.modules.assistant.report_facts import (
+    ReportFacts,
+    ReportFactsQuery,
+    read_report_facts,
+)
 from app.modules.assistant.ticket_assistance import DraftHandoff, DraftInsertion
 from app.modules.attachments import service as attachments
 from app.modules.attachments.storage import (
@@ -86,7 +91,7 @@ from app.modules.attachments.storage import (
     Upload,
     validate,
 )
-from app.modules.audit import AuditViewPage, search_audit
+from app.modules.audit import AuditView, AuditViewPage, get_audit, search_audit
 from app.modules.auth.http import (
     COMMAND_HEADERS,
     AuthSettings,
@@ -511,6 +516,23 @@ def organization_router(
     assistant_errors: dict[int | str, dict[str, Any]] = {
         code: {"model": Error} for code in (401, 403, 404, 409, 422, 503)
     }
+
+    @router.get(
+        "/assistant/report-facts",
+        operation_id="getAssistantReportFacts",
+        response_model=ReportFacts,
+        tags=["Operations"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def assistant_report_facts(request: Request, filters: Annotated[ReportFactsQuery, Query()]) -> Response:
+        from app.modules.reports.tickets import ReportPeriodFilters
+
+        period = ReportPeriodFilters.model_validate(filters.model_dump(include=set(ReportPeriodFilters.model_fields)))
+        details = ReportFilters.model_validate(filters.model_dump()) if filters.metric_id in {metric.value for metric in ReportMetric} else None
+        if details is None and any(getattr(filters, key) is not None for key in ("day", "state", "priority", "assignee", "warranty_bucket")):
+            raise Rejected(422, "INVALID_REPORT_FILTER")
+        return query(request, lambda db, actor: read_report_facts(db, actor, filters.metric_id, period, read_utc(configured().clock), detailed_filters=details), admin=False, consistent_snapshot=True)
 
     @router.get(
         "/reports",
@@ -1099,6 +1121,17 @@ def organization_router(
             ),
             status=200,
         )
+
+    @router.get(
+        "/audit/{id}",
+        operation_id="getAuditEntry",
+        response_model=AuditView,
+        tags=["Operations"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses={status: {"model": Error} for status in (401, 403, 404, 422, 503)},
+    )
+    def audit_entry(id: UUID, request: Request) -> Response:
+        return query(request, lambda db, actor: get_audit(db, actor, id), admin=False)
 
     @router.get(
         "/audit",

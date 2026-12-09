@@ -9,7 +9,9 @@ authority: derived
 
 # Current task context
 
-- **INT-05 đã được PO nghiệm thu: .01/.02/.03 done, Parent EPIC_DONE.** [PR #94](https://github.com/congminh1705/IT-Operation-Hub/pull/94) open vào main từ phase-c/int-05-assistant-knowledge-integration; chưa merge. Acceptance1fb9398 đã push/remote verified; title/body/render tám mục và DONE in đậm đã xác minh. [Nghiệm thu/bàn giao](task-history.md#int05-po-acceptance). Code4049779 và technical handoff c412365 đã push; không chạy lại ứng dụng cho thay đổi tài liệu, không bắt đầu INT-06.
+- INT-06 PO accepted: both leaves done, Parent EPIC_DONE; preparing Parent PR. No QA-01 started.
+
+- **INT-06 đã hoàn thành scope kỹ thuật, chờ PO:** .01/.02 review, Parent EPIC_IN_PROGRESS. Backend161 pass/1 Linux skip; frontend137;2 Chrome production flows incl72 native route visits,4-role/mobile/18MET review smoke; explicit DEMO27 pass/1 optional capture skip; build/types/static/runtime74 pass. Code627f621 đã push/remote verified trên phase-c/int-06-reporting-audit-integration, baseline78fd7d3 sau PR94 merged. [FINAL REPORT](task-history.md#task-int-06-02-attempt-01). Chưa PR/Phase D.
 
 
 - FE-09 accepted. [PR #11](https://github.com/congminh1705/IT-Operation-Hub/pull/11) merged at a863bdc and the phase branch was fast-forwarded.
@@ -17,12 +19,23 @@ authority: derived
 
 ## Latest task report
 
-- **PO acceptance mới nhất:** INT-05 đã chốt done cả ba leaf và Parent; [PR #94](https://github.com/congminh1705/IT-Operation-Hub/pull/94) open, chưa merge. [Báo cáo nghiệm thu](task-history.md#int05-po-acceptance). Các phát biểu chờ PO ở báo cáo kỹ thuật bên dưới là lịch sử trước nghiệm thu.
+- **INT-06 đã hoàn thành scope kỹ thuật, chờ PO:** .01/.02 review, Parent EPIC_IN_PROGRESS. Backend161 pass/1 Linux skip; frontend137;2 Chrome production flows incl72 native route visits,4-role/mobile/18MET review smoke; explicit DEMO27 pass/1 optional capture skip; build/types/static/runtime74 pass. Code627f621 đã push/remote verified trên phase-c/int-06-reporting-audit-integration, baseline78fd7d3 sau PR94 merged. [FINAL REPORT](task-history.md#task-int-06-02-attempt-01). Chưa PR/Phase D.
+
+- **Bản nghiệm thu hiện tại:** http://127.0.0.1:3101/login; API8101, schema int01_review_int06_20261210_a1. Requester/technician/it_manager/admin @integration.invalid; mật khẩu synthetic Review-INT06!2026. Native3 tickets/1 assigned task/known+unknown ledger; không model call. Code/build cuối real; default không còn DEMO ngầm. Hướng dẫn/test/limits/restart ở final report.
 
 
-- **INT-05 đã hoàn thành scope kỹ thuật, chờ PO nghiệm thu:** .01/.02/.03 đều review; Parent EPIC_IN_PROGRESS. PostgreSQL/Redis160 pass/1 Linux-only skip; frontend136; 3 Chrome production flows, 4-role/mobile smoke, build/types/static/runtime72 đạt. Code4049779 đã push/remote verified trên phase-c/int-05-assistant-knowledge-integration. [FINAL REPORT đầy đủ](task-history.md#task-int-05-03-attempt-01). Không có Gemini live mới, app dùng provider synthetic; không tự nhận gate QA-04/INT-06. Chưa tạo PR hoặc triển khai Parent sau.
+- **Lịch sử handoff .01, đã được final report thay thế:** .01 review after14 native API checks,136 frontend tests,1 Chrome scenario/4roles/mobile, types/lint/mypy/runtime73 passed. Code115828f on phase-c/int-06-reporting-audit-integration, main baseline78fd7d3 after merged PR94. [Latest report](task-history.md#task-int-06-01-attempt-01). .02 in-progress: notifications/audit/inventory plus final regression/build; Parent EPIC_IN_PROGRESS, PO pending. No live provider or Phase D.
 
-- **Bản nghiệm thu hiện tại:** http://127.0.0.1:3101/login; API8101; schema int01_review_int05_20261209_a1. Accounts requester@integration.invalid, technician@integration.invalid, it_manager@integration.invalid, admin@integration.invalid; mật khẩu synthetic chung Review-INT05!2026. Native backend/index thật, provider mô phỏng, không worker nền liên tục. Smoke4 vai trò/mobile đã đạt. Trợ lý fixture hết TTL8h thì unavailable; form thủ công tiếp tục hoạt động. Restart bằng tests/int05_review.py serve và real-mode frontend start, giữ dữ liệu; chi tiết tại báo cáo.
+
+- Historical INT-06 activation: entire Parent authorized, .01 in-progress and .02 pending. PR94 verified merged at78fd7d325ab886319bc00df1bfe2f2b9b577bcd9; branch phase-c/int-06-reporting-audit-integration from verified origin/main. Prerequisites INT-05.03 and OPS-16.02 done. Read cards/context/coverage. No INT-06 checks claimed yet; predecessor results historical. CodeGraph explore did not return, bounded source fallback; Impeccable launcher unavailable, approved v1.3/context read directly.
+
+
+- **PO acceptance mới nhất:** INT-05 đã chốt done cả ba leaf và Parent; [PR #94](https://github.com/congminh1705/IT-Operation-Hub/pull/94) đã merge tại78fd7d3. [Báo cáo nghiệm thu](task-history.md#int05-po-acceptance). Các phát biểu chờ PO ở báo cáo kỹ thuật bên dưới là lịch sử trước nghiệm thu.
+
+
+- **Lịch sử INT-05 trước PO acceptance/PR94 merge:** .01/.02/.03 đều review; Parent EPIC_IN_PROGRESS. PostgreSQL/Redis160 pass/1 Linux-only skip; frontend136; 3 Chrome production flows, 4-role/mobile smoke, build/types/static/runtime72 đạt. Code4049779 đã push/remote verified trên phase-c/int-05-assistant-knowledge-integration. [FINAL REPORT đầy đủ](task-history.md#task-int-05-03-attempt-01). Không có Gemini live mới, app dùng provider synthetic; không tự nhận gate QA-04/INT-06. Chưa tạo PR hoặc triển khai Parent sau.
+
+- **Bản INT-05 lịch sử, đã dừng để thay bằng INT-06:** http://127.0.0.1:3101/login; API8101; schema int01_review_int05_20261209_a1. Accounts requester@integration.invalid, technician@integration.invalid, it_manager@integration.invalid, admin@integration.invalid; mật khẩu synthetic chung Review-INT05!2026. Native backend/index thật, provider mô phỏng, không worker nền liên tục. Smoke4 vai trò/mobile đã đạt. Trợ lý fixture hết TTL8h thì unavailable; form thủ công tiếp tục hoạt động. Restart bằng tests/int05_review.py serve và real-mode frontend start, giữ dữ liệu; chi tiết tại báo cáo.
 
 
 - **Lịch sử trước hoàn tất .02/.03 (đã được báo cáo mới nhất thay thế): INT-05.01 review:** native KB/current source rights, private chat and availability/settings passed 13 PostgreSQL/OpenAPI cases, 1 Chrome scenario, 135 frontend checks, types/lint/mypy and 71-operation contract. e765934 pushed/remote verified. Parent EPIC_IN_PROGRESS; .02/.03 pending. [Latest report](task-history.md#task-int-05-01-attempt-01). Continue .02 under whole-Parent authorization; PO acceptance pending. INT-04 old review API/web stopped to isolate browser harness; transient INT-05 schemas are removed after each run; persistent review app will be restored at Parent handoff.
@@ -288,3 +301,6 @@ authority: derived
 PR titles must be in English with format `<type>(<scope>): Phase <A|B|C|D> | <PARENT_ID> | <specific outcome>`. PR descriptions, including headings, must be in Vietnamese. Preserve commands, identifiers and paths. Explain functional behavior before task IDs. Report actual checks, evidence, PO acceptance and remaining integration work. Verify rendered Markdown after publishing. PO approved publishing this documentation update. PR #35 was updated to match the convention. Documentation-only verification uses scoped diff and whitespace checks.
 
 Git delivery 2026-11-29: [PR #45](https://github.com/congminh1705/IT-Operation-Hub/pull/45) open, phase-b/fnd-18-audit-search -> main. Title and Vietnamese report verified through GitHub API. Service leaves done following PO acceptance on 2026-11-29; Parent awaits INT-06.
+
+
+- INT-06 delivery: [PR #95](https://github.com/congminh1705/IT-Operation-Hub/pull/95) open into main, not merged; PO accepted both leaves done/Parent EPIC_DONE. Published title/body verified with eight required headings.

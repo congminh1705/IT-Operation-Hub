@@ -5,6 +5,49 @@
   flex-wrap: wrap;
   gap: 12px;
 }
+.report-filters select {
+  width: 100%;
+  max-width: 100%;
+}
+.report-team-picker {
+  align-self: center;
+  min-width: 0;
+}
+.report-team-picker summary {
+  cursor: pointer;
+  padding: 10px;
+  border: 1px solid #b4ccc5;
+  border-radius: 8px;
+  background: white;
+}
+.report-team-picker input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+}
+.report-kpi[data-metric="MET01"],
+.report-kpi[data-metric="MET02"] {
+  border-color: #d6b66a;
+  background: #fffaf0;
+}
+.report-kpi[data-metric="MET01"] strong,
+.report-kpi[data-metric="MET02"] strong {
+  color: #805600;
+}
+.report-kpi[data-metric="MET03"] {
+  border-color: #8cb8ef;
+  background: #f1f6fd;
+}
+.report-kpi[data-metric="MET03"] strong {
+  color: #245ca0;
+}
+.report-kpi[data-metric="MET04"] {
+  border-color: #dc9aaa;
+  background: #fff2f5;
+}
+.report-kpi[data-metric="MET04"] strong {
+  color: #9f3150;
+}
 .report-kpis {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));

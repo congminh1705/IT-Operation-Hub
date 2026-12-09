@@ -1,8 +1,9 @@
 # Frontend foundation
 
-FE-01.01 creates a minimal Vietnamese Next.js App Router application. It has no
-backend dependency, domain fixtures, login, dashboard or AI calls. Shared design
-tokens and feature screens belong to later tasks; this route is only a scaffold.
+The original FE-01.01 foundation remains at `/`. The business workspace now has
+native adapters for identity, administration, tickets, work, automation, assets,
+knowledge, assistant, dashboards, reports, notifications and scoped audit.
+Real integration and explicit frontend DEMO mode have separate data sources.
 
 ## Runtime and installation
 
@@ -16,6 +17,7 @@ on other shells use `pnpm`. A pnpm installation supporting automatic
 ```powershell
 pnpm.cmd install --frozen-lockfile
 pnpm.cmd exec node --version
+$env:ITOH_AUTH_MODE='demo' # Explicit frontend-only demo; use real settings below for integration.
 pnpm.cmd typecheck
 pnpm.cmd lint
 pnpm.cmd format:check
@@ -92,13 +94,17 @@ Set `ITOH_AUTH_MODE=real` and `ITOH_BACKEND_ORIGIN` to the FastAPI origin
 in the Next process. The browser uses the frontend origin for auth and the scoped administration API routes.
 Configure `ITOH_AUTH_ORIGINS` on FastAPI to allow that exact browser origin.
 For local loopback HTTP, use `ITOH_AUTH_INSECURE_DEV=1` on the backend only.
-Use the same settings at Next build and runtime. Without `ITOH_AUTH_MODE`
-the existing DEMO is served.
+Use the same settings at Next build and runtime. INT-06 makes real mode the
+default when `ITOH_AUTH_MODE` is absent; `ITOH_BACKEND_ORIGIN` is still required.
+Missing backend configuration fails startup rather than serving synthetic data.
+For the existing frontend DEMO/preview, explicitly set `ITOH_AUTH_MODE=demo`
+before build and startup (PowerShell: `$env:ITOH_AUTH_MODE='demo'`). Invalid mode
+values fail validation; real API errors never fall back to DEMO data.
 
 Real mode renders the authenticated workspace shell with the account returned
 by FastAPI. Profile, password and administration forms use that session.
-Other business routes display their pending state until their real adapters
-are connected. Account creation requires an existing trusted D-29 verification
+All enabled business routes now use native adapters; the INT-06 inventory and
+scope/check limitations are recorded in implementation task-history. Account creation requires an existing trusted D-29 verification
 ID and the temporary password is submitted only to the server.
 
 With `ITOH_TEST_DATABASE_URL` set to a disposable PostgreSQL database, run

@@ -10,6 +10,7 @@ import { createHttpAccountGateway } from "@/lib/api/http-account";
 import { queryKey } from "@/lib/api/query-keys";
 import type { UserView } from "@/lib/api/types";
 import { isTicketDetail } from "@/lib/navigation";
+import { usePrivateTransport } from "@/features/assistant/real-private-read";
 import "./monitoring.css";
 
 const gateway = createHttpAccountGateway();
@@ -38,16 +39,28 @@ export function useRealNotifications(
     const query = (signal: AbortSignal) =>
       gateway.readTicket<NotificationViewPage>(path, signal);
     void client.fetch(key, query);
-    return client.poll(key, query);
+    const refreshCurrent = () => {
+      if (document.visibilityState === "visible") void client.fetch(key, query);
+    };
+    const timer = setInterval(refreshCurrent, 30000);
+    window.addEventListener("focus", refreshCurrent);
+    document.addEventListener("visibilitychange", refreshCurrent);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", refreshCurrent);
+      document.removeEventListener("visibilitychange", refreshCurrent);
+    };
   }, [client, key, path]);
   return { state, refresh: () => client.fetch(key, read) };
 }
 
 export function RealNotifications({ user }: { user: UserView }) {
+  const commandGateway = usePrivateTransport();
   const [page, setPage] = useState(1);
   const [unreadOnly, setUnreadOnly] = useState(false);
   const [pending, setPending] = useState("");
   const [feedback, setFeedback] = useState("");
+  const [unconfirmed, setUnconfirmed] = useState("");
   const intents = useRef(new Map<string, string>());
   const { state, refresh } = useRealNotifications(user, page, unreadOnly);
   const first = useRealNotifications(user);
@@ -69,12 +82,19 @@ export function RealNotifications({ user }: { user: UserView }) {
     setFeedback("");
     const key = intents.current.get(id) ?? crypto.randomUUID();
     intents.current.set(id, key);
-    const result = await gateway.ticket(
+    const result = await commandGateway.ticket(
       `/api/v1/notifications/${encodeURIComponent(id)}/read`,
       { method: "POST", key },
     );
-    if (result.kind === "success") intents.current.delete(id);
-    else setFeedback("Chưa xác nhận thông báo đã đọc.");
+    if (result.kind === "success") {
+      intents.current.delete(id);
+      setUnconfirmed("");
+      setFeedback("Đã xác minh trạng thái đã đọc.");
+    } else {
+      setFeedback("Chưa xác nhận thông báo đã đọc.");
+      if (["unknown", "pending", "unavailable"].includes(result.kind))
+        setUnconfirmed(id);
+    }
     await Promise.all([refresh(), first.refresh()]);
     if (
       result.kind === "success" &&
@@ -111,6 +131,14 @@ export function RealNotifications({ user }: { user: UserView }) {
       </div>
       <p role="status">{unread_count} thông báo chưa đọc</p>
       {feedback && <p role="status">{feedback}</p>}
+      {unconfirmed && (
+        <Button
+          disabled={Boolean(pending)}
+          onClick={() => void mark(unconfirmed)}
+        >
+          Kiểm tra lại trạng thái đọc
+        </Button>
+      )}
       {items.length ? (
         <ul className="monitoring-list">
           {items.map((notice) => (

@@ -22819,3 +22819,265 @@ Tạo một PR INT-05 vào main, xác minh title/body/base/head, Markdown tám m
 <a id="int05-pr-delivery"></a>
 
 **INT-05 verified PR delivery — 2026-12-09:** [PR #94](https://github.com/congminh1705/IT-Operation-Hub/pull/94) đã tạo và đọc lại từ GitHub: open, merged=false, source phase-c/int-05-assistant-knowledge-integration tại acceptance1fb9398269b33226e6ced46378613b8751c4859a vào main. Title tiếng Anh: feat(assistant): Phase C | INT-05 | Integrate scoped knowledge and confirmed native actions. Body tiếng Việt khớp nội dung gửi, đủ tám mục theo workflow; bảng có ba leaf **DONE** và Parent **EPIC_DONE**, API operation matrix, kiểm tra/evidence/giới hạn, PO acceptance khác merge. GitHub Markdown renderer xác nhận tám h2 và DONE/EPIC_DONE in đậm. Ba card/current-context/Parent handoff đồng bộ PR link bằng commit tài liệu sau khi tạo. Không đổi code hoặc chạy lại ứng dụng trong bước link-only. PO review/merge; xác minh merge trước Parent tiếp theo được giao. Main chưa thay đổi.
+
+<a id="task-int-06-01-attempt-01"></a>
+
+### INT-06.01 - Attempt 01 - 2026-12-10T00:08:10+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-06.01/attempt-01; Parent INT-06 / Phase C; Executor Codex; Owner PO.
+- pending → in-progress → review; PO nghiệm thu còn pending. Toàn Parent được giao, nghiệm thu chung sau kiểm tra từng leaf.
+- PR94 xác minh merged/main78fd7d325ab886319bc00df1bfe2f2b9b577bcd9 trước tạo nhánh; INT-05.03 và OPS-16.02 done.
+
+#### 2. Scope and delivered result
+
+Dashboard Requester/Technician và báo cáo Manager/Admin dùng native API, phân trang/count cùng population; MET ticket/warranty/coordination/usage giữ source/time/filter. Empty mean là —/n=0, usage unknown giữ null. Giải thích báo cáo dùng read projection cùng truy vấn nghiệp vụ, quyền hiện tại; không gọi model để render số liệu.
+Chưa hoàn thành Parent: audit/notification/revoked-link và inventory mọi route thuộc .02; production build/full regression đợi final Parent.
+
+#### 3. Changed files and key symbols
+
+| File chính | Kết quả |
+| --- | --- |
+| frontend/features/reports/real-personal-dashboard.tsx; real-reports.tsx; reports.css | Native scoped cards, counts/rows/paging, filter ngày/nhóm, unknown cost, source timestamp và explanation |
+| features/auth/real-workspace-entry.tsx; lib/api/http-account.ts; next.config.ts | Route/proxy allowlist reports/dashboards/audit, không fixture fallback |
+| features/assistant/real-record-choices.tsx | Giữ lựa chọn nhóm khi áp bộ lọc ngày |
+| backend/assistant/report_facts.py; organization/http.py | GET /assistant/report-facts, Management-only, cùng read_report_facts và consistent snapshot; MET22 Admin-only |
+| docs/api/openapi.json; generate_frontend_contract.py; contract.generated.ts | Additive projection, JSON-value unknown đúng schema, 73 reviewed operations |
+| tests/test_int06_report_facts.py; int06_fixture.py; real_auth_browser.py; e2e/real-reports.spec.ts | API parity/permissions, native browser, guarded ledger synthetic; không provider call |
+
+#### 4. Acceptance and expected/actual results
+
+| Tiêu chí | Kỳ vọng/kết quả | Outcome |
+| --- | --- | --- |
+| Parent1/2, population/filter | UI KPI total trùng native list; dates/window/timezone/as_of từ server; current queue không giả kỳ lịch sử | pass |
+| Unknown/draft/effect | Mean rỗng —/n=0, ledger missing cost/usage chưa biết, quyết định và execution riêng | pass API/browser |
+| Assistant fact consistency | Native projection facts bằng report cùng actor/filter/clock, không tự bịa số, source path quyền hiện tại | pass API/browser |
+| Scope/privacy | R/T không đọc report; Manager không đọc MET22; private queries theo session hiện tại | pass |
+| Parent criterion3/inventory/audit | .02 chưa chạy | not-run |
+
+#### 5. Verification results
+
+| Directory / exact command | Actual | Outcome |
+| --- | --- | --- |
+| src/backend: .venv/Scripts/python.exe -m pytest tests/test_int06_report_facts.py tests/test_management_reports.py tests/test_usage_report.py tests/test_coordination_reports.py tests/test_personal_dashboards.py tests/test_runtime_openapi.py -q --junitxml=../../docs/implementation/evidence/INT-06.01/backend-junit.xml | 14 passed, 1 existing Starlette warning, 13.91s | pass |
+| src/backend: .venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-reports.spec.ts | Native Chrome, PG schema riêng: final1 passed/8.9s, scenario6.2s; đủ4 roles, mobile390px | pass |
+| src/frontend: pnpm.cmd test; pnpm.cmd typecheck; scoped pnpm.cmd exec eslint real reports/entry/choices/spec | 136 tests, types/lint đạt | pass |
+| src/backend: Ruff affected Python; .venv/Scripts/python.exe -m mypy app | Ruff đạt, mypy107 app files đạt | pass |
+| Root: generator --runtime TEMP/int06-runtime-openapi.json | 73 operations matched | pass |
+| Final full regression/production build | Chưa chạy ở leaf này, đợi .02 | not-run |
+
+Lượt đầu chọn nhầm tên tệp test không tồn tại nên no-tests; đã chọn đúng và chạy14pass. Runtime export có base-path /api/v1, chỉnh lại mapping draft đúng server-prefix; generator hỗ trợ empty JSON schema bằng unknown thay vì tự đoán type. Sửa TypeScript optional arrays/narrowing trước pass. Lượt mở dashboard reference file:// chuyển thành listing, đã phục vụ HTTP8095 và chụp JS-render đúng. Các lỗi không được tính là pass.
+
+#### 6. Review
+
+Codex self-review, PO pending. Đã đọc final HTML v1.3, craft-floor/Operate và xem native captures. Giữ shell/Phase A report styles và màu KPI semantic; bộ chọn nhóm thu gọn để không đẩy hàng lọc quá cao. Không dựng lại mô hình thành phố chỉ để giống mẫu hoặc gán số DEMO vào scene; nội dung điều phối dẫn đến native workspace/report theo quyền. Khác specimen về dữ liệu/scene được công bố, không nhận pixel-perfect/PO visual approval.
+CodeGraph không trả kết quả nên dùng source bounded; Impeccable launcher không có engine/cache access, dùng context dự án và quy tắc có sẵn. Không có PRODUCT.md/DESIGN.md để bịa bổ sung.
+Các lần fetch lại bỏ visible server projection cũ; user filters ở URL, nguồn từ backend. Fact explanation đọc hiện tại, ghi source time riêng, không giả là snapshot bất biến của link cũ.
+
+#### 7. Remaining blockers and decisions
+
+Không có technical failure mở của .01 đã kiểm tra. .02 còn phải hoàn thiện notification/audit/current access/polling và inventory mọi route. Không Gemini live, không billing/dependency/migration mới. Starlette warning hiện hữu không tự coi là lỗi chức năng. Final Parent/PO acceptance chưa hoàn thành.
+
+#### 8. Artifacts and evidence
+
+[JUnit](../evidence/INT-06.01/backend-junit.xml), [dashboard reference](../evidence/INT-06.01/dashboard-reference.png), [reports reference](../evidence/INT-06.01/reports-reference.png), [native report](../evidence/INT-06.01/report-actual.png), [usage unknown](../evidence/INT-06.01/usage-actual.png), [dashboard mobile](../evidence/INT-06.01/dashboard-mobile.png).
+Code115828fc5efe81a6ace243e1318e76ab9eeaf58d, branch phase-c/int-06-reporting-audit-integration. Push sau báo cáo cùng task; verify remote trước bàn giao. Old INT-05 app stopped để không dùng nhầm schema; không xóa dữ liệu. Harness schema xoá sau mỗi test; app PO sẽ phục hồi khi Parent hoàn tất. Chưa PR.
+
+#### 9. Execution record synchronization
+
+Card .01/report/context/board cập nhật: .01 review, .02 in-progress; totals214 done/1 review/1 in-progress/14 pending; Parent EPIC_IN_PROGRESS. Lưu code theo leaf, không tự ghi done.
+
+#### 10. Next step
+
+INT-06.02 sau các kiểm tra .01 đạt theo ủy quyền toàn Parent. Kết thúc toàn Parent mới bàn giao PO nghiệm thu; không bắt đầu Phase D.
+
+<a id="task-int-06-02-attempt-01"></a>
+
+### INT-06.02 - Attempt 01 - 2026-12-10T00:33:39+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-06.02/attempt-01; Parent INT-06 — Connect dashboards, report facts, notifications and audit; Phase C.
+- Executor Codex, Owner PO. Task pending → in-progress → review; toàn Parent được giao, kiểm tra .01 đạt trước .02, nghiệm thu chung còn chờ PO.
+- Baseline main78fd7d325ab886319bc00df1bfe2f2b9b577bcd9 sau PR94 verified merged. Không worktree mới, stash, reset/force hoặc main push.
+- Báo cáo tổng hợp Parent; không suy ra PO acceptance, PR merge hoặc Phase C exit đã đạt.
+
+#### 2. Scope and delivered result
+
+| Hạng mục | Chức năng bàn giao | Trạng thái thực tế |
+| --- | --- | --- |
+| INT-06.01 | Dashboard4 vai trò, report/usage native, count/drill-down/filter/source-time, empty mean/unknown, assistant report facts cùng truy vấn | Hoàn thành scope kỹ thuật, review |
+| INT-06.02 | Inbox/badge/read receipts, current-rights polling, scoped audit search/detail; inventory mọi route/form và explicit DEMO boundary | Hoàn thành scope kỹ thuật, review |
+| Parent INT-06 | Đủ ba tiêu chí native metrics/facts, consistency và adapter inventory với bằng chứng bên dưới | Sẵn sàng PO nghiệm thu; EPIC_IN_PROGRESS, chưa done |
+
+Không còn adapter placeholder cho route nghiệp vụ được phép đã rà. Không fallback dữ liệu mẫu khi real API lỗi. Unknown cost/usage không thành0, Approved không thành effect. Chỉ dữ liệu synthetic trong kiểm thử/review; không model call trả phí/live mới, migration hay deployment production.
+
+#### 3. Changed files and key symbols
+
+| File chính | Thực hiện |
+| --- | --- |
+| frontend/features/reports/real-personal-dashboard.tsx; real-reports.tsx; reports.css | Native role pages, filtered reports/METs, source time/window, unknown/draft/effect; source explanation cùng bộ lọc, gồm day/state/priority/assignee/warranty |
+| frontend/features/monitoring/real-audit.tsx | Scoped list/search/paging và bounded detail; chỉ safe before/after/reason metadata |
+| real-notifications.tsx; notification-bell.tsx hiện hữu | Revalidate khi focus/visibility/30s, badge từ native count; retry cùng read key khi mất response, quyền mất không giữ preview/link |
+| auth/real-workspace-entry.tsx; lib/api/http-account.ts; next.config.ts | Nối mọi route hiện hữu, native typed path/proxy, session-owned cache |
+| lib/api/auth-mode.ts; auth-mode.test.ts; frontend/README.md | Default real, DEMO phải chọn rõ; thiếu backend fail config, không âm thầm dữ liệu giả; cập nhật cách build/start |
+| backend/assistant/report_facts.py; audit.py; organization/http.py | Additive read projections, full report filter parity và safe audit detail đúng current scope |
+| docs/api/openapi.json; generate_frontend_contract.py; contract.generated.ts | 74 reviewed operations; giữ dữ liệu mô tả cũ, không reformat toàn tài liệu |
+| tests/test_int06_report_facts.py; test_scoped_audit.py; int06_fixture.py; int06_review.py; real_auth_browser.py | Parity/access/regression và helper local guard; quota ledger synthetic qua reserve/settle, không mạng provider |
+| e2e/real-reports.spec.ts; real-monitoring.spec.ts | Native/browser 4role, retry/network/revocation/mobile và 72 route visits |
+
+**API tích hợp/bổ sung**
+
+| Operation | Contract/access/behavior | Kiểm tra |
+| --- | --- | --- |
+| GET /dashboards/requester; /dashboards/technician | Đúng role, current snapshot; mỗi section có page/count cùng population, R chỉ waiting/own assets, T assigned/unclaimed/risk/breach/tasks | API regression, native browser và review data |
+| GET /reports; /reports/coordination; /reports/usage | MET01–10/15–22, date/team/state/day/warranty/paging theo query được hỗ trợ; usage chỉ Admin, không có team provenance nên team filter không áp dụng | Scope/parity/unknown tests; 18 metric reads trên app review |
+| GET /assistant/report-facts (mới) | Management-only, MET22 Admin-only; ReportFacts gồm metric_id/scope/source/report_path/facts. Nhận period và detailed ticket filters; same native query/consistent snapshot, không provider call | facts bằng native report bỏ items; state/priority/warranty và empty n=0 |
+| GET /audit; GET /audit/{id} (detail mới) | M/A; list count/search trước project. Detail recheck audit_scope và safe facts; M không đọc admin audit; reason available/unavailable/not_recorded, không raw reason/chat | 200 hoặc 401/403/404/422/503; scoped audit assertions/full regression |
+| GET /notifications; POST /notifications/{id}/read | Own-only, unread/current links do serverproject. Cookie/CSRF/idempotency như cũ; read response mất thì same-key retry; session revoked401 xóa private content | Native retry2 attempts cùng key/body, badge, membership revocation/session relogin/source404 |
+
+Mutation/domain API khác được tái sử dụng, không thay policy. DTO/query mới additive; generated/runtime74 khớp. API errors/invalid filters được hiển thị và giữ phần đang soạn riêng, không chuyển sang DEMO. Không thêm dependency/migration hoặc đưa key vào browser.
+
+#### 4. Acceptance and expected/actual results
+
+| Tiêu chí | Kỳ vọng và kết quả thực tế | Outcome |
+| --- | --- | --- |
+| Parent1 | Dashboard/report thay fixture bằng current authorized facts, count bằng drill-down, ngày/nhóm/GMT+7 và as_of từ native | pass kỹ thuật |
+| Parent2 | Report/assistant source cùng query/filter; n=0→—, usage missing→unknown; draft/decision/execution độc lập | pass kỹ thuật |
+| Parent3 | Mọi route/form trong real entry có native adapter; explicit DEMO boundary, role/cache/polling/link revocation | Source inventory + 72 native route visits + scoped mutation/error tests pass |
+| Failure/lifecycle | Lost response không nhân effect; current rights mất thì nguồn bị chặn; network error giữ filter draft, không hiện projection cũ | Native Chrome pass |
+| PO visual/business acceptance | PO tự xem bản nghiệm thu | not-run; chưa tự done |
+
+**Inventory route/form — toàn bộ enabled interactions**
+
+| Route/nhóm tương tác | Adapter/interface thực tế | Mức bằng chứng |
+| --- | --- | --- |
+| /login, /logout | RealSessionStore + cookie/CSRF auth gateway | Login/logout native đủ4role, auth unit/regression; không DEMO helper trong real |
+| /profile, /profile/security | ProfileEditor/PasswordEditor → updateOwnProfile/changeOwnPassword | Route mở native/source kiểm tra; không submit đổi mật khẩu/profile trong lượt này; giữ bằng chứng INT-01 |
+| /admin/users, /admin/users/new | RealAdmin, native users/provisioning + trusted D-29 verification | Admin route/source và backend regression; không tạo người dùng ngoài fixture review, không nói đã submit mọi form |
+| /admin/departments, /admin/categories, /admin/teams, /admin/sla | RealAdmin collection/forms, team/member/intake/SLA commands | Native route smoke/source, current-role checks/backend regression; membership mutation thực có trong inbox case |
+| /tickets (mine/work/search/filter) và topbar search | RealTicketList, native /tickets trong scope; ticketSearchHref theo role | Native list/count/search route và source; không tính search client là quyền |
+| /tickets/new + asset/files | RealTicketForm/picker/attachments native | Native create trong ca monitoring/report; form view/inventory; attachments/lifecycle giữ INT-02/04/05 evidence |
+| /tickets/:id + comments/internal/history/state/priority/assignment/plan | RealTicketDetail và native ticket/comment/event/plan APIs | Native assignment/transition/source404; source inventory/full backend; không submit lại toàn bộ domain forms |
+| /work (mine/team/work), task progress/assignment/lock | RealWorkBoard và native tasks/plans/workflow/allocation commands | Native scopes/route + source/backend; task plan/assignment trên app review thật |
+| /workforce (skills/calendar/absence) | RealWorkforceCalendar → workforce APIs | Route/source/backend; native calendar/allocations trong review fixture |
+| /automation/policies + workflow forms | RealAutomationPolicies → policy/workflow native | M/A route/source và backend regression; không bật policy thật |
+| /automation/activity, /approvals | RealAutomationRuns/RealApprovals → scoped trace/decision/outcome | M/A route/source/backend; queue/decision khác effect, không giả đã chạy khi worker không hoạt động |
+| /assets (mine/work), metadata/lifecycle | RealAssets → native inventory/picker/history/assignment/state | Native scope route/source; giữ INT-04 effect proof, không submit lại lifecycle trong lượt này |
+| /knowledge (reader/editorial/version/ACL/index/retire) | RealKnowledge → source/grant APIs | Native route/source; giữ INT-05 read/revocation và native command evidence |
+| /assistant (chat/cards/handoff/delete), /admin/assistant | RealAssistant/RealConfirmedActions/settings → native owner/current actor commands | Native route/source/backend và INT-05 effect proof; report source card mới được bấm và đối chiếu |
+| /dashboard | RealPersonalDashboard hoặc RealReports theo role | Native counts/lists/CTA/source time; app review có1 waiting/1 assigned task/3 unfinished |
+| /reports, /assistant?source=report | RealReports/RealReportExplanation → report/facts APIs | Native filter/parity/unknown/network/retry; 18 native metric queries trên review |
+| /notifications và bell trên shell | useRealNotifications, same native count; mark own read | Native badge/read replay + focus/revoke/session clear/relogin/source404 |
+| /audit và entry link | RealAudit + /audit, /audit/:id | Native search/detail, safe before/after, role denial, mobile overflow test |
+| /preview/*, frontend DEMO | Chỉ explicit ITOH_AUTH_MODE=demo; PreviewLayout chặn trong real | Explicit demo build27 pass/1 optional skip; default real/config negative test |
+| / và unknown destinations | Foundation root/known-route guard, không có business fixture read | Source kiểm tra; root scaffold không được nhận là domain API |
+
+72 lượt route: Requester10, Technician15, Manager20, Admin27 (bao gồm logout); kèm dynamic ticket/detail/source cases riêng. Đây là route/read smoke, không phải 72 mutation tests. Mọi form còn lại được đối chiếu source/native endpoints và backend/predecessor integration evidence như bảng, không tuyên bố đã click-submit lại tất cả.
+
+#### 5. Verification results
+
+| Working directory / exact command | Actual | Outcome |
+| --- | --- | --- |
+| src/backend với ITOH_TEST_DATABASE_URL=PG55433 và ITOH_TEST_REDIS_URL=redis://172.28.127.208:56433/0: .venv/Scripts/python.exe -m pytest -q --junitxml=../../docs/implementation/evidence/INT-06.02/backend-full-junit.xml | Final161 passed,1 Linux-only skip,1 existing Starlette warning;217.01s, sau parity filter fix | pass phần chạy; skip ghi riêng |
+| src/backend: PLAYWRIGHT_USE_BUILD=1; .venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-reports.spec.ts e2e/real-monitoring.spec.ts | Final2 passed,20.6s (monitoring15.7s/report3.4s), trên build real sau default-mode fix | pass |
+| src/frontend: pnpm.cmd test | Final137 passed/25 files, gồm configuration privacy gate mới | pass |
+| src/frontend: pnpm.cmd typecheck; scoped pnpm.cmd exec eslint affected files; ITOH_AUTH_MODE=real/ITOH_BACKEND_ORIGIN=8101 pnpm.cmd build | Types/lint/production real build đạt | pass |
+| src/frontend: ITOH_AUTH_MODE=demo; pnpm.cmd build; PLAYWRIGHT_USE_BUILD=1/BASE_URL3102 pnpm.cmd exec playwright test e2e/workspace.spec.ts | 27 passed,1 optional reference capture skip vì DESIGN_REFERENCE_URL không đặt;14.5s | pass phần chạy; skip ghi riêng |
+| src/frontend: bỏ hai biến mode/backend rồi pnpm.cmd build, kiểm tra exit/error | Fail config đúng Real auth requires ITOH_BACKEND_ORIGIN; không silently DEMO. Sau đó build real lại đạt | pass negative boundary |
+| src/backend: Ruff app/affected tests/helpers; .venv/Scripts/python.exe -m mypy app | Ruff đạt, mypy107 files đạt | pass |
+| Root: generator --check và --runtime TEMP/int06-runtime-openapi.json | 74 reviewed operations matched | pass |
+| App review trên schema riêng: native browser4role/mobile + HTTP API probe cuối | 4 roles pass;18 Admin metric reads200; R waiting1,T task1,M/Admin unfinished3; login200 sau resume cuối | pass |
+| Linux SIGKILL, fresh live Gemini, production rollout, submit lại tất cả forms | Không chạy trong lượt này; không gộp vào pass | not-run/skip |
+
+Các lỗi phát hiện/đã xử lý: no-tests do chọn nhầm tên file đầu .01; initial native-path prefix/generator JSON-value type và TypeScript optional arrays; giữ full report filters đến source explanation; silent default DEMO; read response mất cần nút same-key kiểm tra lại; fixture revoke membership thật trả401 (hủy phiên), nên relogin mới kiểm tra404; seed review gửi public_message ở Open bị native422, sửa chỉ gửi ở Pending và tiếp tục từ ticket cũ, không tạo trùng. Không biến các lượt fail thành pass. Hồi quy cũ161pass trước filter fix đã được chạy lại sau sửa; số trên là final.
+
+#### 6. Review
+
+Codex tự review source/quyền/nghiệp vụ và nhìn render desktop/mobile, chưa phải PO nghiệm thu. Giữ v1.3 shell/Phase A report/audit styles, KPI semantic. Không gắn số DEMO vào scene thiết kế; dashboard điều phối hiện dùng component/link native hiện có thay việc dựng lại isometric specimen. Native projection không có tên actor/model phong phú nên hiển thị ID/ký hiệu thực tế, không bịa dữ liệu hoặc raw reason. Những khác biệt này chờ PO visual review, không nhận pixel-perfect.
+Report source đọc hiện tại, mỗi response có as_of/window; link không cố định snapshot lịch sử bất biến. Partial filter không bị bỏ khi chuyển sang fact card. Cache/query theo current session/scope; refresh ẩn projection cũ, giữ filter input riêng. 401 xóa riêng ngay, late-response protection giữ từ shared QueryClient đã kiểm thử. Inbox interval/focus chỉ read, không tạo domain actions.
+CodeGraph không trả trong lượt explore; dùng bounded source fallback. Impeccable context loader không có engine/cache quyền ngoài workspace; đọc approved format/craft floor/Operate và source dự án, không cài engine tự ý.
+
+#### 7. Remaining blockers and decisions
+
+Không có lỗi kỹ thuật mở đã biết trong scope INT-06 đã kiểm tra; Parent chờ PO, không tự done. Linux SIGKILL chưa chạy trên Windows; optional DEMO capture không chạy, dedicated task reference captures đã có. Starlette/httpx deprecation còn như trước, không đổi dependency ngoài scope.
+No production data/deployment/model call. Review ledger dùng reserve/settle với ProviderResult synthetic, không đại diện hóa đơn thật hoặc xác minh quota provider production. Default assistant profile unavailable vẫn đúng, không ảnh hưởng deterministic report facts/manual forms. Worker không chạy liên tục trong app review, queued không thành success.
+Phase C exit chưa chốt: cần nghiệm thu/merge INT-06 và đối chiếu các gate/Parent liên quan. Phase D/QA-01 chưa triển khai. Không tự đóng backend Parent khác có closure riêng.
+
+#### 8. Artifacts and evidence
+
+- [Full JUnit](../evidence/INT-06.02/backend-full-junit.xml), [72-route smoke](../evidence/INT-06.02/route-smoke.json), [review4role/18metric API smoke](../evidence/INT-06.02/review-smoke.json).
+- [Inbox](../evidence/INT-06.02/inbox-actual.png), [audit/detail](../evidence/INT-06.02/audit-actual.png), [audit mobile](../evidence/INT-06.02/audit-mobile.png), [review dashboard](../evidence/INT-06.02/review-dashboard-actual.png), [source facts](../evidence/INT-06.02/review-facts-actual.png); ảnh .01 làm mới từ production run.
+- [Báo cáo .01](#task-int-06-01-attempt-01) giữ kết quả scoped trước .02, không sửa lịch sử.
+- Git branch phase-c/int-06-reporting-audit-integration; code .01=115828f, report03c3a93, code .02=627f621324bd60750f58ef884a76ffa0529dfa33 đã push và ls-remote xác minh cùng SHA. Final docs commit/push sau source delivery; PR chưa tạo vì PO pending.
+
+**Ứng dụng và các bước PO**
+
+URL http://127.0.0.1:3101/login; native API8101; schema int01_review_int06_20261210_a1. Accounts requester@integration.invalid, technician@integration.invalid, it_manager@integration.invalid, admin@integration.invalid; mật khẩu local synthetic chung Review-INT06!2026. Đây là app native/build cuối trên branch đang mở trong editor, không DEMO session hay production deployment.
+1. Requester: dashboard có1 ticket Pending cần phản hồi; mở ticket và kiểm tra thông báo riêng.
+2. Technician: dashboard có1 task được giao; mở task/ticket theo quyền, xem nhóm chưa nhận và SLA pressure từ native.
+3. Manager/Admin: dashboard3 unfinished/2 unassigned; mở KPI để đối chiếu danh sách. Vào Reports chọn các MET/date/team; MET08 rỗng là —/n=0; chọn Giải thích số liệu theo nguồn và đối chiếu filter/as_of.
+4. Admin MET22 có1 lượt measured và1 unknown synthetic: estimated cost vẫn chưa biết, không phải toàn bộ chi phí0. Manager không có quyền ledger.
+5. Audit: tìm ticket. hoặc lọc actor/target, mở sự kiện xem safe before/after và reason availability; không có raw nội dung lý do/mật khẩu/chat.
+6. Inbox: đối chiếu badge/unread, đánh dấu đọc. Ca mất response/thu hồi membership/network được chạy trong harness riêng; không cần PO sửa quyền fixture để xem báo cáo.
+7. Công suất task dùng lịch synthetic ngày mai (ngày seed +1); chọn kỳ bao gồm ngày đó để xem allocation. Ngày/tài khoản thiếu lịch giữ unknown.
+
+Resume từ src/backend: đặt DSN local/schema trên, ITOH_PRIVATE_ATTACHMENT_ROOT trỏ thư mục tệp synthetic riêng và chạy .venv/Scripts/python.exe tests/int06_review.py serve. Không bootstrap/seed lại schema có sẵn. Frontend build/start với ITOH_AUTH_MODE=real, ITOH_BACKEND_ORIGIN=http://127.0.0.1:8101; pnpm.cmd start --hostname 127.0.0.1 --port 3101. Chỉ chọn demo rõ ràng nếu muốn frontend DEMO khác dữ liệu native; cấu hình giống nhau lúc build và runtime.
+
+#### 9. Execution record synchronization
+
+Hai card liên kết final report; .01/.02 cùng review, board214 done/2 review/14 pending, Parent registry EPIC_IN_PROGRESS. current-context cập nhật source/remote/app/accounts/checks/limits và bước tiếp theo; Parent handoff ghi ready for PO review. PR94 merged được đồng bộ trong tài liệu hiện tại. Không tạo file report/PR Markdown ngoài cấu trúc.
+
+#### 10. Next step
+
+PO nghiệm thu toàn INT-06. Sau khi PO chốt mới done hai task/Parent EPIC_DONE và tạo một PR Parent, title tiếng Anh/description tiếng Việt đủ8 mục, API matrix và DONE nổi bật. QA-01 là Parent tiếp theo, bắt đầu sau INT-06.02 done, PR/baseline và phase-exit prerequisites được xác minh, có lệnh tiếp. Không tự triển khai Phase D.
+
+<a id="int06-po-acceptance"></a>
+
+### INT-06 PO acceptance ? 2026-12-10
+
+#### 1. Report metadata
+
+Format version: 1. Report ID: INT-06/po-acceptance. PO explicitly accepted and requested PR; Codex records delivery.
+
+#### 2. Scope and delivered result
+
+INT-06.01/.02 done; Parent EPIC_DONE. Native dashboards/reports/facts, inbox/audit and real adapter inventory accepted.
+
+#### 3. Changed files and key symbols
+
+Only task cards, registry, Parent handoff, board/context/history changed in acceptance delivery.
+
+#### 4. Acceptance and expected/actual results
+
+PO accepted all Parent scope. Technical checks, PO acceptance and merge remain distinct.
+
+#### 5. Verification results
+
+Prior results: backend161 pass/1 Linux skip/1 Starlette warning; frontend137; native Chrome2 flows/72 routes; DEMO27 pass/1 optional skip; types/build/static/runtime74 pass. No application tests rerun for documentation.
+
+#### 6. Review
+
+PO acceptance recorded; preserve technical report and disclosed limits.
+
+#### 7. Remaining blockers and decisions
+
+No known open scoped defect. Existing warning, Linux skip, synthetic ledger/no fresh live provider and no production rollout remain disclosed.
+
+#### 8. Artifacts and evidence
+
+[Technical report](#task-int-06-02-attempt-01). Code627f621, technical report89c0819 on phase-c/int-06-reporting-audit-integration. Acceptance commit and Parent PR follow.
+
+#### 9. Execution record synchronization
+
+Both leaves done; Parent EPIC_DONE; board216 done/14 pending. Cards/context/registry/handoff synchronized.
+
+#### 10. Next step
+
+Create Parent PR into main, verify published description and link documents. PO merge; no Phase D implementation.
+
+
+**INT-06 PR delivery:** [https://github.com/congminh1705/IT-Operation-Hub/pull/95](https://github.com/congminh1705/IT-Operation-Hub/pull/95) open, merged=false; English title/Vietnamese body verified with eight headings and bold DONE/EPIC_DONE. Acceptanceec32eb7 pushed. Link-only documentation follows; no application rerun or QA-01 started.

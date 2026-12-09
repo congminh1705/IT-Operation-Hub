@@ -179,6 +179,9 @@ async function failure(
 export type AdminPath =
   `/api/v1/${"users" | "teams" | "departments" | "categories" | "sla"}${"" | `/${string}` | `?${string}`}`;
 export type TicketPath =
+  | `/api/v1/reports${"" | `/${string}` | `?${string}`}`
+  | `/api/v1/dashboards/${string}`
+  | `/api/v1/audit${"" | `?${string}` | `/${string}`}`
   | `/api/v1/knowledge${"" | `/${string}` | `?${string}`}`
   | `/api/v1/assistant/${string}`
   | "/api/v1/admin/assistant"

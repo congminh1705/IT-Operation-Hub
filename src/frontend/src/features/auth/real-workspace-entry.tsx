@@ -7,6 +7,7 @@ import { RealTicketList } from "@/features/tickets/intake/real-ticket-list";
 import { RealTicketDetail } from "@/features/tickets/intake/real-ticket-detail";
 import { RealTicketForm } from "@/features/tickets/intake/real-ticket-form";
 import { RealNotifications } from "@/features/monitoring/real-notifications";
+import { RealAudit } from "@/features/monitoring/real-audit";
 import { RealWorkBoard } from "@/features/work/real-work-board";
 import { RealWorkforceCalendar } from "@/features/workforce/real-workforce-calendar";
 import { RealAutomationPolicies } from "@/features/automation/real-automation-policies";
@@ -14,6 +15,11 @@ import { RealAutomationRuns } from "@/features/automation/real-automation-runs";
 import { RealApprovals } from "@/features/automation/real-approvals";
 import { RealAssets } from "@/features/assets/real-assets";
 import { RealKnowledge } from "@/features/knowledge/real-knowledge";
+import { RealPersonalDashboard } from "@/features/reports/real-personal-dashboard";
+import {
+  RealReports,
+  RealReportExplanation,
+} from "@/features/reports/real-reports";
 import {
   RealAssistant,
   RealAssistantSettings,
@@ -114,7 +120,21 @@ export function RealWorkspaceEntry({
       search={search}
       content={
         pathname === "/dashboard" ? (
-          <p>Đã xác thực đăng nhập với {state.user.email}.</p>
+          state.user.role === "REQUESTER" ||
+          state.user.role === "TECHNICIAN" ? (
+            <RealPersonalDashboard
+              key={JSON.stringify([
+                state.user.id,
+                state.user.role,
+                state.user.version,
+              ])}
+              user={state.user}
+            />
+          ) : (
+            <RealReports user={state.user} search={search} dashboard />
+          )
+        ) : pathname === "/reports" ? (
+          <RealReports user={state.user} search={search} />
         ) : pathname === "/tickets" ? (
           <RealTicketList user={state.user} search={search} />
         ) : pathname === "/knowledge" ? (
@@ -138,16 +158,21 @@ export function RealWorkspaceEntry({
             edit={search.edit === "1"}
           />
         ) : pathname === "/assistant" ? (
-          <RealAssistant
-            key={JSON.stringify([
-              state.user.id,
-              state.user.role,
-              state.user.version,
-              search.id,
-            ])}
-            user={state.user}
-            id={typeof search.id === "string" ? search.id : undefined}
-          />
+          <>
+            {search.source === "report" && (
+              <RealReportExplanation user={state.user} search={search} />
+            )}
+            <RealAssistant
+              key={JSON.stringify([
+                state.user.id,
+                state.user.role,
+                state.user.version,
+                search.id,
+              ])}
+              user={state.user}
+              id={typeof search.id === "string" ? search.id : undefined}
+            />
+          </>
         ) : pathname === "/admin/assistant" ? (
           state.user.role === "ADMIN" ? (
             <RealAssistantSettings
@@ -235,6 +260,16 @@ export function RealWorkspaceEntry({
           ) : (
             <Feedback kind="forbidden" />
           )
+        ) : pathname === "/audit" ? (
+          <RealAudit
+            key={JSON.stringify([
+              state.user.id,
+              state.user.role,
+              state.user.version,
+            ])}
+            user={state.user}
+            search={search}
+          />
         ) : pathname === "/notifications" ? (
           <RealNotifications
             key={JSON.stringify([

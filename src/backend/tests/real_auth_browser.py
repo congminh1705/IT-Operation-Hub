@@ -140,6 +140,10 @@ def serve() -> None:
                         expires_at=datetime.now(UTC) + timedelta(hours=8),
                     )
                 )
+    if os.environ.get("ITOH_INT06_FIXTURE") == "1":
+        from int06_fixture import seed_ledger
+
+        seed_ledger(db)
     if os.environ.get("ITOH_INT05_PROVIDER_FIXTURE") == "1":
         from int05_provider_fixture import configure
 
@@ -187,6 +191,8 @@ def run() -> int:
             int(
                 any(
                     "real-ticket" in arg
+                    or "real-report" in arg
+                    or "real-monitoring" in arg
                     or "real-work" in arg
                     or "real-automation" in arg
                     or "real-background" in arg
@@ -198,6 +204,14 @@ def run() -> int:
             )
         ),
         "ITOH_AUTH_MODE": "real",
+        "ITOH_INT06_FIXTURE": str(
+            int(
+                any(
+                    "real-report" in arg or "real-monitoring" in arg
+                    for arg in sys.argv[1:]
+                )
+            )
+        ),
         "ITOH_REAL_E2E_KNOWLEDGE": str(
             int(
                 any(

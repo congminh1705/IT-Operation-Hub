@@ -1,0 +1,193 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import type { UserView } from "@/lib/api/types";
+import type {
+  RequesterDashboard,
+  TechnicianDashboard,
+} from "@/lib/api/contract.generated";
+import { usePrivateRead } from "@/features/assistant/real-private-read";
+import {
+  AutomationReadFeedback,
+  AutomationPaging,
+} from "@/features/automation/real-automation-shared";
+import "../automation/automation.css";
+import "./reports.css";
+
+export function SourceTime({ at }: { at: string }) {
+  return (
+    <p className="report-source">
+      Dữ liệu tại{" "}
+      <time dateTime={at}>
+        {new Date(at).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}
+      </time>{" "}
+      · GMT+7
+    </p>
+  );
+}
+export function RealPersonalDashboard({ user }: { user: UserView }) {
+  const [page, setPage] = useState(1);
+  const requester = user.role === "REQUESTER";
+  const result = usePrivateRead<RequesterDashboard | TechnicianDashboard>(
+    user,
+    requester
+      ? `/api/v1/dashboards/requester?request_page=${page}&asset_page=${page}&page_size=10`
+      : `/api/v1/dashboards/technician?assigned_page=${page}&unclaimed_page=${page}&risk_page=${page}&breach_page=${page}&task_page=${page}&page_size=10`,
+  );
+  const data =
+    result.state.status === "success" || result.state.status === "empty"
+      ? result.state.data
+      : null;
+  const sections = data
+    ? "waiting_requests" in data
+      ? [
+          {
+            key: "MET11",
+            title: "Yêu cầu cần bạn phản hồi",
+            ...data.waiting_requests,
+            kind: "ticket",
+          },
+          {
+            key: "MET12",
+            title: "Thiết bị đang được cấp",
+            ...data.assigned_assets,
+            kind: "asset",
+          },
+        ]
+      : [
+          {
+            key: "MET13",
+            title: "Ticket đang giao cho bạn",
+            ...data.assigned_tickets,
+            kind: "ticket",
+          },
+          {
+            key: "MET14",
+            title: "Ticket nhóm chưa phân công",
+            ...data.unclaimed_tickets,
+            kind: "ticket",
+          },
+          {
+            key: "risk",
+            title: "SLA có nguy cơ trễ",
+            ...data.sla_at_risk,
+            kind: "ticket",
+          },
+          {
+            key: "breached",
+            title: "SLA đã quá hạn",
+            ...data.sla_breached,
+            kind: "ticket",
+          },
+          {
+            key: "tasks",
+            title: "Công việc được giao",
+            ...data.assigned_tasks,
+            kind: "task",
+          },
+        ]
+    : [];
+  return (
+    <div className="automation reports-view">
+      <section className="report-hero">
+        <h2>{requester ? "Không gian của bạn" : "Công việc trong ca"}</h2>
+        <Link
+          className="ui-button"
+          href={requester ? "/tickets/new" : "/work?scope=mine"}
+        >
+          {requester ? "Tạo yêu cầu" : "Xem việc của tôi"}
+        </Link>
+      </section>
+      <AutomationReadFeedback
+        status={result.state.status}
+        refresh={result.refresh}
+      />
+      {data && (
+        <>
+          <SourceTime at={data.as_of} />
+          <div className="report-kpis">
+            {sections.map((section) => (
+              <a
+                className="report-kpi"
+                key={section.key}
+                href={`#dashboard-${section.key}`}
+              >
+                <span>{section.title}</span>
+                <strong>{section.total}</strong>
+                <small>{section.key} · Đúng phạm vi hiện tại</small>
+              </a>
+            ))}
+          </div>
+          <div className="report-group-grid">
+            {sections.map((section) => (
+              <section
+                key={section.key}
+                className="automation-panel"
+                id={`dashboard-${section.key}`}
+                aria-label={section.title}
+              >
+                <h2>{section.title}</h2>
+                <p>Tổng {section.total}</p>
+                <ul className="report-list">
+                  {section.items.map((item) => (
+                    <li key={item.id}>
+                      <Link
+                        href={
+                          section.kind === "asset"
+                            ? `/assets?scope=mine&id=${item.id}`
+                            : section.kind === "task"
+                              ? `/work?scope=mine&task=${item.id}`
+                              : `/tickets/${item.id}`
+                        }
+                      >
+                        {"code" in item ? item.code : "Công việc"} ·{" "}
+                        {"title" in item
+                          ? item.title
+                          : "asset_type" in item
+                            ? item.asset_type
+                            : ""}
+                      </Link>
+                      <p>
+                        {"status" in item
+                          ? item.status
+                          : "state" in item
+                            ? item.state
+                            : ""}
+                        {"remaining_minutes" in item
+                          ? ` · Còn ${item.remaining_minutes} phút`
+                          : ""}
+                      </p>
+                      {"next_actions" in item && (
+                        <p>
+                          {item.next_actions
+                            .map(
+                              (action) =>
+                                ({
+                                  REPLY: "Bổ sung thông tin",
+                                  ACCEPT: "Xác nhận kết quả",
+                                  REOPEN: "Mở lại",
+                                })[action],
+                            )
+                            .join(" · ")}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+                {section.total === 0 && (
+                  <p>Chưa có dữ liệu trong phạm vi này.</p>
+                )}
+                <AutomationPaging
+                  page={page}
+                  total={section.total}
+                  size={10}
+                  onChange={setPage}
+                />
+              </section>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

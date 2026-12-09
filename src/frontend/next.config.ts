@@ -37,6 +37,9 @@ const nextConfig: NextConfig = {
       "approvals",
       "assets",
       "knowledge",
+      "reports",
+      "dashboards",
+      "audit",
       "assistant",
       "admin/assistant",
     ].map((resource) => ({

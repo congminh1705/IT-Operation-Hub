@@ -112,7 +112,7 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Child tasks:** [INT-05.01](tasks/INT-05.01.md), [INT-05.02](tasks/INT-05.02.md), [INT-05.03](tasks/INT-05.03.md).
 
-**PO acceptance:** PO đã chốt done và yêu cầu tạo PR toàn Parent. INT-05.01/.02/.03 đều **done**; INT-05 **EPIC_DONE**. [Nghiệm thu và Git delivery](workflow/task-history.md#int05-po-acceptance). [PR #94](https://github.com/congminh1705/IT-Operation-Hub/pull/94) open vào main, chưa merge; không có Parent tiếp theo được triển khai.
+**PO acceptance:** PO đã chốt done và yêu cầu tạo PR toàn Parent. INT-05.01/.02/.03 đều **done**; INT-05 **EPIC_DONE**. [Nghiệm thu và Git delivery](workflow/task-history.md#int05-po-acceptance). [PR #94](https://github.com/congminh1705/IT-Operation-Hub/pull/94) đã merge vào main tại78fd7d325ab886319bc00df1bfe2f2b9b577bcd9; INT-06 đã được giao và có handoff riêng bên dưới.
 
 **Historical technical handoff (2026-12-09, trước nghiệm thu):** Cả ba task ở review sau khi triển khai/kiểm tra đủ scope; Parent vẫn EPIC_IN_PROGRESS chờ PO nghiệm thu. Backend160 pass/1 Linux-only skip, frontend136, 3 Chrome production flows và smoke4 vai trò/mobile đạt; build/types/static/runtime72 đạt. [FINAL REPORT, API, giới hạn và bản nghiệm thu](workflow/task-history.md#task-int-05-03-attempt-01). Provider native-browser là synthetic; tái sử dụng bằng chứng live D-39, không gọi Gemini mới hoặc tự đóng QA-04. Chưa có PR INT-05 hoặc triển khai INT-06.
 
@@ -135,4 +135,12 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Child tasks:** [INT-06.01](tasks/INT-06.01.md), [INT-06.02](tasks/INT-06.02.md).
 
+**PO acceptance (2026-12-10):** INT-06.01/.02 done; Parent EPIC_DONE. [Acceptance](workflow/task-history.md#int06-po-acceptance). Parent PR follows; no QA-01 started.
+
+**Technical handoff (2026-12-10):** Hai leaf review, đủ scope kỹ thuật sau native integration/adapter inventory; Parent EPIC_IN_PROGRESS chờ PO. Backend161 pass/1 Linux skip, frontend137,2 production Chrome flows/72 route visits và4-role review smoke/18 metric reads đạt; DEMO explicit27 pass/1 optional capture skip; build/types/static/runtime74 đạt. [FINAL REPORT, API, inventory, bằng chứng và PO app](workflow/task-history.md#task-int-06-02-attempt-01). Không tự done/PR/Phase C exit hoặc triển khai QA-01.
+
+
 **Handoff:** Verified outputs feed [QA-01](05-acceptance.md#qa-01) through the exact leaf dependencies. [Criterion owners and closure](package-task-coverage.md#int-06).
+
+
+- INT-06 delivery: [PR #95](https://github.com/congminh1705/IT-Operation-Hub/pull/95) open into main, not merged; PO accepted both leaves done/Parent EPIC_DONE. Published title/body verified with eight required headings.
