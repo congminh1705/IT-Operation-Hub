@@ -1,0 +1,34 @@
+{
+  "origin": "http://127.0.0.1:3101",
+  "synthetic": true,
+  "roles": [
+    {
+      "role": "requester",
+      "login": "pass",
+      "nativeData": "pass",
+      "mobile390": "pass",
+      "metricReads": 0
+    },
+    {
+      "role": "technician",
+      "login": "pass",
+      "nativeData": "pass",
+      "mobile390": "pass",
+      "metricReads": 0
+    },
+    {
+      "role": "it_manager",
+      "login": "pass",
+      "nativeData": "pass",
+      "mobile390": "pass",
+      "metricReads": 0
+    },
+    {
+      "role": "admin",
+      "login": "pass",
+      "nativeData": "pass",
+      "mobile390": "pass",
+      "metricReads": 18
+    }
+  ]
+}

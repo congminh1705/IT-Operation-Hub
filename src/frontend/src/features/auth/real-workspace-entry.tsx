@@ -7,6 +7,7 @@ import { RealTicketList } from "@/features/tickets/intake/real-ticket-list";
 import { RealTicketDetail } from "@/features/tickets/intake/real-ticket-detail";
 import { RealTicketForm } from "@/features/tickets/intake/real-ticket-form";
 import { RealNotifications } from "@/features/monitoring/real-notifications";
+import { RealAudit } from "@/features/monitoring/real-audit";
 import { RealWorkBoard } from "@/features/work/real-work-board";
 import { RealWorkforceCalendar } from "@/features/workforce/real-workforce-calendar";
 import { RealAutomationPolicies } from "@/features/automation/real-automation-policies";
@@ -259,6 +260,16 @@ export function RealWorkspaceEntry({
           ) : (
             <Feedback kind="forbidden" />
           )
+        ) : pathname === "/audit" ? (
+          <RealAudit
+            key={JSON.stringify([
+              state.user.id,
+              state.user.role,
+              state.user.version,
+            ])}
+            user={state.user}
+            search={search}
+          />
         ) : pathname === "/notifications" ? (
           <RealNotifications
             key={JSON.stringify([

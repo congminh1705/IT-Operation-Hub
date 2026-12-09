@@ -181,7 +181,7 @@ export type AdminPath =
 export type TicketPath =
   | `/api/v1/reports${"" | `/${string}` | `?${string}`}`
   | `/api/v1/dashboards/${string}`
-  | `/api/v1/audit${"" | `?${string}`}`
+  | `/api/v1/audit${"" | `?${string}` | `/${string}`}`
   | `/api/v1/knowledge${"" | `/${string}` | `?${string}`}`
   | `/api/v1/assistant/${string}`
   | "/api/v1/admin/assistant"

@@ -69,6 +69,7 @@ test("native dashboard report populations, empty mean, shared ledger and report 
     String(native.total),
   );
   await admin.locator('[data-metric="MET01"] a').click();
+  await expect(admin).toHaveURL(/\/reports\?/);
   await expect(
     admin.locator('[data-report-metric="MET01"] [data-report-total]'),
   ).toHaveText("Tổng " + native.total);
@@ -112,6 +113,15 @@ test("native dashboard report populations, empty mean, shared ledger and report 
     ),
     fullPage: true,
   });
+  await admin
+    .getByRole("link", { name: "Giải thích số liệu theo nguồn", exact: true })
+    .click();
+  await expect(
+    admin
+      .getByRole("region", { name: "Giải thích báo cáo" })
+      .getByText("Chi phí ước tính (microUSD)", { exact: true })
+      .locator(".."),
+  ).toContainText("Chưa biết");
   const mc = await browser.newContext();
   const manager = await mc.newPage();
   await login(manager, "it_manager");

@@ -108,6 +108,14 @@ def test_audit_api_scopes_search_counts_and_bounds(database: Database) -> None:
         assert result.json()["total"] == 2
         assert result.json()["items"][0]["action"] == "auth.password_change"
         assert result.json()["items"][0]["after"] == {"version": 2}
+        detail_url = url + "/" + result.json()["items"][0]["id"]
+        detail = admin.get(detail_url)
+        assert detail.status_code == 200 and detail.json() == result.json()["items"][0]
+        assert detail.headers["cache-control"] == "no-store"
+        assert manager.get(detail_url).status_code == 404
+        assert requester.get(detail_url).status_code == 403
+        assert anonymous.get(detail_url).status_code == 401
+        assert admin.get(url + "/" + str(uuid4())).status_code == 404
         second = admin.get(
             url, params={"target_id": str(target_id), "page_size": 1, "page": 2}
         )

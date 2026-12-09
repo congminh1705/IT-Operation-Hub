@@ -1,9 +1,11 @@
 """Resolve bounded report intents through the same queries as native reports."""
 
 import re
-from datetime import datetime
+from datetime import date, datetime
 from json import dumps
+from typing import Literal
 from urllib.parse import urlencode
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, JsonValue
 from sqlalchemy.orm import Session
@@ -23,7 +25,9 @@ from app.modules.reports.tickets import (
 )
 from app.modules.reports.usage import usage_report
 from app.modules.reports.warranty import warranty_report
+from app.modules.sla.policy import Priority
 from app.modules.tickets.assignment import TicketCommandRejected
+from app.modules.tickets.service import TicketStatus
 
 METRIC_CODE = re.compile(r"\bMET\d+\b", re.IGNORECASE)
 ALIASES = {
@@ -43,6 +47,11 @@ ORG_METRICS = (
 
 class ReportFactsQuery(ReportPeriodFilters):
     metric_id: str = Field(min_length=5, max_length=5)
+    day: date | None = None
+    state: TicketStatus | None = None
+    priority: Priority | None = None
+    assignee: UUID | Literal["unassigned"] | None = None
+    warranty_bucket: Literal["EXPIRING", "EXPIRED", "UNKNOWN"] | None = None
 
 
 class ReportFacts(BaseModel):
@@ -105,6 +114,7 @@ def read_report_facts(
     question: str,
     filters: ReportPeriodFilters,
     now: datetime,
+    detailed_filters: ReportFilters | None = None,
 ) -> ReportFacts:
     require_management(actor)
     metric = resolve_metric(question)
@@ -126,7 +136,9 @@ def read_report_facts(
         source = "COORDINATION_REPORT"
         endpoint += "/coordination"
     else:
-        ticket_filters = ReportFilters(**values, metric_id=ReportMetric(metric))
+        ticket_filters = detailed_filters or ReportFilters(
+            **values, metric_id=ReportMetric(metric)
+        )
         if ticket_filters.metric_id == ReportMetric.WARRANTY:
             report = warranty_report(db, actor, ticket_filters, now)
             source = "ASSET_WARRANTY_REPORT"

@@ -271,7 +271,16 @@ function NativeMetric({
   const source = new URLSearchParams();
   source.set("source", "report");
   source.set("metric", metric);
-  for (const key of ["from_date", "to_date", "team_id"])
+  for (const key of [
+    "from_date",
+    "to_date",
+    "team_id",
+    "day",
+    "state",
+    "priority",
+    "assignee",
+    "warranty_bucket",
+  ])
     if (query.has(key)) source.set(key, query.get(key)!);
   return (
     <section
@@ -534,6 +543,11 @@ function NativeRows({ items }: { items: NativeReport["items"] }) {
     </ul>
   );
 }
+function factObject(value: unknown): Record<string, unknown> | null {
+  return value !== null && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
+}
 export function RealReportExplanation({
   user,
   search,
@@ -545,8 +559,6 @@ export function RealReportExplanation({
     ? text(search, "metric")
     : "MET01";
   const query = params(search, metric);
-  for (const key of ["day", "state", "priority", "assignee", "warranty_bucket"])
-    query.delete(key);
   query.set("metric_id", metric);
   const result = usePrivateRead<ReportFacts>(
     user,
@@ -597,6 +609,27 @@ export function RealReportExplanation({
               Usage và chi phí chưa đo được giữ là chưa biết; không suy ra từ số
               token dự trữ.
             </p>
+          )}
+          {["counts", "capacity", "assignments", "totals"].map((key) => {
+            const values = factObject(data.facts[key]);
+            return values ? <Facts key={key} values={values} /> : null;
+          })}
+          {factObject(data.facts.approvals) && (
+            <>
+              <Facts values={factObject(data.facts.approvals)!} />
+              <h3>Quyết định</h3>
+              <Facts
+                values={
+                  factObject(factObject(data.facts.approvals)?.decisions) ?? {}
+                }
+              />
+              <h3>Kết quả thực thi</h3>
+              <Facts
+                values={
+                  factObject(factObject(data.facts.approvals)?.executions) ?? {}
+                }
+              />
+            </>
           )}
           <p>
             Cùng truy vấn nghiệp vụ với báo cáo nguồn, làm mới theo quyền hiện

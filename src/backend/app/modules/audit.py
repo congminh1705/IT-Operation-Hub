@@ -10,6 +10,7 @@ from sqlalchemy.sql.elements import ColumnElement
 from app.infrastructure.events import AUDIT_REASON_LABELS, AuditReason
 from app.infrastructure.models import AuditLog, Scalar
 from app.modules.auth.models import Account
+from app.modules.tickets.assignment import TicketCommandRejected
 from app.modules.tickets.models import Ticket
 from app.modules.tickets.read import TicketAccess
 from app.modules.tickets.service import TicketStatus
@@ -186,6 +187,15 @@ class AuditViewPage(BaseModel):
     page: int = Field(ge=1, le=10_000)
     page_size: int = Field(ge=1, le=100)
     total: int = Field(ge=0)
+
+
+def get_audit(db: Session, actor: Account, id: UUID) -> AuditView:
+    if actor.role not in ("IT_MANAGER", "ADMIN"):
+        raise TicketCommandRejected(403, "FORBIDDEN")
+    row = db.scalar(select(AuditLog).where(AuditLog.id == id, audit_scope(db, actor)))
+    if row is None:
+        raise TicketCommandRejected(404, "NOT_FOUND")
+    return project_audit(row)
 
 
 def search_audit(
