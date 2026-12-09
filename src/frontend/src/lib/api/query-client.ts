@@ -54,6 +54,10 @@ export class QueryClient {
   logout() {
     this.setIdentity(null);
   }
+  sessionExpired() {
+    this.logout();
+    this.unauthorizedListeners.forEach((listener) => listener());
+  }
   clear() {
     this.entries.forEach((entry) => entry.controller.abort());
     this.entries.clear();
@@ -132,8 +136,7 @@ export class QueryClient {
         )
           return;
         if (outcome.kind === "unauthenticated") {
-          this.logout();
-          this.unauthorizedListeners.forEach((listener) => listener());
+          this.sessionExpired();
           return;
         }
         if (outcome.kind === "success")

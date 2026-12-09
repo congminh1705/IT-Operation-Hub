@@ -2284,10 +2284,11 @@ def organization_router(
         page_size: Annotated[int, Query(ge=1, le=100)] = 20,
         scope: ListScope | None = None,
         status: TaskStatus | None = None,
+        ticket_id: UUID | None = None,
     ) -> Response:
         return query(
             request,
-            lambda db, actor: list_tasks(db, actor, page, page_size, scope, status),
+            lambda db, actor: list_tasks(db, actor, page, page_size, scope, status, ticket_id),
             admin=False,
         )
 

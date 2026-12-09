@@ -17,6 +17,28 @@ function setup() {
 }
 afterEach(() => vi.useRealTimers());
 describe("private query lifecycle", () => {
+  it("expires a command session immediately and rejects its outstanding private read", async () => {
+    const client = setup();
+    const signedOut = vi.fn();
+    client.onUnauthorized(signedOut);
+    await client.fetch(key, async () => success(["private current"]));
+    let finish!: (value: ApiOutcome<string[]>) => void;
+    let signal!: AbortSignal;
+    const pending = client.fetch(key, (currentSignal) => {
+      signal = currentSignal;
+      return new Promise<ApiOutcome<string[]>>((resolve) => {
+        finish = resolve;
+      });
+    });
+    await Promise.resolve();
+    client.sessionExpired();
+    expect(signedOut).toHaveBeenCalledTimes(1);
+    expect(signal.aborted).toBe(true);
+    expect(client.getState(key).status).toBe("idle");
+    finish(success(["late private content"]));
+    await pending;
+    expect(client.getState(key).status).toBe("idle");
+  });
   it("canonicalizes params and partitions user, scope and resource", () => {
     expect(queryKey(identity, "tickets", { b: "2", a: "1" })).toEqual(
       queryKey(identity, "tickets", { a: "1", b: "2" }),

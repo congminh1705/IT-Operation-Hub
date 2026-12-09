@@ -266,6 +266,17 @@ export function RealWorkspaceEntry({
             ])}
             id={pathname.slice("/tickets/".length)}
             user={state.user}
+            assistantDraft={
+              typeof search.assistant_chat === "string" &&
+              /^[0-9a-f-]{36}$/.test(search.assistant_chat) &&
+              typeof search.assistant_turn === "string" &&
+              /^[0-9a-f-]{36}$/.test(search.assistant_turn)
+                ? {
+                    chatId: search.assistant_chat,
+                    turnId: search.assistant_turn,
+                  }
+                : undefined
+            }
           />
         ) : pathname === "/profile" ? (
           <ProfileEditor

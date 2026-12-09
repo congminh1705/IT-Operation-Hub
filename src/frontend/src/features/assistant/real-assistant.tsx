@@ -1,6 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { RealConfirmedActions } from "./real-confirmed-actions";
+import {
+  RealAssistantActivity,
+  RealManagementForms,
+} from "./real-assistant-activity";
 import { RealRecordChoices } from "./real-record-choices";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -12,7 +17,7 @@ import type {
   ConversationPage,
   AssistantSettings,
 } from "@/lib/api/contract.generated";
-import { privateGateway, usePrivateRead } from "./real-private-read";
+import { usePrivateTransport, usePrivateRead } from "./real-private-read";
 import {
   useAutomationCommand,
   AutomationCommandFooter,
@@ -28,10 +33,24 @@ export function RealAssistant({ user, id }: { user: UserView; id?: string }) {
     <div
       className="assistant-composition"
       data-tab={tab}
-      data-has-activity={false}
+      data-has-activity={true}
     >
+      <nav
+        className="assistant-mobile-switch automation-actions"
+        aria-label="Vùng làm việc AI"
+      >
+        <Button aria-pressed={tab === "chat"} onClick={() => setTab("chat")}>
+          Hội thoại
+        </Button>
+        <Button
+          aria-pressed={tab === "activity"}
+          onClick={() => setTab("activity")}
+        >
+          Hoạt động
+        </Button>
+      </nav>
       <div className="assistant-composition-grid">
-        <div className="assistant-chat-pane">
+        <div className="assistant-chat-pane" id="assistant-chat-pane">
           <div className="automation assistant-workspace">
             <ChatHistory user={user} />
             <section className="automation-panel assistant-chat">
@@ -52,7 +71,9 @@ export function RealAssistant({ user, id }: { user: UserView; id?: string }) {
               <p>Chat không cấp thêm quyền hoặc quyền chạy nền.</p>
             </aside>
           </div>
+          <RealManagementForms user={user} />
         </div>
+        <RealAssistantActivity user={user} />
       </div>
       <Button variant="secondary" onClick={() => setTab("chat")}>
         Về hội thoại
@@ -101,6 +122,7 @@ function ChatHistory({ user }: { user: UserView }) {
   );
 }
 function NewConversation({ user }: { user: UserView }) {
+  const privateGateway = usePrivateTransport();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -160,7 +182,7 @@ function NewConversation({ user }: { user: UserView }) {
           user={user}
           path="/api/v1/tickets"
           name="ticket_id"
-          label="Ticket li?n quan (kh?ng b?t bu?c cho c? nh?n)"
+          label="Ticket liên quan (không bắt buộc cho cá nhân)"
         />
       </fieldset>
       <p role="status">{message}</p>
@@ -171,6 +193,7 @@ function NewConversation({ user }: { user: UserView }) {
   );
 }
 function ChatThread({ user, id }: { user: UserView; id: string }) {
+  const privateGateway = usePrivateTransport();
   const router = useRouter();
   const active = useRef(false);
   useEffect(() => {
@@ -183,6 +206,7 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
     `/api/v1/assistant/conversations/${encodeURIComponent(id)}` as const;
   const conversation = usePrivateRead<ConversationView>(user, path);
   const [page, setPage] = useState(1);
+  const [cards, setCards] = useState<ConversationView | null>(null);
   const history = usePrivateRead<{ items: AssistantResult[]; total: number }>(
     user,
     `${path}/messages?page=${page}&page_size=10`,
@@ -294,6 +318,16 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
                   <p>{m.content}</p>
                   {m.question && <p>{m.question}</p>}
                   <p>{m.outcome}</p>
+                  {m.outcome === "DRAFT" &&
+                    (conversation.state.status === "success" ||
+                      conversation.state.status === "empty") &&
+                    conversation.state.data.ticket_id && (
+                      <Link
+                        href={`/tickets/${conversation.state.data.ticket_id}?assistant_chat=${id}&assistant_turn=${m.message_id}`}
+                      >
+                        Mở ô phản hồi và kiểm tra bản nháp
+                      </Link>
+                    )}
                   <ul>
                     {m.citations.map((c) => (
                       <li key={c.source_reference}>
@@ -351,6 +385,32 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
           {unknown ? "Kiểm tra lại kết quả" : "Gửi cho trợ lý"}
         </Button>
       </form>
+      {authorized &&
+        (conversation.state.status === "success" ||
+          conversation.state.status === "empty") && (
+          <Button
+            variant="secondary"
+            onClick={() =>
+              setCards(
+                conversation.state.status === "success" ||
+                  conversation.state.status === "empty"
+                  ? conversation.state.data
+                  : null,
+              )
+            }
+          >
+            Mở thẻ hành động có xác nhận
+          </Button>
+        )}
+      {cards && (
+        <fieldset disabled={!authorized}>
+          <RealConfirmedActions
+            user={user}
+            conversation={cards}
+            readable={authorized}
+          />
+        </fieldset>
+      )}
       <Link className="ui-button" href="/tickets/new">
         Tạo yêu cầu bằng biểu mẫu
       </Link>

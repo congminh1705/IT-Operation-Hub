@@ -73,6 +73,7 @@ class ConversationView(BaseModel):
     owner_id: UUID
     visibility: Visibility
     version: int
+    ticket_id: UUID | None = None
 
 
 class AssistantLookup(BaseModel):

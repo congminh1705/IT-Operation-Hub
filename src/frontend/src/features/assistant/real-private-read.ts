@@ -10,6 +10,44 @@ import { queryKey } from "@/lib/api/query-keys";
 import type { UserView } from "@/lib/api/types";
 
 export const privateGateway = createHttpAccountGateway();
+export function usePrivateTransport() {
+  const client = useQueryClient();
+  return useMemo(
+    () => ({
+      ...privateGateway,
+      ticket: async <T>(
+        path: TicketPath,
+        options?: Parameters<typeof privateGateway.ticket>[1],
+      ) => {
+        const result = await privateGateway.ticket<T>(path, options);
+        if (result.kind === "unauthenticated") client.sessionExpired();
+        else if (
+          result.kind === "forbidden" ||
+          result.kind === "not-found" ||
+          result.kind === "conflict"
+        ) {
+          client.invalidate("private-assistant");
+          window.dispatchEvent(new Event("focus"));
+        }
+        return result;
+      },
+      readTicket: async <T>(path: TicketPath, signal?: AbortSignal) => {
+        const result = await privateGateway.readTicket<T>(path, signal);
+        if (result.kind === "unauthenticated") client.sessionExpired();
+        else if (
+          result.kind === "forbidden" ||
+          result.kind === "not-found" ||
+          result.kind === "conflict"
+        ) {
+          client.invalidate("private-assistant");
+          window.dispatchEvent(new Event("focus"));
+        }
+        return result;
+      },
+    }),
+    [client],
+  );
+}
 /** Revalidate sensitive projections without displaying the prior cached response. */
 export function usePrivateRead<T>(user: UserView, path: TicketPath) {
   const client = useQueryClient();

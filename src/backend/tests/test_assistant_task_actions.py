@@ -140,6 +140,11 @@ def work(database: Database):
 
 
 def test_specialist_cards_use_native_workflow(database: Database, work) -> None:
+    scoped = work["tech"].get(f"{TASKS}?ticket_id={work['tid']}")
+    assert scoped.status_code == 200 and scoped.json()["total"] == 2
+    assert work["tech"].get(f"{TASKS}?ticket_id=00000000-0000-0000-0000-000000000000").json()["total"] == 0
+    assert work["requester"].get(f"{TASKS}?ticket_id={work['tid']}").status_code == 403
+    assert work["tech"].get(f"/api/v1/assistant/conversations/{work['chat']}").json()["ticket_id"] == str(work["tid"])
     prepare, ready = work["prepare"], work["ready"]
     task_id, tech, th = work["task_id"], work["tech"], work["th"]
     refused = command(

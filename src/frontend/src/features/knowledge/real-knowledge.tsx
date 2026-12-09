@@ -438,27 +438,27 @@ function KnowledgeCommand({
         {mode === "access" && (
           <>
             <p>
-              Thao t?c n?y thay to?n b? ph?m vi ??c b?ng c?c l?a ch?n m?i. B?
-              ch?n to?n b? s? thu h?i quy?n ??c t??ng ?ng.
+              Thao tác này thay toàn bộ phạm vi đọc bằng các lựa chọn mới. Bỏ
+              chọn toàn bộ sẽ thu hồi quyền đọc tương ứng.
             </p>
             <RealRecordChoices
               user={user}
               path="/api/v1/lookups?kind=asset_recipients"
               name="users"
-              label="Ng??i ??c"
+              label="Người đọc"
               multiple
             />
             <RealRecordChoices
               user={user}
               path="/api/v1/lookups?kind=automation_teams"
               name="teams"
-              label="Nh?m ??c"
+              label="Nhóm đọc"
               multiple
             />
             <RealRoleChoices />
             <label>
               <input type="checkbox" required />
-              T?i x?c nh?n thay to?n b? quy?n ??c b?ng c?c l?a ch?n n?y
+              Tôi xác nhận thay toàn bộ quyền đọc bằng các lựa chọn này
             </label>
           </>
         )}
@@ -472,14 +472,14 @@ function KnowledgeCommand({
 
 function KnowledgeStatus({ value }: { value: string }) {
   const states: Record<string, [string, string]> = {
-    Draft: ["B?n nh?p", "disabled"],
-    Published: ["?? c?ng b?", "done"],
-    Retired: ["Ng?ng s? d?ng", "disabled"],
-    NotIndexed: ["Ch?a l?p ch? m?c", "disabled"],
-    Pending: ["Ch? l?p ch? m?c", "waiting"],
-    Ready: ["S?n s?ng", "done"],
-    Failed: ["L?p ch? m?c th?t b?i", "blocked"],
-    Revoked: ["?? thu h?i", "disabled"],
+    Draft: ["Bản nháp", "disabled"],
+    Published: ["Đã công bố", "done"],
+    Retired: ["Ngừng sử dụng", "disabled"],
+    NotIndexed: ["Chưa lập chỉ mục", "disabled"],
+    Pending: ["Chờ lập chỉ mục", "waiting"],
+    Ready: ["Sẵn sàng", "done"],
+    Failed: ["Lập chỉ mục thất bại", "blocked"],
+    Revoked: ["Đã thu hồi", "disabled"],
   };
   const [label, tone] = states[value] ?? [value, "disabled"];
   return (

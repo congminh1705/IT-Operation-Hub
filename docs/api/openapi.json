@@ -6139,7 +6139,8 @@
               "type": "integer",
               "maximum": 1000000,
               "minimum": 1,
-              "default": 1
+              "default": 1,
+              "title": "Page"
             }
           },
           {
@@ -6150,7 +6151,8 @@
               "type": "integer",
               "maximum": 100,
               "minimum": 1,
-              "default": 20
+              "default": 20,
+              "title": "Page Size"
             }
           },
           {
@@ -6160,16 +6162,13 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string",
-                  "enum": [
-                    "mine",
-                    "work"
-                  ]
+                  "$ref": "#/components/schemas/ListScope"
                 },
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "title": "Scope"
             }
           },
           {
@@ -6179,20 +6178,30 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string",
-                  "enum": [
-                    "To Do",
-                    "Ready",
-                    "In Progress",
-                    "Blocked",
-                    "Done",
-                    "Cancelled"
-                  ]
+                  "$ref": "#/components/schemas/TaskStatus"
                 },
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "ticket_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ticket Id"
             }
           }
         ],
@@ -6202,7 +6211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TaskViewPage"
+                  "$ref": "#/components/schemas/TaskPage"
                 }
               }
             }
@@ -6247,18 +6256,7 @@
             },
             "description": "Service Unavailable"
           }
-        },
-        "description": "Lists current-scope tasks and intersects requested filters before counting and paging.",
-        "x-contract-id": "API06",
-        "x-required-roles": [
-          "TECHNICIAN",
-          "IT_MANAGER",
-          "ADMIN"
-        ],
-        "x-data-scope": "Current group membership; no requester projection.",
-        "x-implementation-status": "in-progress",
-        "x-source-use-cases": "UC-OPS05â€“07",
-        "x-business-rules": "BR-15â€“18; manual lock/version/capacity"
+        }
       }
     },
     "/tasks/{id}": {
@@ -21125,6 +21123,18 @@
           "version": {
             "type": "integer",
             "title": "Version"
+          },
+          "ticket_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ticket Id"
           }
         },
         "additionalProperties": false,
