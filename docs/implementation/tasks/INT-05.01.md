@@ -90,6 +90,8 @@ A future request authorizes the selected implementation (or this decision-refine
 - Commit/build if available: e765934 on phase-c/int-05-assistant-knowledge-integration from merged main 0243c627; pushed and remote SHA verified e765934e301cea288fd2719560329cafcf45e0ad. No Parent PR yet.
 - Next eligible task / resume step: INT-05.02 under authorized whole-Parent/grouped PO acceptance; no next Parent.
 
+- Final Parent verification: [INT-05.03/attempt-01](../workflow/task-history.md#task-int-05-03-attempt-01). Cả ba task đã triển khai và đạt kiểm tra kỹ thuật, cùng ở review; PO chưa nghiệm thu. Hồi quy 160 pass/1 Linux-only skip; frontend136; Chrome production3 luồng và smoke4 vai trò/mobile đạt. Bản review và giới hạn nằm trong báo cáo tổng hợp.
+
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
 
 > **Semantic UI states:** Follow the mandatory state-color mapping in [approved format](../../design/approved-format.md): active blue, ready/done green, waiting amber, blocked/error/overdue rose, locked/disabled gray. Use business enums and visible labels; capture task-owned evidence against the current final HTML.

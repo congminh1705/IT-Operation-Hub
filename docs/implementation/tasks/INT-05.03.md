@@ -78,19 +78,14 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Planning state:** no implementation attempt/report, application test, review, commit or build evidence exists for this task. Application checks are **NOT RUN**. Replace this planning statement with actual evidence when work occurs.
-
-**Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
-
-- Latest Report ID: none; no implementation attempt yet.
-- Latest history entry: none; add the exact existing report anchor after actual work.
-- Delivered result / incomplete scope:
-- Actual changed paths / key symbols:
-- Acceptance and check summary: pass/fail/not-run; link full expected/actual results and exact commands in the report.
-- Review type / findings / resolution:
-- Remaining blockers / decisions / defects:
-- Commit/build if available:
-- Next eligible task / resume step:
+- Latest Report ID: INT-05.03/attempt-01; [báo cáo Format v1 tổng hợp Parent](../workflow/task-history.md#task-int-05-03-attempt-01).
+- Delivered: native cited outputs/current-source revocation, unknown replay, controlled provider failure, safe native composer handoff; independent activity/stepper and requester progress.
+- Checks: PostgreSQL/Redis 160 passed, 1 Linux-only skipped, 1 existing Starlette warning; frontend136/types/scoped lint/build passed; 3 Chrome production scenarios and 4-role/mobile smoke passed; runtime72 operations matched.
+- Evidence: [JUnit](../evidence/INT-05.03/backend-full-junit.xml), [provider receipts](../evidence/INT-05.03/provider-receipts.json), [app smoke](../evidence/INT-05.03/review-smoke.json). Code4049779; branch phase-c/int-05-assistant-knowledge-integration.
+- State: review, PO pending. Parent EPIC_IN_PROGRESS; không còn thiếu scope kỹ thuật đã phân công, chưa done/PR.
+- Limits: controlled provider trên native backend/index, không có Gemini live mới. Reuse D-39 evidence theo báo cáo; QA-04 release/live gate và INT-06 reporting UI giữ scope riêng.
+- Review app: http://127.0.0.1:3101/login; tài khoản/bước kiểm tra/restart và giới hạn ghi đầy đủ trong báo cáo.
+- Next: PO nghiệm thu; sau chốt mới done/Parent PR. Chưa bắt đầu INT-06.
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
 

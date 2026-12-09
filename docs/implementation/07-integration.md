@@ -92,7 +92,7 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Child tasks:** [INT-04.01](tasks/INT-04.01.md), [INT-04.02](tasks/INT-04.02.md).
 
-**PO acceptance (2026-12-09):** PO explicitly accepted INT-04.01/02 and requested the Parent PR. Both leaves are `done`; Parent is `EPIC_DONE`. [Acceptance and delivery](workflow/task-history.md#int04-po-acceptance). [PR #93](https://github.com/congminh1705/IT-Operation-Hub/pull/93) is open into main, not merged. [Final report, actual checks, API changes, limits and local review steps](workflow/task-history.md#task-int-04-02-attempt-01). No next Parent or production deployment is implied.
+**PO acceptance (2026-12-09):** PO explicitly accepted INT-04.01/02 and requested the Parent PR. Both leaves are `done`; Parent is `EPIC_DONE`. [Acceptance and delivery](workflow/task-history.md#int04-po-acceptance). [PR #93](https://github.com/congminh1705/IT-Operation-Hub/pull/93) đã merge vào main tại 0243c627. [Final report, actual checks, API changes, limits and local review steps](workflow/task-history.md#task-int-04-02-attempt-01). No next Parent or production deployment is implied.
 
 **Handoff:** Verified outputs feed [INT-05](07-integration.md#int-05), [INT-06](07-integration.md#int-06), [QA-01](05-acceptance.md#qa-01) through the exact leaf dependencies. [Criterion owners and closure](package-task-coverage.md#int-04).
 
@@ -111,6 +111,9 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 3. Run independent chat/automation and real failure/unknown-outcome paths. Reuse D-39 evidence and shared cost limits; no paid calls merely to test static rendering.
 
 **Child tasks:** [INT-05.01](tasks/INT-05.01.md), [INT-05.02](tasks/INT-05.02.md), [INT-05.03](tasks/INT-05.03.md).
+
+**Technical handoff (2026-12-09):** Cả ba task ở review sau khi triển khai/kiểm tra đủ scope; Parent vẫn EPIC_IN_PROGRESS chờ PO nghiệm thu. Backend160 pass/1 Linux-only skip, frontend136, 3 Chrome production flows và smoke4 vai trò/mobile đạt; build/types/static/runtime72 đạt. [FINAL REPORT, API, giới hạn và bản nghiệm thu](workflow/task-history.md#task-int-05-03-attempt-01). Provider native-browser là synthetic; tái sử dụng bằng chứng live D-39, không gọi Gemini mới hoặc tự đóng QA-04. Chưa có PR INT-05 hoặc triển khai INT-06.
+
 
 **Handoff:** Verified outputs feed [INT-06](07-integration.md#int-06), [QA-01](05-acceptance.md#qa-01) through the exact leaf dependencies. [Criterion owners and closure](package-task-coverage.md#int-05).
 
