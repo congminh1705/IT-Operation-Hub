@@ -23078,3 +23078,6 @@ Both leaves done; Parent EPIC_DONE; board216 done/14 pending. Cards/context/regi
 #### 10. Next step
 
 Create Parent PR into main, verify published description and link documents. PO merge; no Phase D implementation.
+
+
+**INT-06 PR delivery:** [https://github.com/congminh1705/IT-Operation-Hub/pull/95](https://github.com/congminh1705/IT-Operation-Hub/pull/95) open, merged=false; English title/Vietnamese body verified with eight headings and bold DONE/EPIC_DONE. Acceptanceec32eb7 pushed. Link-only documentation follows; no application rerun or QA-01 started.

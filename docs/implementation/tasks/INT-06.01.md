@@ -93,3 +93,6 @@ Keep sections 1-5 unchanged unless a justified authorized refinement is recorded
 > **Semantic UI states:** Follow the mandatory state-color mapping in [approved format](../../design/approved-format.md): active blue, ready/done green, waiting amber, blocked/error/overdue rose, locked/disabled gray. Use business enums and visible labels; capture task-owned evidence against the current final HTML.
 
 > **PO-approved presentation refinements:** The current [approved format](../../design/approved-format.md) and final HTML include bright KPI frames/labels, unified toolbar/sidebar/account block with a default avatar, readable teal actions, and state-driven steppers (done green / awaiting approval amber / future gray). Assignment lock in an awaiting-approval proposal is amber; generic disabled/locked controls remain gray. Apply only the elements owned by this task. This refines appearance, not functional scope or dependencies.
+
+
+- INT-06 delivery: [PR #95](https://github.com/congminh1705/IT-Operation-Hub/pull/95) open into main, not merged; PO accepted both leaves done/Parent EPIC_DONE. Published title/body verified with eight required headings.

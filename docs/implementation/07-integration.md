@@ -141,3 +141,6 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 
 **Handoff:** Verified outputs feed [QA-01](05-acceptance.md#qa-01) through the exact leaf dependencies. [Criterion owners and closure](package-task-coverage.md#int-06).
+
+
+- INT-06 delivery: [PR #95](https://github.com/congminh1705/IT-Operation-Hub/pull/95) open into main, not merged; PO accepted both leaves done/Parent EPIC_DONE. Published title/body verified with eight required headings.
