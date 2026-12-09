@@ -22383,3 +22383,80 @@ Earlier full run under sandbox was interrupted after Redis connection was denied
 
 - Next eligible task / resume step: PO joint acceptance of INT-04.01/02, then DONE/Parent closure and scoped Parent PR on acceptance.
 - Eligibility / remaining prerequisite: verify Parent PR merge before separately assigned INT-05. No INT-05 code or automatic next-Parent start in this handoff.
+
+
+<a id="int04-po-acceptance"></a>
+<a id="task-int-04-02-attempt-02"></a>
+
+### INT-04.02 - Attempt 02 - 2026-12-09T15:32:19+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-04.02/attempt-02
+- Task: [INT-04.02](../tasks/INT-04.02.md); joint acceptance also covers INT-04.01.
+- Parent / phase: INT-04 / C
+- Executor: Codex; accepting reviewer: PO.
+- Started at: 2026-12-09T15:31:32+07:00
+- Ended at: 2026-12-09T15:32:19+07:00 (acceptance synchronization; verified PR delivery appended afterward)
+- State before / after: both leaves review / done; Parent EPIC_IN_PROGRESS / EPIC_DONE.
+- Previous attempt / correction: [technical attempt-01](#task-int-04-02-attempt-01); historical test results retained.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: record explicit PO acceptance and create the INT-04 Parent PR.
+- Delivered this attempt: both task cards, board, context, Parent handoff and registry synchronized to accepted DONE. No application code changes.
+- Incomplete scope / deviations: PR merge remains a separate PO action; INT-05 not started.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| docs/implementation/tasks/INT-04.01.md, INT-04.02.md | Accepted handoffs | Record PO decision |
+| docs/implementation/README.md, 07-integration.md | Parent EPIC_DONE | Close accepted Parent |
+| docs/implementation/workflow/execution-board.md, current-context.md, task-history.md | 211 done / 19 pending; acceptance and delivery links | Consistent current records |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| INT-04.01 | Scoped real records, metadata/history and ticket picker | Technical checks passed previously; PO now accepted | pass | [Leaf report](#task-int-04-01-attempt-01) |
+| INT-04.02 | Atomic lifecycle, conflicts and stable recovery | Technical checks passed previously; PO now accepted | pass | [Leaf report](#task-int-04-02-attempt-01) |
+| Parent closure | All child and Parent outcomes accepted | PO explicitly stated acceptance and requested PR | pass | Current user instruction; this acceptance record |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Repository root | git status --short; compare board/cards/Parent registry | Clean initial tree and consistent closure | Clean initial tree; both tasks done, Parent EPIC_DONE | pass |
+| Repository root | git fetch origin main; git log --oneline origin/main..HEAD; git diff --stat origin/main...HEAD | Scoped Parent delivery | Checked before PR creation; predecessor merge verified via GitHub | pass |
+| Existing technical evidence | Review JUnit, Chrome and static/build results in attempt-01 | Preserve accurate test evidence | Backend 159 pass / 1 Linux skip; final focused 9 pass; frontend 135 pass; 2 native production scenarios and four-role/mobile/focus smoke pass; contract 69 operations matched | pass |
+| Runtime tests this docs-only attempt | Rerun application tests | Needed if implementation changes | Not rerun: documentation/acceptance only, prior results linked | not-run |
+
+#### 6. Review
+
+- Type / reviewer: Codex delivery consistency review; PO explicitly accepted both tasks and Parent.
+- Findings / resolution: current DONE replaces historical pending-review instructions; PO acceptance is distinct from agent checks and PR merge.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: none within accepted INT-04 scope. Existing Linux-only skip/Starlette warning and synthetic-local limitations retained, not relabeled as new passes.
+- Required resolution / owner: PO reviews/merges the Parent PR; production/release and subsequent INT tasks remain separately owned.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [INT-04.01](../tasks/INT-04.01.md#6-evidence-and-handoff), [INT-04.02](../tasks/INT-04.02.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: [technical Parent report](#task-int-04-02-attempt-01), [backend JUnit](../evidence/INT-04.02/backend-junit.xml), [focused JUnit](../evidence/INT-04.02/focused-junit.xml), [review smoke](../evidence/INT-04.02/review-smoke.json).
+- Commit / build / environment: phase-c/int-04-asset-integration into main, baseline 7e12720; code b1fab8a / dda5a9e and technical handoff 2b6ba6b. Acceptance commit and actual PR delivery recorded after creation below. No main push or merge authorized.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: both cards link this acceptance and supersede old review instructions.
+- Execution-board task row: INT-04.01/02 done, owner PO; totals 211 done and 19 pending across 230 tasks.
+- Current context: accepted Parent, evidence and delivery link; next Parent not started.
+- Parent state: EPIC_DONE in registry and integration handoff after explicit PO acceptance.
+
+#### 10. Next step
+
+- Next eligible task / resume step: publish/verify one Parent PR, then PO review/merge.
+- Eligibility / remaining prerequisite: verify merge before separately assigned INT-05; do not start it in this delivery.

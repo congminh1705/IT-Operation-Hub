@@ -78,7 +78,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Current handoff:** review; both INT-04 tasks are technically complete and await joint PO acceptance. Parent remains EPIC_IN_PROGRESS.
+**Current handoff:** DONE after explicit joint PO acceptance on 2026-12-09; Parent EPIC_DONE. [Acceptance and Parent PR delivery](../workflow/task-history.md#int04-po-acceptance) supersedes pending-review instructions in the technical evidence below.
 
 - Latest Report ID: INT-04.02/attempt-01.
 - Latest history entry: [Format v1, Parent outcome and PO steps](../workflow/task-history.md#task-int-04-02-attempt-01).

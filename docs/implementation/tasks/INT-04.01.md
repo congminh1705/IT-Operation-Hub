@@ -78,7 +78,7 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Current handoff:** review; scoped implementation/API/browser checks passed, joint PO acceptance pending.
+**Current handoff:** DONE after explicit joint PO acceptance on 2026-12-09; Parent EPIC_DONE. [Acceptance and Parent PR delivery](../workflow/task-history.md#int04-po-acceptance) supersedes pending-review instructions in the technical evidence below.
 
 - Latest Report ID: INT-04.01/attempt-01.
 - Latest history entry: [Format v1](../workflow/task-history.md#task-int-04-01-attempt-01).
