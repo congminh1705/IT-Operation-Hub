@@ -22196,3 +22196,86 @@ Các lệnh gộp ở bảng thể hiện từng check độc lập, không ph�
 <a id="int03-pr-delivery"></a>
 
 **INT-03 PR delivery verification (2026-12-09, following acceptance attempt-02):** [PR #92](https://github.com/congminh1705/IT-Operation-Hub/pull/92) created and read back from GitHub; state open, merged=false, head phase-c/int-03-workforce-automation at 1549b3f1e5a5f5d1ff0bbedf58ed956fe5eab4ee, base main at 2502006e7724e9a3c239428d0986770e251671fd. Acceptance commit push succeeded. English title: feat(integration): Phase C | INT-03 | Integrate workforce planning and background automation. Vietnamese description has all eight required headings, a child/Parent outcome table, API/contract matrix, actual checks/evidence, PO acceptance, limits and Git handoff. Raw title/body and base/head matched the submitted payload. Initial HTML media response did not expose the expected rendered table field; GitHub Markdown rendering endpoint subsequently verified eight h2 headings and three tables. No new runtime tests in this docs-only delivery. All task cards, Parent handoff and current context now link this PR. PO must review/merge; do not start INT-04 until assigned and merge verified. This delivery-link synchronization is committed separately after PR creation; main remains unchanged.
+
+
+<a id="task-int-04-01-attempt-01"></a>
+
+### INT-04.01 - Attempt 01 - 2026-12-09T15:05:08+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-04.01/attempt-01
+- Task: [INT-04.01](../tasks/INT-04.01.md)
+- Parent / phase: INT-04 / C
+- Executor: Codex
+- Started at: 2026-12-09T14:47:32+07:00 (observed current execution processes; predecessor inspection preceded implementation)
+- Ended at: 2026-12-09T15:05:08+07:00
+- State before / after: pending / review, through in-progress.
+- Previous attempt / correction: none; first implementation. Prior INT-03 accepted by PO and PR #92 verified merged at 7e12720 before new branch creation.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: review previous Parent, then implement entire INT-04 sequentially with joint PO acceptance.
+- Delivered this attempt: real scoped asset list/search/pagination, metadata create/update, detail/history and independently scoped related tickets; actor-specific ticket asset picker with optional asset_id in native ticket creation. Scope/read/history use persisted PostgreSQL facts, not mock inventory.
+- Incomplete scope / deviations: issue/return/state dialogs are .02, not delivered yet. PO review and final Parent build/regression remain open. No additional authority or production deployment.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/src/features/assets/real-assets.tsx, real-asset-metadata.tsx, real-ticket-asset-picker.tsx; assets.css | Native views/forms, receipt commands, scope-based picker | Replace Phase A fixture reads |
+| src/frontend/src/features/auth/real-workspace-entry.tsx; features/tickets/intake/real-ticket-form.tsx; lib/api/http-account.ts; next.config.ts | Session-keyed entry, assets path union/proxy, asset_id input | Real transport and privacy lifecycle |
+| src/backend/app/modules/assets/catalog.py, inventory.py; tests/test_asset_catalog.py | Scoped optional holder_name and closed response DTOs | Readable holder projection without bypassing history scope |
+| docs/api/openapi.json; generate_frontend_contract.py; src/frontend/src/lib/api/contract.generated.ts | Align stale asset draft with actual runtime; 7 asset operations added to reviewed slice | 65-operation contract verification |
+| src/frontend/e2e/real-assets.spec.ts; src/backend/tests/real_auth_browser.py | Synthetic native browser scenario and catalog seeding | Exercise real writes/reads and authorization |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Row 1: metadata/list/detail/history and eligible lookup | Scoped real projections for requester/support/manager | Backend catalog test covers populations, forged IDs, hidden requester serial/history and independent related-ticket authorization; browser creates real record/ticket | pass | test_asset_catalog.py; real-assets.spec.ts |
+| Row 2 / Parent criterion 1 read portion | Current rights, metadata and projections | Stale metadata command rejected with retained draft; native picker restricts Technician personal ticket to own assets even when support asset is visible | pass | Same browser scenario |
+| Row 3 / source boundary | Real API and error semantics; no fixture fallback | Missing proxy discovered and fixed; schema-isolated PostgreSQL, actual API commands, no DEMO asset imports | pass | b1fab8a; backend and Chrome results |
+| PO review | Joint visual/business acceptance | Not yet performed for INT-04 | not-run | Keep .01 review and Parent EPIC_IN_PROGRESS |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest tests/test_asset_catalog.py tests/test_asset_lifecycle.py tests/test_exception_proposals.py -q | Review predecessor/asset regressions | 3 passed, existing Starlette warning | pass |
+| src/backend | .venv/Scripts/python.exe -m pytest tests/test_asset_catalog.py tests/test_asset_lifecycle.py -q | Scoped asset API after projection change | 2 passed, 1 warning, 4.81 s final; overlaps preceding run | pass |
+| src/backend | .venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-assets.spec.ts | Native Chrome on isolated PG schema | 1 passed, 7.3 s scenario / 10.4 s total; earlier proxy and locator failures fixed | pass |
+| src/frontend | pnpm.cmd test; pnpm.cmd typecheck; scoped pnpm.cmd exec eslint on changed TSX and spec | Unit/type/static checks | 135 passed; typecheck and scoped ESLint passed | pass |
+| src/backend | .venv/Scripts/python.exe -m ruff check app/modules/assets/catalog.py tests/test_asset_catalog.py | Scoped Python lint | Passed | pass |
+| Repository root | python docs/api/generate_frontend_contract.py; --runtime TEMP/int04-runtime-openapi.json | Reviewed contract equals runtime | 65 operations matched; runtime export generated from current create_app().openapi() | pass |
+| src/frontend | Production build/full Parent regression | Final Parent verification | Deferred to .02 after lifecycle implementation; not claimed complete | not-run |
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review; PO acceptance pending.
+- Findings / resolution: corrected asset proxy allowlist and stale asset OpenAPI draft (actual create is /assets/planning-inventory, detail response AssetDetail with scoped nested asset/history). Responses closed for reviewed TypeScript contract generation; no command authority changed. API/browser failures from missing proxy and test locators were fixed, then final run passed.
+- Visual evidence: [Reference](../evidence/INT-04.01/asset-reference.png), [actual desktop](../evidence/INT-04.01/asset-actual.png), [390 px requester](../evidence/INT-04.01/asset-mobile.png), visually inspected. Preserve v1.3/Phase A shell and panels. Runtime model name is not a persisted field, so show real code/type; no fabricated model/date/department. History/tickets use real tabs and paginated scoped results. No horizontal overflow at 390 px. PO visual verdict pending. CodeGraph explore did not respond and was terminated; bounded source fallback used. Impeccable context launcher unavailable (engine cache not installed); read project design standard/craft floor directly, no skill install or redesign.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no open .01 technical failure; .02/final Parent verification and joint PO review still required.
+- Required resolution / owner: Codex implements .02 next under whole-Parent authorization; PO accepts entire INT-04 when ready. Linux-only/provider checks are not newly claimed.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [INT-04.01](../tasks/INT-04.01.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: linked images above, browser/API source assertions; console results summarized without a separate report file.
+- Commit / build / environment: b1fab8a on phase-c/int-04-asset-integration, baseline main 7e12720; PostgreSQL itoh-ops07-pgvector at loopback 55433, WSL Ubuntu restarted preserving volumes; Chrome installed. Isolated harness schema destroyed after each run; no persistent PO review URL from this transient test. Git push verified in next delivery note. No PR yet.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: populated with this report and implementation commit.
+- Execution-board task row: INT-04.01 review; INT-04.02 pending; owner PO.
+- Current context: prior PR #92 merged, current branch/task/actual results and report link.
+- Parent state: EPIC_IN_PROGRESS in registry; no early Parent closure.
+
+#### 10. Next step
+
+- Next eligible task / resume step: INT-04.02, native lifecycle commands and atomic conflicts.
+- Eligibility / remaining prerequisite: .01 scoped technical checks passed; user authorizes whole Parent/grouped acceptance. PO acceptance remains pending; no next Parent started.

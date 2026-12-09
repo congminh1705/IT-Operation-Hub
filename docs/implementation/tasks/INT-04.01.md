@@ -78,19 +78,17 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Planning state:** no implementation attempt/report, application test, review, commit or build evidence exists for this task. Application checks are **NOT RUN**. Replace this planning statement with actual evidence when work occurs.
+**Current handoff:** review; scoped implementation/API/browser checks passed, joint PO acceptance pending.
 
-**Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
-
-- Latest Report ID: none; no implementation attempt yet.
-- Latest history entry: none; add the exact existing report anchor after actual work.
-- Delivered result / incomplete scope:
-- Actual changed paths / key symbols:
-- Acceptance and check summary: pass/fail/not-run; link full expected/actual results and exact commands in the report.
-- Review type / findings / resolution:
-- Remaining blockers / decisions / defects:
-- Commit/build if available:
-- Next eligible task / resume step:
+- Latest Report ID: INT-04.01/attempt-01.
+- Latest history entry: [Format v1](../workflow/task-history.md#task-int-04-01-attempt-01).
+- Delivered result / incomplete scope: real list/detail/history/related tickets, metadata create/edit and current ticket asset candidates; no fixture fallback. Lifecycle commands belong to INT-04.02 and are not claimed complete here.
+- Actual changed paths / key symbols: real-assets.tsx, real-asset-metadata.tsx, real-ticket-asset-picker.tsx; real ticket/auth entry; assets proxy; scoped holder_name projection; asset OpenAPI and generated contract.
+- Acceptance and check summary: PostgreSQL asset catalog/lifecycle 2 passed; exception regression 1 passed in preceding review; Chrome real-assets 1 passed (7.3 s; 10.4 s total), frontend 135 passed, types/ESLint/Ruff passed; runtime contract 65 operations matched.
+- Review type / findings / resolution: Codex self-review. Fixed missing asset proxy. Corrected stale design asset contract to actual existing runtime endpoints/DTOs; closed response DTOs and optional holder_name only after assignment scope filtering. UI form keeps initial expected version and retains stale draft; duplicate read does not rebase it. Locator mistakes fixed before final pass.
+- Remaining blockers / decisions / defects: no open .01 technical failure. PO review pending; .02 and Parent regression/build still to run. Model/device suggestions are not stock. No production deployment or new model call.
+- Commit/build if available: b1fab8a on phase-c/int-04-asset-integration from merged main 7e12720. Documentation and remote delivery verified in the subsequent delivery note. No PR yet.
+- Next eligible task / resume step: INT-04.02 under authorized whole-Parent/grouped acceptance; do not mark .01 done before PO acceptance.
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
 
