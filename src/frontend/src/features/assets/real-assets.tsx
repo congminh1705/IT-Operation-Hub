@@ -12,6 +12,7 @@ import {
   AutomationPaging,
 } from "@/features/automation/real-automation-shared";
 import { RealAssetMetadata } from "./real-asset-metadata";
+import { RealAssetLifecycle } from "./real-asset-lifecycle";
 import "../automation/automation.css";
 import "./assets.css";
 
@@ -74,13 +75,14 @@ export function RealAssets({
 }
 function NativeAssetList({ user, own }: { user: UserView; own: boolean }) {
   const [query, setQuery] = useState("");
+  const [assetState, setAssetState] = useState("");
   const [page, setPage] = useState(1);
   const [create, setCreate] = useState(false);
   const manager = user.role === "ADMIN" || user.role === "IT_MANAGER";
   const scope = own ? "own" : manager ? "catalog" : "support";
   const { state, refresh } = useAutomationRead<NativePage<Asset>>(
     user,
-    `/api/v1/assets?scope=${scope}&q=${encodeURIComponent(query)}&page=${page}&page_size=20`,
+    `/api/v1/assets?scope=${scope}${assetState ? `&state=${encodeURIComponent(assetState)}` : ""}&q=${encodeURIComponent(query)}&page=${page}&page_size=20`,
   );
   return (
     <div className="automation assets">
@@ -114,6 +116,23 @@ function NativeAssetList({ user, own }: { user: UserView; own: boolean }) {
             }}
             placeholder="Mã, loại hoặc serial trong phạm vi được phép"
           />
+        </label>
+        <label>
+          Trạng thái tài sản
+          <select
+            value={assetState}
+            onChange={(e) => {
+              setAssetState(e.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="">Tất cả trạng thái</option>
+            {Object.entries(assetLabels).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
         </label>
         <AutomationReadFeedback status={state.status} refresh={refresh} />
         {(state.status === "success" || state.status === "empty") && (
@@ -170,6 +189,7 @@ function NativeAssetDetail({
   own: boolean;
 }) {
   const [edit, setEdit] = useState(false);
+  const [lifecycle, setLifecycle] = useState(false);
   const { state, refresh } = useAutomationRead<AssetDetail>(
     user,
     `/api/v1/assets/${encodeURIComponent(id)}`,
@@ -202,13 +222,21 @@ function NativeAssetDetail({
           {manager && (
             <Button onClick={() => setEdit(!edit)}>Sửa thông tin</Button>
           )}
-          <Link
-            className="ui-button"
-            data-variant="secondary"
-            href={`/tickets/new?asset=${asset.id}`}
-          >
-            Yêu cầu hỗ trợ thiết bị
-          </Link>
+          {manager && asset.state !== "Retired" && (
+            <Button onClick={() => setLifecycle(true)}>
+              Cấp phát / thu hồi
+            </Button>
+          )}
+          {asset.state !== "Retired" &&
+            (manager || detail.current_assignment?.holder_id === user.id) && (
+              <Link
+                className="ui-button"
+                data-variant="secondary"
+                href={`/tickets/new?asset=${asset.id}`}
+              >
+                Yêu cầu hỗ trợ thiết bị
+              </Link>
+            )}
         </div>
         <nav className="automation-actions" aria-label="Nội dung hồ sơ tài sản">
           {[
@@ -250,9 +278,19 @@ function NativeAssetDetail({
             </div>
           </dl>
         )}
-        {tab === "history" && <NativeAssetHistory user={user} id={id} />}
+        {tab === "history" && (
+          <NativeAssetHistory key={asset.version} user={user} id={id} />
+        )}
         {tab === "tickets" && <NativeAssetTickets user={user} id={id} />}
       </section>
+      {lifecycle && manager && (
+        <RealAssetLifecycle
+          user={user}
+          detail={detail}
+          refresh={refresh}
+          close={() => setLifecycle(false)}
+        />
+      )}
       {edit && manager && (
         <RealAssetMetadata
           key={asset.id}

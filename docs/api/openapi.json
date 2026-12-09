@@ -3892,12 +3892,11 @@
     },
     "/lookups": {
       "get": {
-        "operationId": "listAllowedLookups",
-        "summary": "Get minimal authorized lookups",
         "tags": [
           "Administration"
         ],
-        "description": "Only permitted categories, intake teams and own department reference. No employee enumeration; allowlisted kind required. Design-draft, not implemented. Service checks current rights and state; browser cannot impersonate AI_COORDINATOR.",
+        "summary": "Lookups",
+        "operationId": "listAllowedLookups",
         "security": [
           {
             "SessionCookie": []
@@ -3905,119 +3904,98 @@
         ],
         "parameters": [
           {
-            "$ref": "#/components/parameters/Page"
-          },
-          {
-            "$ref": "#/components/parameters/PageSize"
-          },
-          {
             "name": "kind",
             "in": "query",
             "required": true,
             "schema": {
-              "type": "string",
               "enum": [
-                "ticket_categories",
-                "intake_teams",
                 "own_department",
-                "automation_teams"
-              ]
+                "intake_teams",
+                "ticket_categories",
+                "automation_teams",
+                "asset_recipients"
+              ],
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Scoped response.",
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/NamedViewPage"
+                  "$ref": "#/components/schemas/NamedPage"
                 }
               }
             }
           },
           "401": {
-            "description": "Missing/expired/revoked session.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Unauthorized"
           },
           "403": {
-            "description": "Function or CSRF/Origin denied.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "404": {
-            "description": "Not found or outside scope; identical safe response.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Version, digest, capacity, snapshot or assignment conflict; never blindly retry.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Forbidden"
           },
           "422": {
-            "description": "Field/business validation failed; no partial effects.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "429": {
-            "description": "Bounded request/provider budget limit.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": "Unprocessable Content"
           },
           "503": {
-            "description": "Dependency unavailable; no fabricated success.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
+            },
+            "description": "Service Unavailable"
           }
-        },
-        "x-contract-id": "API02",
-        "x-required-roles": [
-          "REQUESTER",
-          "TECHNICIAN",
-          "IT_MANAGER",
-          "ADMIN"
-        ],
-        "x-data-scope": "Only permitted categories, intake teams and own department reference. No employee enumeration; allowlisted kind required.",
-        "x-implementation-status": "not-started",
-        "x-source-use-cases": "UC05â€“08",
-        "x-business-rules": "BR-01/02/05; Admin-only mutations"
+        }
       }
     },
     "/tickets": {
@@ -12823,6 +12801,28 @@
             }
           },
           {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "In Stock",
+                    "In Use",
+                    "Under Repair",
+                    "Retired"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State"
+            }
+          },
+          {
             "name": "q",
             "in": "query",
             "required": false,
@@ -18918,30 +18918,34 @@
         "minProperties": 3
       },
       "NamedView": {
-        "type": "object",
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "title": "Id"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "title": "Name"
           },
           "active": {
-            "type": "boolean"
+            "type": "boolean",
+            "title": "Active"
           },
           "version": {
             "type": "integer",
-            "minimum": 1
+            "title": "Version"
           }
         },
+        "additionalProperties": false,
+        "type": "object",
         "required": [
           "id",
           "name",
           "active",
           "version"
         ],
-        "additionalProperties": false
+        "title": "NamedView"
       },
       "MemberCommand": {
         "properties": {
@@ -27498,6 +27502,38 @@
           "total"
         ],
         "title": "TicketPage"
+      },
+      "NamedPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/NamedView"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "page",
+          "page_size",
+          "total"
+        ],
+        "title": "NamedPage"
       }
     }
   },

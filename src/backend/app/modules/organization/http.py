@@ -332,7 +332,7 @@ class AssignmentOptions(BaseModel):
 
 
 class NamedView(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True, extra="forbid")
     id: UUID
     name: str
     active: bool
@@ -340,6 +340,7 @@ class NamedView(BaseModel):
 
 
 class NamedPage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     items: list[NamedView]
     page: int
     page_size: int
@@ -1449,13 +1450,14 @@ def organization_router(
     def assets_search(
         request: Request,
         scope: AssetScope | None = None,
+        state: Literal["In Stock", "In Use", "Under Repair", "Retired"] | None = None,
         q: str | None = Query(default=None, max_length=100),
         page: int = Query(default=1, ge=1, le=1_000_000),
         page_size: int = Query(default=25, ge=1, le=100),
     ) -> Response:
         return query(
             request,
-            lambda db, actor: search_assets(db, actor, scope, q, page, page_size),
+            lambda db, actor: search_assets(db, actor, scope, q, page, page_size, state=state),
             admin=False,
         )
 
@@ -3984,16 +3986,33 @@ def organization_router(
             status=200,
         )
 
-    @router.get("/lookups", operation_id="listAllowedLookups", response_model=NamedPage)
+    @router.get(
+        "/lookups", operation_id="listAllowedLookups", response_model=NamedPage,
+        dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 422, 503)},
+    )
     def lookups(
         request: Request,
         kind: Literal[
-            "own_department", "intake_teams", "ticket_categories", "automation_teams"
+            "own_department", "intake_teams", "ticket_categories", "automation_teams", "asset_recipients"
         ],
         page: Annotated[int, Query(ge=1, le=1_000_000)] = 1,
         page_size: Annotated[int, Query(ge=1, le=100)] = 20,
     ) -> Response:
         def read(db: Session, account: Account) -> NamedPage:
+            if kind == "asset_recipients":
+                if account.role not in ("ADMIN", "IT_MANAGER"):
+                    raise TicketCommandRejected(403, "FORBIDDEN")
+                recipient_statement = select(Account).where(Account.active.is_(True))
+                total = db.scalar(select(func.count()).select_from(recipient_statement.subquery())) or 0
+                rows = db.scalars(
+                    recipient_statement.order_by(Account.display_name, Account.id)
+                    .offset((page - 1) * page_size).limit(page_size)
+                )
+                return NamedPage(
+                    items=[NamedView(id=row.id, name=row.display_name, active=row.active, version=row.version) for row in rows],
+                    total=total, page=page, page_size=page_size,
+                )
             if kind == "automation_teams":
                 from app.modules.organization.team_scope import effective_team_ids
 

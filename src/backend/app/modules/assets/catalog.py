@@ -227,9 +227,12 @@ def search_assets(
     page_size: int,
     *,
     ticket_picker: bool = False,
+    state: str | None = None,
 ) -> AssetPage:
     predicate = ticket_asset_scope(actor) if ticket_picker else visible_asset(db, actor)
     query = select(InventoryAsset).where(predicate)
+    if state is not None:
+        query = query.where(InventoryAsset.state == state)
     if scope == "own":
         query = query.where(own_asset(actor))
     elif scope == "support" and actor.role not in MANAGEMENT:

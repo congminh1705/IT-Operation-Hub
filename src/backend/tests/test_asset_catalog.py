@@ -88,6 +88,9 @@ def test_asset_metadata_and_scoped_catalog(database: Database) -> None:
         holder.get(ASSETS, params={"scope": "own", "q": "repair"}).json()["total"] == 1
     )
     assert holder.get(ASSETS, params={"q": "secret-1"}).json()["total"] == 0
+    assert holder.get(ASSETS, params={"state": "In Stock"}).json()["total"] == 0
+    assert admin.get(ASSETS, params={"state": "Under Repair"}).json()["total"] == 2
+    assert holder.get(ASSETS, params={"state": "forged"}).status_code == 422
     assert outsider.get(ASSETS).json()["total"] == 0
     assert outsider.get(url).status_code == 404
     assert holder.get(f"{ASSETS}/{second.json()['id']}").status_code == 404

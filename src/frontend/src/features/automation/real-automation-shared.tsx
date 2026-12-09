@@ -109,6 +109,7 @@ export function useAutomationCommand() {
     }
     await refresh();
     setBusy(false);
+    return result;
   }
   return {
     preview,
