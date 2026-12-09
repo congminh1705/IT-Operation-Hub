@@ -17,6 +17,12 @@ authority: derived
 
 ## Latest task report
 
+- **INT-06 current:** .01 review after14 native API checks,136 frontend tests,1 Chrome scenario/4roles/mobile, types/lint/mypy/runtime73 passed. Code115828f on phase-c/int-06-reporting-audit-integration, main baseline78fd7d3 after merged PR94. [Latest report](task-history.md#task-int-06-01-attempt-01). .02 in-progress: notifications/audit/inventory plus final regression/build; Parent EPIC_IN_PROGRESS, PO pending. No live provider or Phase D.
+
+
+- INT-06 active: entire Parent authorized, .01 in-progress and .02 pending. PR94 verified merged at78fd7d325ab886319bc00df1bfe2f2b9b577bcd9; branch phase-c/int-06-reporting-audit-integration from verified origin/main. Prerequisites INT-05.03 and OPS-16.02 done. Read cards/context/coverage. No INT-06 checks claimed yet; predecessor results historical. CodeGraph explore did not return, bounded source fallback; Impeccable launcher unavailable, approved v1.3/context read directly.
+
+
 - **PO acceptance mới nhất:** INT-05 đã chốt done cả ba leaf và Parent; [PR #94](https://github.com/congminh1705/IT-Operation-Hub/pull/94) open, chưa merge. [Báo cáo nghiệm thu](task-history.md#int05-po-acceptance). Các phát biểu chờ PO ở báo cáo kỹ thuật bên dưới là lịch sử trước nghiệm thu.
 
 
