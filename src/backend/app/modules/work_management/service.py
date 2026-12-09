@@ -448,8 +448,11 @@ def list_tasks(
     page_size: int,
     scope: ListScope | None,
     status: TaskStatus | None,
+    ticket_id: UUID | None = None,
 ) -> TaskPage:
     query = task_query(db, actor)
+    if ticket_id is not None:
+        query = query.where(Ticket.id == ticket_id)
     if scope == "mine":
         query = query.where(WorkTask.assignee_id == actor.id)
     if status is not None:

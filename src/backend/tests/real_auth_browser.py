@@ -4,6 +4,8 @@ import os
 import secrets
 import subprocess
 import sys
+import time
+import urllib.request
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -115,6 +117,42 @@ def serve() -> None:
             session.add(
                 TeamMember(team_id=UUID(team), account_id=technician, active=True)
             )
+    if os.environ.get("ITOH_REAL_E2E_KNOWLEDGE") == "1":
+        from app.modules.knowledge.sources import KnowledgeGrant
+
+        with db.transaction() as session:
+            people = {row.role: row.id for row in session.scalars(select(Account))}
+            collection = uuid4()
+            for role, capability in (
+                ("IT_MANAGER", "author"),
+                ("IT_MANAGER", "access"),
+                ("ADMIN", "publish"),
+                ("ADMIN", "access"),
+            ):
+                session.add(
+                    KnowledgeGrant(
+                        id=uuid4(),
+                        collection_id=collection,
+                        grantee_id=people[role],
+                        granted_by=people["ADMIN"],
+                        capability=capability,
+                        version=1,
+                        expires_at=datetime.now(UTC) + timedelta(hours=8),
+                    )
+                )
+    if os.environ.get("ITOH_INT05_PROVIDER_FIXTURE") == "1":
+        from int05_provider_fixture import configure
+
+        application = configure(
+            db,
+            auth,
+            AuthSettings(
+                frozenset({FRONTEND_ORIGIN}),
+                secure_cookies=False,
+                blocked_passwords=frozenset({"blocked integration phrase"}),
+            ),
+            LocalStorage(Path(storage_root)) if storage_root else None,
+        )
     uvicorn.run(application, host="127.0.0.1", port=8101, log_level="warning")
 
 
@@ -153,11 +191,21 @@ def run() -> int:
                     or "real-automation" in arg
                     or "real-background" in arg
                     or "real-assets" in arg
+                    or "real-knowledge" in arg
+                    or "real-assistant" in arg
                     for arg in sys.argv[1:]
                 )
             )
         ),
         "ITOH_AUTH_MODE": "real",
+        "ITOH_REAL_E2E_KNOWLEDGE": str(
+            int(
+                any(
+                    "real-knowledge" in arg or "real-assistant" in arg
+                    for arg in sys.argv[1:]
+                )
+            )
+        ),
         "ITOH_BACKEND_ORIGIN": BACKEND_ORIGIN,
         "PLAYWRIGHT_BASE_URL": FRONTEND_ORIGIN,
     }
@@ -166,7 +214,20 @@ def run() -> int:
         env["ITOH_REAL_E2E_ATTACHMENTS"] = attachment_directory.name
     worker = subprocess.Popen([sys.executable, __file__, "serve"], cwd=BACKEND, env=env)
     try:
-        return subprocess.run(
+        for _ in range(200):
+            try:
+                with urllib.request.urlopen(
+                    BACKEND_ORIGIN + "/api/v1/auth/csrf?purpose=login", timeout=1
+                ) as response:
+                    if response.status == 200:
+                        break
+            except OSError:
+                if worker.poll() is not None:
+                    raise RuntimeError("Native test API exited before readiness")
+                time.sleep(0.1)
+        else:
+            raise RuntimeError("Native test API did not become ready")
+        result = subprocess.run(
             [
                 "pnpm.cmd" if os.name == "nt" else "pnpm",
                 "exec",
@@ -178,6 +239,53 @@ def run() -> int:
             env=env,
             check=False,
         ).returncode
+        if env.get("ITOH_INT05_PROVIDER_FIXTURE") == "1":
+            import json
+
+            from app.modules.automation.budget import ProviderReservation
+
+            evidence_db = Database(
+                create_database_engine(
+                    make_url(env["ITOH_TEST_DATABASE_URL"]).update_query_dict(
+                        {"options": "-csearch_path=" + schema}
+                    )
+                )
+            )
+            with evidence_db.session() as session:
+                rows = list(
+                    session.scalars(
+                        select(ProviderReservation).order_by(
+                            ProviderReservation.created_at
+                        )
+                    )
+                )
+                evidence = {
+                    "provider": "controlled synthetic transport; no external calls",
+                    "browser_exit_code": result,
+                    "receipts": [
+                        {
+                            key: getattr(row, key)
+                            for key in (
+                                "model_id",
+                                "operation",
+                                "state",
+                                "reserved_tokens",
+                                "measured_input",
+                                "measured_output",
+                                "cost_microusd",
+                            )
+                        }
+                        for row in rows
+                    ],
+                }
+            evidence_db.engine.dispose()
+            target = (
+                BACKEND.parents[1]
+                / "docs/implementation/evidence/INT-05.03/provider-receipts.json"
+            )
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+        return result
     finally:
         worker.terminate()
         worker.wait(timeout=10)

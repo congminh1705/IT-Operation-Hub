@@ -1,0 +1,60 @@
+{
+  "provider": "controlled synthetic transport; no external calls",
+  "browser_exit_code": 0,
+  "receipts": [
+    {
+      "model_id": "fixture-int05-embedding",
+      "operation": "embedding",
+      "state": "settled",
+      "reserved_tokens": 2080,
+      "measured_input": 10,
+      "measured_output": 0,
+      "cost_microusd": 0
+    },
+    {
+      "model_id": "fixture-int05-embedding",
+      "operation": "embedding",
+      "state": "settled",
+      "reserved_tokens": 2080,
+      "measured_input": 10,
+      "measured_output": 0,
+      "cost_microusd": 0
+    },
+    {
+      "model_id": "fixture-int05-generation",
+      "operation": "generation",
+      "state": "settled",
+      "reserved_tokens": 4160,
+      "measured_input": 20,
+      "measured_output": 6,
+      "cost_microusd": 0
+    },
+    {
+      "model_id": "fixture-int05-embedding",
+      "operation": "embedding",
+      "state": "settled",
+      "reserved_tokens": 2080,
+      "measured_input": 10,
+      "measured_output": 0,
+      "cost_microusd": 0
+    },
+    {
+      "model_id": "fixture-int05-generation",
+      "operation": "generation",
+      "state": "unknown",
+      "reserved_tokens": 4160,
+      "measured_input": null,
+      "measured_output": null,
+      "cost_microusd": null
+    },
+    {
+      "model_id": "fixture-int05-generation",
+      "operation": "generation",
+      "state": "settled",
+      "reserved_tokens": 4160,
+      "measured_input": 20,
+      "measured_output": 6,
+      "cost_microusd": 0
+    }
+  ]
+}

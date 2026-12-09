@@ -179,6 +179,9 @@ async function failure(
 export type AdminPath =
   `/api/v1/${"users" | "teams" | "departments" | "categories" | "sla"}${"" | `/${string}` | `?${string}`}`;
 export type TicketPath =
+  | `/api/v1/knowledge${"" | `/${string}` | `?${string}`}`
+  | `/api/v1/assistant/${string}`
+  | "/api/v1/admin/assistant"
   | `/api/v1/assets${"" | `/${string}` | `?${string}`}`
   | `/api/v1/automation/${string}`
   | `/api/v1/approvals${"" | `/${string}` | `?${string}`}`
@@ -192,9 +195,9 @@ export type TicketPath =
 export type AdminOutcome<T> =
   | ApiFailure
   | UnconfirmedOutcome
-  | { kind: "success"; status: 200 | 201; data: T };
+  | { kind: "success"; status: 200 | 201 | 204; data: T };
 type AdminRequest = {
-  method?: "GET" | "POST" | "PATCH";
+  method?: "GET" | "POST" | "PATCH" | "DELETE";
   body?: WireObject;
   key?: string;
   signal?: AbortSignal;
@@ -302,6 +305,8 @@ export function createHttpAccountGateway(
       options,
     );
     if ("outcome" in result) return result.outcome;
+    if (result.response.status === 204 && method === "DELETE")
+      return { kind: "success", status: 204, data: null as T };
     if (result.response.status !== 200 && result.response.status !== 201)
       return failure(result.response, method);
     const data = await json(result.response);

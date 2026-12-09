@@ -78,19 +78,13 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Planning state:** no implementation attempt/report, application test, review, commit or build evidence exists for this task. Application checks are **NOT RUN**. Replace this planning statement with actual evidence when work occurs.
-
-**Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
-
-- Latest Report ID: none; no implementation attempt yet.
-- Latest history entry: none; add the exact existing report anchor after actual work.
-- Delivered result / incomplete scope:
-- Actual changed paths / key symbols:
-- Acceptance and check summary: pass/fail/not-run; link full expected/actual results and exact commands in the report.
-- Review type / findings / resolution:
-- Remaining blockers / decisions / defects:
-- Commit/build if available:
-- Next eligible task / resume step:
+- Latest Report ID: INT-05/po-acceptance; [nghiệm thu và bàn giao](../workflow/task-history.md#int05-po-acceptance).
+- Previous technical reports: [scope .01](../workflow/task-history.md#task-int-05-01-attempt-01), [scope .02](../workflow/task-history.md#task-int-05-02-attempt-01), [FINAL REPORT tổng hợp](../workflow/task-history.md#task-int-05-03-attempt-01).
+- PO đã chốt done toàn bộ Parent và yêu cầu tạo PR. INT-05.01 done; INT-05 EPIC_DONE. Nghiệm thu khác merge PR.
+- Checks đã chạy: backend160 pass/1 Linux-only skip/1 Starlette warning; frontend136 pass; 3 Chrome production flows và smoke4 vai trò/mobile pass; build/types/static/runtime72 pass. Không chạy lại kiểm thử ứng dụng khi chỉ cập nhật nghiệm thu.
+- Delivered code4049779, final technical report c412365 trên phase-c/int-05-assistant-knowledge-integration. Giữ giới hạn provider synthetic/no fresh Gemini, QA-04 release gate và INT-06 reporting scope như báo cáo.
+- PR delivery: [PR #94](https://github.com/congminh1705/IT-Operation-Hub/pull/94) open vào main, chưa merge; title/body/base/head đã đọc lại, render đủ tám mục và DONE/EPIC_DONE in đậm. Acceptance1fb9398 đã push/remote verified; đồng bộ link PR bằng commit tài liệu riêng. Không tự merge/main push.
+- Next: PO review/merge PR; chỉ bắt đầu INT-06 theo điều kiện/lệnh riêng.
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
 

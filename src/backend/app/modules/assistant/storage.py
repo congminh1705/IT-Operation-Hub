@@ -73,6 +73,7 @@ class ConversationView(BaseModel):
     owner_id: UUID
     visibility: Visibility
     version: int
+    ticket_id: UUID | None = None
 
 
 class AssistantLookup(BaseModel):
@@ -120,6 +121,12 @@ class AssistantSettings(BaseModel):
     version: int
     enabled: bool
     provider_configured: bool
+    available: bool
+
+
+class AssistantAvailability(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    enabled: bool
     available: bool
 
 

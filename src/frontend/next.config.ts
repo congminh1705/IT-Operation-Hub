@@ -36,6 +36,9 @@ const nextConfig: NextConfig = {
       "automation",
       "approvals",
       "assets",
+      "knowledge",
+      "assistant",
+      "admin/assistant",
     ].map((resource) => ({
       source: `/api/v1/${resource}/:path*`,
       destination: `${backend.origin}/api/v1/${resource}/:path*`,

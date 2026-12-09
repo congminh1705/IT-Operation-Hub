@@ -1,0 +1,34 @@
+{
+  "origin": "http://127.0.0.1:3101",
+  "synthetic": true,
+  "results": [
+    {
+      "role": "requester",
+      "login": "pass",
+      "nativeActivity": "pass",
+      "provider": "synthetic ready",
+      "mobile390": "pass"
+    },
+    {
+      "role": "technician",
+      "login": "pass",
+      "nativeActivity": "pass",
+      "provider": "synthetic ready",
+      "mobile390": "pass"
+    },
+    {
+      "role": "it_manager",
+      "login": "pass",
+      "nativeActivity": "pass",
+      "provider": "synthetic ready",
+      "mobile390": "pass"
+    },
+    {
+      "role": "admin",
+      "login": "pass",
+      "nativeActivity": "pass",
+      "provider": "synthetic ready",
+      "mobile390": "pass"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import { createHttpAccountGateway } from "@/lib/api/http-account";
 import { queryKey } from "@/lib/api/query-keys";
 import type { UserView } from "@/lib/api/types";
 import { RealTicketAttachments } from "./real-ticket-attachments";
+import { RealDraftHandoff } from "@/features/assistant/real-draft-handoff";
 import { RealTicketPlans } from "@/features/work/real-ticket-plans";
 import "./ticket-detail.css";
 
@@ -72,7 +73,15 @@ function transitionOptions(row: TicketView, user: UserView): TicketStatus[] {
   return options;
 }
 
-export function RealTicketDetail({ id, user }: { id: string; user: UserView }) {
+export function RealTicketDetail({
+  id,
+  user,
+  assistantDraft,
+}: {
+  id: string;
+  user: UserView;
+  assistantDraft?: { chatId: string; turnId: string };
+}) {
   const client = useQueryClient();
   const path = `/api/v1/tickets/${encodeURIComponent(id)}` as const;
   const keys = useMemo(() => {
@@ -351,6 +360,22 @@ export function RealTicketDetail({ id, user }: { id: string; user: UserView }) {
                       }
                     />
                   </label>
+                )}
+                {assistantDraft && !confirmingReply && (
+                  <RealDraftHandoff
+                    ticketId={id}
+                    chatId={assistantDraft.chatId}
+                    turnId={assistantDraft.turnId}
+                    visibility={visibleAudience}
+                    composerText={drafts[visibleAudience]}
+                    onInsert={(content) =>
+                      setDrafts((current) =>
+                        current[visibleAudience]
+                          ? current
+                          : { ...current, [visibleAudience]: content },
+                      )
+                    }
+                  />
                 )}
                 <Button type="submit" disabled={busy}>
                   {confirmingReply ? "Xác nhận gửi" : "Xem trước phản hồi"}

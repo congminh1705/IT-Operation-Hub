@@ -22465,3 +22465,357 @@ Earlier full run under sandbox was interrupted after Redis connection was denied
 <a id="int04-pr-delivery"></a>
 
 **INT-04 verified PR delivery (2026-12-09, following acceptance attempt-02):** [PR #93](https://github.com/congminh1705/IT-Operation-Hub/pull/93) created and read back from GitHub: open, merged=false, source phase-c/int-04-asset-integration at 9bef6c3488e19e849f0d3b30552ded1206215b2f into main; predecessor PR #92 verified merged. Acceptance commit pushed successfully. Title: feat(assets): Phase C | INT-04 | Integrate scoped inventory and atomic asset lifecycle. Vietnamese body matches submitted content and has all eight required sections, child/Parent outcome table, operation-level API matrix, test evidence, PO acceptance, limits and Git delivery. GitHub Markdown renderer verified eight h2 headings and tables. Both cards, current context and Parent handoff now link PR #93; link synchronization is committed/pushed separately after creation. No application source changed or runtime tests rerun in this acceptance delivery. PO to review/merge; verify merge before next assigned INT-05. Main not modified by this delivery.
+
+
+<a id="task-int-05-01-attempt-01"></a>
+
+### INT-05.01 - Attempt 01 - 2026-12-09T16:01:23+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-05.01/attempt-01
+- Task: [INT-05.01](../tasks/INT-05.01.md)
+- Parent / phase: INT-05 / C
+- Executor: Codex
+- Started at: 2026-12-09T15:39:49+07:00 (observed implementation-context inspection; readiness/branch inspection preceded this interval)
+- Ended at: 2026-12-09T16:01:23+07:00
+- State before / after: pending / review, through in-progress.
+- Previous attempt / correction: none; first implementation. PR #93 verified merged at 0243c627 before branch creation; .01 prerequisites INT-03.03, INT-04.02, OPS-15.02 and OPS-19.02 all done.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: implement entire INT-05 in dependency order, checking each leaf before the next; grouped PO acceptance.
+- Delivered this attempt: native Published KB list/read/version, editorial/grant discovery, current author/publisher/access capabilities, create/version/publish/ACL/retire commands; private conversations/create/delete/history and safe availability/Admin settings. Source/history are revalidated before displaying fresh native projections; raw model send responses are never directly rendered. User drafts remain separate from source results. No fixture fallback in real mode.
+- Incomplete scope / deviations: trusted native action cards/independent activity belong to .02; cited generation/provider failure evidence belong to .03. Parent not complete, PO review pending. No live provider call, production deployment or migration.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/src/features/knowledge/real-knowledge.tsx | Scoped list/read/editorial forms and state labels; frozen revision | Connect native KB/version/ACL/index state |
+| src/frontend/src/features/assistant/real-assistant.tsx; real-private-read.ts; real-record-choices.tsx | Owner-only chat, receipt recovery, source verification, non-retaining revalidation and current record choices | Prevent old/private cached data from appearing after invalidation; keep manual forms usable |
+| src/frontend/src/features/auth/real-workspace-entry.tsx; lib/api/http-account.ts; next.config.ts | Session-keyed entries, native path allowlist, DELETE 204 success | Correct real transport without mock content |
+| src/backend/app/modules/knowledge/sources.py; assistant/storage.py; organization/http.py | Scoped knowledge management discovery, optional editorial capabilities and minimal availability DTO | Fill observed read-contract gaps without extra command authority |
+| docs/api/openapi.json; generate_frontend_contract.py; src/frontend/src/lib/api/contract.generated.ts | Two read operations plus additive DTO projection | 71 reviewed operations |
+| src/backend/tests/test_int05_read_boundaries.py; tests/real_auth_browser.py; src/frontend/e2e/real-knowledge.spec.ts | Live grants/ownership and isolated native UI fixture | Actual API/browser checks |
+
+API changes: GET /api/v1/assistant/availability returns only enabled/available to authenticated users; Admin configuration remains protected. GET /api/v1/knowledge/editorial lists only currently granted articles and author-create collections for Manager/Admin; revoked/expired grants or inactive/non-Admin grantors do not confer discovery rights. Existing per-ID EditorialView adds optional capabilities, calculated from the same current grants. Existing KB/chat/settings commands retain version/CSRF/idempotency and actor scope. Native DELETE /assistant/conversations/{id} returns 204, handled without falsely parsing an empty body as unknown. New projections are no-store via existing query boundary; no credentials exposed or schema migration.
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Row 1: Published/version/ACL/index/read | Native sources and current grants, not Admin/role bypass | Separate Manager author/Admin publisher, current ACL, index Pending from native state; requester source removed on focus after revocation; no reload required | pass | real-knowledge.spec.ts; test_knowledge_sources.py; test_knowledge_vectors.py |
+| Row 1: chat ownership/availability/history | Owner-only chat, no cached revoked content or false provider success | Admin foreign chat 404; availability omits system configuration; unavailable send disabled, manual form link available; delete uses actual 204 | pass | test_private_assistant.py; test_int05_read_boundaries.py; Chrome |
+| Row 2 / Parent criterion 1 owned subset | Preserve current rights and source checks | Live grant discovery excludes ungranted Admin, revoked grants and inactive grantors; author/publish/access remain separate | pass | Focused API/Chrome results |
+| Row 3: transport/failure/privacy boundary | Real API and no fixture fallback; drafts protected | Source revalidation discards prior rendered server response; title draft survives focus refresh; cached session data uses current identity; unknown requests keep same body/key | pass | Real feature source, scoped query client and browser assertions |
+| PO and remaining Parent outcomes | Joint acceptance after .02/.03 | Not run yet; .02/.03 not implemented in this attempt | not-run | Parent EPIC_IN_PROGRESS, .01 review |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest tests/test_int05_read_boundaries.py tests/test_private_assistant.py tests/test_knowledge_sources.py tests/test_knowledge_vectors.py tests/test_runtime_openapi.py -q --junitxml=../../docs/implementation/evidence/INT-05.01/backend-junit.xml | Current grants/source/privacy and runtime contracts | 13 passed, 1 existing Starlette deprecation warning, 15.63 s | pass |
+| src/backend | .venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-knowledge.spec.ts | Native Chrome on isolated PG schema | 1 passed, 7.0 s scenario / 10.1 s total final; draft refresh, publication, source revocation, private unavailable chat, mobile and deletion | pass |
+| src/frontend | pnpm.cmd test; pnpm.cmd typecheck; scoped pnpm.cmd exec eslint real KB/chat/read/choices/entry/spec files | Unit/types/static checks | 135 tests passed; types and scoped ESLint passed | pass |
+| src/backend | .venv/Scripts/python.exe -m ruff check affected Python files; .venv/Scripts/python.exe -m mypy app | Python static checks | Ruff passed; mypy 107 files passed | pass |
+| Repository root | python docs/api/generate_frontend_contract.py; --runtime TEMP/int05-runtime-openapi.json | Reviewed schema parity | 71 reviewed operations matched | pass |
+| Parent final checks | Production build/full regression/cited-provider/action cards | Verify completed Parent | Not run yet, deferred until .02/.03 implementation; not claimed passed | not-run |
+
+Earlier browser attempts found old API port collision, editorial page_size=100 exceeding max20, empty search q violating min_length, and a missing wait for confirmed writes in the test. Fixed these and reran until final pass; no earlier failed attempt is counted as passed. No fresh Gemini call or usage charge made by this leaf.
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review; PO business/visual acceptance pending.
+- Findings / resolution: capability and discovery reads follow existing live grants, not role alone. Private reads fetch without retaining old visible response and refetch on focus/visibility; session-owned QueryClient rejects old-identity results. Async navigation guards ignore completion after component/session change. KB drafts stay outside the conditional remote source panel. Raw model output is re-read through authorized native history; citations require a current source read before linking. Exact source/version and native backend state are retained. Forms select current named records rather than accepting arbitrary UI role elevation. No key/provider configuration stored in the browser.
+- Visual comparison: opened named final HTML; [AI reference](../evidence/INT-05.01/ai-normal-reference.png), [article reference](../evidence/INT-05.01/article-reference.png), [native article](../evidence/INT-05.01/article-actual.png), [390px chat](../evidence/INT-05.01/chat-mobile.png), visually inspected. Keep Mac/Teal shell, KB reader and Phase A assistant columns. Full action/activity composition is .02, not claimed complete here. Native backend lacks collection/chat display names, so stable shortened record identity is shown rather than fabricated titles. State labels derive from actual enums with semantic color. No pixel-perfect/PO approval claim. CodeGraph did not return; bounded source fallback used. Existing Impeccable craft floor and approved design applied; unavailable context engine was not installed outside workspace.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no open .01 technical failure; Parent incomplete pending .02/.03 and PO review.
+- Required resolution / owner: Codex continues .02 under whole-Parent authorization. Default trusted provider is unavailable until verified configuration; manual forms remain usable. .03 reuses D-39 live evidence and shared free-only budget, not a paid call merely for UI rendering.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [INT-05.01](../tasks/INT-05.01.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: [backend JUnit](../evidence/INT-05.01/backend-junit.xml), reference/native screenshots above; exact browser/API assertions in linked source files. No standalone report Markdown.
+- Commit / build / environment: e765934 pushed on phase-c/int-05-assistant-knowledge-integration; remote verified e765934e301cea288fd2719560329cafcf45e0ad; baseline main 0243c627 after merged PR #93. Native Chrome/PG55433; test schema removed after each run. Old INT-04 local API/web stopped to prevent cross-schema testing, old data retained. No stable new PO app until final Parent handoff; no Parent PR yet.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: populated with this report and verified code delivery.
+- Execution-board task row: INT-05.01 review, .02/.03 pending, owner PO; totals 211 done, 1 review, 18 pending.
+- Current context: merged predecessor, current branch/results/report and resumed next step; old local app explicitly stopped/historical.
+- Parent state: EPIC_IN_PROGRESS in registry; no early Parent closure.
+
+#### 10. Next step
+
+- Next eligible task / resume step: INT-05.02, confirmed native action cards and independent activity.
+- Eligibility / remaining prerequisite: .01 technical checks passed; whole Parent/grouped review authorized. PO acceptance still pending; no next Parent started.
+
+
+<a id="task-int-05-02-attempt-01"></a>
+
+### INT-05.02 - Attempt 01 - 2026-12-09
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-05.02/attempt-01
+- Task: [INT-05.02](../tasks/INT-05.02.md); Parent INT-05, Phase C; Executor Codex; Owner PO.
+- State before / after: pending / review, through in-progress. Whole Parent/grouped acceptance authorized; .01 technical checks passed. PO acceptance pending.
+
+#### 2. Scope and delivered result
+
+Native ticket draft/files, ticket/task action preview/edit/explicit confirmation, digest/version/TTL, same-key unknown replay and saved outcomes are connected. Independent role-scoped activity/run reads and secure management-form metadata are separate from chat. Native reply composer handoff is wired with a second empty-composer check; its browser proof is deferred to .03. No model write, borrowed automation grant or automatic submission.
+
+#### 3. Changed files and key symbols
+
+| Paths | Result |
+| --- | --- |
+| frontend/features/assistant/real-confirmed-actions.tsx | Native preview/confirmation, frozen body/key/files, expiry, saved outcomes |
+| real-assistant-activity.tsx; real-assistant.tsx | Independent activity, allowlisted management handoff, current role checks |
+| real-draft-handoff.tsx; tickets/intake/real-ticket-detail.tsx; auth/real-workspace-entry.tsx | Deliberate current-source draft insertion into native composer |
+| frontend/lib/api/query-client.ts; query-client.test.ts; real-private-read.ts | Immediate 401 clear/abort; old ignored-abort response cannot restore private data |
+| backend/assistant/storage.py; work_management/service.py; organization/http.py | Conversation ticket identity; optional current-scope ticket_id task filter before pagination |
+| docs/api/openapi.json; generate_frontend_contract.py; contract.generated.ts | Additive native DTO/query synchronization; 72 reviewed operations |
+
+#### 4. Acceptance and expected/actual results
+
+| Acceptance | Expected / actual | Outcome |
+| --- | --- | --- |
+| Confirmed native actions | Preview has no domain effect; edit changes digest/version and clears acknowledgement; native confirm persists | pass |
+| Lost response | Native commit followed by lost response; same key/body retries; exactly one ticket and one attachment | pass |
+| Current authority/stale/TTL | Version conflict rejected without comment; server checks ownership/expiry/scope; drafts retained | pass |
+| Independent activity/management | Current API activity remains independent; Admin sends only intent metadata and opens secure user screen, no password in chat | pass |
+| Parent provider/cited cases | Deferred to .03, no fresh live call | not-run |
+
+#### 5. Verification results
+
+| Working directory / exact command | Actual | Outcome |
+| --- | --- | --- |
+| src/backend: .venv/Scripts/python.exe -m pytest tests/test_assistant_ticket_actions.py tests/test_assistant_task_actions.py tests/test_assistant_ticket_drafts.py tests/test_assistant_management_forms.py tests/test_assistant_workspace.py -q --junitxml=../../docs/implementation/evidence/INT-05.02/backend-junit.xml | 11 passed, 1 existing Starlette deprecation warning, 16.00s | pass |
+| src/backend: .venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-assistant-actions.spec.ts | Native Chrome, isolated PG schema: 1 passed, 7.3s scenario / 10.5s total | pass |
+| src/frontend: pnpm.cmd test; pnpm.cmd typecheck; scoped pnpm.cmd exec eslint affected assistant/query/spec files | 136 tests passed; types and ESLint passed | pass |
+| src/backend: .venv/Scripts/python.exe -m ruff check affected Python; .venv/Scripts/python.exe -m mypy app | Ruff passed, mypy 107 files passed | pass |
+| root: src/backend/.venv/Scripts/python.exe docs/api/generate_frontend_contract.py --runtime TEMP/int05-runtime-openapi.json | 72 reviewed operations match; generator dependency ListScope added after initial missing-schema failure | pass |
+| Final Parent regression/build/provider browser | Deferred until .03 | not-run |
+
+Earlier browser failures were fixture New-to-InProgress missing Open, wrong fixture priority HTTP method, expected conflict code mismatch (actual STALE_VERSION), and exact-label locator for management select. Fixed and final rerun passed; failed attempts are not counted as passes. Literal Vietnamese text corrupted through shell encoding was corrected using Unicode-safe patches.
+
+#### 6. Review
+
+Codex self-review only, PO pending. Own form drafts remain mounted through source revalidation; private remote receipts hide until current authority is rechecked. Sensitive 401 clears cache immediately, aborts reads and notifies session store; late previous responses are discarded. 403/404/409 trigger private source revalidation. Native server independently checks actor/current source/plan/dependencies; chat never grants a background authority. Safe Admin metadata contains only intent. Browser uses controlled native domain data, not UI demo stores. Reference v1.3 layout retained; screenshots below show native receipt and independent activity; no PO visual acceptance claim. Saved outcome recovery is available while the card is mounted; no browser reload persistence claim.
+
+#### 7. Remaining blockers and decisions
+
+No open .02 technical failure. Parent incomplete until .03 cited/provider/current-source/handoff evidence and final regression. Existing D-39 free-only budget applies; no new paid/live call for UI rendering.
+
+#### 8. Artifacts and evidence
+
+[JUnit](../evidence/INT-05.02/backend-junit.xml), [native receipt](../evidence/INT-05.02/ticket-receipt-actual.png), [independent activity](../evidence/INT-05.02/independent-activity-actual.png). Browser source: src/frontend/e2e/real-assistant-actions.spec.ts. Code commit 6b19568; contract dependency/report follow-up delivered on same branch phase-c/int-05-assistant-knowledge-integration. No Parent PR yet.
+
+#### 9. Execution record synchronization
+
+INT-05.02 card/report populated, board .01/.02 review, .03 in-progress; totals 211 done, 2 review, 1 in-progress, 16 pending. Current context updated. Parent EPIC_IN_PROGRESS; no PO acceptance inferred.
+
+#### 10. Next step
+
+Continue INT-05.03 under whole-Parent authorization after these passing checks. No INT-06 implementation. Final group review only when every required check has actual evidence.
+
+<a id="task-int-05-03-attempt-01"></a>
+
+### INT-05.03 - Attempt 01 - 2026-12-09T23:04:00+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-05.03/attempt-01
+- Task: [INT-05.03](../tasks/INT-05.03.md); Parent INT-05 — Connect knowledge, assistant and confirmed action forms; Phase C.
+- Executor: Codex; Owner: PO.
+- State before / after: pending / review, qua in-progress. .01/.02 đã đạt kiểm tra trước khi triển khai .03 theo ủy quyền nghiệm thu chung Parent.
+- Kết thúc: 2026-12-09T23:04:00+07:00. Có ngắt phiên giữa quá trình; tiếp tục từ code/bằng chứng cũ, không triển khai lại.
+- Đây là báo cáo tổng hợp bàn giao Parent; chưa phải nghiệm thu PO hoặc xác nhận merge.
+
+#### 2. Scope and delivered result
+
+| Hạng mục | Chức năng thực hiện | Trạng thái thực tế |
+| --- | --- | --- |
+| INT-05.01 | KB Published/phiên bản, quyền author/publish/access hiện tại, ACL/thu hồi/ngừng; hội thoại riêng, lịch sử có kiểm tra nguồn, trạng thái provider và cấu hình Admin | Đã triển khai, kiểm tra đạt; review |
+| INT-05.02 | Thẻ tạo ticket kèm tệp, thao tác ticket/task theo actor hiện tại; xem trước/sửa/digest/version/TTL/xác nhận; khôi phục kết quả; form quản lý an toàn và hoạt động độc lập | Đã triển khai, kiểm tra đạt; review |
+| INT-05.03 | Câu trả lời có nguồn được phép, mất phản hồi/replay, lỗi provider, thu hồi nguồn, chèn nháp không tự gửi; hồi quy và ứng dụng nghiệm thu | Đã triển khai, kiểm tra đạt; review |
+| Parent INT-05 | Hoàn thành scope kỹ thuật của ba task và ba tiêu chí Parent | Đủ bằng chứng để PO review; EPIC_IN_PROGRESS, chưa done |
+
+Bản thật dùng API và dữ liệu backend; không fallback sang DEMO khi API lỗi. Model không trực tiếp ghi nghiệp vụ. Chat không cấp quyền automation, không mượn grant chạy nền và xóa chat không hủy task/lượt chạy. Form thủ công vẫn dùng được khi trợ lý chưa khả dụng.
+
+#### 3. Changed files and key symbols
+
+| File/nhóm file chính | Nội dung và mục đích |
+| --- | --- |
+| src/frontend/src/features/knowledge/real-knowledge.tsx | KB thật, quản lý phiên bản/xuất bản/ACL/ngừng, kiểm tra lại nguồn hiện tại; giữ bản đang soạn |
+| src/frontend/src/features/assistant/real-assistant.tsx; real-private-read.ts; real-record-choices.tsx | Hội thoại riêng, đọc lịch sử đã kiểm tra quyền, link nguồn có xác minh; chọn summary/reply_draft theo ticket; cảnh báo không nhập bí mật |
+| real-confirmed-actions.tsx; real-draft-handoff.tsx | Thẻ native có xác nhận, frozen body/key/files, expiry và outcome; chèn vào composer chỉ khi vẫn trống, không tự gửi |
+| real-assistant-activity.tsx | Hoạt động theo vai trò, chọn ticket xem tiến độ requester, bước điều phối theo backend, phân biệt quyết định/kết quả, metadata form quản lý chỉ gửi intent |
+| auth/real-workspace-entry.tsx; tickets/intake/real-ticket-detail.tsx; lib/api/query-client.ts | Adapter theo phiên, composer native; 401 xóa cache/abort ngay và bỏ kết quả cũ sau đổi phiên |
+| src/backend/app/modules/knowledge/sources.py; assistant/storage.py; organization/http.py; work_management/service.py | Discovery đúng grant, availability tối thiểu, ticket_id của chat và lọc task theo ticket trước phân trang trong phạm vi actor |
+| docs/api/openapi.json; generate_frontend_contract.py; frontend/lib/api/contract.generated.ts | Đồng bộ DTO/query bổ sung; 72 operation được đối chiếu runtime |
+| src/backend/tests/int05_provider_fixture.py; int05_review.py; real_auth_browser.py; frontend/e2e/real-assistant-*.spec.ts | Harness PostgreSQL/pgvector thật và provider mô phỏng có guard; app review cục bộ; không thêm fixture endpoint vào ứng dụng |
+
+**API bàn giao**
+
+| Method/path | Vai trò/hành vi |
+| --- | --- |
+| GET /assistant/availability | Mọi phiên hợp lệ; chỉ enabled/available, không trả key/config quản trị |
+| GET /knowledge/editorial | Manager/Admin nhưng vẫn cần grant hợp lệ, đúng collection/article; không có Admin bypass |
+| GET /assistant/conversations/{id} | Owner-only; DTO thêm ticket_id; người khác 404 |
+| GET /tasks?ticket_id=... | Lọc bổ sung trước count/page trong phạm vi task hiện tại; không mở rộng quyền |
+| POST /assistant/conversations/{id}/messages; GET .../messages; POST .../draft-handoff | Kết quả/handoff đều kiểm tra lại nguồn và audience; không trực tiếp submit comment |
+| POST /assistant/ticket-drafts, /assistant/ticket-actions, /assistant/task-actions; PATCH /{id}; POST /{id}/confirm; GET /{id}/outcome | Adapter nối endpoint đã có; actor/version/digest/TTL/idempotency do server kiểm tra. Stale hoặc quyền thay đổi không ghi nghiệp vụ |
+| POST /assistant/management-forms; GET /assistant/workspace/activity; GET /assistant/workspace/runs/{id} | Metadata intent và read model hiện tại; trạng thái duyệt khác kết quả thực thi |
+| DELETE /assistant/conversations/{id} | 204 là thành công thật; không xóa ticket/tệp/task/run |
+
+Không thêm migration hoặc cấu hình bí mật trong trình duyệt. Chi tiết .01/.02: [báo cáo .01](#task-int-05-01-attempt-01), [báo cáo .02](#task-int-05-02-attempt-01).
+
+#### 4. Acceptance and expected/actual results
+
+| Tiêu chí/case liên quan | Kỳ vọng và kết quả quan sát | Kết luận |
+| --- | --- | --- |
+| Parent 1; TC-AI01/02/11 | Backend và UI kiểm tra quyền hiện tại; nguồn bị thu hồi không còn link/nội dung cũ; Admin không đọc chat người khác; 401 xóa vùng riêng | pass kỹ thuật |
+| Parent 2; TC-AI07/08/14 | Preview không ghi ticket; sửa đổi digest/version và bỏ acknowledgement; confirm mới ghi. Mất response sau commit/retry cùng key/body vẫn chỉ một ticket và một tệp. Stale bị từ chối, giữ nội dung soạn | pass kỹ thuật |
+| TC-AI03/05/06 | Handoff đúng audience và ticket snapshot, không tự gửi/ghi đè; comment/SLA thay đổi chỉ qua native submit hợp lệ | pass API hồi quy; browser đã chèn và sửa nháp, xác nhận chưa có comment |
+| Parent 3; TC-AI10/11/13 | Provider lỗi/unknown không biến thành thành công; manual form và activity vẫn có. Xóa chat giữ task In Progress và danh sách run nguyên vẹn | pass API và browser |
+| TC-AI04/12 | Nội dung không tin cậy không nâng quyền, không chạy HTML/ảnh/URL tùy ý; unsafe model output bị từ chối, UI cảnh báo không nhập bí mật | pass API hồi quy; UI render text và nguồn allowlist |
+| TC-AI09 | Backend giữ report facts/n=0 không bịa số; frontend report/fact-card reconciliation vẫn thuộc INT-06 | Backend pass; không nhận hoàn thành UI report ngoài scope INT-05 |
+| PO acceptance | PO tự kiểm tra bản bàn giao | not-run; chờ PO, không tự đánh dấu done |
+
+Stepper lấy đúng steps/state backend; fixture không có ngoại lệ có bốn bước. Không tự bịa thêm bước duyệt và không coi Approved/Processed là effect thành công.
+
+#### 5. Verification results
+
+| Working directory / lệnh hoặc bước kiểm tra | Kết quả thực tế | Outcome |
+| --- | --- | --- |
+| src/backend: ITOH_TEST_DATABASE_URL=PG55433, ITOH_TEST_REDIS_URL=redis://172.28.127.208:56433/0; .venv/Scripts/python.exe -m pytest -q --junitxml=../../docs/implementation/evidence/INT-05.03/backend-full-junit.xml | 160 passed, 1 skipped, 1 warning; 225.10s. Skip duy nhất SIGKILL cần Linux; warning Starlette deprecation sẵn có | pass phần đã chạy; skip ghi riêng |
+| src/backend: PLAYWRIGHT_USE_BUILD=1; ITOH_INT05_PROVIDER_FIXTURE=0; .venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-knowledge.spec.ts e2e/real-assistant-actions.spec.ts | Chrome trên build production, schema cô lập: 2 passed, 12.2s. KB/grants/current source; draft/files/replay/stale; form bảo mật; task; xóa chat giữ run/task; requester progress; stepper | pass |
+| src/backend: PLAYWRIGHT_USE_BUILD=1; ITOH_INT05_PROVIDER_FIXTURE=1; .venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-assistant-citations.spec.ts | 1 passed, 7.5s. Citation, response lost/replay một turn, provider outage, composer do người dùng sửa, thu hồi nguồn và phiên hết hạn | pass |
+| src/frontend: pnpm.cmd test | 136 passed / 24 files; chạy lại sau tiếp tục phiên | pass |
+| src/frontend: pnpm.cmd typecheck; pnpm.cmd exec eslint affected real-assistant/activity/query/spec files | Types/scoped ESLint đạt; production build cũng chạy TypeScript cuối | pass |
+| src/frontend: ITOH_AUTH_MODE=real, ITOH_BACKEND_ORIGIN=http://127.0.0.1:8101; pnpm.cmd build | Production real-mode build đạt sau bản sửa cuối | pass |
+| src/backend: .venv/Scripts/python.exe -m ruff check app tests/int05_provider_fixture.py tests/int05_review.py tests/real_auth_browser.py tests/test_int05_read_boundaries.py tests/test_assistant_task_actions.py; .venv/Scripts/python.exe -m mypy app | Ruff đạt; mypy 107 app files đạt | pass |
+| Root: src/backend/.venv/Scripts/python.exe docs/api/generate_frontend_contract.py --runtime TEMP/int05-runtime-openapi.json | 72 reviewed operations match | pass |
+| App review thật: Chrome đăng nhập lần lượt requester/technician/it_manager/admin, mở /assistant, chuyển Hoạt động/Hội thoại ở 390px | Cả bốn vai trò đạt; không tràn ngang; provider synthetic ready. Có review-smoke.json | pass |
+| Live Gemini mới, SIGKILL Linux và production deployment | Không chạy trong lượt này; không tính là đạt | not-run / skip |
+
+Các lỗi đã sửa và chạy lại: fixture transitions phải qua Open; priority dùng POST; mã lỗi stale thực tế STALE_VERSION; locator label sau khi có value cần dùng accessible role; phải đợi replay hoàn tất; kiểm tra handoff trước khi ACL thay đổi làm index stale; sửa TypeScript narrowing trong callback stepper; assertion số bước phải theo backend. Lượt full đầu 157 pass/4 skip do dùng nhầm tên biến Redis đã được thay bằng lượt 160 pass/1 skip với cấu hình đúng. Sau ngắt phiên, bật lại container cũ, không tạo lại volume. Lỗi locator Unicode trong shell smoke được sửa bằng escape Unicode và chạy lại đủ bốn vai trò. Những lần lỗi không được tính là pass.
+
+#### 6. Review
+
+- Codex tự đối chiếu code/nghiệp vụ và bấm trình duyệt; **PO chưa nghiệm thu INT-05**.
+- Đã mở HTML v1.3 tương ứng và xem ảnh native: giữ Mac/Teal, bố cục chat/KB; chỉ vùng bước điều phối dùng style coordination hiện có. Có trạng thái done/current/future/failed/unknown riêng; không nhận pixel-perfect hoặc PO visual approval.
+- Backend kiểm tra lại grant/actor/audience/phiên bản tại command và trước khi trả history. UI không render raw send response ngay; đọc lại history đã kiểm tra nguồn. Phiên riêng bị thu hồi không được khôi phục bởi response cũ bỏ qua abort.
+- Current-source revalidation không làm mất bản soạn riêng; 401 xóa cache/ngắt read ngay. Unknown giữ nguyên request body/key, không đổi intent khi chưa xác nhận. Handoff kiểm tra composer còn trống ở cả server và cập nhật state cuối.
+- Phần tài liệu cũ được giữ nguyên nội dung và kiểu xuống dòng; loại bỏ diff định dạng hàng chục nghìn dòng do ghi lại toàn file. Không tạo báo cáo/PR Markdown riêng.
+
+#### 7. Remaining blockers and decisions
+
+- Không còn lỗi kỹ thuật mở trong scope INT-05 đã kiểm tra. Parent chờ PO review, chưa EPIC_DONE.
+- Provider ở app review là transport mô phỏng có kiểm soát trên backend/index thật; **không phải Gemini live**. Production/default không tự nạp fixture; thiếu profile được xác minh thì trợ lý unavailable và form thủ công tiếp tục hoạt động.
+- D-39 cho phép tái sử dụng bằng chứng live: [AI-08.02 attempt-03](#task-ai-08-02-attempt-03), Gemini 3.5 Flash-Lite Free, ba receipt TC-OPS01 1076/856/905 ms, token vào/ra 186/107, 186/140, 148/125, cost_microusd=0. Đây là bằng chứng live lịch sử của tích hợp generation/coordination, không phải một lượt live RAG mới. Các ca citation/failure lượt INT-05 này dùng transport synthetic được ghi rõ.
+- Bằng chứng native browser có sáu reservation synthetic: năm settled, một unknown; measured usage/cost của unknown giữ null, không quy đổi thành 0. Không có request mạng tới provider thật hoặc chi phí trả phí mới.
+- QA-04 vẫn sở hữu gate chất lượng/live-provider/release; INT-06 sở hữu UI dashboard/report facts. Không tự nhận hai gate đó hoàn thành.
+- Bản review không chạy worker nền liên tục; queued run được hiển thị là queued, không bịa đã thực thi. Các worker thực tế đã được kiểm tra trong hồi quy PostgreSQL/Redis.
+
+#### 8. Artifacts and evidence
+
+- [Backend full JUnit](../evidence/INT-05.03/backend-full-junit.xml), [synthetic provider receipts](../evidence/INT-05.03/provider-receipts.json), [4-role/mobile smoke](../evidence/INT-05.03/review-smoke.json).
+- [Câu trả lời có nguồn](../evidence/INT-05.03/cited-answer-actual.png), [nguồn bị thu hồi](../evidence/INT-05.03/revoked-source-actual.png), [composer do người dùng sửa](../evidence/INT-05.03/draft-composer-actual.png), [mobile thực tế](../evidence/INT-05.03/review-mobile-actual.png).
+- Ảnh .01/.02 được làm mới từ production run cuối, giữ trong đúng thư mục evidence hiện có.
+- Code: 4049779993f9a242b338be62af85b9713ae9a6a4, cùng các commit .01 e765934/e98c757 và .02 6b19568/fbdbd0d; branch phase-c/int-05-assistant-knowledge-integration, baseline main 0243c627 sau PR #93 đã merge.
+- Git delivery: code4049779993f9a242b338be62af85b9713ae9a6a4 đã push thành công; git ls-remote xác nhận cùng SHA trên origin/phase-c/int-05-assistant-knowledge-integration. Tài liệu đồng bộ được commit/push sau xác nhận này.
+- PR INT-05 chưa tạo: chờ PO nghiệm thu theo workflow. Main không bị sửa/merge trong lượt này.
+
+**Ứng dụng PO và cách kiểm tra**
+
+- URL: http://127.0.0.1:3101/login; API loopback 8101. Đây là app native cục bộ trên branch hiện tại, schema int01_review_int05_20261209_a1; dữ liệu hoàn toàn giả lập.
+- Tài khoản: requester@integration.invalid, technician@integration.invalid, it_manager@integration.invalid, admin@integration.invalid. Mật khẩu chung cục bộ: Review-INT05!2026. Đây không phải tài khoản production.
+- Requester: mở KB đọc bài INT05 synthetic cited checklist; mở AI Workspace/tạo chat/đặt câu hỏi và mở nguồn; chọn ticket trong vùng hoạt động để xem tiến độ. Dùng thẻ Tạo yêu cầu, sửa preview rồi xác nhận; chỉ sau confirm mới có ticket thật trong schema giả lập.
+- Technician: tạo chat PUBLIC liên quan INT05 synthetic draft handoff ticket, chọn Soạn bản nháp phản hồi, gửi yêu cầu; mở composer, chèn và sửa nội dung. Kiểm tra chưa có comment cho đến khi dùng preview/xác nhận gửi riêng của form native.
+- Manager/Admin: mở chức năng theo grant hiện tại, kiểm tra activity và form quản lý; Admin chọn Tạo người dùng để mở màn bảo mật, không nhập dữ liệu quản trị vào chat. Trong stepper, đánh giá quyết định và kết quả thực thi riêng.
+- App review sau resume dùng fixture trả lời kiểm soát; lỗi provider đã được kiểm tra ở harness cô lập, không giả vờ đang có outage của Gemini.
+- Khôi phục API khi cần: từ src/backend đặt ITOH_TEST_DATABASE_URL, ITOH_REAL_E2E_SCHEMA ở trên, ITOH_PRIVATE_ATTACHMENT_ROOT trỏ thư mục tệp synthetic cục bộ, rồi chạy .venv/Scripts/python.exe tests/int05_review.py serve. Không chạy lại bootstrap trên schema có sẵn. Frontend dùng real mode/backend origin ở trên và pnpm.cmd start --hostname 127.0.0.1 --port 3101. Cửa sổ provider synthetic có TTL 8 giờ từ lúc seed; khi hết hạn UI báo unavailable đúng quy tắc, không tự gia hạn như một quota thật.
+
+#### 9. Execution record synchronization
+
+- Ba task card cùng liên kết báo cáo .03 tổng hợp; giữ link attempt riêng của .01/.02.
+- Execution-board: INT-05.01/.02/.03 đều review; tổng 211 done, 3 review, 16 pending; không còn task in-progress của INT-05.
+- current-context: báo cáo mới nhất, URL/tài khoản/giới hạn/nhánh và bước tiếp theo được đồng bộ.
+- Parent registry và handoff INT-05: EPIC_IN_PROGRESS chờ PO; chưa done hoặc merge. Tài liệu Phase B/closure phụ thuộc không được tự đánh dấu nghiệm thu.
+
+#### 10. Next step
+
+PO nghiệm thu cả Parent INT-05. Sau khi PO chốt mới cập nhật ba leaf done/Parent EPIC_DONE và tạo một PR Parent với title tiếng Anh, description tiếng Việt đầy đủ, trạng thái DONE nổi bật và API matrix. INT-06 là Parent tiếp theo; INT-06.01 cần INT-05.03 và OPS-16.02 done, bắt đầu sau nghiệm thu/bàn giao và lệnh triển khai tiếp. Chưa triển khai INT-06.
+
+<a id="int05-po-acceptance"></a>
+
+### INT-05 - PO acceptance - 2026-12-09T23:14:36+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-05/po-acceptance
+- Parent INT-05, Phase C; tasks INT-05.01/.02/.03; owner PO; executor Codex.
+- PO xác nhận: “vậy chốt done, tạo PR”. Ba leaf review → done; Parent EPIC_IN_PROGRESS → EPIC_DONE.
+- Báo cáo này bổ sung nghiệm thu, không sửa kết quả kiểm thử lịch sử.
+
+#### 2. Scope and delivered result
+
+| Hạng mục | Chức năng | Trạng thái |
+| --- | --- | --- |
+| INT-05.01 | KB/phiên bản/quyền hiện tại, owner-only chat, nguồn và availability | **DONE**, PO đã nghiệm thu |
+| INT-05.02 | Native ticket/task cards có preview/xác nhận/receipt, handoff quản lý và activity độc lập | **DONE**, PO đã nghiệm thu |
+| INT-05.03 | Cited output, provider failure/unknown, thu hồi nguồn, composer không tự gửi và kiểm tra Parent | **DONE**, PO đã nghiệm thu |
+| Parent INT-05 | Tích hợp kho tri thức, trợ lý và thao tác nghiệp vụ có xác nhận | **EPIC_DONE**, chờ PR review/merge |
+
+#### 3. Changed files and key symbols
+
+Chỉ cập nhật tài liệu nghiệm thu: ba task card, docs/implementation/README.md, 07-integration.md, workflow/execution-board.md, current-context.md và task-history.md. Không thay đổi code hoặc dependency để xử lý cảnh báo Starlette trong lượt chốt này.
+
+#### 4. Acceptance and expected/actual results
+
+PO đã nghiệm thu cả scope và chốt done sau [FINAL REPORT](#task-int-05-03-attempt-01) và trao đổi giới hạn/cảnh báo. Agent kiểm tra kỹ thuật, PO nghiệm thu, GitHub merge là ba mốc riêng. PR chưa merge.
+
+#### 5. Verification results
+
+| Kiểm tra | Kết quả thực tế | Trạng thái |
+| --- | --- | --- |
+| Hồi quy PostgreSQL/Redis | 160 pass, 1 Linux-only skip, 1 cảnh báo Starlette | Đã chạy trước nghiệm thu |
+| Frontend | 136 pass; types/scoped lint/build đạt | Đã chạy trước nghiệm thu |
+| Chrome production/native | 3 luồng đạt; smoke4 vai trò/mobile đạt | Đã chạy trước nghiệm thu |
+| Ruff/mypy/runtime | Đạt; mypy107 files; runtime72 operations match | Đã chạy trước nghiệm thu |
+| Chạy lại ứng dụng trong lượt chốt | Không chạy, chỉ đổi tài liệu | not-run |
+| Tài liệu | Kiểm tra board/registry/card/history/context, diff và liên kết trước commit | Thực hiện trong lượt bàn giao |
+
+#### 6. Review
+
+PO chốt DONE rõ ràng. Giữ kết quả/ảnh/usage thật trong [báo cáo tổng hợp](#task-int-05-03-attempt-01). Description PR phải đủ tám mục tiếng Việt, title tiếng Anh, từng leaf và Parent có **DONE/EPIC_DONE** nổi bật, kèm API matrix, pass/skip/not-run, giới hạn và yêu cầu merge.
+
+#### 7. Remaining blockers and decisions
+
+Không có lỗi kỹ thuật mở đã biết trong scope INT-05. Cảnh báo deprecation Starlette/httpx vẫn tồn tại, không tự đổi dependency trong lượt nghiệm thu. SIGKILL Linux chưa chạy. Native-browser provider synthetic, không có Gemini live mới; tái sử dụng D-39 như báo cáo. QA-04/release và INT-06 giữ scope riêng. Không chạy worker liên tục trong app review. Các giới hạn này đã công bố trước khi PO chốt; không gọi là production-ready.
+
+#### 8. Artifacts and evidence
+
+[FINAL REPORT và bằng chứng](#task-int-05-03-attempt-01); [full JUnit](../evidence/INT-05.03/backend-full-junit.xml); [provider receipts synthetic](../evidence/INT-05.03/provider-receipts.json); [smoke4 vai trò](../evidence/INT-05.03/review-smoke.json).
+Branch phase-c/int-05-assistant-knowledge-integration từ main0243c627 sau PR93 đã merge, xác minh lại trong lượt này. Code4049779; technical report c412365 đã push. Acceptance commit/push và PR URL sẽ ghi sau khi GitHub xác nhận. Không có PR Markdown riêng, worktree mới, stash, force-push, main push hoặc tự merge.
+
+#### 9. Execution record synchronization
+
+Ba leaf done, Parent EPIC_DONE; board214 done/16 pending trên230 tasks. Card/history/context/registry/Parent handoff đồng bộ nghiệm thu. Các báo cáo trước giữ nguyên lịch sử review. Không tự đóng các Parent backend khác chỉ vì leaf của INT-05 done.
+
+#### 10. Next step
+
+Tạo một PR INT-05 vào main, xác minh title/body/base/head, Markdown tám mục và evidence links; PO review/merge. Xác minh merge trước khi triển khai INT-06 khi được giao. Không tự bắt đầu Parent tiếp theo.
+
+<a id="int05-pr-delivery"></a>
+
+**INT-05 verified PR delivery — 2026-12-09:** [PR #94](https://github.com/congminh1705/IT-Operation-Hub/pull/94) đã tạo và đọc lại từ GitHub: open, merged=false, source phase-c/int-05-assistant-knowledge-integration tại acceptance1fb9398269b33226e6ced46378613b8751c4859a vào main. Title tiếng Anh: feat(assistant): Phase C | INT-05 | Integrate scoped knowledge and confirmed native actions. Body tiếng Việt khớp nội dung gửi, đủ tám mục theo workflow; bảng có ba leaf **DONE** và Parent **EPIC_DONE**, API operation matrix, kiểm tra/evidence/giới hạn, PO acceptance khác merge. GitHub Markdown renderer xác nhận tám h2 và DONE/EPIC_DONE in đậm. Ba card/current-context/Parent handoff đồng bộ PR link bằng commit tài liệu sau khi tạo. Không đổi code hoặc chạy lại ứng dụng trong bước link-only. PO review/merge; xác minh merge trước Parent tiếp theo được giao. Main chưa thay đổi.

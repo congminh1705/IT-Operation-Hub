@@ -13,6 +13,11 @@ import { RealAutomationPolicies } from "@/features/automation/real-automation-po
 import { RealAutomationRuns } from "@/features/automation/real-automation-runs";
 import { RealApprovals } from "@/features/automation/real-approvals";
 import { RealAssets } from "@/features/assets/real-assets";
+import { RealKnowledge } from "@/features/knowledge/real-knowledge";
+import {
+  RealAssistant,
+  RealAssistantSettings,
+} from "@/features/assistant/real-assistant";
 import { Feedback } from "@/components/feedback/feedback";
 import {
   WorkspacePage,
@@ -112,6 +117,46 @@ export function RealWorkspaceEntry({
           <p>Đã xác thực đăng nhập với {state.user.email}.</p>
         ) : pathname === "/tickets" ? (
           <RealTicketList user={state.user} search={search} />
+        ) : pathname === "/knowledge" ? (
+          <RealKnowledge
+            key={JSON.stringify([
+              state.user.id,
+              state.user.role,
+              state.user.version,
+              search.id,
+              search.version,
+              search.edit,
+            ])}
+            user={state.user}
+            id={typeof search.id === "string" ? search.id : undefined}
+            version={
+              typeof search.version === "string" &&
+              /^[1-9]\d*$/.test(search.version)
+                ? Number(search.version)
+                : undefined
+            }
+            edit={search.edit === "1"}
+          />
+        ) : pathname === "/assistant" ? (
+          <RealAssistant
+            key={JSON.stringify([
+              state.user.id,
+              state.user.role,
+              state.user.version,
+              search.id,
+            ])}
+            user={state.user}
+            id={typeof search.id === "string" ? search.id : undefined}
+          />
+        ) : pathname === "/admin/assistant" ? (
+          state.user.role === "ADMIN" ? (
+            <RealAssistantSettings
+              key={JSON.stringify([state.user.id, state.user.version])}
+              user={state.user}
+            />
+          ) : (
+            <Feedback kind="forbidden" />
+          )
         ) : pathname === "/assets" ? (
           <RealAssets
             key={JSON.stringify([
@@ -221,6 +266,17 @@ export function RealWorkspaceEntry({
             ])}
             id={pathname.slice("/tickets/".length)}
             user={state.user}
+            assistantDraft={
+              typeof search.assistant_chat === "string" &&
+              /^[0-9a-f-]{36}$/.test(search.assistant_chat) &&
+              typeof search.assistant_turn === "string" &&
+              /^[0-9a-f-]{36}$/.test(search.assistant_turn)
+                ? {
+                    chatId: search.assistant_chat,
+                    turnId: search.assistant_turn,
+                  }
+                : undefined
+            }
           />
         ) : pathname === "/profile" ? (
           <ProfileEditor
