@@ -5,7 +5,7 @@ from datetime import datetime
 from json import dumps
 from urllib.parse import urlencode
 
-from pydantic import BaseModel, ConfigDict, JsonValue
+from pydantic import BaseModel, ConfigDict, Field, JsonValue
 from sqlalchemy.orm import Session
 
 from app.modules.auth.models import Account
@@ -39,6 +39,10 @@ ORG_METRICS = (
     | {metric.value for metric in CoordinationMetric}
     | {"MET22"}
 )
+
+
+class ReportFactsQuery(ReportPeriodFilters):
+    metric_id: str = Field(min_length=5, max_length=5)
 
 
 class ReportFacts(BaseModel):

@@ -45,15 +45,19 @@ export function RealRecordChoices({
   name,
   label,
   multiple = false,
+  initialId = "",
 }: {
   user: UserView;
   path: TicketPath;
   name: string;
   label: string;
   multiple?: boolean;
+  initialId?: string;
 }) {
   const [page, setPage] = useState(1);
-  const [selected, setSelected] = useState<Record<string, string>>({});
+  const [selected, setSelected] = useState<Record<string, string>>(() =>
+    initialId ? { [initialId]: initialId } : {},
+  );
   const result = usePrivateRead<{
     items: { id: string; name?: string; title?: string; code?: string }[];
     total: number;

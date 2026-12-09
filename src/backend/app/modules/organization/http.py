@@ -75,6 +75,11 @@ from app.modules.assistant import storage as chats
 from app.modules.assistant import task_actions as task_cards
 from app.modules.assistant import ticket_actions as card_actions
 from app.modules.assistant import ticket_drafts as drafts
+from app.modules.assistant.report_facts import (
+    ReportFacts,
+    ReportFactsQuery,
+    read_report_facts,
+)
 from app.modules.assistant.ticket_assistance import DraftHandoff, DraftInsertion
 from app.modules.attachments import service as attachments
 from app.modules.attachments.storage import (
@@ -511,6 +516,20 @@ def organization_router(
     assistant_errors: dict[int | str, dict[str, Any]] = {
         code: {"model": Error} for code in (401, 403, 404, 409, 422, 503)
     }
+
+    @router.get(
+        "/assistant/report-facts",
+        operation_id="getAssistantReportFacts",
+        response_model=ReportFacts,
+        tags=["Operations"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def assistant_report_facts(request: Request, filters: Annotated[ReportFactsQuery, Query()]) -> Response:
+        from app.modules.reports.tickets import ReportPeriodFilters
+
+        period = ReportPeriodFilters.model_validate(filters.model_dump(exclude={"metric_id"}))
+        return query(request, lambda db, actor: read_report_facts(db, actor, filters.metric_id, period, read_utc(configured().clock)), admin=False, consistent_snapshot=True)
 
     @router.get(
         "/reports",

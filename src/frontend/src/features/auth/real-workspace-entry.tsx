@@ -14,6 +14,11 @@ import { RealAutomationRuns } from "@/features/automation/real-automation-runs";
 import { RealApprovals } from "@/features/automation/real-approvals";
 import { RealAssets } from "@/features/assets/real-assets";
 import { RealKnowledge } from "@/features/knowledge/real-knowledge";
+import { RealPersonalDashboard } from "@/features/reports/real-personal-dashboard";
+import {
+  RealReports,
+  RealReportExplanation,
+} from "@/features/reports/real-reports";
 import {
   RealAssistant,
   RealAssistantSettings,
@@ -114,7 +119,21 @@ export function RealWorkspaceEntry({
       search={search}
       content={
         pathname === "/dashboard" ? (
-          <p>Đã xác thực đăng nhập với {state.user.email}.</p>
+          state.user.role === "REQUESTER" ||
+          state.user.role === "TECHNICIAN" ? (
+            <RealPersonalDashboard
+              key={JSON.stringify([
+                state.user.id,
+                state.user.role,
+                state.user.version,
+              ])}
+              user={state.user}
+            />
+          ) : (
+            <RealReports user={state.user} search={search} dashboard />
+          )
+        ) : pathname === "/reports" ? (
+          <RealReports user={state.user} search={search} />
         ) : pathname === "/tickets" ? (
           <RealTicketList user={state.user} search={search} />
         ) : pathname === "/knowledge" ? (
@@ -138,16 +157,21 @@ export function RealWorkspaceEntry({
             edit={search.edit === "1"}
           />
         ) : pathname === "/assistant" ? (
-          <RealAssistant
-            key={JSON.stringify([
-              state.user.id,
-              state.user.role,
-              state.user.version,
-              search.id,
-            ])}
-            user={state.user}
-            id={typeof search.id === "string" ? search.id : undefined}
-          />
+          <>
+            {search.source === "report" && (
+              <RealReportExplanation user={state.user} search={search} />
+            )}
+            <RealAssistant
+              key={JSON.stringify([
+                state.user.id,
+                state.user.role,
+                state.user.version,
+                search.id,
+              ])}
+              user={state.user}
+              id={typeof search.id === "string" ? search.id : undefined}
+            />
+          </>
         ) : pathname === "/admin/assistant" ? (
           state.user.role === "ADMIN" ? (
             <RealAssistantSettings
