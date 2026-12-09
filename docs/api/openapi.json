@@ -4533,94 +4533,94 @@
       }
     },
     "/tickets/{id}/assignment-options": {
-        "get": {
-          "tags": [
-            "Administration",
-            "Tickets"
-          ],
-          "summary": "Ticket Assignment Options",
-          "operationId": "listTicketAssignmentOptions",
-          "security": [
-            {
-              "SessionCookie": []
-            }
-          ],
-          "parameters": [
-            {
-              "name": "id",
-              "in": "path",
-              "required": true,
-              "schema": {
-                "type": "string",
-                "format": "uuid",
-                "title": "Id"
-              }
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Successful Response",
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "$ref": "#/components/schemas/AssignmentOptions"
-                  }
-                }
-              }
-            },
-            "401": {
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "$ref": "#/components/schemas/Error"
-                  }
-                }
-              },
-              "description": "Unauthorized"
-            },
-            "403": {
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "$ref": "#/components/schemas/Error"
-                  }
-                }
-              },
-              "description": "Forbidden"
-            },
-            "404": {
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "$ref": "#/components/schemas/Error"
-                  }
-                }
-              },
-              "description": "Not Found"
-            },
-            "422": {
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "$ref": "#/components/schemas/Error"
-                  }
-                }
-              },
-              "description": "Unprocessable Content"
-            },
-            "503": {
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "$ref": "#/components/schemas/Error"
-                  }
-                }
-              },
-              "description": "Service Unavailable"
+      "get": {
+        "tags": [
+          "Administration",
+          "Tickets"
+        ],
+        "summary": "Ticket Assignment Options",
+        "operationId": "listTicketAssignmentOptions",
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
             }
           }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentOptions"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
         }
-      },
+      }
+    },
     "/tickets/{id}/assignment": {
       "post": {
         "operationId": "assignTicket",
@@ -5348,8 +5348,8 @@
         ],
         "x-data-scope": "Parent/comment audience verified; max 10 MB/file; one file per operation, up to 5 accepted in one user action.",
         "x-implementation-status": "implemented",
-        "x-source-use-cases": "UC15\u00e2\u20ac\u201c17",
-        "x-business-rules": "BR-06\u00e2\u20ac\u201c08; parent-content scope"
+        "x-source-use-cases": "UC15â€“17",
+        "x-business-rules": "BR-06â€“08; parent-content scope"
       },
       "get": {
         "tags": [
@@ -5502,8 +5502,8 @@
         ],
         "x-data-scope": "Current parent content scope, no public object URL; safe Content-Disposition, nosniff.",
         "x-implementation-status": "implemented",
-        "x-source-use-cases": "UC15\u00e2\u20ac\u201c17",
-        "x-business-rules": "BR-06\u00e2\u20ac\u201c08; parent-content scope"
+        "x-source-use-cases": "UC15â€“17",
+        "x-business-rules": "BR-06â€“08; parent-content scope"
       }
     },
     "/tickets/{id}/plans": {
@@ -9489,7 +9489,7 @@
           "ADMIN"
         ],
         "x-data-scope": "Owner from session; INTERNAL only scoped IT for linked ticket.",
-        "x-source-use-cases": "UC-AI01/02/04\u00e2\u20ac\u201c07",
+        "x-source-use-cases": "UC-AI01/02/04â€“07",
         "x-business-rules": "BR-20/21; owner and public/internal",
         "x-implementation-status": "implemented"
       }
@@ -9599,7 +9599,7 @@
           "ADMIN"
         ],
         "x-data-scope": "Owner only; current source visibility rechecked, revoked content redacted.",
-        "x-source-use-cases": "UC-AI01/02/04\u00e2\u20ac\u201c07",
+        "x-source-use-cases": "UC-AI01/02/04â€“07",
         "x-business-rules": "BR-20/21; owner and public/internal",
         "x-implementation-status": "implemented"
       },
@@ -9718,7 +9718,7 @@
           "ADMIN"
         ],
         "x-data-scope": "Owner only; retention/tombstone D-40; never delete Ticket/Task/audit/idempotency evidence.",
-        "x-source-use-cases": "UC-AI01/02/04\u00e2\u20ac\u201c07",
+        "x-source-use-cases": "UC-AI01/02/04â€“07",
         "x-business-rules": "BR-20/21; owner and public/internal",
         "x-implementation-status": "implemented"
       }
@@ -9969,7 +9969,7 @@
           "ADMIN"
         ],
         "x-data-scope": "Owner only; source ACL/current visibility redacted again when reading history. No other users chats.",
-        "x-source-use-cases": "UC-AI01/02/04\u00e2\u20ac\u201c07",
+        "x-source-use-cases": "UC-AI01/02/04â€“07",
         "x-business-rules": "BR-20/21; owner and public/internal",
         "x-implementation-status": "implemented"
       },
@@ -10105,7 +10105,7 @@
           "ADMIN"
         ],
         "x-data-scope": "JSON response, no streaming contract yet; own scope/Published KB/ACL/citations. No secret/internal DEMO leakage.",
-        "x-source-use-cases": "UC-AI01/02/04\u00e2\u20ac\u201c07",
+        "x-source-use-cases": "UC-AI01/02/04â€“07",
         "x-business-rules": "BR-20/21; owner and public/internal",
         "x-implementation-status": "implemented"
       }
@@ -14374,7 +14374,7 @@
         ],
         "x-data-scope": "Safe status only; no credential read endpoint.",
         "x-source-use-cases": "UC-AI08",
-        "x-business-rules": "D-24/33; no secrets or others\u00e2\u20ac\u2122 chats",
+        "x-business-rules": "D-24/33; no secrets or othersâ€™ chats",
         "x-implementation-status": "implemented"
       },
       "patch": {
@@ -14497,7 +14497,7 @@
         ],
         "x-data-scope": "No credential input in chat/API examples; automation policy is distinct MA authority.",
         "x-source-use-cases": "UC-AI08",
-        "x-business-rules": "D-24/33; no secrets or others\u00e2\u20ac\u2122 chats",
+        "x-business-rules": "D-24/33; no secrets or othersâ€™ chats",
         "x-implementation-status": "implemented"
       }
     },
@@ -16620,7 +16620,7 @@
           }
         }
       }
-    },
+    },
     "/assets/ticket-picker": {
       "get": {
         "tags": [
@@ -20121,18 +20121,44 @@
       "AssignmentCompensation": {
         "type": "object",
         "properties": {
-          "expectedVersion": {"type": "integer", "minimum": 1},
-          "assignment_audit_id": {"type": "string", "format": "uuid"},
-          "reason": {"type": "string", "minLength": 10, "maxLength": 10000},
-          "reason_code": {"anyOf": [{"$ref": "#/components/schemas/AuditReason"}, {"type": "null"}]}
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "assignment_audit_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10000
+          },
+          "reason_code": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuditReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
         },
-        "required": ["expectedVersion", "assignment_audit_id", "reason"],
+        "required": [
+          "expectedVersion",
+          "assignment_audit_id",
+          "reason"
+        ],
         "additionalProperties": false
       },
       "TaskAssignment": {
         "properties": {
           "approval_id": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uuid",
             "description": "Approved and current exception proposal for a protected assignment. Applying it preserves the existing lock and consumes the approval."
           },
@@ -20441,8 +20467,14 @@
       },
       "PolicyCreate": {
         "properties": {
-          "publish_onboarding_clarification": {"type": "boolean", "default": false},
-          "activate_onboarding_plan": {"type": "boolean", "default": false},
+          "publish_onboarding_clarification": {
+            "type": "boolean",
+            "default": false
+          },
+          "activate_onboarding_plan": {
+            "type": "boolean",
+            "default": false
+          },
           "team_ids": {
             "items": {
               "type": "string",
@@ -20892,11 +20924,27 @@
       "ApprovalImpact": {
         "type": "object",
         "properties": {
-          "team_id": {"type": "string", "format": "uuid"},
-          "assignee_id": {"type": ["string", "null"], "format": "uuid"},
-          "minutes": {"type": "integer", "minimum": 0}
+          "team_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assignee_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 0
+          }
         },
-        "required": ["team_id", "assignee_id", "minutes"],
+        "required": [
+          "team_id",
+          "assignee_id",
+          "minutes"
+        ],
         "additionalProperties": false
       },
       "ApprovalView": {
@@ -21266,73 +21314,73 @@
         "title": "DraftInsertion"
       },
       "AssignmentOption": {
-          "properties": {
-            "id": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Id"
-            },
-            "name": {
-              "type": "string",
-              "title": "Name"
-            }
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
           },
-          "type": "object",
-          "required": [
-            "id",
-            "name"
-          ],
-          "title": "AssignmentOption"
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
         },
-        "AssignmentMemberOption": {
-          "properties": {
-            "id": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Id"
-            },
-            "name": {
-              "type": "string",
-              "title": "Name"
-            },
-            "team_id": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Team Id"
-            }
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "AssignmentOption"
+      },
+      "AssignmentMemberOption": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
           },
-          "type": "object",
-          "required": [
-            "id",
-            "name",
-            "team_id"
-          ],
-          "title": "AssignmentMemberOption"
-        },
-        "AssignmentOptions": {
-          "properties": {
-            "teams": {
-              "items": {
-                "$ref": "#/components/schemas/AssignmentOption"
-              },
-              "type": "array",
-              "title": "Teams"
-            },
-            "members": {
-              "items": {
-                "$ref": "#/components/schemas/AssignmentMemberOption"
-              },
-              "type": "array",
-              "title": "Members"
-            }
+          "name": {
+            "type": "string",
+            "title": "Name"
           },
-          "type": "object",
-          "required": [
-            "teams",
-            "members"
-          ],
-          "title": "AssignmentOptions"
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          }
         },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "team_id"
+        ],
+        "title": "AssignmentMemberOption"
+      },
+      "AssignmentOptions": {
+        "properties": {
+          "teams": {
+            "items": {
+              "$ref": "#/components/schemas/AssignmentOption"
+            },
+            "type": "array",
+            "title": "Teams"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/AssignmentMemberOption"
+            },
+            "type": "array",
+            "title": "Members"
+          }
+        },
+        "type": "object",
+        "required": [
+          "teams",
+          "members"
+        ],
+        "title": "AssignmentOptions"
+      },
       "AssistantMessage": {
         "properties": {
           "content": {
@@ -26156,8 +26204,14 @@
       },
       "PolicyScope": {
         "properties": {
-          "publish_onboarding_clarification": {"type": "boolean", "default": false},
-          "activate_onboarding_plan": {"type": "boolean", "default": false},
+          "publish_onboarding_clarification": {
+            "type": "boolean",
+            "default": false
+          },
+          "activate_onboarding_plan": {
+            "type": "boolean",
+            "default": false
+          },
           "team_ids": {
             "items": {
               "type": "string",
@@ -27819,6 +27873,13 @@
           "author",
           "publish",
           "access"
+        ]
+      },
+      "ListScope": {
+        "type": "string",
+        "enum": [
+          "mine",
+          "work"
         ]
       }
     }

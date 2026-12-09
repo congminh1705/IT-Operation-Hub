@@ -9,6 +9,9 @@ authority: derived
 
 # Current task context
 
+- INT-05 current: .01 and .02 are review after technical checks; .03 in-progress under whole-Parent/grouped acceptance authorization. .02 native Chrome 1 passed, scoped backend 11 passed, frontend136/types/static checks passed; runtime72 match. Code6b19568 plus follow-up on phase-c/int-05-assistant-knowledge-integration. [Latest report](task-history.md#task-int-05-02-attempt-01). Parent remains EPIC_IN_PROGRESS, PO pending; no INT-05 PR or stable PO app yet. Next: cited output/current source/provider failures and final regression; no INT-06.
+
+
 - FE-09 accepted. [PR #11](https://github.com/congminh1705/IT-Operation-Hub/pull/11) merged at a863bdc and the phase branch was fast-forwarded.
 - FE-10 is EPIC_DONE following joint PO acceptance.
 

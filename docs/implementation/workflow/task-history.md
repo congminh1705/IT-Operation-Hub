@@ -22553,3 +22553,73 @@ Earlier browser attempts found old API port collision, editorial page_size=100 e
 
 - Next eligible task / resume step: INT-05.02, confirmed native action cards and independent activity.
 - Eligibility / remaining prerequisite: .01 technical checks passed; whole Parent/grouped review authorized. PO acceptance still pending; no next Parent started.
+
+
+<a id="task-int-05-02-attempt-01"></a>
+
+### INT-05.02 - Attempt 01 - 2026-12-09
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-05.02/attempt-01
+- Task: [INT-05.02](../tasks/INT-05.02.md); Parent INT-05, Phase C; Executor Codex; Owner PO.
+- State before / after: pending / review, through in-progress. Whole Parent/grouped acceptance authorized; .01 technical checks passed. PO acceptance pending.
+
+#### 2. Scope and delivered result
+
+Native ticket draft/files, ticket/task action preview/edit/explicit confirmation, digest/version/TTL, same-key unknown replay and saved outcomes are connected. Independent role-scoped activity/run reads and secure management-form metadata are separate from chat. Native reply composer handoff is wired with a second empty-composer check; its browser proof is deferred to .03. No model write, borrowed automation grant or automatic submission.
+
+#### 3. Changed files and key symbols
+
+| Paths | Result |
+| --- | --- |
+| frontend/features/assistant/real-confirmed-actions.tsx | Native preview/confirmation, frozen body/key/files, expiry, saved outcomes |
+| real-assistant-activity.tsx; real-assistant.tsx | Independent activity, allowlisted management handoff, current role checks |
+| real-draft-handoff.tsx; tickets/intake/real-ticket-detail.tsx; auth/real-workspace-entry.tsx | Deliberate current-source draft insertion into native composer |
+| frontend/lib/api/query-client.ts; query-client.test.ts; real-private-read.ts | Immediate 401 clear/abort; old ignored-abort response cannot restore private data |
+| backend/assistant/storage.py; work_management/service.py; organization/http.py | Conversation ticket identity; optional current-scope ticket_id task filter before pagination |
+| docs/api/openapi.json; generate_frontend_contract.py; contract.generated.ts | Additive native DTO/query synchronization; 72 reviewed operations |
+
+#### 4. Acceptance and expected/actual results
+
+| Acceptance | Expected / actual | Outcome |
+| --- | --- | --- |
+| Confirmed native actions | Preview has no domain effect; edit changes digest/version and clears acknowledgement; native confirm persists | pass |
+| Lost response | Native commit followed by lost response; same key/body retries; exactly one ticket and one attachment | pass |
+| Current authority/stale/TTL | Version conflict rejected without comment; server checks ownership/expiry/scope; drafts retained | pass |
+| Independent activity/management | Current API activity remains independent; Admin sends only intent metadata and opens secure user screen, no password in chat | pass |
+| Parent provider/cited cases | Deferred to .03, no fresh live call | not-run |
+
+#### 5. Verification results
+
+| Working directory / exact command | Actual | Outcome |
+| --- | --- | --- |
+| src/backend: .venv/Scripts/python.exe -m pytest tests/test_assistant_ticket_actions.py tests/test_assistant_task_actions.py tests/test_assistant_ticket_drafts.py tests/test_assistant_management_forms.py tests/test_assistant_workspace.py -q --junitxml=../../docs/implementation/evidence/INT-05.02/backend-junit.xml | 11 passed, 1 existing Starlette deprecation warning, 16.00s | pass |
+| src/backend: .venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-assistant-actions.spec.ts | Native Chrome, isolated PG schema: 1 passed, 7.3s scenario / 10.5s total | pass |
+| src/frontend: pnpm.cmd test; pnpm.cmd typecheck; scoped pnpm.cmd exec eslint affected assistant/query/spec files | 136 tests passed; types and ESLint passed | pass |
+| src/backend: .venv/Scripts/python.exe -m ruff check affected Python; .venv/Scripts/python.exe -m mypy app | Ruff passed, mypy 107 files passed | pass |
+| root: src/backend/.venv/Scripts/python.exe docs/api/generate_frontend_contract.py --runtime TEMP/int05-runtime-openapi.json | 72 reviewed operations match; generator dependency ListScope added after initial missing-schema failure | pass |
+| Final Parent regression/build/provider browser | Deferred until .03 | not-run |
+
+Earlier browser failures were fixture New-to-InProgress missing Open, wrong fixture priority HTTP method, expected conflict code mismatch (actual STALE_VERSION), and exact-label locator for management select. Fixed and final rerun passed; failed attempts are not counted as passes. Literal Vietnamese text corrupted through shell encoding was corrected using Unicode-safe patches.
+
+#### 6. Review
+
+Codex self-review only, PO pending. Own form drafts remain mounted through source revalidation; private remote receipts hide until current authority is rechecked. Sensitive 401 clears cache immediately, aborts reads and notifies session store; late previous responses are discarded. 403/404/409 trigger private source revalidation. Native server independently checks actor/current source/plan/dependencies; chat never grants a background authority. Safe Admin metadata contains only intent. Browser uses controlled native domain data, not UI demo stores. Reference v1.3 layout retained; screenshots below show native receipt and independent activity; no PO visual acceptance claim. Saved outcome recovery is available while the card is mounted; no browser reload persistence claim.
+
+#### 7. Remaining blockers and decisions
+
+No open .02 technical failure. Parent incomplete until .03 cited/provider/current-source/handoff evidence and final regression. Existing D-39 free-only budget applies; no new paid/live call for UI rendering.
+
+#### 8. Artifacts and evidence
+
+[JUnit](../evidence/INT-05.02/backend-junit.xml), [native receipt](../evidence/INT-05.02/ticket-receipt-actual.png), [independent activity](../evidence/INT-05.02/independent-activity-actual.png). Browser source: src/frontend/e2e/real-assistant-actions.spec.ts. Code commit 6b19568; contract dependency/report follow-up delivered on same branch phase-c/int-05-assistant-knowledge-integration. No Parent PR yet.
+
+#### 9. Execution record synchronization
+
+INT-05.02 card/report populated, board .01/.02 review, .03 in-progress; totals 211 done, 2 review, 1 in-progress, 16 pending. Current context updated. Parent EPIC_IN_PROGRESS; no PO acceptance inferred.
+
+#### 10. Next step
+
+Continue INT-05.03 under whole-Parent authorization after these passing checks. No INT-06 implementation. Final group review only when every required check has actual evidence.
