@@ -78,14 +78,13 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-- Latest Report ID: INT-05.03/attempt-01; [báo cáo Format v1 tổng hợp Parent](../workflow/task-history.md#task-int-05-03-attempt-01).
-- Delivered: native cited outputs/current-source revocation, unknown replay, controlled provider failure, safe native composer handoff; independent activity/stepper and requester progress.
-- Checks: PostgreSQL/Redis 160 passed, 1 Linux-only skipped, 1 existing Starlette warning; frontend136/types/scoped lint/build passed; 3 Chrome production scenarios and 4-role/mobile smoke passed; runtime72 operations matched.
-- Evidence: [JUnit](../evidence/INT-05.03/backend-full-junit.xml), [provider receipts](../evidence/INT-05.03/provider-receipts.json), [app smoke](../evidence/INT-05.03/review-smoke.json). Code4049779; branch phase-c/int-05-assistant-knowledge-integration.
-- State: review, PO pending. Parent EPIC_IN_PROGRESS; không còn thiếu scope kỹ thuật đã phân công, chưa done/PR.
-- Limits: controlled provider trên native backend/index, không có Gemini live mới. Reuse D-39 evidence theo báo cáo; QA-04 release/live gate và INT-06 reporting UI giữ scope riêng.
-- Review app: http://127.0.0.1:3101/login; tài khoản/bước kiểm tra/restart và giới hạn ghi đầy đủ trong báo cáo.
-- Next: PO nghiệm thu; sau chốt mới done/Parent PR. Chưa bắt đầu INT-06.
+- Latest Report ID: INT-05/po-acceptance; [nghiệm thu và bàn giao](../workflow/task-history.md#int05-po-acceptance).
+- Previous technical reports: [scope .01](../workflow/task-history.md#task-int-05-01-attempt-01), [scope .02](../workflow/task-history.md#task-int-05-02-attempt-01), [FINAL REPORT tổng hợp](../workflow/task-history.md#task-int-05-03-attempt-01).
+- PO đã chốt done toàn bộ Parent và yêu cầu tạo PR. INT-05.03 done; INT-05 EPIC_DONE. Nghiệm thu khác merge PR.
+- Checks đã chạy: backend160 pass/1 Linux-only skip/1 Starlette warning; frontend136 pass; 3 Chrome production flows và smoke4 vai trò/mobile pass; build/types/static/runtime72 pass. Không chạy lại kiểm thử ứng dụng khi chỉ cập nhật nghiệm thu.
+- Delivered code4049779, final technical report c412365 trên phase-c/int-05-assistant-knowledge-integration. Giữ giới hạn provider synthetic/no fresh Gemini, QA-04 release gate và INT-06 reporting scope như báo cáo.
+- PR delivery: đang tạo một PR Parent vào main; cập nhật URL sau khi GitHub xác nhận. Không tự merge/main push.
+- Next: PO review/merge PR; chỉ bắt đầu INT-06 theo điều kiện/lệnh riêng.
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
 

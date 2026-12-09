@@ -22754,3 +22754,64 @@ Các lỗi đã sửa và chạy lại: fixture transitions phải qua Open; pri
 #### 10. Next step
 
 PO nghiệm thu cả Parent INT-05. Sau khi PO chốt mới cập nhật ba leaf done/Parent EPIC_DONE và tạo một PR Parent với title tiếng Anh, description tiếng Việt đầy đủ, trạng thái DONE nổi bật và API matrix. INT-06 là Parent tiếp theo; INT-06.01 cần INT-05.03 và OPS-16.02 done, bắt đầu sau nghiệm thu/bàn giao và lệnh triển khai tiếp. Chưa triển khai INT-06.
+
+<a id="int05-po-acceptance"></a>
+
+### INT-05 - PO acceptance - 2026-12-09T23:14:36+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-05/po-acceptance
+- Parent INT-05, Phase C; tasks INT-05.01/.02/.03; owner PO; executor Codex.
+- PO xác nhận: “vậy chốt done, tạo PR”. Ba leaf review → done; Parent EPIC_IN_PROGRESS → EPIC_DONE.
+- Báo cáo này bổ sung nghiệm thu, không sửa kết quả kiểm thử lịch sử.
+
+#### 2. Scope and delivered result
+
+| Hạng mục | Chức năng | Trạng thái |
+| --- | --- | --- |
+| INT-05.01 | KB/phiên bản/quyền hiện tại, owner-only chat, nguồn và availability | **DONE**, PO đã nghiệm thu |
+| INT-05.02 | Native ticket/task cards có preview/xác nhận/receipt, handoff quản lý và activity độc lập | **DONE**, PO đã nghiệm thu |
+| INT-05.03 | Cited output, provider failure/unknown, thu hồi nguồn, composer không tự gửi và kiểm tra Parent | **DONE**, PO đã nghiệm thu |
+| Parent INT-05 | Tích hợp kho tri thức, trợ lý và thao tác nghiệp vụ có xác nhận | **EPIC_DONE**, chờ PR review/merge |
+
+#### 3. Changed files and key symbols
+
+Chỉ cập nhật tài liệu nghiệm thu: ba task card, docs/implementation/README.md, 07-integration.md, workflow/execution-board.md, current-context.md và task-history.md. Không thay đổi code hoặc dependency để xử lý cảnh báo Starlette trong lượt chốt này.
+
+#### 4. Acceptance and expected/actual results
+
+PO đã nghiệm thu cả scope và chốt done sau [FINAL REPORT](#task-int-05-03-attempt-01) và trao đổi giới hạn/cảnh báo. Agent kiểm tra kỹ thuật, PO nghiệm thu, GitHub merge là ba mốc riêng. PR chưa merge.
+
+#### 5. Verification results
+
+| Kiểm tra | Kết quả thực tế | Trạng thái |
+| --- | --- | --- |
+| Hồi quy PostgreSQL/Redis | 160 pass, 1 Linux-only skip, 1 cảnh báo Starlette | Đã chạy trước nghiệm thu |
+| Frontend | 136 pass; types/scoped lint/build đạt | Đã chạy trước nghiệm thu |
+| Chrome production/native | 3 luồng đạt; smoke4 vai trò/mobile đạt | Đã chạy trước nghiệm thu |
+| Ruff/mypy/runtime | Đạt; mypy107 files; runtime72 operations match | Đã chạy trước nghiệm thu |
+| Chạy lại ứng dụng trong lượt chốt | Không chạy, chỉ đổi tài liệu | not-run |
+| Tài liệu | Kiểm tra board/registry/card/history/context, diff và liên kết trước commit | Thực hiện trong lượt bàn giao |
+
+#### 6. Review
+
+PO chốt DONE rõ ràng. Giữ kết quả/ảnh/usage thật trong [báo cáo tổng hợp](#task-int-05-03-attempt-01). Description PR phải đủ tám mục tiếng Việt, title tiếng Anh, từng leaf và Parent có **DONE/EPIC_DONE** nổi bật, kèm API matrix, pass/skip/not-run, giới hạn và yêu cầu merge.
+
+#### 7. Remaining blockers and decisions
+
+Không có lỗi kỹ thuật mở đã biết trong scope INT-05. Cảnh báo deprecation Starlette/httpx vẫn tồn tại, không tự đổi dependency trong lượt nghiệm thu. SIGKILL Linux chưa chạy. Native-browser provider synthetic, không có Gemini live mới; tái sử dụng D-39 như báo cáo. QA-04/release và INT-06 giữ scope riêng. Không chạy worker liên tục trong app review. Các giới hạn này đã công bố trước khi PO chốt; không gọi là production-ready.
+
+#### 8. Artifacts and evidence
+
+[FINAL REPORT và bằng chứng](#task-int-05-03-attempt-01); [full JUnit](../evidence/INT-05.03/backend-full-junit.xml); [provider receipts synthetic](../evidence/INT-05.03/provider-receipts.json); [smoke4 vai trò](../evidence/INT-05.03/review-smoke.json).
+Branch phase-c/int-05-assistant-knowledge-integration từ main0243c627 sau PR93 đã merge, xác minh lại trong lượt này. Code4049779; technical report c412365 đã push. Acceptance commit/push và PR URL sẽ ghi sau khi GitHub xác nhận. Không có PR Markdown riêng, worktree mới, stash, force-push, main push hoặc tự merge.
+
+#### 9. Execution record synchronization
+
+Ba leaf done, Parent EPIC_DONE; board214 done/16 pending trên230 tasks. Card/history/context/registry/Parent handoff đồng bộ nghiệm thu. Các báo cáo trước giữ nguyên lịch sử review. Không tự đóng các Parent backend khác chỉ vì leaf của INT-05 done.
+
+#### 10. Next step
+
+Tạo một PR INT-05 vào main, xác minh title/body/base/head, Markdown tám mục và evidence links; PO review/merge. Xác minh merge trước khi triển khai INT-06 khi được giao. Không tự bắt đầu Parent tiếp theo.

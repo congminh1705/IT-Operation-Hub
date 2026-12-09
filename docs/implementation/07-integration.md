@@ -112,7 +112,9 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Child tasks:** [INT-05.01](tasks/INT-05.01.md), [INT-05.02](tasks/INT-05.02.md), [INT-05.03](tasks/INT-05.03.md).
 
-**Technical handoff (2026-12-09):** Cả ba task ở review sau khi triển khai/kiểm tra đủ scope; Parent vẫn EPIC_IN_PROGRESS chờ PO nghiệm thu. Backend160 pass/1 Linux-only skip, frontend136, 3 Chrome production flows và smoke4 vai trò/mobile đạt; build/types/static/runtime72 đạt. [FINAL REPORT, API, giới hạn và bản nghiệm thu](workflow/task-history.md#task-int-05-03-attempt-01). Provider native-browser là synthetic; tái sử dụng bằng chứng live D-39, không gọi Gemini mới hoặc tự đóng QA-04. Chưa có PR INT-05 hoặc triển khai INT-06.
+**PO acceptance:** PO đã chốt done và yêu cầu tạo PR toàn Parent. INT-05.01/.02/.03 đều **done**; INT-05 **EPIC_DONE**. [Nghiệm thu và Git delivery](workflow/task-history.md#int05-po-acceptance). PR đang tạo, chưa merge; không có Parent tiếp theo được triển khai.
+
+**Historical technical handoff (2026-12-09, trước nghiệm thu):** Cả ba task ở review sau khi triển khai/kiểm tra đủ scope; Parent vẫn EPIC_IN_PROGRESS chờ PO nghiệm thu. Backend160 pass/1 Linux-only skip, frontend136, 3 Chrome production flows và smoke4 vai trò/mobile đạt; build/types/static/runtime72 đạt. [FINAL REPORT, API, giới hạn và bản nghiệm thu](workflow/task-history.md#task-int-05-03-attempt-01). Provider native-browser là synthetic; tái sử dụng bằng chứng live D-39, không gọi Gemini mới hoặc tự đóng QA-04. Chưa có PR INT-05 hoặc triển khai INT-06.
 
 
 **Handoff:** Verified outputs feed [INT-06](07-integration.md#int-06), [QA-01](05-acceptance.md#qa-01) through the exact leaf dependencies. [Criterion owners and closure](package-task-coverage.md#int-05).
