@@ -123,6 +123,12 @@ class AssistantSettings(BaseModel):
     available: bool
 
 
+class AssistantAvailability(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    enabled: bool
+    available: bool
+
+
 class AssistantSettingsUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     expectedVersion: int = Field(ge=1, strict=True)

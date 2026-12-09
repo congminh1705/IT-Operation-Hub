@@ -115,6 +115,14 @@ def serve() -> None:
             session.add(
                 TeamMember(team_id=UUID(team), account_id=technician, active=True)
             )
+    if os.environ.get("ITOH_REAL_E2E_KNOWLEDGE") == "1":
+        from app.modules.knowledge.sources import KnowledgeGrant
+
+        with db.transaction() as session:
+            people = {row.role: row.id for row in session.scalars(select(Account))}
+            collection = uuid4()
+            for role, capability in (("IT_MANAGER", "author"), ("IT_MANAGER", "access"), ("ADMIN", "publish"), ("ADMIN", "access")):
+                session.add(KnowledgeGrant(id=uuid4(), collection_id=collection, grantee_id=people[role], granted_by=people["ADMIN"], capability=capability, version=1, expires_at=datetime.now(UTC)+timedelta(hours=8)))
     uvicorn.run(application, host="127.0.0.1", port=8101, log_level="warning")
 
 
@@ -153,11 +161,14 @@ def run() -> int:
                     or "real-automation" in arg
                     or "real-background" in arg
                     or "real-assets" in arg
+                    or "real-knowledge" in arg
+                    or "real-assistant" in arg
                     for arg in sys.argv[1:]
                 )
             )
         ),
         "ITOH_AUTH_MODE": "real",
+        "ITOH_REAL_E2E_KNOWLEDGE": str(int(any("real-knowledge" in arg or "real-assistant" in arg for arg in sys.argv[1:]))),
         "ITOH_BACKEND_ORIGIN": BACKEND_ORIGIN,
         "PLAYWRIGHT_BASE_URL": FRONTEND_ORIGIN,
     }

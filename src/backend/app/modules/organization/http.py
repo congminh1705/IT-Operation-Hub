@@ -1045,6 +1045,20 @@ def organization_router(
         )
 
     @router.get(
+        "/assistant/availability",
+        operation_id="getAssistantAvailability",
+        response_model=chats.AssistantAvailability,
+        tags=["Assistant"],
+        dependencies=[session_cookie_dependency(settings)],
+        responses=assistant_errors,
+    )
+    def assistant_availability(request: Request) -> Response:
+        def read(db: Session, _: Account) -> chats.AssistantAvailability:
+            settings = assistant.settings_view(db, assistant_profile, read_utc(configured().clock))
+            return chats.AssistantAvailability(enabled=settings.enabled, available=settings.available)
+        return query(request, read, admin=False)
+
+    @router.get(
         "/admin/assistant",
         operation_id="getAssistantSettings",
         response_model=chats.AssistantSettings,
@@ -1763,6 +1777,16 @@ def organization_router(
             status=200,
             admin=False,
         )
+
+    @router.get(
+        "/knowledge/editorial",
+        operation_id="listKnowledgeManagement",
+        response_model=knowledge.KnowledgeManagementPage,
+        tags=["Knowledge"], dependencies=[session_cookie_dependency(settings)],
+        responses={code: {"model": Error} for code in (401, 403, 422, 503)},
+    )
+    def knowledge_management(request: Request, page: Annotated[int, Query(ge=1, le=1_000_000)] = 1, page_size: Annotated[int, Query(ge=1, le=100)] = 20) -> Response:
+        return query(request, lambda db, actor: knowledge.management_page(db, actor, configured().clock, page, page_size), admin=False)
 
     @router.get(
         "/knowledge/{id}/editorial",

@@ -119,6 +119,38 @@ class KnowledgeView(BaseModel):
     source_reference: str | None
 
 
+class KnowledgeManagementItem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    article: KnowledgeView
+    capabilities: list[str]
+
+
+class KnowledgeManagementPage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    items: list[KnowledgeManagementItem]
+    collections: list[UUID]
+    total: int
+    page: int
+    page_size: int
+
+
+def management_page(db: Session, actor: Account, clock: Clock, page: int, page_size: int) -> KnowledgeManagementPage:
+    if actor.role not in MANAGEMENT:
+        raise TicketCommandRejected(403, "FORBIDDEN")
+    grants = list(db.scalars(select(KnowledgeGrant).where(
+        KnowledgeGrant.grantee_id == actor.id,
+        KnowledgeGrant.revoked_at.is_(None),
+        KnowledgeGrant.expires_at > read_utc(clock),
+        KnowledgeGrant.granted_by.in_(select(Account.id).where(Account.active.is_(True), Account.role == "ADMIN")),
+    )))
+    def allowed(article: Article) -> list[str]:
+        return sorted({g.capability for g in grants if g.collection_id == article.collection_id and (g.article_id is None or g.article_id == article.id)})
+    # Only live granted collections are scanned; filter before count/pagination.
+    rows = db.scalars(select(Article).where(Article.collection_id.in_({g.collection_id for g in grants})).order_by(Article.title, Article.id))
+    items = [KnowledgeManagementItem(article=view(row), capabilities=caps) for row in rows if (caps := allowed(row))]
+    return KnowledgeManagementPage(items=items[(page-1)*page_size:page*page_size], collections=sorted({g.collection_id for g in grants if g.article_id is None and g.capability == "author"}, key=str), total=len(items), page=page, page_size=page_size)
+
+
 def scoped_grant(
     db: Session,
     actor: Account,
@@ -382,6 +414,7 @@ class EditorialView(BaseModel):
     article: KnowledgeView
     versions: list[KnowledgeView]
     acl: dict[str, list[str]] | None
+    capabilities: list[Capability] = Field(default_factory=list)
 
 
 def editorial(
@@ -412,6 +445,7 @@ def editorial(
         article=view(article),
         versions=[view(article, version) for version in rows],
         acl=article.acl if access else None,
+        capabilities=[capability for capability in ("author", "publish", "access") if scoped_grant(db, actor, article.collection_id, id, capability, now)],
     )
 
 
