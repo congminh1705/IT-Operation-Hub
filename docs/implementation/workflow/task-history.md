@@ -22465,3 +22465,91 @@ Earlier full run under sandbox was interrupted after Redis connection was denied
 <a id="int04-pr-delivery"></a>
 
 **INT-04 verified PR delivery (2026-12-09, following acceptance attempt-02):** [PR #93](https://github.com/congminh1705/IT-Operation-Hub/pull/93) created and read back from GitHub: open, merged=false, source phase-c/int-04-asset-integration at 9bef6c3488e19e849f0d3b30552ded1206215b2f into main; predecessor PR #92 verified merged. Acceptance commit pushed successfully. Title: feat(assets): Phase C | INT-04 | Integrate scoped inventory and atomic asset lifecycle. Vietnamese body matches submitted content and has all eight required sections, child/Parent outcome table, operation-level API matrix, test evidence, PO acceptance, limits and Git delivery. GitHub Markdown renderer verified eight h2 headings and tables. Both cards, current context and Parent handoff now link PR #93; link synchronization is committed/pushed separately after creation. No application source changed or runtime tests rerun in this acceptance delivery. PO to review/merge; verify merge before next assigned INT-05. Main not modified by this delivery.
+
+
+<a id="task-int-05-01-attempt-01"></a>
+
+### INT-05.01 - Attempt 01 - 2026-12-09T16:01:23+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-05.01/attempt-01
+- Task: [INT-05.01](../tasks/INT-05.01.md)
+- Parent / phase: INT-05 / C
+- Executor: Codex
+- Started at: 2026-12-09T15:39:49+07:00 (observed implementation-context inspection; readiness/branch inspection preceded this interval)
+- Ended at: 2026-12-09T16:01:23+07:00
+- State before / after: pending / review, through in-progress.
+- Previous attempt / correction: none; first implementation. PR #93 verified merged at 0243c627 before branch creation; .01 prerequisites INT-03.03, INT-04.02, OPS-15.02 and OPS-19.02 all done.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: implement entire INT-05 in dependency order, checking each leaf before the next; grouped PO acceptance.
+- Delivered this attempt: native Published KB list/read/version, editorial/grant discovery, current author/publisher/access capabilities, create/version/publish/ACL/retire commands; private conversations/create/delete/history and safe availability/Admin settings. Source/history are revalidated before displaying fresh native projections; raw model send responses are never directly rendered. User drafts remain separate from source results. No fixture fallback in real mode.
+- Incomplete scope / deviations: trusted native action cards/independent activity belong to .02; cited generation/provider failure evidence belong to .03. Parent not complete, PO review pending. No live provider call, production deployment or migration.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/src/features/knowledge/real-knowledge.tsx | Scoped list/read/editorial forms and state labels; frozen revision | Connect native KB/version/ACL/index state |
+| src/frontend/src/features/assistant/real-assistant.tsx; real-private-read.ts; real-record-choices.tsx | Owner-only chat, receipt recovery, source verification, non-retaining revalidation and current record choices | Prevent old/private cached data from appearing after invalidation; keep manual forms usable |
+| src/frontend/src/features/auth/real-workspace-entry.tsx; lib/api/http-account.ts; next.config.ts | Session-keyed entries, native path allowlist, DELETE 204 success | Correct real transport without mock content |
+| src/backend/app/modules/knowledge/sources.py; assistant/storage.py; organization/http.py | Scoped knowledge management discovery, optional editorial capabilities and minimal availability DTO | Fill observed read-contract gaps without extra command authority |
+| docs/api/openapi.json; generate_frontend_contract.py; src/frontend/src/lib/api/contract.generated.ts | Two read operations plus additive DTO projection | 71 reviewed operations |
+| src/backend/tests/test_int05_read_boundaries.py; tests/real_auth_browser.py; src/frontend/e2e/real-knowledge.spec.ts | Live grants/ownership and isolated native UI fixture | Actual API/browser checks |
+
+API changes: GET /api/v1/assistant/availability returns only enabled/available to authenticated users; Admin configuration remains protected. GET /api/v1/knowledge/editorial lists only currently granted articles and author-create collections for Manager/Admin; revoked/expired grants or inactive/non-Admin grantors do not confer discovery rights. Existing per-ID EditorialView adds optional capabilities, calculated from the same current grants. Existing KB/chat/settings commands retain version/CSRF/idempotency and actor scope. Native DELETE /assistant/conversations/{id} returns 204, handled without falsely parsing an empty body as unknown. New projections are no-store via existing query boundary; no credentials exposed or schema migration.
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Row 1: Published/version/ACL/index/read | Native sources and current grants, not Admin/role bypass | Separate Manager author/Admin publisher, current ACL, index Pending from native state; requester source removed on focus after revocation; no reload required | pass | real-knowledge.spec.ts; test_knowledge_sources.py; test_knowledge_vectors.py |
+| Row 1: chat ownership/availability/history | Owner-only chat, no cached revoked content or false provider success | Admin foreign chat 404; availability omits system configuration; unavailable send disabled, manual form link available; delete uses actual 204 | pass | test_private_assistant.py; test_int05_read_boundaries.py; Chrome |
+| Row 2 / Parent criterion 1 owned subset | Preserve current rights and source checks | Live grant discovery excludes ungranted Admin, revoked grants and inactive grantors; author/publish/access remain separate | pass | Focused API/Chrome results |
+| Row 3: transport/failure/privacy boundary | Real API and no fixture fallback; drafts protected | Source revalidation discards prior rendered server response; title draft survives focus refresh; cached session data uses current identity; unknown requests keep same body/key | pass | Real feature source, scoped query client and browser assertions |
+| PO and remaining Parent outcomes | Joint acceptance after .02/.03 | Not run yet; .02/.03 not implemented in this attempt | not-run | Parent EPIC_IN_PROGRESS, .01 review |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest tests/test_int05_read_boundaries.py tests/test_private_assistant.py tests/test_knowledge_sources.py tests/test_knowledge_vectors.py tests/test_runtime_openapi.py -q --junitxml=../../docs/implementation/evidence/INT-05.01/backend-junit.xml | Current grants/source/privacy and runtime contracts | 13 passed, 1 existing Starlette deprecation warning, 15.63 s | pass |
+| src/backend | .venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-knowledge.spec.ts | Native Chrome on isolated PG schema | 1 passed, 7.0 s scenario / 10.1 s total final; draft refresh, publication, source revocation, private unavailable chat, mobile and deletion | pass |
+| src/frontend | pnpm.cmd test; pnpm.cmd typecheck; scoped pnpm.cmd exec eslint real KB/chat/read/choices/entry/spec files | Unit/types/static checks | 135 tests passed; types and scoped ESLint passed | pass |
+| src/backend | .venv/Scripts/python.exe -m ruff check affected Python files; .venv/Scripts/python.exe -m mypy app | Python static checks | Ruff passed; mypy 107 files passed | pass |
+| Repository root | python docs/api/generate_frontend_contract.py; --runtime TEMP/int05-runtime-openapi.json | Reviewed schema parity | 71 reviewed operations matched | pass |
+| Parent final checks | Production build/full regression/cited-provider/action cards | Verify completed Parent | Not run yet, deferred until .02/.03 implementation; not claimed passed | not-run |
+
+Earlier browser attempts found old API port collision, editorial page_size=100 exceeding max20, empty search q violating min_length, and a missing wait for confirmed writes in the test. Fixed these and reran until final pass; no earlier failed attempt is counted as passed. No fresh Gemini call or usage charge made by this leaf.
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review; PO business/visual acceptance pending.
+- Findings / resolution: capability and discovery reads follow existing live grants, not role alone. Private reads fetch without retaining old visible response and refetch on focus/visibility; session-owned QueryClient rejects old-identity results. Async navigation guards ignore completion after component/session change. KB drafts stay outside the conditional remote source panel. Raw model output is re-read through authorized native history; citations require a current source read before linking. Exact source/version and native backend state are retained. Forms select current named records rather than accepting arbitrary UI role elevation. No key/provider configuration stored in the browser.
+- Visual comparison: opened named final HTML; [AI reference](../evidence/INT-05.01/ai-normal-reference.png), [article reference](../evidence/INT-05.01/article-reference.png), [native article](../evidence/INT-05.01/article-actual.png), [390px chat](../evidence/INT-05.01/chat-mobile.png), visually inspected. Keep Mac/Teal shell, KB reader and Phase A assistant columns. Full action/activity composition is .02, not claimed complete here. Native backend lacks collection/chat display names, so stable shortened record identity is shown rather than fabricated titles. State labels derive from actual enums with semantic color. No pixel-perfect/PO approval claim. CodeGraph did not return; bounded source fallback used. Existing Impeccable craft floor and approved design applied; unavailable context engine was not installed outside workspace.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no open .01 technical failure; Parent incomplete pending .02/.03 and PO review.
+- Required resolution / owner: Codex continues .02 under whole-Parent authorization. Default trusted provider is unavailable until verified configuration; manual forms remain usable. .03 reuses D-39 live evidence and shared free-only budget, not a paid call merely for UI rendering.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [INT-05.01](../tasks/INT-05.01.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: [backend JUnit](../evidence/INT-05.01/backend-junit.xml), reference/native screenshots above; exact browser/API assertions in linked source files. No standalone report Markdown.
+- Commit / build / environment: e765934 pushed on phase-c/int-05-assistant-knowledge-integration; remote verified e765934e301cea288fd2719560329cafcf45e0ad; baseline main 0243c627 after merged PR #93. Native Chrome/PG55433; test schema removed after each run. Old INT-04 local API/web stopped to prevent cross-schema testing, old data retained. No stable new PO app until final Parent handoff; no Parent PR yet.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: populated with this report and verified code delivery.
+- Execution-board task row: INT-05.01 review, .02/.03 pending, owner PO; totals 211 done, 1 review, 18 pending.
+- Current context: merged predecessor, current branch/results/report and resumed next step; old local app explicitly stopped/historical.
+- Parent state: EPIC_IN_PROGRESS in registry; no early Parent closure.
+
+#### 10. Next step
+
+- Next eligible task / resume step: INT-05.02, confirmed native action cards and independent activity.
+- Eligibility / remaining prerequisite: .01 technical checks passed; whole Parent/grouped review authorized. PO acceptance still pending; no next Parent started.

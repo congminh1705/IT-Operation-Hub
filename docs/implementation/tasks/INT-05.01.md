@@ -78,19 +78,17 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Planning state:** no implementation attempt/report, application test, review, commit or build evidence exists for this task. Application checks are **NOT RUN**. Replace this planning statement with actual evidence when work occurs.
+**Current handoff:** review; scoped technical verification passed, joint PO acceptance pending. INT-05.02/03 still required before Parent completion.
 
-**Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
-
-- Latest Report ID: none; no implementation attempt yet.
-- Latest history entry: none; add the exact existing report anchor after actual work.
-- Delivered result / incomplete scope:
-- Actual changed paths / key symbols:
-- Acceptance and check summary: pass/fail/not-run; link full expected/actual results and exact commands in the report.
-- Review type / findings / resolution:
-- Remaining blockers / decisions / defects:
-- Commit/build if available:
-- Next eligible task / resume step:
+- Latest Report ID: INT-05.01/attempt-01.
+- Latest history entry: [Format v1](../workflow/task-history.md#task-int-05-01-attempt-01).
+- Delivered result / incomplete scope: real KB list/source/editorial/version/publish/ACL/retire, owner-only chat/create/delete/history, admin settings and minimal user availability. Sensitive reads revalidate without retaining old visible response; drafts survive source revalidation. No fixture fallback or new provider call. Trusted action cards/activity and cited/failure evidence remain .02/.03.
+- Actual changed paths / key symbols: real-knowledge.tsx; real-assistant.tsx; real-private-read.ts; real-record-choices.tsx; real-workspace-entry.tsx; real transport/proxy; knowledge management discovery, EditorialView.capabilities and AssistantAvailability.
+- Acceptance and check summary: focused PostgreSQL/runtime OpenAPI 13 passed; native Chrome 1 passed (7.0 s scenario / 10.1 s total final), frontend 135 passed; types, scoped ESLint/Ruff and mypy 107 app files passed; 71-operation runtime/generated contract matched. Production build/full Parent regression deferred until .02/.03, not claimed passed.
+- Review type / findings / resolution: Codex self-review. Corrected editorial page limit and empty search q; waited for confirmed receipts in browser; stopped old INT-04 API to avoid port/schema confusion. Added scoped discovery because existing API had only per-ID editorial access, not a safe author-grant list. Minimal availability does not expose Admin configuration. PO visual/business review pending.
+- Remaining blockers / decisions / defects: no open leaf technical failure; Parent incomplete. Current assistant default is unavailable without verified trusted provider profile; manual forms remain usable. No paid/live rerun to render static UI; .03 must reuse recorded D-39 live evidence with transparent controlled failures.
+- Commit/build if available: e765934 on phase-c/int-05-assistant-knowledge-integration from merged main 0243c627; pushed and remote SHA verified e765934e301cea288fd2719560329cafcf45e0ad. No Parent PR yet.
+- Next eligible task / resume step: INT-05.02 under authorized whole-Parent/grouped PO acceptance; no next Parent.
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
 
