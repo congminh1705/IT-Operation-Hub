@@ -23034,3 +23034,47 @@ Hai card liên kết final report; .01/.02 cùng review, board214 done/2 review/
 #### 10. Next step
 
 PO nghiệm thu toàn INT-06. Sau khi PO chốt mới done hai task/Parent EPIC_DONE và tạo một PR Parent, title tiếng Anh/description tiếng Việt đủ8 mục, API matrix và DONE nổi bật. QA-01 là Parent tiếp theo, bắt đầu sau INT-06.02 done, PR/baseline và phase-exit prerequisites được xác minh, có lệnh tiếp. Không tự triển khai Phase D.
+
+<a id="int06-po-acceptance"></a>
+
+### INT-06 PO acceptance ? 2026-12-10
+
+#### 1. Report metadata
+
+Format version: 1. Report ID: INT-06/po-acceptance. PO explicitly accepted and requested PR; Codex records delivery.
+
+#### 2. Scope and delivered result
+
+INT-06.01/.02 done; Parent EPIC_DONE. Native dashboards/reports/facts, inbox/audit and real adapter inventory accepted.
+
+#### 3. Changed files and key symbols
+
+Only task cards, registry, Parent handoff, board/context/history changed in acceptance delivery.
+
+#### 4. Acceptance and expected/actual results
+
+PO accepted all Parent scope. Technical checks, PO acceptance and merge remain distinct.
+
+#### 5. Verification results
+
+Prior results: backend161 pass/1 Linux skip/1 Starlette warning; frontend137; native Chrome2 flows/72 routes; DEMO27 pass/1 optional skip; types/build/static/runtime74 pass. No application tests rerun for documentation.
+
+#### 6. Review
+
+PO acceptance recorded; preserve technical report and disclosed limits.
+
+#### 7. Remaining blockers and decisions
+
+No known open scoped defect. Existing warning, Linux skip, synthetic ledger/no fresh live provider and no production rollout remain disclosed.
+
+#### 8. Artifacts and evidence
+
+[Technical report](#task-int-06-02-attempt-01). Code627f621, technical report89c0819 on phase-c/int-06-reporting-audit-integration. Acceptance commit and Parent PR follow.
+
+#### 9. Execution record synchronization
+
+Both leaves done; Parent EPIC_DONE; board216 done/14 pending. Cards/context/registry/handoff synchronized.
+
+#### 10. Next step
+
+Create Parent PR into main, verify published description and link documents. PO merge; no Phase D implementation.

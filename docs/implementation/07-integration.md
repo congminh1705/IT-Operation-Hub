@@ -135,6 +135,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Child tasks:** [INT-06.01](tasks/INT-06.01.md), [INT-06.02](tasks/INT-06.02.md).
 
+**PO acceptance (2026-12-10):** INT-06.01/.02 done; Parent EPIC_DONE. [Acceptance](workflow/task-history.md#int06-po-acceptance). Parent PR follows; no QA-01 started.
+
 **Technical handoff (2026-12-10):** Hai leaf review, đủ scope kỹ thuật sau native integration/adapter inventory; Parent EPIC_IN_PROGRESS chờ PO. Backend161 pass/1 Linux skip, frontend137,2 production Chrome flows/72 route visits và4-role review smoke/18 metric reads đạt; DEMO explicit27 pass/1 optional capture skip; build/types/static/runtime74 đạt. [FINAL REPORT, API, inventory, bằng chứng và PO app](workflow/task-history.md#task-int-06-02-attempt-01). Không tự done/PR/Phase C exit hoặc triển khai QA-01.
 
 

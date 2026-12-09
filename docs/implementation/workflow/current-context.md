@@ -9,6 +9,8 @@ authority: derived
 
 # Current task context
 
+- INT-06 PO accepted: both leaves done, Parent EPIC_DONE; preparing Parent PR. No QA-01 started.
+
 - **INT-06 đã hoàn thành scope kỹ thuật, chờ PO:** .01/.02 review, Parent EPIC_IN_PROGRESS. Backend161 pass/1 Linux skip; frontend137;2 Chrome production flows incl72 native route visits,4-role/mobile/18MET review smoke; explicit DEMO27 pass/1 optional capture skip; build/types/static/runtime74 pass. Code627f621 đã push/remote verified trên phase-c/int-06-reporting-audit-integration, baseline78fd7d3 sau PR94 merged. [FINAL REPORT](task-history.md#task-int-06-02-attempt-01). Chưa PR/Phase D.
 
 

@@ -78,6 +78,8 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
+- PO accepted 2026-12-10: done; Parent EPIC_DONE. [Acceptance](../workflow/task-history.md#int06-po-acceptance). Prior review statements below are historical.
+
 - Latest report: [INT-06.02/attempt-01 — FINAL REPORT Parent](../workflow/task-history.md#task-int-06-02-attempt-01). [Scoped .01 evidence](../workflow/task-history.md#task-int-06-01-attempt-01).
 - Delivered: scope kỹ thuật cả hai leaf hoàn tất; native dashboards/reports/facts, notifications/audit và inventory real adapters. Code115828f/.01,627f621/.02.
 - Actual checks: backend161 pass/1 Linux skip/1 existing Starlette warning; frontend137 pass; production Chrome2 flows incl72 route visits, explicit DEMO27 pass/1 optional capture skip; types/lint/build/Ruff/mypy107/runtime74 pass. Review app4role/18MET reads pass.
