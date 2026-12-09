@@ -91,7 +91,7 @@ class AssetMetadataUpdate(BaseModel):
 
 
 class AssetSummary(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True, extra="forbid")
 
     id: UUID
     code: str
@@ -108,6 +108,7 @@ class AssetRecord(AssetSummary):
 
 
 class AssetPage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     items: list[AssetRecord | AssetSummary]
     total: int
     page: int
@@ -115,16 +116,25 @@ class AssetPage(BaseModel):
 
 
 class AssignmentView(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True, extra="forbid")
 
     id: UUID
     asset_id: UUID
     holder_id: UUID
     assigned_at: datetime
     returned_at: datetime | None
+    holder_name: str | None = None
+
+
+def assignment_view(db: Session, row: AssetAssignment) -> AssignmentView:
+    view = AssignmentView.model_validate(row)
+    holder = db.get(Account, row.holder_id)
+    view.holder_name = holder.display_name if holder else None
+    return view
 
 
 class AssignmentPage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     items: list[AssignmentView]
     total: int
     page: int
@@ -132,6 +142,7 @@ class AssignmentPage(BaseModel):
 
 
 class AssetDetail(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     asset: AssetRecord | AssetSummary
     current_assignment: AssignmentView | None
     assignment_history: list[AssignmentView]
@@ -283,7 +294,7 @@ def asset_detail(db: Session, actor: Account, asset_id: UUID) -> AssetDetail:
     row = require_visible_asset(db, actor, asset_id)
     history = assignment_scope(db, actor, asset_id)
     assignments = [
-        AssignmentView.model_validate(assignment)
+        assignment_view(db, assignment)
         for assignment in db.scalars(
             history.order_by(AssetAssignment.assigned_at.desc(), AssetAssignment.id)
         )
@@ -319,7 +330,7 @@ def asset_assignments(
         .limit(page_size)
     )
     return AssignmentPage(
-        items=[AssignmentView.model_validate(row) for row in rows],
+        items=[assignment_view(db, row) for row in rows],
         total=total,
         page=page,
         page_size=page_size,

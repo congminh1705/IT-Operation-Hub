@@ -10,6 +10,13 @@ ROOT = Path(__file__).resolve().parents[2]
 DRAFT = ROOT / "docs/api/openapi.json"
 OUTPUT = ROOT / "src/frontend/src/lib/api/contract.generated.ts"
 OPERATIONS = {
+    ("/assets", "get"): "listAssets",
+    ("/assets/ticket-picker", "get"): "listTicketAssetCandidates",
+    ("/assets/planning-inventory", "post"): "createPlanningInventoryAsset",
+    ("/assets/{asset_id}", "get"): "getAsset",
+    ("/assets/{asset_id}", "patch"): "updateAsset",
+    ("/assets/{asset_id}/assignments", "get"): "listAssetAssignments",
+    ("/assets/{asset_id}/tickets", "get"): "listAssetTickets",
     ("/automation/policies", "get"): "listAutomationPolicies",
     ("/automation/workflows", "get"): "listWorkflowVersions",
     ("/reports/coordination", "get"): "getCoordinationReport",

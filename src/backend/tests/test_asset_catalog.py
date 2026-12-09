@@ -96,6 +96,7 @@ def test_asset_metadata_and_scoped_catalog(database: Database) -> None:
     assert "serial" not in own["asset"]
     assert own["current_assignment"]["holder_id"] == str(holder_id)
     assert len(own["assignment_history"]) == 1
+    assert own["assignment_history"][0]["holder_name"]
     assert technician.get(ASSETS, params={"scope": "support"}).json()["total"] == 1
     support = technician.get(url).json()
     assert len(support["assignment_history"]) == 2

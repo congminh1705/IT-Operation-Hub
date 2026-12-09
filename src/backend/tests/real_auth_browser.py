@@ -152,6 +152,7 @@ def run() -> int:
                     or "real-work" in arg
                     or "real-automation" in arg
                     or "real-background" in arg
+                    or "real-assets" in arg
                     for arg in sys.argv[1:]
                 )
             )
