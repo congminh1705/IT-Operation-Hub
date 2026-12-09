@@ -216,6 +216,7 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
     "/api/v1/assistant/availability",
   );
   const [text, setText] = useState("");
+  const [intent, setIntent] = useState("answer");
   const [busy, setBusy] = useState(false);
   const [unknown, setUnknown] = useState(false);
   const [message, setMessage] = useState("");
@@ -242,6 +243,9 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
         body: {
           content: text,
           expectedVersion: conversation.state.data.version,
+          ...(intent !== "answer" && conversation.state.data.ticket_id
+            ? { ticket_action: intent }
+            : {}),
         },
       };
     }
@@ -350,6 +354,26 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
         </>
       )}
       <form onSubmit={send}>
+        <p>Không nhập mật khẩu, API key hoặc thông tin bí mật vào hội thoại.</p>
+        {authorized &&
+          (conversation.state.status === "success" ||
+            conversation.state.status === "empty") &&
+          conversation.state.data.ticket_id && (
+            <label>
+              Hỗ trợ theo ticket
+              <select
+                value={intent}
+                disabled={busy || unknown}
+                onChange={(e) => setIntent(e.target.value)}
+              >
+                <option value="answer">Tra cứu kiến thức</option>
+                <option value="summary">Tóm tắt ticket theo quyền</option>
+                {user.role !== "REQUESTER" && (
+                  <option value="reply_draft">Soạn bản nháp phản hồi</option>
+                )}
+              </select>
+            </label>
+          )}
         <label>
           Nhắn cho Trợ lý AI
           <textarea

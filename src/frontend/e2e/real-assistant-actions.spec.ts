@@ -255,15 +255,14 @@ test("native reviewed cards edit digest, reconcile lost response, reject stale a
   ).items;
   expect(comments).toHaveLength(0);
   await admin.goto("/assistant");
-  expect((await (await admin.request.get("/api/v1/auth/me")).json()).role).toBe("ADMIN");
-  await admin.screenshot({path: resolve("../../docs/implementation/evidence/INT-05.02/admin-diagnostic.png"), fullPage:true});
+  expect((await (await admin.request.get("/api/v1/auth/me")).json()).role).toBe(
+    "ADMIN",
+  );
   const metadata = admin.getByRole("region", {
     name: "Biểu mẫu quản lý an toàn",
   });
-  await expect(metadata).toBeVisible({timeout:10000});
-  await metadata
-    .getByRole("combobox")
-    .selectOption("admin.user_create");
+  await expect(metadata).toBeVisible({ timeout: 10000 });
+  await metadata.getByRole("combobox").selectOption("admin.user_create");
   const formRequest = admin.waitForRequest(
     (r) =>
       r.url().endsWith("/api/v1/assistant/management-forms") &&
@@ -279,6 +278,18 @@ test("native reviewed cards edit digest, reconcile lost response, reject stale a
     metadata.getByRole("link", { name: "Mở chức năng gốc" }),
   ).toHaveAttribute("href", "/admin/users/new");
   expect(await metadata.locator('input[type="password"]').count()).toBe(0);
+  await admin
+    .getByRole("button", { name: /^Xem lượt chạy / })
+    .first()
+    .click();
+  await expect(
+    admin.getByRole("list", { name: "Các bước điều phối" }).locator("li"),
+  ).toHaveCount(4);
+  await expect(
+    admin
+      .getByRole("list", { name: "Các bước điều phối" })
+      .getByText("Ghi nghiệp vụ", { exact: true }),
+  ).toBeVisible();
   await admin.screenshot({
     path: resolve(
       "../../docs/implementation/evidence/INT-05.02/independent-activity-actual.png",
@@ -362,6 +373,36 @@ test("native reviewed cards edit digest, reconcile lost response, reject stale a
   expect(
     (await (await staff.request.get(`/api/v1/tasks/${task.id}`)).json()).status,
   ).toBe("In Progress");
+  const before = await (
+    await admin.request.get("/api/v1/assistant/workspace/activity")
+  ).json();
+  await staff
+    .getByRole("button", { name: "Xóa hội thoại", exact: true })
+    .click();
+  await staff
+    .getByRole("button", { name: "Xác nhận xóa hội thoại", exact: true })
+    .click();
+  await expect(staff).toHaveURL(/\/assistant$/);
+  const after = await (
+    await admin.request.get("/api/v1/assistant/workspace/activity")
+  ).json();
+  expect(after.runs.items.map((r: { id: string }) => r.id)).toEqual(
+    before.runs.items.map((r: { id: string }) => r.id),
+  );
+  expect(
+    (await (await staff.request.get(`/api/v1/tasks/${task.id}`)).json()).status,
+  ).toBe("In Progress");
+  const progress = page.getByRole("region", { name: "Yêu cầu cần theo dõi" });
+  await progress.getByRole("radio").first().check();
+  await page
+    .getByRole("button", { name: "Xem tiến độ yêu cầu", exact: true })
+    .click();
+  await expect(
+    page
+      .getByRole("heading", { name: "Tiến độ yêu cầu", exact: true })
+      .locator("..")
+      .getByText("In Progress", { exact: true }),
+  ).toBeVisible();
   expect(
     (
       await admin.request.get(`/api/v1/assistant/conversations/${chatId}`)
