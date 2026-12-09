@@ -22279,3 +22279,107 @@ Các lệnh gộp ở bảng thể hiện từng check độc lập, không ph�
 
 - Next eligible task / resume step: INT-04.02, native lifecycle commands and atomic conflicts.
 - Eligibility / remaining prerequisite: .01 scoped technical checks passed; user authorizes whole Parent/grouped acceptance. PO acceptance remains pending; no next Parent started.
+
+
+<a id="task-int-04-02-attempt-01"></a>
+
+### INT-04.02 - Attempt 01 - 2026-12-09T15:22:57+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: INT-04.02/attempt-01
+- Task: [INT-04.02](../tasks/INT-04.02.md)
+- Parent / phase: INT-04 / C
+- Executor: Codex
+- Started at: 2026-12-09T15:05:08+07:00 (following .01 technical handoff)
+- Ended at: 2026-12-09T15:22:57+07:00
+- State before / after: pending / review, through in-progress.
+- Previous attempt / correction: none; first .02 attempt. [INT-04.01 prerequisite report](#task-int-04-01-attempt-01). User authorized the entire next Parent in sequence with established grouped PO acceptance.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: complete issue/return/state dialogs against native expected-version commands, current history, atomic conflicts and real-inventory boundaries.
+- Delivered this attempt: native lifecycle dialog, active named recipient lookup under existing Manager/Admin issue authority, frozen version/preview/explicit confirmation, stable idempotent receipt after lost response, source history refresh keyed by asset version, and native server-side state filtering. Existing unsupported metadata/model fields are not invented. Support visibility does not grant a personal ticket asset selection or unrelated ticket access.
+- Incomplete scope / deviations: no open task-owned technical failure. PO has not accepted INT-04; no next Parent implemented, no production deployment. No migration or provider/model call needed.
+
+| Task / Parent | User-visible result | Actual state / remaining gate |
+| --- | --- | --- |
+| INT-04.01 | Scoped real records/search/filter/detail/history/metadata and ticket asset candidates | review; agent checks passed, PO pending |
+| INT-04.02 | Issue/return/state commands with atomic conflicts, retained drafts and replay-safe recovery | review; agent checks passed, PO pending |
+| INT-04 | Real inventory and ticket-reference integration, without fixture/model stock fallback | EPIC_IN_PROGRESS; awaiting joint PO business/visual acceptance, then PR/delivery |
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/src/features/assets/real-asset-lifecycle.tsx; real-assets.tsx | Native Dialog, immutable initial snapshot, preview/confirmation/recovery, version-keyed history; server state filter | Replace simulated asset lifecycle with actual atomic commands |
+| src/frontend/src/features/automation/real-automation-shared.tsx | Return actual command result after existing refresh | Asset dialog only marks complete on success; existing callers retain behavior |
+| src/backend/app/modules/organization/http.py; assets/catalog.py | asset_recipients named lookup, explicit OpenAPI errors/security; scoped optional state filter | Manager can choose active recipient without gaining Admin user management |
+| docs/api/openapi.json; generate_frontend_contract.py; src/frontend/src/lib/api/contract.generated.ts; http-account.ts | Actual asset/lookup shapes and paths; 69 reviewed operations | Eliminate design-draft/runtime mismatch, no command permission relaxation |
+| src/backend/tests/test_asset_recipient_lookup.py; test_asset_catalog.py | Four-role/minimal fields/active filter; state scope and invalid state | Verify actual current API behavior |
+| src/frontend/e2e/real-assets-lifecycle.spec.ts; real-assets-review.spec.ts | Concurrent holder/stale, lost response, retirement guard, four-role and mobile/focus checks | Real native flows plus persistent review smoke |
+| src/backend/tests/int04_review.py | Guarded schema/bootstrap/seed/resume | Keep synthetic PO review data separate from previous Parents and production |
+| docs/implementation/evidence/INT-04.01/ and INT-04.02/ | Updated production screenshots, JUnit and smoke facts | Reviewable technical/visual evidence |
+
+API integration summary (prefix /api/v1): GET /assets now accepts validated optional state while filtering/counting/paging inside actor scope. Existing GET detail/assignments/tickets and /assets/ticket-picker remain independently authorized. Existing create /assets/planning-inventory and PATCH /assets/{asset_id} keep their native input. POST /assets/{asset_id}/assignments, /returns and /transitions use expected_version plus CSRF/idempotency. GET /lookups adds kind=asset_recipients for Admin/Manager only: paginated id/name/active/version, active accounts only; no email, password or Admin user-management fields. Manager still receives 403 for GET /users. Asset history adds optional holder_name only after existing assignment scope filtering. Read DTOs are closed for generated-contract review. Old design OpenAPI used different asset shapes/create path; repository documentation is now aligned to the existing running backend, not a change to native endpoint semantics. No schema migration. Known outcomes: 200/201 success; 401/403/404 scope/session; 409 version/holder/state conflicts; 422 invalid recipient/state/input; 503 unavailable/unconfirmed. UI never treats an unconfirmed write as success.
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| .02 row 1: native lifecycle and source history | Real versioned issue/return/state, immutable history and preserved conflicts | Concurrent Manager issue makes Admin draft stale; 409 retained; return updates history; held retirement rejected; return then retirement succeeds | pass | real-assets-lifecycle.spec.ts; [conflict](../evidence/INT-04.02/atomic-conflict.png), [retired](../evidence/INT-04.02/retired-actual.png) |
+| .02 row 1: unconfirmed recovery | Same payload/key on retry, no duplicate holder/history | Backend commit succeeds then response is deliberately lost; two browser submissions have identical key/body; task-owned assertion asset v4, history length 2 and exactly one current holder | pass | Native lifecycle Chrome scenario; no mocked server commit |
+| .02 row 2 / Parent criterion 2 | Atomic conflict and independent asset/ticket scope | Existing concurrent backend issue check gives one 200/one 409; requester forged asset denied; Technician support asset does not enter personal ticket picker; linked tickets independently scoped | pass | Backend asset tests, .01 browser and four-role review smoke |
+| .02 row 3 / Parent criterion 3 | No real-mode fixture/model stock fallback | Real routes/proxy use PostgreSQL inventory and native commands only; unavailable reads show error, unconfirmed writes keep receipt | pass | Real feature source, production browser tests, [JUnit](../evidence/INT-04.02/backend-junit.xml) |
+| Parent criterion 1: full endpoints/picker | Metadata/read/history/issue/return/state and actor-specific lookup integrated | .01 plus .02 connect all named native operations; actual 69-operation generated/runtime contract matches | pass | [Prerequisite report](#task-int-04-01-attempt-01), final focused checks |
+| Required PO acceptance | Owner reviews business/visual result | Not yet accepted by PO | not-run | Both leaves review, Parent EPIC_IN_PROGRESS |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv/Scripts/python.exe -m pytest -q --junitxml=../../docs/implementation/evidence/INT-04.02/backend-junit.xml; local PG55433 + Redis172.28.127.208:56433, unique WF05_REDIS_PREFIX | No backend failure with real broker/database | 159 passed, 1 Linux/SIGKILL skip, 1 existing Starlette warning; 202.91 s. Full run preceded final additive state-filter follow-up, checked separately below | pass |
+| src/backend | .venv/Scripts/python.exe -m pytest tests/test_asset_catalog.py tests/test_asset_lifecycle.py tests/test_asset_recipient_lookup.py tests/test_runtime_openapi.py -q --junitxml=../../docs/implementation/evidence/INT-04.02/focused-junit.xml | Final asset/filter/lookup/runtime checks | 9 passed, 1 warning, 8.22 s; overlaps full suite, not 9 additional unique tests | pass |
+| src/backend | .venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-assets.spec.ts with PLAYWRIGHT_USE_BUILD=1 | Native production read/metadata/picker scope | 1 passed, 4.5 s scenario / 6.2 s total | pass |
+| src/backend | .venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-assets-lifecycle.spec.ts with PLAYWRIGHT_USE_BUILD=1 | Native production lifecycle/replay/atomic state outcomes | 1 passed, 5.6 s scenario / 7.2 s total; controlled response abort after real commit | pass |
+| src/frontend | ITOH_INT04_REVIEW_SMOKE=1, current review credentials, pnpm.cmd exec playwright test e2e/real-assets-review.spec.ts | Four-role production app, final filter, 390px/reduced-motion/Tab/Escape/focus return | 1 passed, 3.9 s scenario / 4.8 s total, no mutation of inventory | pass |
+| src/frontend | pnpm.cmd test; pnpm.cmd typecheck; pnpm.cmd build with ITOH_AUTH_MODE=real, ITOH_BACKEND_ORIGIN loopback8101; scoped ESLint over changed real features/specs | Unit/types/build/lint | 135 tests passed; types, production build and scoped ESLint passed | pass |
+| src/backend | .venv/Scripts/python.exe -m ruff check affected asset/organization modules and tests; .venv/Scripts/python.exe -m mypy app | Static verification | Ruff passed; mypy 107 source files passed after renaming recipient_statement to avoid incompatible Select variable types | pass |
+| Repository root | python docs/api/generate_frontend_contract.py; --check; --runtime TEMP/int04-runtime-openapi.json | Generated and actual schema parity | 69 reviewed operations matched; exported from current create_app().openapi() | pass |
+| Windows host | Linux-only worker SIGKILL | OS-specific worker crash test | Not run on Windows, 1 conditional skip; not hidden as a pass | not-run |
+| Production deployment | Real employee/stock rollout | Requires separate operations/release authorization | Not run: synthetic local review only | not-run |
+
+Earlier full run under sandbox was interrupted after Redis connection was denied (WinError 13); rerun with local network access passed. An initial focused run completed assertions but pytest temp cleanup hit WinError 5; rerun with permitted temp access passed with exit 0. Earlier mypy failure was corrected. These iterations are not counted as successful final commands. Redis PING was explicitly verified before the successful full run. Warning and Linux skip remain visible.
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review and actual browser/API verification; PO business/visual review pending.
+- Findings / resolution: added minimal recipient lookup because Manager lacks Admin user directory; backend issue already permits active recipients and remains authoritative. Requests freeze initial asset version, never silently rebase on poll. After unknown outcome, same receipt is required and close/re-edit cannot discard it. Success is marked only after a confirmed command response. History remounts with the new asset version. Unassigned repair defaults to transition, not unavailable issue. Support-only Technician no longer gets a personal device-support shortcut. State filtering is server-side before count/pagination, preserving existing list capability without leaking scope. No new reservation policy or AI inventory authority invented.
+- Visual comparison: [final HTML reference](../evidence/INT-04.01/asset-reference.png), [production detail](../evidence/INT-04.01/asset-actual.png), [review app](../evidence/INT-04.02/review-application.png), [mobile dialog](../evidence/INT-04.02/lifecycle-mobile.png), [requester mobile](../evidence/INT-04.01/asset-mobile.png), visually inspected. Preserve Mac/Teal shell, asset panels and native Phase A Dialog. Real code/type replace specimen model copy because no model field exists in current backend; empty dates/departments are not fabricated. Separate tab panels/paging reflect actual scoped data. 390px dialog fits, keyboard stays inside, Escape restores opener focus, reduced-motion mode checked. Not a pixel-perfect or PO approval claim.
+
+#### 7. Remaining blockers and decisions
+
+- Blocker / affected acceptance: no known open task-owned technical defect after final focused/browser/static checks. Joint PO acceptance remains required.
+- Required resolution / owner: PO reviews .01/.02 together; only after acceptance mark done/close Parent and create the Parent PR. Linux SIGKILL is not rerun on this Windows host; existing Starlette deprecation warning remains. Production readiness and later INT-05/06/release gates are not inferred from this Parent.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [INT-04.02](../tasks/INT-04.02.md#6-evidence-and-handoff), [INT-04.01](../tasks/INT-04.01.md#6-evidence-and-handoff).
+- Logs / screenshots / reports: [full JUnit](../evidence/INT-04.02/backend-junit.xml), [focused JUnit](../evidence/INT-04.02/focused-junit.xml), [four-role smoke facts](../evidence/INT-04.02/review-smoke.json), screenshots above. No standalone Parent report/PR Markdown created.
+- Commit / build / environment: phase-c/int-04-asset-integration from main 7e12720; .01 code b1fab8a / report 51adc95; .02 code dda5a9e pushed and remote SHA verified dda5a9efcaa917632f6caad74edda76557f8c222. Documentation follows separately. No Parent PR created in this attempt; main unchanged. Earlier INT-03 PR #92 verified merged before starting.
+- Application: http://127.0.0.1:3101/login (production frontend, native API8101); PostgreSQL schema int01_review_int04_20261209_a01 on loopback55433, synthetic data only. Hidden API/web processes active; helper tests/int04_review.py serve resumes without reseed. WSL Ubuntu keepalive maintains local DB availability; no worker required for synchronous asset commands.
+- DEMO accounts: admin@integration.invalid, it_manager@integration.invalid, technician@integration.invalid, requester@integration.invalid. Shared synthetic-local-only password: Review-INT04!2026. Not real employees or production credentials.
+- PO steps: (1) Admin/Manager opens /assets?scope=work, searches and filters state; sees three assets. Edit metadata, create an asset with an actual synthetic source reference and select permitted team; stale conflicts preserve the draft. (2) Open stock device http://127.0.0.1:3101/assets?scope=work&id=c973a296-83f3-4c32-a76c-77cd4a04385a, preview and confirm issue to requester; inspect holder/history, return, then transition repair/retired with reason. Two sessions can demonstrate stale conflict; do not expect both writes to win. (3) Requester sees assigned INT04-LT-OWN at http://127.0.0.1:3101/assets?scope=mine&id=5d5ac99d-8c24-4891-be14-b5e812e1e129, reduced fields and only own related tickets; creating a ticket requires selecting a currently eligible device again. (4) Technician sees team-ticket support device but cannot issue/edit or select that support-only device for a personal ticket. Linked fixture ticket http://127.0.0.1:3101/tickets/0a9eec10-98d9-47c5-a004-c6a15240c43e remains independently authorized. (5) Check at 390px, keyboard Tab/Escape and reduced motion. These are real mutations inside the synthetic schema; PO actions change the fixture.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: both cards link technical results; .02 records current final report and actual code push.
+- Execution-board task row: INT-04.01/02 review, owner PO. Totals: 209 done, 2 review, 19 pending = 230.
+- Current context: current INT-04 result, app/accounts and fixture links; INT-03 old app explicitly historical, PR #92 merge verified.
+- Parent state: EPIC_IN_PROGRESS in registry and 07-integration review handoff, pending joint PO acceptance.
+
+#### 10. Next step
+
+- Next eligible task / resume step: PO joint acceptance of INT-04.01/02, then DONE/Parent closure and scoped Parent PR on acceptance.
+- Eligibility / remaining prerequisite: verify Parent PR merge before separately assigned INT-05. No INT-05 code or automatic next-Parent start in this handoff.

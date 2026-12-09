@@ -92,6 +92,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Child tasks:** [INT-04.01](tasks/INT-04.01.md), [INT-04.02](tasks/INT-04.02.md).
 
+**Review handoff (2026-12-09):** INT-04.01/02 are `review`; native asset records/picker/lifecycle and atomic conflict/replay checks passed. Parent remains `EPIC_IN_PROGRESS` pending joint PO business/visual acceptance. [Final report, actual checks, API changes, limits and local review steps](workflow/task-history.md#task-int-04-02-attempt-01). No next Parent or production deployment is implied.
+
 **Handoff:** Verified outputs feed [INT-05](07-integration.md#int-05), [INT-06](07-integration.md#int-06), [QA-01](05-acceptance.md#qa-01) through the exact leaf dependencies. [Criterion owners and closure](package-task-coverage.md#int-04).
 
 <a id="int-05"></a>
