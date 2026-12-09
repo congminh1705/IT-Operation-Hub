@@ -11,13 +11,20 @@ import { queryKey } from "@/lib/api/query-keys";
 import type { UserView } from "@/lib/api/types";
 import Link from "next/link";
 import { TicketAttachmentPicker } from "./ticket-attachment-picker";
+import { RealTicketAssetPicker } from "@/features/assets/real-ticket-asset-picker";
 import { encodeTicketAttachment } from "./real-ticket-attachments";
 import "./ticket-form.css";
 
 const gateway = createHttpAccountGateway();
 type Categories = { items: { id: string; name: string }[] };
 
-export function RealTicketForm({ user }: { user: UserView }) {
+export function RealTicketForm({
+  user,
+  initialAsset,
+}: {
+  user: UserView;
+  initialAsset?: string;
+}) {
   const router = useRouter();
   const client = useQueryClient();
   const key = useMemo(
@@ -64,6 +71,7 @@ export function RealTicketForm({ user }: { user: UserView }) {
     if (!preview) {
       const data = new FormData(event.currentTarget);
       data.delete("files");
+      if (!data.get("asset_id")) data.delete("asset_id");
       setPreview(Object.fromEntries(data));
       setMessage("");
       return;
@@ -211,6 +219,7 @@ export function RealTicketForm({ user }: { user: UserView }) {
               </select>
             </label>
           </div>
+          <RealTicketAssetPicker user={user} initialAsset={initialAsset} />
         </fieldset>
         <TicketAttachmentPicker
           label="Tệp đính kèm"

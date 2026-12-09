@@ -88,6 +88,9 @@ def test_asset_metadata_and_scoped_catalog(database: Database) -> None:
         holder.get(ASSETS, params={"scope": "own", "q": "repair"}).json()["total"] == 1
     )
     assert holder.get(ASSETS, params={"q": "secret-1"}).json()["total"] == 0
+    assert holder.get(ASSETS, params={"state": "In Stock"}).json()["total"] == 0
+    assert admin.get(ASSETS, params={"state": "Under Repair"}).json()["total"] == 2
+    assert holder.get(ASSETS, params={"state": "forged"}).status_code == 422
     assert outsider.get(ASSETS).json()["total"] == 0
     assert outsider.get(url).status_code == 404
     assert holder.get(f"{ASSETS}/{second.json()['id']}").status_code == 404
@@ -96,6 +99,7 @@ def test_asset_metadata_and_scoped_catalog(database: Database) -> None:
     assert "serial" not in own["asset"]
     assert own["current_assignment"]["holder_id"] == str(holder_id)
     assert len(own["assignment_history"]) == 1
+    assert own["assignment_history"][0]["holder_name"]
     assert technician.get(ASSETS, params={"scope": "support"}).json()["total"] == 1
     support = technician.get(url).json()
     assert len(support["assignment_history"]) == 2

@@ -18,7 +18,7 @@ purpose: "Maintain the single status and owner registry for every refined execut
 
 ## 1. Scope and authority
 
-All **88 work packages are decomposed into 230 executable tasks**: **63 frontend (A), 137 decisions/services (B), 16 real integration (C), and 14 acceptance/recovery (D)**. Execution states are **209 done**, **21 pending**. [PRE-02, PRE-03, PRE-04 and FND-02 are EPIC_DONE in the package registry](../README.md#4-task-tracker). Owner is **PO** for every task. AI Agent support is documented in the workflow; the board has no Executor column.
+All **88 work packages are decomposed into 230 executable tasks**: **63 frontend (A), 137 decisions/services (B), 16 real integration (C), and 14 acceptance/recovery (D)**. Execution states are **211 done**, **19 pending**. [PRE-02, PRE-03, PRE-04 and FND-02 are EPIC_DONE in the package registry](../README.md#4-task-tracker). Owner is **PO** for every task. AI Agent support is documented in the workflow; the board has no Executor column.
 
 The [package registry](../README.md#4-task-tracker) holds epic state; this board alone holds task state and PO ownership. Use the [task workflow](task-workflow.md). [Parent coverage and closure](../package-task-coverage.md) maps every parent criterion to outputs and names any external integration evidence. Package readiness means defined scope; dependencies, affected decisions and future coding authorization still gate execution.
 
@@ -249,8 +249,8 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [INT-03.01](../tasks/INT-03.01.md) | [INT-03](../07-integration.md#int-03) | Connect real workforce, plans and task commands | [INT-01.03](../tasks/INT-01.03.md), [AI-08.02](../tasks/AI-08.02.md) | PO | done |
 | [INT-03.02](../tasks/INT-03.02.md) | [INT-03](../07-integration.md#int-03) | Connect policies, exception decisions and live run activity | [INT-03.01](../tasks/INT-03.01.md) | PO | done |
 | [INT-03.03](../tasks/INT-03.03.md) | [INT-03](../07-integration.md#int-03) | Verify independent background operational effects | [INT-03.02](../tasks/INT-03.02.md) | PO | done |
-| [INT-04.01](../tasks/INT-04.01.md) | [INT-04](../07-integration.md#int-04) | Connect scoped asset records and ticket pickers | [INT-02.03](../tasks/INT-02.03.md), [OPS-02.03](../tasks/OPS-02.03.md) | PO | pending |
-| [INT-04.02](../tasks/INT-04.02.md) | [INT-04](../07-integration.md#int-04) | Connect atomic issue, return and state outcomes | [INT-04.01](../tasks/INT-04.01.md) | PO | pending |
+| [INT-04.01](../tasks/INT-04.01.md) | [INT-04](../07-integration.md#int-04) | Connect scoped asset records and ticket pickers | [INT-02.03](../tasks/INT-02.03.md), [OPS-02.03](../tasks/OPS-02.03.md) | PO | done |
+| [INT-04.02](../tasks/INT-04.02.md) | [INT-04](../07-integration.md#int-04) | Connect atomic issue, return and state outcomes | [INT-04.01](../tasks/INT-04.01.md) | PO | done |
 | [INT-05.01](../tasks/INT-05.01.md) | [INT-05](../07-integration.md#int-05) | Connect real KB, retrieval, chat ownership and availability | [INT-03.03](../tasks/INT-03.03.md), [INT-04.02](../tasks/INT-04.02.md), [OPS-15.02](../tasks/OPS-15.02.md), [OPS-19.02](../tasks/OPS-19.02.md) | PO | pending |
 | [INT-05.02](../tasks/INT-05.02.md) | [INT-05](../07-integration.md#int-05) | Connect confirmed native action cards and independent activity | [INT-05.01](../tasks/INT-05.01.md) | PO | pending |
 | [INT-05.03](../tasks/INT-05.03.md) | [INT-05](../07-integration.md#int-05) | Verify cited generation and safe provider failures | [INT-05.02](../tasks/INT-05.02.md) | PO | pending |

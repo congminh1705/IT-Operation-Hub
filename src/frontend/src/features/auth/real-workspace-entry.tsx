@@ -12,6 +12,7 @@ import { RealWorkforceCalendar } from "@/features/workforce/real-workforce-calen
 import { RealAutomationPolicies } from "@/features/automation/real-automation-policies";
 import { RealAutomationRuns } from "@/features/automation/real-automation-runs";
 import { RealApprovals } from "@/features/automation/real-approvals";
+import { RealAssets } from "@/features/assets/real-assets";
 import { Feedback } from "@/components/feedback/feedback";
 import {
   WorkspacePage,
@@ -111,6 +112,19 @@ export function RealWorkspaceEntry({
           <p>Đã xác thực đăng nhập với {state.user.email}.</p>
         ) : pathname === "/tickets" ? (
           <RealTicketList user={state.user} search={search} />
+        ) : pathname === "/assets" ? (
+          <RealAssets
+            key={JSON.stringify([
+              state.user.id,
+              state.user.role,
+              state.user.version,
+              search.id,
+              search.scope,
+            ])}
+            user={state.user}
+            id={typeof search.id === "string" ? search.id : undefined}
+            own={search.scope === "mine" || state.user.role === "REQUESTER"}
+          />
         ) : pathname === "/work" ? (
           canOpenDestination(persona, pathname) ? (
             <RealWorkBoard
@@ -193,6 +207,9 @@ export function RealWorkspaceEntry({
               state.user.version,
             ])}
             user={state.user}
+            initialAsset={
+              typeof search.asset === "string" ? search.asset : undefined
+            }
           />
         ) : isTicketDetail(pathname) ? (
           <RealTicketDetail

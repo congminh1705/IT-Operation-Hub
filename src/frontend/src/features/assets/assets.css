@@ -1,6 +1,9 @@
 .asset-filters {
   margin-block: 12px;
 }
+.assets .asset-reference {
+  overflow-wrap: anywhere;
+}
 .asset-form-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));

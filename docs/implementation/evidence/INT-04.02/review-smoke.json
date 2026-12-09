@@ -1,0 +1,31 @@
+{
+  "observed_at": "2026-12-09T08:19:01.201Z",
+  "application": "http://127.0.0.1:3101",
+  "mode": "Production build, native API, isolated synthetic INT04 review schema",
+  "results": [
+    {
+      "role": "admin",
+      "login": "pass",
+      "scope": "pass",
+      "visible_assets": 3
+    },
+    {
+      "role": "it_manager",
+      "login": "pass",
+      "scope": "pass",
+      "visible_assets": 3
+    },
+    {
+      "role": "technician",
+      "login": "pass",
+      "scope": "pass",
+      "visible_assets": 1
+    },
+    {
+      "role": "requester",
+      "login": "pass",
+      "scope": "pass",
+      "visible_assets": 1
+    }
+  ]
+}

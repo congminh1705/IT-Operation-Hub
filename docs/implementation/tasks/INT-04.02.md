@@ -78,19 +78,18 @@ A future request authorizes the selected implementation (or this decision-refine
 
 ## 6. Evidence and handoff
 
-**Planning state:** no implementation attempt/report, application test, review, commit or build evidence exists for this task. Application checks are **NOT RUN**. Replace this planning statement with actual evidence when work occurs.
+**Current handoff:** DONE after explicit joint PO acceptance on 2026-12-09; Parent EPIC_DONE. [Acceptance and Parent PR delivery](../workflow/task-history.md#int04-po-acceptance) supersedes pending-review instructions in the technical evidence below.
 
-**Report contract:** after every actual attempt or session handoff, append a report to [task history](../workflow/task-history.md#reports) using [Format version 1](../workflow/task-history.md#entry-format), preserving its ten subsections and tables. Apply the [report validation checklist](../workflow/task-history.md#report-validation-before-handoff), then update this section with the latest report and current summary. A report may end in blocked/review/in-progress; it does not imply DONE.
-
-- Latest Report ID: none; no implementation attempt yet.
-- Latest history entry: none; add the exact existing report anchor after actual work.
-- Delivered result / incomplete scope:
-- Actual changed paths / key symbols:
-- Acceptance and check summary: pass/fail/not-run; link full expected/actual results and exact commands in the report.
-- Review type / findings / resolution:
-- Remaining blockers / decisions / defects:
-- Commit/build if available:
-- Next eligible task / resume step:
+- Parent delivery: [PR #93](https://github.com/congminh1705/IT-Operation-Hub/pull/93), open into main, not merged; acceptance commit 9bef6c3 pushed. PO to review/merge.
+- Latest Report ID: INT-04.02/attempt-02.
+- Latest history entry: [PO acceptance and PR delivery](../workflow/task-history.md#int04-po-acceptance); technical results remain in attempt-01 below.
+- Delivered result / incomplete scope: native issue/return/transition dialog freezes expected version, requires explicit preview/confirmation, refreshes real history and preserves the same request/key on unconfirmed outcomes. Added minimal active asset-recipient lookup for existing M/A issue authority; no Admin user-management permission granted to Manager. Real asset state filter remains server-scoped and paginated.
+- Actual changed paths / key symbols: real-asset-lifecycle.tsx, real-assets.tsx, shared command result return; organization/http.py lookup and documented errors; catalog.py state filter; generated contract and guarded int04_review.py.
+- Acceptance and check summary: backend PostgreSQL/Redis 159 passed, 1 Linux-only skip; final focused API/OpenAPI 9 passed; frontend 135 passed; two production native Chrome scenarios plus four-role/mobile/reduced-motion/focus smoke passed; production build/types/scoped lint/mypy 107 files and 69-operation runtime/generated contract passed.
+- Review type / findings / resolution: Codex self-review. Stale conflict retains draft; lost response replay commits once; held device retirement rejected; no stock/model fixture fallback. First full run interrupted after sandbox blocked Redis; rerun with access passed. First final focused run hit pytest temp cleanup permissions after assertions, rerun passed. PO business/visual acceptance pending.
+- Remaining blockers / decisions / defects: no known task-owned technical failure after final checks; one Windows-host Linux SIGKILL skip and existing Starlette warning remain visible. No production deployment, migration or new provider call. INT-05 not started.
+- Commit/build if available: dda5a9e on phase-c/int-04-asset-integration, pushed; remote verified dda5a9efcaa917632f6caad74edda76557f8c222. .01 implementation b1fab8a / report 51adc95. No Parent PR created in this attempt; current PO review is required first.
+- Next eligible task / resume step: PO joint acceptance of INT-04.01/02, then Parent closure/PR and verified merge. Do not start INT-05 automatically.
 
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
 
