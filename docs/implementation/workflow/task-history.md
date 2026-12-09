@@ -22460,3 +22460,8 @@ Earlier full run under sandbox was interrupted after Redis connection was denied
 
 - Next eligible task / resume step: publish/verify one Parent PR, then PO review/merge.
 - Eligibility / remaining prerequisite: verify merge before separately assigned INT-05; do not start it in this delivery.
+
+
+<a id="int04-pr-delivery"></a>
+
+**INT-04 verified PR delivery (2026-12-09, following acceptance attempt-02):** [PR #93](https://github.com/congminh1705/IT-Operation-Hub/pull/93) created and read back from GitHub: open, merged=false, source phase-c/int-04-asset-integration at 9bef6c3488e19e849f0d3b30552ded1206215b2f into main; predecessor PR #92 verified merged. Acceptance commit pushed successfully. Title: feat(assets): Phase C | INT-04 | Integrate scoped inventory and atomic asset lifecycle. Vietnamese body matches submitted content and has all eight required sections, child/Parent outcome table, operation-level API matrix, test evidence, PO acceptance, limits and Git delivery. GitHub Markdown renderer verified eight h2 headings and tables. Both cards, current context and Parent handoff now link PR #93; link synchronization is committed/pushed separately after creation. No application source changed or runtime tests rerun in this acceptance delivery. PO to review/merge; verify merge before next assigned INT-05. Main not modified by this delivery.

@@ -80,8 +80,9 @@ A future request authorizes the selected implementation (or this decision-refine
 
 **Current handoff:** DONE after explicit joint PO acceptance on 2026-12-09; Parent EPIC_DONE. [Acceptance and Parent PR delivery](../workflow/task-history.md#int04-po-acceptance) supersedes pending-review instructions in the technical evidence below.
 
-- Latest Report ID: INT-04.02/attempt-01.
-- Latest history entry: [Format v1, Parent outcome and PO steps](../workflow/task-history.md#task-int-04-02-attempt-01).
+- Parent delivery: [PR #93](https://github.com/congminh1705/IT-Operation-Hub/pull/93), open into main, not merged; acceptance commit 9bef6c3 pushed. PO to review/merge.
+- Latest Report ID: INT-04.02/attempt-02.
+- Latest history entry: [PO acceptance and PR delivery](../workflow/task-history.md#int04-po-acceptance); technical results remain in attempt-01 below.
 - Delivered result / incomplete scope: native issue/return/transition dialog freezes expected version, requires explicit preview/confirmation, refreshes real history and preserves the same request/key on unconfirmed outcomes. Added minimal active asset-recipient lookup for existing M/A issue authority; no Admin user-management permission granted to Manager. Real asset state filter remains server-scoped and paginated.
 - Actual changed paths / key symbols: real-asset-lifecycle.tsx, real-assets.tsx, shared command result return; organization/http.py lookup and documented errors; catalog.py state filter; generated contract and guarded int04_review.py.
 - Acceptance and check summary: backend PostgreSQL/Redis 159 passed, 1 Linux-only skip; final focused API/OpenAPI 9 passed; frontend 135 passed; two production native Chrome scenarios plus four-role/mobile/reduced-motion/focus smoke passed; production build/types/scoped lint/mypy 107 files and 69-operation runtime/generated contract passed.
