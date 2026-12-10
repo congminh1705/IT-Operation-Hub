@@ -1,7 +1,7 @@
 from uuid import UUID
 
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 from sqlalchemy import select
 from test_manual_allocation import allocation, patch
 from test_manual_work import TASKS, manual_input

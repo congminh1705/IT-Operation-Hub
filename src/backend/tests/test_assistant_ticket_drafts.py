@@ -1,6 +1,7 @@
 from base64 import b64encode
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 from uuid import UUID
 
 import pytest
@@ -36,7 +37,7 @@ def private_chat(client: TestClient, headers: dict[str, str]) -> str:
     return str(result.json()["id"])
 
 
-def approval(preview: dict, files: list | None = None) -> dict:
+def approval(preview: dict[str, Any], files: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     return {
         "expectedVersion": preview["version"],
         "preview_digest": preview["preview_digest"],
@@ -257,7 +258,7 @@ def test_close_expiry_and_current_asset_rights(database: Database) -> None:
 
     chat_id = private_chat(client, headers)
 
-    def prepare(payload: dict, conversation_id: str = chat_id) -> tuple[str, dict]:
+    def prepare(payload: dict[str, Any], conversation_id: str = chat_id) -> tuple[str, dict[str, Any]]:
         response = command(
             client,
             DRAFTS,

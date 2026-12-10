@@ -4,12 +4,13 @@ import os
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
+from app.infrastructure.database import Database
 from app.modules.automation.budget import QuotaWindow, ReservationRequest, reserve
 from app.modules.automation.provider import ProviderResult, Usage
 from app.modules.automation.provider_execution import settle
 
 
-def seed_ledger(database):
+def seed_ledger(database: Database) -> None:
     assert os.environ["ITOH_REAL_E2E_SCHEMA"].startswith("int01_")
     now = datetime.now(UTC)
     window = uuid4()

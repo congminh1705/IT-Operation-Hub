@@ -1,6 +1,7 @@
 """Scoped read results must never need a provider or retain detached facts."""
 
 from datetime import UTC, datetime
+from typing import Any
 from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
@@ -63,7 +64,7 @@ def test_read_tools_scope_and_history(database: Database) -> None:
         assert result.status_code == 201
         return f"{CHATS}/{result.json()['id']}/messages"
 
-    def payload(kind: str, identifier: str, version: int) -> dict:
+    def payload(kind: str, identifier: str, version: int) -> dict[str, Any]:
         return {
             "content": "Check current status.",
             "expectedVersion": version,

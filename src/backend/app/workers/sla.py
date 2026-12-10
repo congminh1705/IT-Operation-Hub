@@ -1,4 +1,4 @@
-from celery import Celery  # type: ignore[import-untyped]
+from celery import Celery
 
 from app.infrastructure.clock import Clock
 from app.infrastructure.database import Database

@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
+from typing import Any
 from uuid import UUID
 
 from fastapi.testclient import TestClient
@@ -39,7 +40,7 @@ def test_tc_sla01_03_first_response_pending_and_closed_time(database: Database) 
     assert ticket["priority"] == "P2"
     path = f"/api/v1/tickets/{ticket['id']}"
 
-    def move(target: str, **fields: str) -> dict:
+    def move(target: str, **fields: str) -> dict[str, Any]:
         client, headers = (
             (owner, owner_headers) if target == "Closed" else (manager, manager_headers)
         )
@@ -55,7 +56,9 @@ def test_tc_sla01_03_first_response_pending_and_closed_time(database: Database) 
             },
         )
         assert result.status_code == 200, result.text
-        return result.json()
+        payload = result.json()
+        assert isinstance(payload, dict)
+        return payload
 
     now = started + timedelta(minutes=5)
     assigned = command(

@@ -1,7 +1,9 @@
 from datetime import UTC, date, datetime, timedelta
+from typing import Any
 from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
 from test_organization import ORIGIN, SETTINGS, actor
 from test_ticket_intake import prepare_catalog
 from test_ticket_reads import create_ticket
@@ -17,7 +19,7 @@ REPORTS = "/api/v1/reports"
 NOW = datetime(2026, 12, 4, 5, tzinfo=UTC)
 
 
-def event(db, actor_id, ticket_id, version, name, at):
+def event(db: Session, actor_id: UUID, ticket_id: UUID, version: int, name: str, at: datetime) -> UUID:
     return enqueue_event(
         db,
         actor=Actor("user", actor_id),
@@ -120,7 +122,7 @@ def test_ticket_report_populations_and_local_drilldowns(database: Database) -> N
                     )
                 )
 
-    def read(metric, **params):
+    def read(metric: str, **params: str | int) -> dict[str, Any]:
         response = manager.get(
             REPORTS,
             params={
@@ -133,9 +135,11 @@ def test_ticket_report_populations_and_local_drilldowns(database: Database) -> N
         )
         assert response.status_code == 200, response.text
         assert response.headers["cache-control"] == "no-store"
-        return response.json()
+        payload = response.json()
+        assert isinstance(payload, dict)
+        return payload
 
-    def population(report):
+    def population(report: dict[str, Any]) -> set[UUID]:
         return {UUID(item["id"]) for item in report["items"]}
 
     queue = read("MET01", page_size=1)
@@ -215,7 +219,7 @@ def test_report_duration_and_workload_use_native_histories(database: Database) -
                 started + timedelta(seconds=duration),
             )
 
-    def read(metric, **params):
+    def read(metric: str, **params: str | int) -> dict[str, Any]:
         response = admin.get(
             REPORTS,
             params={
@@ -226,7 +230,9 @@ def test_report_duration_and_workload_use_native_histories(database: Database) -
             },
         )
         assert response.status_code == 200, response.text
-        return response.json()
+        payload = response.json()
+        assert isinstance(payload, dict)
+        return payload
 
     actual = read("MET08")
     assert actual["sample_count"] == actual["total"] == 3
@@ -303,11 +309,13 @@ def test_warranty_local_bounds_scope_and_paging(database: Database) -> None:
                 )
             )
 
-    def read(client=manager, **params):
+    def read(client: TestClient = manager, **params: str | int) -> dict[str, Any]:
         response = client.get(REPORTS, params={**filters, **params})
         assert response.status_code == 200, response.text
         assert response.headers["cache-control"] == "no-store"
-        return response.json()
+        payload = response.json()
+        assert isinstance(payload, dict)
+        return payload
 
     first = read(page_size=1, team_id=team)
     next_page = read(client=admin, page_size=1, page=2, team_id=team)

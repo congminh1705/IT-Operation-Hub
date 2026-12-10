@@ -85,7 +85,7 @@ class TransportReply:
 
 class ProviderTransport(Protocol):
     async def __call__(
-        self, model_id: str, request: ProviderInput, max_output_tokens: int
+        self, model_id: str, request: ProviderInput, max_output_tokens: int, /
     ) -> TransportReply: ...
 
 

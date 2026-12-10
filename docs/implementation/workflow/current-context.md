@@ -9,6 +9,9 @@ authority: derived
 
 # Current task context
 
+QA-01 follow-up authorized: .01 in-progress for typing/deprecation/hosted CI; .02 review. Strict180 app+tests and Ruff now pass in clean frozen workspace env. Full regressions and hosted workflow pending. [Current report](task-history.md#task-qa-01-01-attempt-02). No DONE/PR/next Parent.
+
+
 **QA-01 ready for joint PO review:** .01/.02 **review**, Parent **EPIC_IN_PROGRESS**. Clean Windows build; backend161 pass/1 Windows skip,frontend137,14 native browser cases,133 runtime/74 generated contract checks. Final supplemental Linux **167 pass/0 skip** incl SIGKILL and5 migration cases;static109 app files/package pass. Remote GitHub Actions not-run; Starlette warning/test-fixture typing debt disclosed. [FINAL REPORT](task-history.md#task-qa-01-02-attempt-01). Branch phase-d/qa-01-build-contract-migration-verification; implementation9dcd4f0 pushed/remote SHA verified (previous8704301/fdb6997); no PO acceptance/PR/QA-02 yet.
 
 QA-01.01 code/evidence commit8704301 pushed. QA-01.02 now in-progress after .01 local checks passed, continuing under whole-Parent grouped review authorization. No DONE before PO.

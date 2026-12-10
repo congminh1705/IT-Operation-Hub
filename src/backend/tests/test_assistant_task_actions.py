@@ -1,7 +1,9 @@
+from typing import Any
 from uuid import UUID
 
 import pytest
 from fastapi.testclient import TestClient
+from httpx2 import Response
 from sqlalchemy import func, select
 from starlette.types import Message, Receive, Scope, Send
 from test_assistant_ticket_actions import confirm_body, ticket_chat
@@ -24,7 +26,7 @@ ACTIONS = "/api/v1/assistant/task-actions"
 
 
 @pytest.fixture
-def work(database: Database):
+def work(database: Database) -> dict[str, Any]:
     category, team = prepare_catalog(database)
     app = create_app(AuthService(database), SETTINGS)
     admin, tech, requester = [TestClient(app, base_url=ORIGIN) for _ in range(3)]
@@ -93,7 +95,7 @@ def work(database: Database):
     chat = ticket_chat(tech, th, tid, "INTERNAL")
     requester_chat = ticket_chat(requester, rh, tid, "PUBLIC")
 
-    def prepare(kind, version, **fields):
+    def prepare(kind: str, version: int, **fields: object) -> Response:
         return command(
             tech,
             ACTIONS,
@@ -107,7 +109,7 @@ def work(database: Database):
             },
         )
 
-    def native_ready(version, **fields):
+    def native_ready(version: int, **fields: object) -> Response:
         return command(
             tech,
             f"{TASKS}/{task_id}/transitions",
@@ -139,7 +141,7 @@ def work(database: Database):
     }
 
 
-def test_specialist_cards_use_native_workflow(database: Database, work) -> None:
+def test_specialist_cards_use_native_workflow(database: Database, work: dict[str, Any]) -> None:
     scoped = work["tech"].get(f"{TASKS}?ticket_id={work['tid']}")
     assert scoped.status_code == 200 and scoped.json()["total"] == 2
     assert work["tech"].get(f"{TASKS}?ticket_id=00000000-0000-0000-0000-000000000000").json()["total"] == 0
@@ -174,7 +176,7 @@ def test_specialist_cards_use_native_workflow(database: Database, work) -> None:
     with database.transaction() as db:
         db.get_one(WorkTask, UUID(work["predecessor"])).status = "Done"
 
-    def execute(kind, version, **fields):
+    def execute(kind: str, version: int, **fields: object) -> dict[str, Any]:
         made = prepare(kind, version, **fields)
         assert made.status_code == 201, made.text
         card = made.json()
@@ -184,7 +186,9 @@ def test_specialist_cards_use_native_workflow(database: Database, work) -> None:
             tech, f"{ACTIONS}/{card['id']}/confirm", th, confirm_body(card)
         )
         assert response.status_code == 200, response.text
-        return response.json()
+        payload = response.json()
+        assert isinstance(payload, dict)
+        return payload
 
     assert execute("start", 3)["status"] == "In Progress"
     assert prepare("block", 4).json()["code"] == "REASON_REQUIRED"
@@ -212,9 +216,7 @@ def test_specialist_cards_use_native_workflow(database: Database, work) -> None:
     )
 
 
-def test_outcome_replays_saved_effect_and_rechecks_assignment(
-    database: Database, work
-) -> None:
+def test_outcome_replays_saved_effect_and_rechecks_assignment(database: Database, work: dict[str, Any]) -> None:
     prepare, ready = work["prepare"], work["ready"]
     task_id, tech, th = work["task_id"], work["tech"], work["th"]
     assert prepare("assign_colleague", 2).status_code == 422

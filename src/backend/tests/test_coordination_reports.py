@@ -1,4 +1,5 @@
 from datetime import UTC, date, datetime, timedelta
+from typing import Any
 from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
@@ -85,7 +86,7 @@ def test_coordination_reports_reconcile_current_and_committed_sources(
     policy_id, success_id, refusal_id, proposal_id = (uuid4() for _ in range(4))
     start = datetime(2026, 12, 4, 1, tzinfo=UTC)
 
-    def ref(value):
+    def ref(value: UUID) -> VersionReference:
         return VersionReference(id=value, version=1)
 
     with database.transaction() as db:
@@ -211,7 +212,7 @@ def test_coordination_reports_reconcile_current_and_committed_sources(
     # Keep draft existence independent of the effective workflow and its effects.
     assert separate.status_code == 201, separate.text
 
-    def read(metric, **extra):
+    def read(metric: str, **extra: str | int) -> dict[str, Any]:
         response = manager.get(
             URL_REPORT,
             params={
@@ -222,7 +223,9 @@ def test_coordination_reports_reconcile_current_and_committed_sources(
             },
         )
         assert response.status_code == 200, response.text
-        return response.json()
+        payload = response.json()
+        assert isinstance(payload, dict)
+        return payload
 
     work = read("MET16", page_size=1)
     assert work["total"] == 2 and work["counts"] == {"Blocked": 1, "To Do": 1}

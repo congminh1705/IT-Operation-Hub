@@ -23467,3 +23467,79 @@ Linux attempt1 could not use exact3.13.15 because the cached image's old uv down
 - Hosted CI must be checked on PR before merging. QA-02 or QA-03 can start only after required predecessor acceptance/merge, readiness verification and further instruction. No auto-deploy or next Parent.
 
 **Verified QA-01 Git handoff:** QA-01.01 implementation8704301, contract documentationfdb6997, QA-01.02 implementation9dcd4f0040a3a4ac5f13e6bcf286a12e61ef3f15 pushed to phase-d/qa-01-build-contract-migration-verification. git ls-remote matched9dcd4f0 exactly; clean workspace after implementation commit. Both tasks remain review, Parent EPIC_IN_PROGRESS; no PR created before PO acceptance. Final link-only handoff commit follows, with no runtime changes.
+
+<a id="task-qa-01-01-attempt-02"></a>
+
+### QA-01.01 ? Attempt 02 ? 2026-12-11T01:03:08+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-01.01/attempt-02
+- Task: [QA-01.01](../tasks/QA-01.01.md)
+- Parent / phase: QA-01 / D
+- Executor: Codex
+- Started at / handoff at: 2026-12-11T01:03:08+07:00; follow-up snapshot before remote CI.
+- State before / after: review / in-progress under PO request to resolve remaining limitations.
+- Previous attempt / correction: [attempt-01](#task-qa-01-01-attempt-01); original typing debt/warning retained historically, current checks supersede only when passed.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: resolve remaining QA-01 test typing/deprecation and obtain hosted CI evidence; no QA-02+ scope.
+- Delivered: explicit helper/fixture signatures and JSON-object assertions; corrected synthetic ProviderResult states; positional transport protocol reflects actual positional calls; no runtime authorization changes. Added celery-types0.26.0 dev stubs, removed now-redundant ignores/casts; strict app+tests re-enabled in CI. Added httpx2 dev client per installed Starlette support, Response types aligned. No warning filter or strict-config relaxation.
+- Current snapshot: new frozen workspace .venv-qa01 strict180 files and Ruff pass. Full Windows/Linux runtime suites running. Workflow now triggers push on QA-01 branch for actual GitHub run before PO acceptance; no premature Parent PR.
+- Incomplete scope: full regression/hosted CI final results pending.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/ | Typed helper signatures, current response types, explicit JSON checks, unshadowed variables | Eliminate existing strict typing debt |
+| src/backend/app/modules/automation/provider.py; app/workers/ | Positional ProviderTransport protocol; remove ignores superseded by stubs | Accurate interface/static checks |
+| src/backend/pyproject.toml; uv.lock | Dev-only httpx2 and celery-types | Supported TestClient and library types |
+| .github/workflows/verification.yml | QA branch push trigger; mypy app tests | Verify remotely before merge |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Strict typing | app and fixtures pass strict without disabling errors | 180 source files pass in new frozen .venv-qa01 | pass | Command below |
+| Lint | All application/tests pass | Ruff pass | pass | Command below |
+| Deprecation / runtime | TestClient supported client and all regression pass | httpx2 installed; full Windows/Linux suites running | not-run final result pending | followup evidence directory |
+| Hosted CI | Actual GitHub workflow result | Trigger configured; execution after scoped push | not-run | GitHub run link appended after verification |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | UV_PROJECT_ENVIRONMENT=.venv-qa01 uv sync --frozen --python3.13.15; .venv-qa01/Scripts/python.exe -m mypy app tests; python -m ruff check . | Frozen strict app+tests | 62 packages installed,180 files pass,Ruff pass | pass |
+| src/backend | Full pytest PG/Redis Windows and Linux | No regression or deprecated client warning | Running; not claimed passed at snapshot | not-run final result pending |
+| GitHub API | GET actions/workflows and actions/runs before trigger | Establish actual remote state | No registered/default workflow or branch runs existed; push trigger added for QA branch | pass inspection; execution pending |
+
+#### 6. Review
+
+- Codex self-review, PO acceptance pending.
+- No new ignores or global mypy suppressions. Any annotations are bounded to heterogeneous JSON/fixture/mocking boundaries; domain models retain concrete types.
+- TEMP clean env lost typing marker files; rebuilt a separate clean self-ignored workspace env and verified strict checks there. No source workaround for toolchain corruption.
+
+#### 7. Remaining blockers and decisions
+
+- Full runtime and remote CI not yet complete; leave task in-progress. Existing migration compatibility scope unchanged.
+- No Phase D later Parent implemented; no deployment/model call.
+
+#### 8. Artifacts and evidence
+
+- Card: [QA-01.01 handoff](../tasks/QA-01.01.md#6-evidence-and-handoff).
+- Logs: docs/implementation/evidence/QA-01.01/followup/, final artifacts added after execution.
+- Git: phase-d/qa-01-build-contract-migration-verification; scoped follow-up commit/push below. Baseline d1b0e19.
+
+#### 9. Execution record synchronization
+
+- QA-01.01 in-progress; QA-01.02 review; Parent EPIC_IN_PROGRESS.
+- Board216 done/1 in-progress/1 review/12 pending; Owner PO.
+- Current context/card point to this follow-up and pending checks; original evidence remains immutable.
+
+#### 10. Next step
+
+- Finish full Windows/Linux and actual hosted CI; fix observed failures, append final results and move to review only when sufficient evidence exists.
+- Joint PO acceptance remains required before DONE/Parent PR; no next Parent.

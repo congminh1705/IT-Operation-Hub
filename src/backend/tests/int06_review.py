@@ -5,6 +5,7 @@ import os
 import re
 import sys
 from datetime import UTC, datetime, timedelta
+from typing import Any
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
@@ -22,7 +23,7 @@ from app.modules.auth.service import AuthService
 ORIGIN = "http://127.0.0.1:3101"
 
 
-def guard():
+def guard() -> str:
     schema = os.environ["ITOH_REAL_E2E_SCHEMA"]
     assert re.fullmatch(r"int01_review_int06_[a-z0-9_]+", schema)
     url = make_url(os.environ["ITOH_TEST_DATABASE_URL"])
@@ -30,8 +31,8 @@ def guard():
     return schema
 
 
-def seed():
-    def login(client, role):
+def seed() -> None:
+    def login(client: httpx.Client, role: str) -> None:
         token = client.get("/api/v1/auth/csrf?purpose=login").json()["csrf_token"]
         r = client.post(
             "/api/v1/auth/login",
@@ -43,7 +44,7 @@ def seed():
         )
         r.raise_for_status()
 
-    def command(client, path, body, method="POST"):
+    def command(client: httpx.Client, path: str, body: dict[str, Any], method: str = "POST") -> dict[str, Any]:
         token = client.get("/api/v1/auth/csrf").json()["csrf_token"]
         r = client.request(
             method,
@@ -52,7 +53,9 @@ def seed():
             headers={"X-CSRF-Token": token, "Idempotency-Key": str(uuid4())},
         )
         r.raise_for_status()
-        return r.json()
+        payload = r.json()
+        assert isinstance(payload, dict)
+        return payload
 
     with (
         httpx.Client(

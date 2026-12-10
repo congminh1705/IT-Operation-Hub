@@ -2,6 +2,7 @@ from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
+from httpx2 import Response
 from sqlalchemy import select
 from test_organization import ORIGIN, SETTINGS, actor
 from test_ticket_intake import prepare_catalog
@@ -182,7 +183,7 @@ def test_recovery_requires_live_scope_and_preserves_existing_intent(
         succeeded.delivered_at = now
         succeeded.effect = {"status": "succeeded"}
 
-    def recover(client, headers, run_id, mode="RETRY", key=None):
+    def recover(client: TestClient, headers: dict[str, str], run_id: UUID, mode: str = "RETRY", key: str | None = None) -> Response:
         url = f"{RUNS}/{run_id}"
         view = admin.get(url).json()
         return client.post(

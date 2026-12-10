@@ -3,7 +3,7 @@ name: Frozen build, contracts and migrations
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "phase-d/qa-01-*"]
   workflow_dispatch:
 
 permissions:
@@ -61,7 +61,7 @@ jobs:
         working-directory: src/backend
         run: |
           uv run --frozen ruff check .
-          uv run --frozen mypy app
+          uv run --frozen mypy app tests
           uv build --no-build-isolation
       - name: Full PostgreSQL and Redis regression including migrations
         working-directory: src/backend

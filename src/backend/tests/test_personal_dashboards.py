@@ -1,4 +1,5 @@
 from datetime import UTC, datetime
+from typing import Any
 from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
@@ -227,13 +228,15 @@ def test_technician_multi_team_populations_and_current_sla(database: Database) -
             )
         )
 
-    def read(**params):
+    def read(**params: str | int) -> dict[str, Any]:
         response = tech.get(url, params=params)
         assert response.status_code == 200, response.text
         assert response.headers["cache-control"] == "no-store"
-        return response.json()
+        payload = response.json()
+        assert isinstance(payload, dict)
+        return payload
 
-    def ids(section):
+    def ids(section: dict[str, Any]) -> set[str]:
         return {entry["id"] for entry in section["items"]}
 
     result = read(page_size=1)

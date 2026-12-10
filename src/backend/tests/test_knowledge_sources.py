@@ -8,6 +8,7 @@ from uuid import UUID, uuid4
 import pytest
 from ai08_live import live_generator
 from fastapi.testclient import TestClient
+from httpx2 import Response
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from test_organization import ORIGIN, SETTINGS, actor
@@ -81,7 +82,7 @@ def test_publication_requires_separate_live_grants_and_immutable_source(
         command(author, path + "/publish", author_headers, publish).status_code == 403
     )
 
-    def attempt(_: int):
+    def attempt(_: int) -> Response:
         return command(publisher, path + "/publish", publisher_headers, publish)
 
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -140,7 +141,7 @@ def test_live_acl_filters_sources_and_revalidates_citations(database: Database) 
     )
     content = FIXTURE["content"] + injection
 
-    def create(title):
+    def create(title: str) -> tuple[UUID, str]:
         response = command(
             admin,
             URL,
@@ -180,7 +181,7 @@ def test_live_acl_filters_sources_and_revalidates_citations(database: Database) 
     assert admin.get(public + "/versions/1").status_code == 404
     assert requester.get(URL).json()["total"] == 0
 
-    def acl(revision, users):
+    def acl(revision: int, users: list[str]) -> Response:
         return command(
             admin,
             public + "/access",

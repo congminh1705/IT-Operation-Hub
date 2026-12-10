@@ -2,12 +2,12 @@ from collections.abc import Mapping
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from threading import Barrier
-from typing import Never, cast
+from typing import Never
 from uuid import UUID, uuid4
 
 import pytest
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -42,14 +42,11 @@ def verify(
     subject: UUID,
     payload: Mapping[str, object],
 ) -> Response:
-    return cast(
-        Response,
-        client.patch(
+    return client.patch(
             f"{URL}/{subject}",
             json=dict(payload),
             headers={**headers, "Idempotency-Key": str(uuid4())},
-        ),
-    )
+        )
 
 
 def test_skill_verification_and_minimal_current_scope(database: Database) -> None:

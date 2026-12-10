@@ -21,8 +21,10 @@ packages = ["app"]
 
 [dependency-groups]
 dev = [
+    "celery-types==0.26.0",
     "hatchling>=1.27,<2",
     "httpx>=0.28,<0.29",
+    "httpx2>=2.18.1",
     "mypy>=1.18,<3",
     "pytest>=9,<10",
     "ruff>=0.14,<0.20",

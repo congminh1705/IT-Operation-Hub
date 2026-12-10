@@ -3,14 +3,20 @@
 import json
 import os
 from datetime import UTC, datetime, timedelta
+from typing import Any
 from uuid import UUID, uuid4
 
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
+from app.infrastructure.database import Database
 from app.main import create_app
 from app.modules.assistant.service import AssistantProfile
+from app.modules.attachments.storage import PrivateStorage
+from app.modules.auth.http import AuthSettings
 from app.modules.auth.models import Account
+from app.modules.auth.service import AuthService
 from app.modules.automation.budget import QuotaWindow
 from app.modules.automation.provider import (
     ProviderInput,
@@ -27,7 +33,7 @@ from app.modules.knowledge.sources import KnowledgeGrant
 from app.workers.delivery import claim_due, consume
 
 
-def configure(database, auth, settings, storage):
+def configure(database: Database, auth: AuthService, settings: AuthSettings, storage: PrivateStorage | None) -> FastAPI:
     assert os.environ["ITOH_REAL_E2E_SCHEMA"].startswith("int01_")
     now = datetime.now(UTC)
     collection, window = uuid4(), uuid4()
@@ -80,7 +86,7 @@ def configure(database, auth, settings, storage):
     )
     assert login.status_code == 200, login.text
 
-    def command(path, body, method="POST"):
+    def command(path: str, body: dict[str, Any], method: str = "POST") -> dict[str, Any]:
         token = admin.get("/api/v1/auth/csrf").json()["csrf_token"]
         reply = admin.request(
             method,
@@ -89,7 +95,9 @@ def configure(database, auth, settings, storage):
             headers={**origin, "X-CSRF-Token": token, "Idempotency-Key": str(uuid4())},
         )
         assert reply.status_code in (200, 201), reply.text
-        return reply.json()
+        payload = reply.json()
+        assert isinstance(payload, dict)
+        return payload
 
     article = command(
         "/knowledge",
@@ -146,8 +154,7 @@ def configure(database, auth, settings, storage):
         frozenset({article_id}),
     )
     (claim,) = claim_due(database, (INDEX_PURPOSE,), datetime.now(UTC))
-    assert (
-        consume(
+    effect = consume(
             database,
             claim.delivery_id,
             claim.attempt,
@@ -157,9 +164,8 @@ def configure(database, auth, settings, storage):
                 )
             },
             datetime.now(UTC),
-        )["status"]
-        == "ready"
-    )
+        )
+    assert effect is not None and effect["status"] == "ready"
     calls = 0
 
     async def generate(model: str, request: ProviderInput, cap: int) -> TransportReply:

@@ -4,6 +4,7 @@ from hashlib import sha256
 from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
+from httpx2 import Response
 from sqlalchemy import func, select
 from test_organization import ORIGIN, SETTINGS, actor
 from test_private_assistant import CHATS, CONFIG
@@ -190,7 +191,7 @@ def test_ticket_draft_audience_handoff_native_send_and_revocation(
         headers: dict[str, str],
         action: str,
         version: int = 1,
-    ):
+    ) -> Response:
         return command(
             client,
             path + "/messages",
@@ -215,7 +216,7 @@ def test_ticket_draft_audience_handoff_native_send_and_revocation(
     note = run(tech, internal, th, "reply_draft")
     assert note.status_code == 200 and note.json()["outcome"] == "DRAFT", note.text
 
-    def handoff(path: str, turn: str, visibility: str, text: str = ""):
+    def handoff(path: str, turn: str, visibility: str, text: str = "") -> Response:
         return tech.post(
             path + "/draft-handoff",
             headers=th,

@@ -29,7 +29,7 @@ from app.modules.knowledge.sources import Article
 from app.modules.tickets.models import Ticket
 
 
-def guard():
+def guard() -> str:
     schema = os.environ["ITOH_REAL_E2E_SCHEMA"]
     assert re.fullmatch(r"int01_review_int05_[a-z0-9_]+", schema)
     url = make_url(os.environ["ITOH_TEST_DATABASE_URL"])
@@ -37,7 +37,7 @@ def guard():
     return schema
 
 
-def resume():
+def resume() -> None:
     db = database()
     with db.session() as session:
         article = session.scalars(

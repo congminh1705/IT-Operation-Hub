@@ -2,6 +2,7 @@ import asyncio
 from collections.abc import Awaitable, Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
+from typing import Any, Never
 from uuid import UUID, uuid4
 
 import pytest
@@ -18,7 +19,7 @@ from test_ticket_lifecycle import command
 from test_ticket_reads import TICKETS, create_ticket
 from test_workflow_templates import URL, draft_body
 
-from app.infrastructure.commands import IdempotencyConflict
+from app.infrastructure.commands import CommandResult, IdempotencyConflict
 from app.infrastructure.database import Database
 from app.infrastructure.events import Actor, Target, enqueue_event
 from app.infrastructure.models import AuditLog, DomainEvent, OutboxDelivery
@@ -314,18 +315,18 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
             rejected.status_code == 200
             and rejected.json()["decision_status"] == "Rejected"
         )
-        expired = command(
+        expired_reply = command(
             admin, f"/api/v1/approvals/{expired_id}/decisions", headers, body
         )
         assert (
-            expired.status_code == 409 and expired.json()["code"] == "APPROVAL_EXPIRED"
+            expired_reply.status_code == 409 and expired_reply.json()["code"] == "APPROVAL_EXPIRED"
         )
         with database.transaction() as session:
             session.get_one(AutomationPolicy, snapshot.policy.id).enabled = False
             assert session.get_one(WorkTask, snapshot.task.id).assignee_id is None
-        stale = command(admin, f"/api/v1/approvals/{stale_id}/decisions", headers, body)
+        stale_reply = command(admin, f"/api/v1/approvals/{stale_id}/decisions", headers, body)
         assert (
-            stale.status_code == 409 and stale.json()["code"] == "APPROVAL_SUPERSEDED"
+            stale_reply.status_code == 409 and stale_reply.json()["code"] == "APPROVAL_SUPERSEDED"
         )
 
         with database.transaction() as session:
@@ -553,12 +554,13 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
 
     intent = uuid4()
 
-    def commit():
+    def commit() -> CommandResult:
         return execute_assignment(database, intent, executable, lambda: now)
 
-    real_assign = execution.assign_task
+    from app.modules.work_management.allocation import assign_task
+    real_assign = assign_task
 
-    def fail_after_assignment(*args, **kwargs):
+    def fail_after_assignment(*args: Any, **kwargs: Any) -> Never:
         real_assign(*args, **kwargs)
         raise RuntimeError("Injected failure after domain write")
 
@@ -578,8 +580,8 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
             is None
         )
 
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        first, replay = list(pool.map(lambda _: commit(), range(2)))
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        first, replay = list(executor.map(lambda _: commit(), range(2)))
     assert first == replay
     assert first.version == executable.task_version + 1
     assert commit() == first
@@ -631,7 +633,7 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
         database, lambda session, event: (intent, executable), lambda: now
     )
 
-    def temporarily_unavailable(*args, **kwargs):
+    def temporarily_unavailable(*args: object, **kwargs: object) -> Never:
         raise OperationalError(None, None, SerializationFailure("synthetic"), False)
 
     with monkeypatch.context() as patch:
@@ -789,8 +791,8 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
         database, lambda: now, generate=revoke_during_proposal
     )
     with database.session() as session:
-        denied = guarded(session, session.get_one(DomainEvent, event_id))
-        assert denied["assigned"] == 0
+        denied_effect = guarded(session, session.get_one(DomainEvent, event_id))
+        assert denied_effect["assigned"] == 0
         assert session.get_one(WorkTask, executable.task_id).assignee_id == admin_id
         assert (
             session.get_one(Ticket, executable.ticket_id).sla_snapshot == sla_snapshot
@@ -854,14 +856,14 @@ def test_exception_snapshot_persists_only_structured_current_evidence(
     redis_url = os.getenv("ITOH_TEST_REDIS_URL")
     if redis_url:
         with database.transaction() as session:
-            ticket = session.get_one(Ticket, executable.ticket_id)
+            transport_ticket = session.get_one(Ticket, executable.ticket_id)
             transport_event = enqueue_event(
                 session,
                 actor=Actor("user", admin_id),
-                target=Target("ticket", ticket.id),
+                target=Target("ticket", transport_ticket.id),
                 event_type="ticket.priority_changed",
                 schema_version=1,
-                aggregate_version=ticket.version,
+                aggregate_version=transport_ticket.version,
                 handlers=("automation.affected_work",),
                 correlation_id=uuid4(),
                 clock=lambda: now,

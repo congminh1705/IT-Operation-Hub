@@ -100,7 +100,9 @@ def test_assignment_stale_event_and_direct_concurrency(database: Database) -> No
     def run(_: int) -> int:
         with database.transaction() as db:
             result = consume_notification(db, db.get_one(DomainEvent, event_id))
-            return int(result["created"])
+            created = result["created"]
+            assert isinstance(created, int)
+            return created
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         assert sum(pool.map(run, range(2))) == 1
