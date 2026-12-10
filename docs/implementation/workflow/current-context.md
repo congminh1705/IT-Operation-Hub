@@ -9,7 +9,7 @@ authority: derived
 
 # Current task context
 
-**Phase C closure audit 2026-12-10:** 36 earlier Parents now **EPIC_DONE**, 82 service leaves already done; all mapped INT gates accepted/merged. Board remains216 done/14 pending. PR95 merged at eaf3040; Phase C 6/6 Parents and16/16 leaves done. [Latest audit](task-history.md#phase-c-dependent-parent-closure-20261210). No Phase D implementation or new runtime/provider test.
+**Phase C closure audit 2026-12-10:** 36 earlier Parents now **EPIC_DONE**, 82 service leaves already done; all mapped INT gates accepted/merged. Board remains216 done/14 pending. PR95 merged at eaf3040; Phase C 6/6 Parents and16/16 leaves done. [Latest audit](task-history.md#phase-c-dependent-parent-closure-20261210). [Documentation PR #96](https://github.com/congminh1705/IT-Operation-Hub/pull/96) open; commit4601128 pushed. Main awaits this documentation merge. No Phase D implementation or new runtime/provider test.
 
 - INT-06 PO accepted and PR #95 verified merged at eaf3040. Both leaves done, Parent EPIC_DONE; no QA-01 started.
 
