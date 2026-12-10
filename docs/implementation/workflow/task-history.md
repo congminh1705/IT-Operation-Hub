@@ -23884,3 +23884,82 @@ Notes on unsuccessful diagnostics: TEMP environment had lost typing marker files
 
 - Push correction into existing PR97, inspect both full hosted runs, fix additional actual failures if any.
 - Record verified final results; no next Parent/automatic merge.
+
+<a id="task-qa-01-01-attempt-05"></a>
+
+### QA-01.01 — Attempt 05 — 2026-12-11T01:48:27+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-01.01/attempt-05
+- Task: [QA-01.01](../tasks/QA-01.01.md)
+- Parent / phase: QA-01 / D; existing PR97.
+- Executor: Codex
+- Started at: [corrective attempt04](#task-qa-01-01-attempt-04); ended at 2026-12-11T01:48:27+07:00.
+- State before / after: PO-accepted DONE retained; PR CI failure/pending / verified success on corrected source.
+- Previous attempt / correction: [attempt04](#task-qa-01-01-attempt-04). Prior failed run is retained and superseded by two actual successful runs.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: investigate and repair the failed CI reported by PO.
+- Delivered: fixed wall-clock coupling in assignment SLA regression with an injected clock. All19 original assertions retained verbatim at AST level. No production/UI/API change, no assertion removal/retry/skip.
+- Actual full hosted results: **pull_request48619126104 SUCCESS** and **push48619111708 SUCCESS**, both on **caad2d147e0745a2a4c293acc18292352f152d74**.
+- Incomplete scope / deviations: none for observed CI defect. Existing PO acceptance of QA-01 remains valid; no subsequent Parent started.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/test_ticket_assignment.py | Per-test fixed AuthService clock | Deterministic whole-SLA comparison across requests |
+| docs/implementation/evidence/QA-01.01/pr-ci-fix/ | Failure log, targeted JUnit, successful hosted run metadata/backend/browser logs | Trace failure to verified repair |
+| QA-01.01 card/current-context/board/history | Correct current CI handoff | Supersede merge-blocked status after real success |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Assignment/SLA test | Verify no reset independent of runner speed |4 targeted functions pass;all19 assertions unchanged | pass | [Targeted JUnit](../evidence/QA-01.01/pr-ci-fix/targeted-junit.xml) |
+| Full PR checks | Re-run previously failed event through all steps |pull_request48619126104 completed/success;backend168,frontend137,native14,static/build/contracts pass | pass | [PR CI](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48619126104) |
+| Full push checks | Same source complete workflow also passes |push48619111708 completed/success | pass | [Push CI](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48619111708) |
+| Existing business semantics | No SLA counter/budget/permission change |Test fixture only;no service change | pass | Commitcaad2d1 diff |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend,PG55433 | python -m pytest tests/test_ticket_assignment.py tests/test_int02_sla_acceptance.py -q; Ruff; strict mypy app tests | Assignment/SLA and static regression |4 tests,7.13s;Ruff pass;180 files pass | pass |
+| Repository root | AST compare Assert nodes against3121283 version | No weakened assertions |All19 assertions identical | pass |
+| GitHub Ubuntu24.04 | Full pull_request workflow48619126104 | Clean frozen full stack |168 backend pass,126.79s,no skips/warnings;137 frontend tests;14 browser pass (9+3+2);contract133/74+5 tests,lint/types/build/package pass | pass |
+| GitHub Ubuntu24.04 | Full push workflow48619111708 | Complete same-source verification |Completed/success,all job steps successful | pass |
+| GitHub API | Read run/head/event/conclusion and download logs | Match correct commit and event |Both sourcecaad2d1 verified;metadata/logs stored | pass |
+| Runtime | Any additional production or provider run | Separate scope |Not performed;test-only repair | not-run |
+
+#### 6. Review
+
+- Codex self-review plus actual GitHub-hosted execution. Original failed comparison was elapsed time0→1 second, not a demonstrated persisted SLA reset.
+- Did not merely rerun until green: changed test's time dependency;retained full projection assertions and current service checks.
+- Existing PO acceptance retained. PR merge remains a separate user action; latest documentation-only pushes can trigger their own checks, whose state is visible on PR97.
+
+#### 7. Remaining blockers and decisions
+
+- Observed CI failure resolved;both full source runs passed.
+- No new business behavior or approval needed beyond existing PO-accepted scope.
+- No automatic merge,next Parent or production deployment.
+
+#### 8. Artifacts and evidence
+
+- [Failed PR log](../evidence/QA-01.01/pr-ci-fix/failed-pr-backend.log), [corrected PR backend](../evidence/QA-01.01/pr-ci-fix/corrected-pr-backend.log), [browser](../evidence/QA-01.01/pr-ci-fix/corrected-pr-browser.log).
+- [PR metadata](../evidence/QA-01.01/pr-ci-fix/corrected-pr-ci.json), [push metadata](../evidence/QA-01.01/pr-ci-fix/corrected-push-ci.json).
+- Branch phase-d/qa-01-build-contract-migration-verification;corrective codecaad2d1 pushed;same [PR97](https://github.com/congminh1705/IT-Operation-Hub/pull/97) open. Following commit contains only documentation/evidence,no source change;do not assume a new workflow result without reading it.
+
+#### 9. Execution record synchronization
+
+- QA-01.01 card/current-context/board now show correction verified;parent and both children retain PO DONE.
+- Board218 done/12 pending;no unrelated task/owner changed.
+- PR description updated with precise failed/fixed evidence and both successful source runs;history append-only.
+
+#### 10. Next step
+
+- PO merge PR97 once its current checks pass. Verify merge before next separately assigned Parent.
+- No further task-scoped change or next Parent started.

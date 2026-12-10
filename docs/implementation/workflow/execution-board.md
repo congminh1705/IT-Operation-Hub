@@ -18,6 +18,8 @@ purpose: "Maintain the single status and owner registry for every refined execut
 
 ## 1. Scope and authority
 
+QA-01 PR97 test-clock correction verified by full push+pull_request CI oncaad2d1;both success. [Corrective handoff](task-history.md#task-qa-01-01-attempt-05). Existing PO DONE states retained;merge pending.
+
 QA-01.01 and QA-01.02 are **DONE**, Parent **EPIC_DONE** after PO acceptance2026-12-11. [Acceptance and delivery](task-history.md#qa01-po-acceptance). [Current handoff](task-history.md#task-qa-01-02-attempt-01). Preceding Phase A/B/C closure is merged through PR96. Hosted CI run48612407434 success on source43f14fd;strict180 app+tests,no Starlette warning. [Updated final report](task-history.md#task-qa-01-01-attempt-03). Other QA Parents remain unstarted.
 
 
