@@ -8,6 +8,7 @@ from fastapi import FastAPI, Request
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.routing import APIRoute
 
 from app.health import router as health_router
 from app.infrastructure.database import Database, create_database_engine
@@ -168,6 +169,17 @@ def create_app(
         ),
         prefix="/api/v1",
     )
+    public_paths = {
+        "/api/v1/health/live", "/api/v1/health/ready",
+        "/api/v1/auth/csrf", "/api/v1/auth/login",
+    }
+    for route in application.routes:
+        if isinstance(route, APIRoute):
+            extra = dict(route.openapi_extra or {})
+            extra.setdefault(
+                "security", [] if route.path in public_paths else [{"SessionCookie": []}]
+            )
+            route.openapi_extra = extra
     return application
 
 

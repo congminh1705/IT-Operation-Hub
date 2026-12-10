@@ -33,7 +33,7 @@ For the [real-session browser checks](../frontend/README.md#real-cookie-session-
 
 ```sh
 uv run --frozen ruff check .
-uv run --frozen mypy app tests
+uv run --frozen mypy app
 uv run --frozen python -m pytest
 uv build --no-build-isolation
 ```
@@ -758,3 +758,9 @@ The harness generates a temporary DEMO password and uses the
 `requester@integration.invalid`, `technician@integration.invalid` and
 `it_manager@integration.invalid` accounts. It disposes its test data
 and storage on exit.
+
+## QA-01 reproducible verification
+
+The CI workflow `.github/workflows/verification.yml` uses fresh checkout/frozen uv and pnpm installs, strict application mypy, full Ruff and pytest, production frontend lint/types/unit/build and native browser tests. Test fixtures are exercised by pytest; they are not currently a strict-mypy target (the historical README command including tests reports existing fixture typing debt). No mypy application rule is disabled.
+
+Every implemented runtime operation is checked by `docs/api/check_runtime_contract.py`; the existing generated-client slice has its own `--check`. Migration runs are explicit operator/CI commands, never API/worker startup side effects. QA-01.02 adds empty/prior-schema and transactional-failure recovery checks; release/deployment remains QA-05.

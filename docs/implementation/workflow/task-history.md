@@ -23272,3 +23272,95 @@ Final documentation verification: **pass** ? 91 documentation files only; histor
 
 - Review/merge existing PR96 with this correction; main changes only after merge.
 - Phase D starts only when authorized; no new task started.
+
+<a id="task-qa-01-01-attempt-01"></a>
+
+### QA-01.01 — Attempt 01 — 2026-12-10T22:38:05+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-01.01/attempt-01
+- Task: [QA-01.01](../tasks/QA-01.01.md)
+- Parent / phase: QA-01 / D
+- Executor: Codex
+- Started at: 2026-12-10T22:24:00+07:00 (clean-environment evidence directory creation; readiness reading preceded it).
+- Ended at: 2026-12-10T22:38:05+07:00
+- State before / after: pending / review, through in-progress.
+- Previous attempt / correction: none; PR96 verified merged at0a8bc3208729f95426cb04e6a496b5b26775fa96; clean baseline.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: entire QA-01 in dependency order, starting clean build/contracts.
+- Delivered: new frozen Python environment and tracked-only frontend copy without .env/node_modules/.next; production real build and native browser checks. Added GitHub Actions verification with PostgreSQL/Redis, build/tests/contracts and retained artifacts.
+- Fixed observed defects: comprehensive133-operation audit found old contract metadata outside74 selected operations and invalid local $defs references in create-user/create-ticket schemas. Inline schema helper preserves constraints; protected runtime routes now declare cookie security consistently. Reconciled implemented wire schemas/operations in reviewed JSON while retaining future design-only entries and existing generated74-operation client. Marked implemented inventory so missing runtime routes fail too.
+- Corrected synthetic ProviderResult ok→succeeded and stale auth browser assertions (approved sidebar shows display name, not email). Native browser harness can point at the clean frontend copy. No redesign or business authorization change.
+- Incomplete scope: migration compatibility belongs to QA-01.02; remote GitHub Actions has not run; no live model calls.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| .github/workflows/verification.yml | frozen verify job, PG/vector and Redis, artifacts | Repeatable CI |
+| docs/api/check_runtime_contract.py; openapi.json | all133 implemented operation inventory, recursive contracts, negative drift control | Close coverage gap beyond generated74 |
+| src/backend/app/infrastructure/openapi.py; modules/tickets/intake.py; modules/organization/http.py | inline_model_schema | Remove invalid model-local refs from embedded schemas |
+| src/backend/app/main.py | explicit public/protected OpenAPI security | Reflect existing session checks |
+| src/backend/tests/test_runtime_openapi.py; real_auth_browser.py; int06_fixture.py; src/frontend/e2e/real-auth.spec.ts | full drift assertion, clean frontend option, valid fixture state, current UI locator | Meaningful regression |
+| src/backend/README.md; docs/implementation workflow/card/evidence | application typecheck scope and actual handoff | Accurate commands/results |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Frozen dependencies / clean build | No reused app env/build or secret files | New58-package uv env; new379-package frontend install, pnpm12.16.1/Node24.22.2; real production build | pass | [Environment](../evidence/QA-01.01/environment.json), [Build](../evidence/QA-01.01/frontend-build.log) |
+| Lint/types/unit/integration/browser | Meaningful native checks | Ruff all backend, strict mypy108 application files, frontend lint/types,161 backend/137 frontend/14 native browser cases pass | pass | [JUnit](../evidence/QA-01.01/backend-junit.xml), linked logs below |
+| Runtime/generated drift | All implemented operations and generated client checked; bad contract fails | 133 runtime operations match;74 generated operations unchanged; deliberate listTeams parameter drift rejected;5 generator tests pass | pass | [Runtime export](../evidence/QA-01.01/runtime-openapi.json), checker |
+| Parent criteria1/2 | CI config and local clean evidence | Added workflow and ran local clean equivalents; GitHub runner result not yet available | pass local; remote not-run | Workflow + commands below |
+| Parent criterion3 | Migration and compatibility evidence | Assigned QA-01.02, not claimed here | not-run | QA-01.02 |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | UV_PROJECT_ENVIRONMENT=TEMP/itoh-qa01-clean-backend uv sync --frozen --python 3.13.15 | Frozen new env | 58 packages installed | pass |
+| TEMP tracked-only frontend | pnpm install --frozen-lockfile; pnpm lint; pnpm typecheck; pnpm test; ITOH_AUTH_MODE=real ITOH_BACKEND_ORIGIN=8101 pnpm build | Clean production pipeline | 379 installed; lint/types pass;137 tests;build pass | pass |
+| src/backend, clean Python | python -m ruff check .; python -m mypy app; UV_PROJECT_ENVIRONMENT=clean uv build --no-build-isolation --out-dir TEMP/itoh-qa01-dist | Static and package build | Ruff pass;108 app files typed;wheel+sdist built | pass |
+| src/backend, clean Python, PG55433/Redis56433 | python -m pytest -q --junitxml=../../docs/implementation/evidence/QA-01.01/backend-junit.xml | Full native backend regression | 161 passed,1 Linux SIGKILL skip,1 existing Starlette warning;271.66s | pass executed; skip separate |
+| Root, clean Python | python -m unittest discover -s docs/api -p test_*.py; generator --check; full checker runtime-openapi.json --prove-drift | Contract correctness | 5 pass;74 match;133 match;negative control rejected | pass |
+| src/backend, clean Python + ITOH_REAL_E2E_FRONTEND=clean copy + PLAYWRIGHT_USE_BUILD=1 + installed Chrome | tests/real_auth_browser.py e2e/real-auth.spec.ts; separate invocation real-admin.spec.ts; separate real-reports.spec.ts real-monitoring.spec.ts | Native auth/admin/report flows on independent schemas | 9+3+2 passed,20.8/10.9/32.3s | pass |
+| src/backend | python -m mypy app tests (initial diagnostic) | Establish actual type target | 257 fixture/harness typing errors across32 files; application strict pass separately. README corrected to mypy app, no application suppression | fail diagnostic; not claimed resolved |
+| GitHub runner / Linux SIGKILL / provider | Remote CI, Linux crash and fresh live-model runs | Separate results | Not run on remote runner or live provider in this attempt; Windows skips SIGKILL | not-run / skip |
+
+Initial full regression was160 pass/1 fail/1 skip while contract reconciliation was incomplete (getCsrf/login inherited security); fixed explicit anonymous security and reran full to161 pass. Browser initial4 fail/5 pass found stale email locators; final9 pass after current sidebar assertion. A sandbox Temp cleanup failure was rerun with proper access; no failed run counted as pass.
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review; PO acceptance pending.
+- No changed API route/business rule; metadata/constraints reflect implemented current behavior. API clients keep74-operation generated output unchanged. Contract reconciliation is substantial because previously unverified implemented operations and nested schemas were stale.
+- Tests retain actor/role/cookie/revoke/return URL/cache-race assertions; UI unchanged.
+- Strict mypy covers application, pytest covers dynamic fixtures; remaining test typing debt is disclosed, not suppressed as passing.
+- CodeGraph used first; second lookup queued out and permitted bounded source fallback.
+
+#### 7. Remaining blockers and decisions
+
+- QA-01.02 must verify migration/process locking/failure recovery/compatibility.
+- Remote workflow execution pending delivery; Linux SIGKILL not run locally; existing Starlette deprecation retained. No model-provider network or deployment.
+- No open local build/contract defect after final checks.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [QA-01.01](../tasks/QA-01.01.md#6-evidence-and-handoff).
+- Logs: [Backend](../evidence/QA-01.01/backend-test.log), [frontend lint](../evidence/QA-01.01/frontend-lint.log), [types](../evidence/QA-01.01/frontend-types.log), [unit](../evidence/QA-01.01/frontend-test.log), [auth](../evidence/QA-01.01/browser-auth.log), [admin](../evidence/QA-01.01/browser-admin.log), [reports](../evidence/QA-01.01/browser-reports.log).
+- Commit / build / environment: baseline0a8bc32; phase-d/qa-01-build-contract-migration-verification; child implementation commit/push recorded after execution. Fresh local environment metadata linked above; no new persistent review application.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: replaced stale planning state with current report/results.
+- Execution-board: QA-01.01 review; QA-01.02 pending until next activation;216 done/1 review/13 pending; Owner PO.
+- Current context: latest summary/report link; Parent EPIC_IN_PROGRESS.
+- No other QA Parent started; no premature DONE or Parent PR.
+
+#### 10. Next step
+
+- Continue QA-01.02 after this task's local checks pass under whole-Parent authorization; grouped PO acceptance after both.
+- Remote CI verification and any remaining failures remain explicit in Parent handoff; no production release.

@@ -1,0 +1,9 @@
+pnpm.cmd : $ next typegen && tsc --noEmit
+At line:2 char:395
++ ... 0; exit 1}; pnpm.cmd --dir "$qaRoot/src/frontend" typecheck *> "$qaEv ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ next typegen && tsc --noEmit:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Generating route types...
+✓ Types generated successfully

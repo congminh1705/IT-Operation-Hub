@@ -47,6 +47,6 @@ def seed_ledger(database):
         result = (
             ProviderResult("timeout", None, 40)
             if status == "timeout"
-            else ProviderResult("ok", "int06-synthetic-model", 20, Usage(20, 10))
+            else ProviderResult("succeeded", "int06-synthetic-model", 20, Usage(20, 10))
         )
         settle(database, window, receipt, result, 80, clock)

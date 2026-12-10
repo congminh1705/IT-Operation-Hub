@@ -44,7 +44,7 @@ for (const role of ["REQUESTER", "TECHNICIAN", "IT_MANAGER", "ADMIN"]) {
   }) => {
     await login(page, role, "//outside.invalid/path");
     await expect(page).toHaveURL(/\/dashboard$/);
-    await expect(page.getByText(email(role), { exact: false })).toBeVisible();
+    await expect(page.locator(".workspace-sidebar .shell-account-summary strong")).toHaveText(`Integration ${role}`);
     await expect(page.locator(".workspace-footer")).not.toContainText("DEMO");
     const sidebar = page.locator(".workspace-sidebar");
     const admin = sidebar.locator('a[href="/admin/users"]');
@@ -65,7 +65,7 @@ for (const role of ["REQUESTER", "TECHNICIAN", "IT_MANAGER", "ADMIN"]) {
       cookieName,
     );
     await page.reload();
-    await expect(page.getByText(email(role), { exact: false })).toBeVisible();
+    await expect(page.locator(".workspace-sidebar .shell-account-summary strong")).toHaveText(`Integration ${role}`);
     await page.goto("/logout");
     await expect(page).toHaveURL(/\/login$/);
     expect(

@@ -9,6 +9,10 @@ authority: derived
 
 # Current task context
 
+QA-01.01 review: clean frozen environments/build,133 runtime/74 generated contract checks, backend161 pass/1 Linux skip,frontend137,14 native browser cases and static/package checks passed. Remote CI not-run; fixture mypy debt disclosed. [Report](task-history.md#task-qa-01-01-attempt-01). QA-01.02 pending next under whole-Parent authorization; Parent EPIC_IN_PROGRESS; PO pending.
+
+QA-01 activated under whole-Parent authorization. PR96 verified merged at0a8bc3208729f95426cb04e6a496b5b26775fa96. Branch phase-d/qa-01-build-contract-migration-verification; QA-01.01 in-progress, .02 pending. Clean build/contracts then migration compatibility; no checks passed yet.
+
 **Corrected closure audit 2026-12-10:** **39 Parents / 90 existing done service leaves** across both audit attempts, including formerly stale READY OPS-01/02/03. Registry **83 EPIC_DONE / 5 EPIC_READY** (QA-01–05 only); board216 done/14 pending. [Correction and evidence](task-history.md#phase-c-dependent-parent-closure-correction-20261210). [PR96](https://github.com/congminh1705/IT-Operation-Hub/pull/96) updated on docs/phase-c-dependent-parent-closure; no new runtime tests or Phase D work.
 
 **Phase C closure audit 2026-12-10:** 36 earlier Parents now **EPIC_DONE**, 82 service leaves already done; all mapped INT gates accepted/merged. Board remains216 done/14 pending. PR95 merged at eaf3040; Phase C 6/6 Parents and16/16 leaves done. [Latest audit](task-history.md#phase-c-dependent-parent-closure-20261210). [Documentation PR #96](https://github.com/congminh1705/IT-Operation-Hub/pull/96) open; commit4601128 pushed. Main awaits this documentation merge. No Phase D implementation or new runtime/provider test.
@@ -22,6 +26,8 @@ authority: derived
 - FE-10 is EPIC_DONE following joint PO acceptance.
 
 ## Latest task report
+
+QA-01.01 review: clean frozen environments/build,133 runtime/74 generated contract checks, backend161 pass/1 Linux skip,frontend137,14 native browser cases and static/package checks passed. Remote CI not-run; fixture mypy debt disclosed. [Report](task-history.md#task-qa-01-01-attempt-01). QA-01.02 pending next under whole-Parent authorization; Parent EPIC_IN_PROGRESS; PO pending.
 
 **Corrected closure audit 2026-12-10:** **39 Parents / 90 existing done service leaves** across both audit attempts, including formerly stale READY OPS-01/02/03. Registry **83 EPIC_DONE / 5 EPIC_READY** (QA-01–05 only); board216 done/14 pending. [Correction and evidence](task-history.md#phase-c-dependent-parent-closure-correction-20261210). [PR96](https://github.com/congminh1705/IT-Operation-Hub/pull/96) updated on docs/phase-c-dependent-parent-closure; no new runtime tests or Phase D work.
 

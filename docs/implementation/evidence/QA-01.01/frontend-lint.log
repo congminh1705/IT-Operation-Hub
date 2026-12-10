@@ -1,0 +1,7 @@
+pnpm.cmd : $ eslint .
+At line:2 char:227
++ ... .0.1:8101'; pnpm.cmd --dir "$qaRoot/src/frontend" lint *> "$qaEvidenc ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ eslint .:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

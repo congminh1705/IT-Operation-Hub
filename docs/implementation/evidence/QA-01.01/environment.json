@@ -1,0 +1,17 @@
+{
+  "baseline": "0a8bc3208729f95426cb04e6a496b5b26775fa96",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.15",
+  "node_runtime": "24.22.2",
+  "pnpm": "12.16.1",
+  "uv": "0.10.9",
+  "backend_environment": "new TEMP virtualenv; uv sync --frozen --python 3.13.15",
+  "frontend_environment": "new TEMP copy of tracked frontend only; no .env/dependencies/build copied",
+  "lock_sha256": {
+    "src/backend/uv.lock": "515636060e762c79336851686b4cd9a6d90fb871495668ee1903fd0e750b9eb5",
+    "src/frontend/pnpm-lock.yaml": "17d57af72c4f439bb50b1376fda04205747155a088d3d8013da48cc75b5bf3d0"
+  },
+  "runtime_operations": 133,
+  "generated_client_operations": 74,
+  "egress": "No model provider calls; PostgreSQL/Redis synthetic tests only"
+}
