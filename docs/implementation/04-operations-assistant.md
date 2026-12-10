@@ -94,6 +94,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [INT-02](07-integration.md#int-02), [OPS-16](04-operations-assistant.md#ops-16), [QA-01](05-acceptance.md#qa-01) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-02](07-integration.md#int-02), [INT-06](07-integration.md#int-06). [Criterion owners and closure](package-task-coverage.md#ops-04).
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-05"></a>
 
 ## OPS-05 — Implement private attachments and recovery
@@ -111,6 +113,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 **Child tasks:** [OPS-05.01](tasks/OPS-05.01.md), [OPS-05.02](tasks/OPS-05.02.md), [OPS-05.03](tasks/OPS-05.03.md).
 
 **Handoff:** Verified outputs feed [INT-02](07-integration.md#int-02), [OPS-11](04-operations-assistant.md#ops-11), [QA-01](05-acceptance.md#qa-01) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-02](07-integration.md#int-02). [Criterion owners and closure](package-task-coverage.md#ops-05).
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ops-06"></a>
 
@@ -130,6 +134,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [OPS-07](04-operations-assistant.md#ops-07) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-05](07-integration.md#int-05). [Criterion owners and closure](package-task-coverage.md#ops-06).
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-07"></a>
 
 ## OPS-07 — Build pgvector indexing and authorized retrieval
@@ -147,6 +153,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 **Child tasks:** [OPS-07.01](tasks/OPS-07.01.md), [OPS-07.02](tasks/OPS-07.02.md).
 
 **Handoff:** Verified outputs feed [OPS-09](04-operations-assistant.md#ops-09), [OPS-18](04-operations-assistant.md#ops-18) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-05](07-integration.md#int-05). [Criterion owners and closure](package-task-coverage.md#ops-07).
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ops-08"></a>
 
@@ -166,6 +174,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [OPS-09](04-operations-assistant.md#ops-09), [OPS-10](04-operations-assistant.md#ops-10), [OPS-11](04-operations-assistant.md#ops-11), [OPS-19](04-operations-assistant.md#ops-19) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-05](07-integration.md#int-05). [Criterion owners and closure](package-task-coverage.md#ops-08).
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-09"></a>
 
 ## OPS-09 — Answer cited questions and scoped ticket/asset lookup
@@ -183,6 +193,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 **Child tasks:** [OPS-09.01](tasks/OPS-09.01.md), [OPS-09.02](tasks/OPS-09.02.md).
 
 **Handoff:** Verified outputs feed [OPS-15](04-operations-assistant.md#ops-15) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-05](07-integration.md#int-05). [Criterion owners and closure](package-task-coverage.md#ops-09).
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ops-10"></a>
 
@@ -202,6 +214,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [OPS-12](04-operations-assistant.md#ops-12) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-05](07-integration.md#int-05). [Criterion owners and closure](package-task-coverage.md#ops-10).
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-11"></a>
 
 ## OPS-11 — Confirm conversational ticket creation
@@ -219,6 +233,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 **Child tasks:** [OPS-11.01](tasks/OPS-11.01.md), [OPS-11.02](tasks/OPS-11.02.md).
 
 **Handoff:** Verified outputs feed [OPS-12](04-operations-assistant.md#ops-12) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-05](07-integration.md#int-05). [Criterion owners and closure](package-task-coverage.md#ops-11).
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ops-12"></a>
 
@@ -238,6 +254,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [OPS-13](04-operations-assistant.md#ops-13), [OPS-15](04-operations-assistant.md#ops-15) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-05](07-integration.md#int-05). [Criterion owners and closure](package-task-coverage.md#ops-12).
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-13"></a>
 
 ## OPS-13 — Confirm specialist task progress in cards
@@ -255,6 +273,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 **Child tasks:** [OPS-13.01](tasks/OPS-13.01.md), [OPS-13.02](tasks/OPS-13.02.md).
 
 **Handoff:** Verified outputs feed [OPS-14](04-operations-assistant.md#ops-14), [OPS-15](04-operations-assistant.md#ops-15) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-05](07-integration.md#int-05). [Criterion owners and closure](package-task-coverage.md#ops-13).
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ops-14"></a>
 
@@ -274,6 +294,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [OPS-15](04-operations-assistant.md#ops-15) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-05](07-integration.md#int-05). [Criterion owners and closure](package-task-coverage.md#ops-14).
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-15"></a>
 
 ## OPS-15 — Compose one independent AI Workspace
@@ -291,6 +313,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 **Child tasks:** [OPS-15.01](tasks/OPS-15.01.md), [OPS-15.02](tasks/OPS-15.02.md).
 
 **Handoff:** Verified outputs feed [INT-05](07-integration.md#int-05), [QA-01](05-acceptance.md#qa-01) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-05](07-integration.md#int-05). [Criterion owners and closure](package-task-coverage.md#ops-15).
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ops-16"></a>
 
@@ -310,6 +334,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [INT-06](07-integration.md#int-06), [QA-01](05-acceptance.md#qa-01) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-06](07-integration.md#int-06). [Criterion owners and closure](package-task-coverage.md#ops-16).
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-17"></a>
 
 ## OPS-17 — Build management ticket, workload and warranty reports
@@ -327,6 +353,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 **Child tasks:** [OPS-17.01](tasks/OPS-17.01.md), [OPS-17.02](tasks/OPS-17.02.md), [OPS-17.03](tasks/OPS-17.03.md).
 
 **Handoff:** Verified outputs feed [OPS-19](04-operations-assistant.md#ops-19) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-06](07-integration.md#int-06). [Criterion owners and closure](package-task-coverage.md#ops-17).
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ops-18"></a>
 
@@ -346,6 +374,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [INT-06](07-integration.md#int-06), [OPS-19](04-operations-assistant.md#ops-19) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-06](07-integration.md#int-06). [Criterion owners and closure](package-task-coverage.md#ops-18).
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-19"></a>
 
 ## OPS-19 — Explain authorized reports through the assistant
@@ -363,3 +393,5 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 **Child tasks:** [OPS-19.01](tasks/OPS-19.01.md), [OPS-19.02](tasks/OPS-19.02.md).
 
 **Handoff:** Verified outputs feed [INT-05](07-integration.md#int-05), [QA-01](05-acceptance.md#qa-01), [QA-04](05-acceptance.md#qa-04) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-05](07-integration.md#int-05), [INT-06](07-integration.md#int-06). [Criterion owners and closure](package-task-coverage.md#ops-19).
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.

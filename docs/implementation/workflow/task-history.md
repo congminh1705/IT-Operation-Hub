@@ -23081,3 +23081,119 @@ Create Parent PR into main, verify published description and link documents. PO 
 
 
 **INT-06 PR delivery:** [https://github.com/congminh1705/IT-Operation-Hub/pull/95](https://github.com/congminh1705/IT-Operation-Hub/pull/95) open, merged=false; English title/Vietnamese body verified with eight headings and bold DONE/EPIC_DONE. Acceptanceec32eb7 pushed. Link-only documentation follows; no application rerun or QA-01 started.
+
+<a id="phase-c-dependent-parent-closure-20261210"></a>
+
+### Phase C dependent Parent closure — Attempt 01 — 2026-12-10T22:08:39+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: PHASE-C-CLOSURE/attempt-01
+- Task: cross-package closure audit requested by PO; existing task specifications unchanged.
+- Parent / phase: 36 Phase B Parents gated by Phase C; no new executable task.
+- Executor: Codex
+- Started at / ended at: 2026-12-10T22:08:39+07:00; documentation audit session, no runtime execution.
+- State before / after: 36 EPIC_IN_PROGRESS / 36 EPIC_DONE; 82 service leaves remain done.
+- Previous attempt / correction: supersedes pending-INT statements in affected handoffs after merged PR95; historical reports preserved.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: PO requested checking and closing earlier Parents waiting on this phase.
+- Delivered this attempt: read all 36 Parent completion-criteria lists, mapped closure owners, 82 service task handoffs and linked reports; matched every required INT leaf against the canonical board and accepted integration reports. Phase C has 16/16 done leaves and 6/6 EPIC_DONE Parents. PR47/91/92/93/94/95 were verified merged in GitHub; main baseline eaf304060f6187e1043c75345f776bf4173b6abc.
+- Incomplete scope / deviations: no code changes or new runtime tests. Prior checks remain historical evidence, not a new execution. Phase D 14 pending tasks are unchanged.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| docs/implementation/README.md | 36 Parent registry states | Close verified package gates |
+| docs/implementation/01-foundation.md; 02-workflows.md; 03-ai-automation.md; 04-operations-assistant.md; package-task-coverage.md | Dated closure notes with audit link | Keep own criteria and external owners traceable |
+| docs/implementation/tasks/ (affected service cards) | Section 6 only; current closure pointer | Supersede stale pending-INT handoffs; preserve sections 1–5 |
+| docs/implementation/workflow/current-context.md; execution-board.md; task-history.md | Latest summary, gate closure, append-only report | Consistent owner-facing records |
+
+#### 4. Acceptance results
+
+Each row checks the Parent's numbered completion criteria against its accepted service outcomes plus mapped native integration evidence. Service reports contain the domain checks; INT reports contain native wiring/browser/current-scope evidence. A Parent closing does not promote any unrun Phase D check to pass.
+
+| Task criterion / Parent | Expected | Actual service outcomes / evidence | Integration evidence | Outcome |
+| --- | --- | --- | --- | --- |
+| [FND-09](../01-foundation.md#fnd-09) | [FND-09.01](#fnd-09-backend-delivery-2026-11-28), [FND-09.02](#fnd-09-backend-delivery-2026-11-28) | [INT-02](#task-int-02-03-attempt-02) | pass — **EPIC_DONE** |
+| [FND-10](../01-foundation.md#fnd-10) | [FND-10.01](#fnd-10-backend-delivery-2026-11-28), [FND-10.02](#fnd-10-backend-delivery-2026-11-28) | [INT-02](#task-int-02-03-attempt-02) | pass — **EPIC_DONE** |
+| [FND-11](../01-foundation.md#fnd-11) | [FND-11.01](#fnd-11-backend-delivery), [FND-11.02](#fnd-11-backend-delivery) | [INT-02](#task-int-02-03-attempt-02) | pass — **EPIC_DONE** |
+| [FND-12](../01-foundation.md#fnd-12) | [FND-12.01](#fnd-12-backend-delivery), [FND-12.02](#fnd-12-backend-delivery), [FND-12.03](#fnd-12-backend-delivery), [FND-12.04](#fnd-12-backend-delivery) | [INT-02](#task-int-02-03-attempt-02) | pass — **EPIC_DONE** |
+| [FND-13](../01-foundation.md#fnd-13) | [FND-13.01](#fnd-13-backend-delivery), [FND-13.02](#fnd-13-backend-delivery) | [INT-02](#task-int-02-03-attempt-02) | pass — **EPIC_DONE** |
+| [FND-14](../01-foundation.md#fnd-14) | [FND-14.01](#fnd-14-backend-delivery), [FND-14.02](#fnd-14-backend-delivery) | [INT-03](#task-int-03-03-attempt-01) | pass — **EPIC_DONE** |
+| [FND-15](../01-foundation.md#fnd-15) | [FND-15.01](#fnd-15-backend-delivery), [FND-15.02](#fnd-15-backend-delivery) | [INT-03](#task-int-03-03-attempt-01) | pass — **EPIC_DONE** |
+| [FND-16](../01-foundation.md#fnd-16) | [FND-16.01](#fnd-16-backend-delivery), [FND-16.02](#fnd-16-backend-delivery), [FND-16.03](#fnd-16-backend-delivery) | [INT-03](#task-int-03-03-attempt-01) | pass — **EPIC_DONE** |
+| [FND-17](../01-foundation.md#fnd-17) | [FND-17.01](#fnd-17-backend-delivery), [FND-17.02](#fnd-17-backend-delivery), [FND-17.03](#fnd-17-backend-delivery) | [INT-01](#task-int-01-03-attempt-01), [INT-03](#task-int-03-03-attempt-01) | pass — **EPIC_DONE** |
+| [FND-18](../01-foundation.md#fnd-18) | [FND-18.01](#reports), [FND-18.02](#reports) | [INT-06](#task-int-06-02-attempt-01) | pass — **EPIC_DONE** |
+| [WF-01](../02-workflows.md#wf-01) | [WF-01.01](#wf-01-service-acceptance), [WF-01.02](#wf-01-service-acceptance), [WF-01.03](#wf-01-service-acceptance) | [INT-03](#task-int-03-03-attempt-01) | pass — **EPIC_DONE** |
+| [WF-02](../02-workflows.md#wf-02) | [WF-02.01](#reports), [WF-02.02](#reports) | [INT-03](#task-int-03-03-attempt-01) | pass — **EPIC_DONE** |
+| [WF-03](../02-workflows.md#wf-03) | [WF-03.01](#reports), [WF-03.02](#reports), [WF-03.03](#reports) | [INT-03](#task-int-03-03-attempt-01) | pass — **EPIC_DONE** |
+| [WF-06](../02-workflows.md#wf-06) | [WF-06.01](#wf-0601-attempt-01), [WF-06.02](#wf-0602-attempt-01) | [INT-03](#task-int-03-03-attempt-01) | pass — **EPIC_DONE** |
+| [WF-07](../02-workflows.md#wf-07) | [WF-07.01](#wf-0701-attempt-01), [WF-07.02](#wf-0702-attempt-01) | [INT-03](#task-int-03-03-attempt-01) | pass — **EPIC_DONE** |
+| [WF-10](../02-workflows.md#wf-10) | [WF-10.01](#wf-1001-attempt-01), [WF-10.02](#wf-1002-attempt-01) | [INT-03](#task-int-03-03-attempt-01) | pass — **EPIC_DONE** |
+| [AI-04](../03-ai-automation.md#ai-04) | [AI-04.01](#task-ai-04-01-attempt-02), [AI-04.02](#task-ai-04-02-attempt-02) | [INT-03](#task-int-03-03-attempt-01) | pass — **EPIC_DONE** |
+| [AI-05](../03-ai-automation.md#ai-05) | [AI-05.01](#task-ai-05-01-attempt-01), [AI-05.02](#task-ai-05-02-attempt-01) | [INT-03](#task-int-03-03-attempt-01) | pass — **EPIC_DONE** |
+| [AI-06](../03-ai-automation.md#ai-06) | [AI-06.01](#task-ai-06-01-attempt-01), [AI-06.02](#task-ai-06-02-attempt-01) | [INT-03](#task-int-03-03-attempt-01) | pass — **EPIC_DONE** |
+| [AI-07](../03-ai-automation.md#ai-07) | [AI-07.01](#task-ai-07-01-attempt-01), [AI-07.02](#task-ai-07-02-attempt-01) | [INT-03](#task-int-03-03-attempt-01) | pass — **EPIC_DONE** |
+| [OPS-04](../04-operations-assistant.md#ops-04) | [OPS-04.01](#ai08-ops04-po-acceptance), [OPS-04.02](#ai08-ops04-po-acceptance) | [INT-02](#task-int-02-03-attempt-02), [INT-06](#task-int-06-02-attempt-01) | pass — **EPIC_DONE** |
+| [OPS-05](../04-operations-assistant.md#ops-05) | [OPS-05.01](#ops05-po-acceptance), [OPS-05.02](#ops05-po-acceptance), [OPS-05.03](#ops05-po-acceptance) | [INT-02](#task-int-02-03-attempt-02) | pass — **EPIC_DONE** |
+| [OPS-06](../04-operations-assistant.md#ops-06) | [OPS-06.01](#ops06-po-acceptance), [OPS-06.02](#ops06-po-acceptance) | [INT-05](#task-int-05-03-attempt-01) | pass — **EPIC_DONE** |
+| [OPS-07](../04-operations-assistant.md#ops-07) | [OPS-07.01](#ops07-po-acceptance), [OPS-07.02](#ops07-po-acceptance) | [INT-05](#task-int-05-03-attempt-01) | pass — **EPIC_DONE** |
+| [OPS-08](../04-operations-assistant.md#ops-08) | [OPS-08.01](#ops08-po-acceptance), [OPS-08.02](#ops08-po-acceptance), [OPS-08.03](#ops08-po-acceptance) | [INT-05](#task-int-05-03-attempt-01) | pass — **EPIC_DONE** |
+| [OPS-09](../04-operations-assistant.md#ops-09) | [OPS-09.01](#ops09-po-acceptance), [OPS-09.02](#ops09-po-acceptance) | [INT-05](#task-int-05-03-attempt-01) | pass — **EPIC_DONE** |
+| [OPS-10](../04-operations-assistant.md#ops-10) | [OPS-10.01](#ops10-po-acceptance), [OPS-10.02](#ops10-po-acceptance) | [INT-05](#task-int-05-03-attempt-01) | pass — **EPIC_DONE** |
+| [OPS-11](../04-operations-assistant.md#ops-11) | [OPS-11.01](#ops11-po-acceptance), [OPS-11.02](#ops11-po-acceptance) | [INT-05](#task-int-05-03-attempt-01) | pass — **EPIC_DONE** |
+| [OPS-12](../04-operations-assistant.md#ops-12) | [OPS-12.01](#ops12-po-acceptance), [OPS-12.02](#ops12-po-acceptance) | [INT-05](#task-int-05-03-attempt-01) | pass — **EPIC_DONE** |
+| [OPS-13](../04-operations-assistant.md#ops-13) | [OPS-13.01](#ops13-po-acceptance), [OPS-13.02](#ops13-po-acceptance) | [INT-05](#task-int-05-03-attempt-01) | pass — **EPIC_DONE** |
+| [OPS-14](../04-operations-assistant.md#ops-14) | [OPS-14.01](#ops14-po-acceptance), [OPS-14.02](#ops14-po-acceptance), [OPS-14.03](#ops14-po-acceptance) | [INT-05](#task-int-05-03-attempt-01) | pass — **EPIC_DONE** |
+| [OPS-15](../04-operations-assistant.md#ops-15) | [OPS-15.01](#ops15-po-acceptance), [OPS-15.02](#ops15-po-acceptance) | [INT-05](#task-int-05-03-attempt-01) | pass — **EPIC_DONE** |
+| [OPS-16](../04-operations-assistant.md#ops-16) | [OPS-16.01](#ops16-po-acceptance), [OPS-16.02](#ops16-po-acceptance) | [INT-06](#task-int-06-02-attempt-01) | pass — **EPIC_DONE** |
+| [OPS-17](../04-operations-assistant.md#ops-17) | [OPS-17.01](#ops17-po-acceptance), [OPS-17.02](#ops17-po-acceptance), [OPS-17.03](#ops17-po-acceptance) | [INT-06](#task-int-06-02-attempt-01) | pass — **EPIC_DONE** |
+| [OPS-18](../04-operations-assistant.md#ops-18) | [OPS-18.01](#ops18-po-acceptance), [OPS-18.02](#ops18-po-acceptance) | [INT-06](#task-int-06-02-attempt-01) | pass — **EPIC_DONE** |
+| [OPS-19](../04-operations-assistant.md#ops-19) | [OPS-19.01](#ops19-po-acceptance), [OPS-19.02](#ops19-po-acceptance) | [INT-05](#task-int-05-03-attempt-01), [INT-06](#task-int-06-02-attempt-01) | pass — **EPIC_DONE** |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Repository root | git status --short; git branch --show-current | Preserve changes; identify baseline | Clean at start; phase-c/int-06-reporting-audit-integration fast-forwarded to merged main eaf3040; same-workspace documentation branch | pass |
+| Repository root | Python audit of registry, numbered Parent criteria, coverage gates, board and card history anchors | Every closing Parent has all children done and accepted mapped INT outcomes | 36 Parents; 82 service leaves done; every mapped INT leaf done; service report references resolved | pass |
+| GitHub API | GET pulls/47,91,92,93,94,95 and main reference | All integration deliveries merged | Verified merged; PR95 main eaf3040 | pass |
+| docs/implementation/evidence | ElementTree parse INT-05.03/backend-full-junit.xml and INT-06.02/backend-full-junit.xml | Retained regression evidence has no failures/errors | Confirmed; historical 160/161 passed, each 1 Linux-only skip | pass evidence inspection |
+| Runtime / browsers | New backend, frontend, provider and browser runs | Required only if runtime changed or evidence gap found | No runtime change; not rerun. Accepted reports retain exact commands and results | not-run |
+
+Final documentation verification: **pass** ? 91 documentation files only; history original byte prefix preserved; 82 cards sections 1?5 unchanged; all mapped gate states done; registry80 EPIC_DONE/8 EPIC_READY; board216 done/14 pending; git diff --check clean. No runtime test rerun.
+
+#### 6. Review
+
+- Type / reviewer: Codex documentation/evidence self-review; PO's current instruction authorizes closing verified dependencies after earlier service and integration acceptance.
+- Findings / resolution: stale EPIC_IN_PROGRESS states were documentation debt, not unfinished service leaves. Corrected registry and current handoff pointers; earlier technical/PO records remain immutable.
+- Native route smoke is not a claim that every mutation was resubmitted: use actual service tests and predecessor integration effects as recorded in INT-06 inventory.
+- OPS-19 has synthetic model-highlight backend evidence plus native report-fact parity; current report UI uses deterministic facts and does not constitute a fresh live model test. OPS-07/09 citation cases use native PostgreSQL/index plus controlled provider transport. Accepted D-39 reuse is generation/coordination evidence, not a new live RAG/embedding run.
+
+#### 7. Remaining blockers and decisions
+
+- No remaining mapped Phase C dependency for these 36 Parents.
+- Phase D QA-01–QA-04 and release/recovery gates remain pending. Linux SIGKILL was skipped on Windows; Starlette deprecation remains disclosed. Fresh live-provider/model-quality/release checks are not claimed. Production rollout and real-organization onboarding are not performed.
+- The above limits remain owned by their acceptance tasks; no service criteria or external closure mapping was deleted or relaxed. PO acceptance is distinct from agent checks and GitHub merge.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: affected service cards section 6, linked from the Parent specifications above.
+- Logs / screenshots / reports: per-Parent service and INT report links in section 4; [INT-05 JUnit](../evidence/INT-05.03/backend-full-junit.xml), [INT-06 JUnit](../evidence/INT-06.02/backend-full-junit.xml), [INT-06 technical inventory](#task-int-06-02-attempt-01).
+- Commit / build / environment: baseline eaf3040; docs/phase-c-dependent-parent-closure in existing workspace; no build change. Commit/push verification recorded below after execution.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: 82 existing done service cards receive current closure link; service implementation reports remain linked.
+- Execution-board task row: unchanged, 216 done / 14 pending; PO ownership unchanged.
+- Current context: latest closure summary and this report link added; INT-06 merged state corrected.
+- Parent state: 36 verified Parents EPIC_DONE in registry, group handoffs and coverage. No earlier Parent remains EPIC_IN_PROGRESS solely awaiting Phase C.
+
+#### 10. Next step
+
+- Next eligible task / resume step: QA-01 under Phase D after its named prerequisites and phase-exit checks are reviewed and PO authorizes implementation.
+- Eligibility / remaining prerequisite: documentation closure is complete; no Phase D task started. Review documentation delivery separately from previously merged code.

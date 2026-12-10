@@ -85,3 +85,5 @@ A future request authorizes the selected implementation (or this decision-refine
 
 
 Backend delivery: PO accepted this service leaf. Fresh PR-branch suite passed 33 tests. Parent remains EPIC_IN_PROGRESS pending INT-02. [Delivery report](../workflow/task-history.md#fnd-09-backend-delivery-2026-11-28).
+
+**Current closure — 2026-12-10:** task remains **done**; Parent FND-09 is now **EPIC_DONE** after accepted/merged INT-02. [Latest closure audit](../workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Earlier pending-integration handoffs below/above are historical and superseded for this gate. No new runtime test or live-provider call is claimed. Phase D gates remain separate.

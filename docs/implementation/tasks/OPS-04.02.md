@@ -86,3 +86,5 @@ A future request authorizes the selected implementation (or this decision-refine
 - Limits: no persistent DEMO account/server created; synthetic test sessions are removed with each schema. Browser binding and Parent closure remain INT-02/INT-06. Migration downgrade and production deployment not run.
 - Git: phase-b/ops-04-authorized-notifications; final SHA/push in current-context delivery record.
 - Next: joint PO acceptance and Parent delivery, then separately authorized next work. INT-02.01 also requires OPS-05.03; do not treat OPS-04 alone as enough.
+
+**Current closure — 2026-12-10:** task remains **done**; Parent OPS-04 is now **EPIC_DONE** after accepted/merged INT-02, INT-06. [Latest closure audit](../workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Earlier pending-integration handoffs below/above are historical and superseded for this gate. No new runtime test or live-provider call is claimed. Phase D gates remain separate.

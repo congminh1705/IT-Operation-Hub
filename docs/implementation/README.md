@@ -124,53 +124,53 @@ This **work-package/epic registry** retains all 88 stable scope IDs. The registr
 | [FND-06](01-foundation.md#fnd-06) | Provision accounts through the authorized Admin flow | [FND-05](01-foundation.md#fnd-05) | EPIC_DONE |
 | [FND-07](01-foundation.md#fnd-07) | Implement own profile and password changes | [FND-04](01-foundation.md#fnd-04) | EPIC_DONE |
 | [FND-08](01-foundation.md#fnd-08) | Configure categories and versioned default SLA | [FND-05](01-foundation.md#fnd-05) | EPIC_DONE |
-| [FND-09](01-foundation.md#fnd-09) | Create a text ticket with priority and SLA snapshot | [FND-06](01-foundation.md#fnd-06), [FND-08](01-foundation.md#fnd-08) | EPIC_IN_PROGRESS |
-| [FND-10](01-foundation.md#fnd-10) | Implement scoped ticket search and details | [FND-09](01-foundation.md#fnd-09) | EPIC_IN_PROGRESS |
-| [FND-11](01-foundation.md#fnd-11) | Assign, transfer, claim and start tickets | [FND-10](01-foundation.md#fnd-10) | EPIC_IN_PROGRESS |
-| [FND-12](01-foundation.md#fnd-12) | Implement public comments, notes and ticket lifecycle | [FND-11](01-foundation.md#fnd-11) | EPIC_IN_PROGRESS |
-| [FND-13](01-foundation.md#fnd-13) | Implement priority changes and authorized timeline | [FND-12](01-foundation.md#fnd-12) | EPIC_IN_PROGRESS |
-| [FND-14](01-foundation.md#fnd-14) | Manage verified workforce skills | [FND-05](01-foundation.md#fnd-05), [PRE-02](00-decisions.md#pre-02) | EPIC_IN_PROGRESS |
-| [FND-15](01-foundation.md#fnd-15) | Manage calendars, budgets and absences | [FND-14](01-foundation.md#fnd-14), [PRE-02](00-decisions.md#pre-02) | EPIC_IN_PROGRESS |
-| [FND-16](01-foundation.md#fnd-16) | Create and execute manual tasks with remaining effort | [FND-11](01-foundation.md#fnd-11), [FND-15](01-foundation.md#fnd-15), [PRE-02](00-decisions.md#pre-02) | EPIC_IN_PROGRESS |
-| [FND-17](01-foundation.md#fnd-17) | Complete access revocation and assignment handover | [FND-06](01-foundation.md#fnd-06), [FND-16](01-foundation.md#fnd-16) | EPIC_IN_PROGRESS |
-| [FND-18](01-foundation.md#fnd-18) | Expose scoped audit search | [FND-13](01-foundation.md#fnd-13), [FND-17](01-foundation.md#fnd-17) | EPIC_IN_PROGRESS |
-| [WF-01](02-workflows.md#wf-01) | Validate and activate versioned plan DAGs | [FND-16](01-foundation.md#fnd-16) | EPIC_IN_PROGRESS |
-| [WF-02](02-workflows.md#wf-02) | Publish verified workflow templates | [WF-01](02-workflows.md#wf-01), [PRE-02](00-decisions.md#pre-02) | EPIC_IN_PROGRESS |
-| [WF-03](02-workflows.md#wf-03) | Manage default-deny policies and grants | [WF-02](02-workflows.md#wf-02) | EPIC_IN_PROGRESS |
+| [FND-09](01-foundation.md#fnd-09) | Create a text ticket with priority and SLA snapshot | [FND-06](01-foundation.md#fnd-06), [FND-08](01-foundation.md#fnd-08) | EPIC_DONE |
+| [FND-10](01-foundation.md#fnd-10) | Implement scoped ticket search and details | [FND-09](01-foundation.md#fnd-09) | EPIC_DONE |
+| [FND-11](01-foundation.md#fnd-11) | Assign, transfer, claim and start tickets | [FND-10](01-foundation.md#fnd-10) | EPIC_DONE |
+| [FND-12](01-foundation.md#fnd-12) | Implement public comments, notes and ticket lifecycle | [FND-11](01-foundation.md#fnd-11) | EPIC_DONE |
+| [FND-13](01-foundation.md#fnd-13) | Implement priority changes and authorized timeline | [FND-12](01-foundation.md#fnd-12) | EPIC_DONE |
+| [FND-14](01-foundation.md#fnd-14) | Manage verified workforce skills | [FND-05](01-foundation.md#fnd-05), [PRE-02](00-decisions.md#pre-02) | EPIC_DONE |
+| [FND-15](01-foundation.md#fnd-15) | Manage calendars, budgets and absences | [FND-14](01-foundation.md#fnd-14), [PRE-02](00-decisions.md#pre-02) | EPIC_DONE |
+| [FND-16](01-foundation.md#fnd-16) | Create and execute manual tasks with remaining effort | [FND-11](01-foundation.md#fnd-11), [FND-15](01-foundation.md#fnd-15), [PRE-02](00-decisions.md#pre-02) | EPIC_DONE |
+| [FND-17](01-foundation.md#fnd-17) | Complete access revocation and assignment handover | [FND-06](01-foundation.md#fnd-06), [FND-16](01-foundation.md#fnd-16) | EPIC_DONE |
+| [FND-18](01-foundation.md#fnd-18) | Expose scoped audit search | [FND-13](01-foundation.md#fnd-13), [FND-17](01-foundation.md#fnd-17) | EPIC_DONE |
+| [WF-01](02-workflows.md#wf-01) | Validate and activate versioned plan DAGs | [FND-16](01-foundation.md#fnd-16) | EPIC_DONE |
+| [WF-02](02-workflows.md#wf-02) | Publish verified workflow templates | [WF-01](02-workflows.md#wf-01), [PRE-02](00-decisions.md#pre-02) | EPIC_DONE |
+| [WF-03](02-workflows.md#wf-03) | Manage default-deny policies and grants | [WF-02](02-workflows.md#wf-02) | EPIC_DONE |
 | [WF-04](02-workflows.md#wf-04) | Filter candidates and atomically allocate capacity | [WF-01](02-workflows.md#wf-01), [FND-15](01-foundation.md#fnd-15), [PRE-02](00-decisions.md#pre-02) | EPIC_DONE |
 | [WF-05](02-workflows.md#wf-05) | Deliver durable outbox through Linux workers | [FND-02](01-foundation.md#fnd-02), [PRE-02](00-decisions.md#pre-02) | EPIC_DONE |
-| [WF-06](02-workflows.md#wf-06) | Implement exception proposals and approval decisions | [WF-03](02-workflows.md#wf-03), [WF-04](02-workflows.md#wf-04) | EPIC_IN_PROGRESS |
-| [WF-07](02-workflows.md#wf-07) | Respect manual locks, overrides and disable | [WF-06](02-workflows.md#wf-06) | EPIC_IN_PROGRESS |
+| [WF-06](02-workflows.md#wf-06) | Implement exception proposals and approval decisions | [WF-03](02-workflows.md#wf-03), [WF-04](02-workflows.md#wf-04) | EPIC_DONE |
+| [WF-07](02-workflows.md#wf-07) | Respect manual locks, overrides and disable | [WF-06](02-workflows.md#wf-06) | EPIC_DONE |
 | [WF-08](02-workflows.md#wf-08) | Execute idempotent service commands from deterministic proposals | [WF-05](02-workflows.md#wf-05), [WF-07](02-workflows.md#wf-07) | EPIC_DONE |
 | [WF-09](02-workflows.md#wf-09) | Evaluate affected work after operational changes | [WF-08](02-workflows.md#wf-08) | EPIC_DONE |
-| [WF-10](02-workflows.md#wf-10) | Expose run traces and controlled recovery | [WF-08](02-workflows.md#wf-08), [FND-18](01-foundation.md#fnd-18) | EPIC_IN_PROGRESS |
+| [WF-10](02-workflows.md#wf-10) | Expose run traces and controlled recovery | [WF-08](02-workflows.md#wf-08), [FND-18](01-foundation.md#fnd-18) | EPIC_DONE |
 | [AI-01](03-ai-automation.md#ai-01) | Persist minimum versioned knowledge and ACL sources | [FND-04](01-foundation.md#fnd-04), [PRE-03](00-decisions.md#pre-03) | EPIC_DONE |
 | [AI-02](03-ai-automation.md#ai-02) | Persist minimum inventory for planning evidence | [FND-05](01-foundation.md#fnd-05), [PRE-03](00-decisions.md#pre-03) | EPIC_DONE |
 | [AI-03](03-ai-automation.md#ai-03) | Build provider adapter and shared usage budget ledger | [FND-02](01-foundation.md#fnd-02), [PRE-03](00-decisions.md#pre-03) | EPIC_DONE |
-| [AI-04](03-ai-automation.md#ai-04) | Clarify missing request information | [AI-01](03-ai-automation.md#ai-01), [AI-02](03-ai-automation.md#ai-02), [AI-03](03-ai-automation.md#ai-03), [FND-12](01-foundation.md#fnd-12), [WF-02](02-workflows.md#wf-02) | EPIC_IN_PROGRESS |
-| [AI-05](03-ai-automation.md#ai-05) | Generate and commit valid sourced AI plans | [AI-04](03-ai-automation.md#ai-04), [WF-08](02-workflows.md#wf-08) | EPIC_IN_PROGRESS |
-| [AI-06](03-ai-automation.md#ai-06) | Rank eligible candidates and assign through services | [AI-05](03-ai-automation.md#ai-05), [WF-04](02-workflows.md#wf-04) | EPIC_IN_PROGRESS |
-| [AI-07](03-ai-automation.md#ai-07) | Replan after absence, blocker and risk events | [AI-06](03-ai-automation.md#ai-06), [WF-09](02-workflows.md#wf-09), [WF-10](02-workflows.md#wf-10) | EPIC_IN_PROGRESS |
+| [AI-04](03-ai-automation.md#ai-04) | Clarify missing request information | [AI-01](03-ai-automation.md#ai-01), [AI-02](03-ai-automation.md#ai-02), [AI-03](03-ai-automation.md#ai-03), [FND-12](01-foundation.md#fnd-12), [WF-02](02-workflows.md#wf-02) | EPIC_DONE |
+| [AI-05](03-ai-automation.md#ai-05) | Generate and commit valid sourced AI plans | [AI-04](03-ai-automation.md#ai-04), [WF-08](02-workflows.md#wf-08) | EPIC_DONE |
+| [AI-06](03-ai-automation.md#ai-06) | Rank eligible candidates and assign through services | [AI-05](03-ai-automation.md#ai-05), [WF-04](02-workflows.md#wf-04) | EPIC_DONE |
+| [AI-07](03-ai-automation.md#ai-07) | Replan after absence, blocker and risk events | [AI-06](03-ai-automation.md#ai-06), [WF-09](02-workflows.md#wf-09), [WF-10](02-workflows.md#wf-10) | EPIC_DONE |
 | [AI-08](03-ai-automation.md#ai-08) | Validate fixed M3 scenarios with a real model | [AI-07](03-ai-automation.md#ai-07) | EPIC_DONE |
 | [OPS-01](04-operations-assistant.md#ops-01) | Complete asset records, scoped lookup and history | [AI-02](03-ai-automation.md#ai-02), [FND-10](01-foundation.md#fnd-10) | EPIC_READY |
 | [OPS-02](04-operations-assistant.md#ops-02) | Implement asset issue, return, state changes and ticket links | [OPS-01](04-operations-assistant.md#ops-01) | EPIC_READY |
 | [OPS-03](04-operations-assistant.md#ops-03) | Complete SLA displays and independent alert scans | [FND-13](01-foundation.md#fnd-13), [WF-05](02-workflows.md#wf-05) | EPIC_READY |
-| [OPS-04](04-operations-assistant.md#ops-04) | Deliver authorized in-app notifications | [OPS-03](04-operations-assistant.md#ops-03), [WF-05](02-workflows.md#wf-05) | EPIC_IN_PROGRESS |
-| [OPS-05](04-operations-assistant.md#ops-05) | Implement private attachments and recovery | [FND-12](01-foundation.md#fnd-12) | EPIC_IN_PROGRESS |
-| [OPS-06](04-operations-assistant.md#ops-06) | Complete KB authoring, publishing and ACL UI | [AI-01](03-ai-automation.md#ai-01) | EPIC_IN_PROGRESS |
-| [OPS-07](04-operations-assistant.md#ops-07) | Build pgvector indexing and authorized retrieval | [OPS-06](04-operations-assistant.md#ops-06), [AI-03](03-ai-automation.md#ai-03), [WF-05](02-workflows.md#wf-05) | EPIC_IN_PROGRESS |
-| [OPS-08](04-operations-assistant.md#ops-08) | Implement private chats and assistant availability | [FND-04](01-foundation.md#fnd-04), [AI-03](03-ai-automation.md#ai-03), [PRE-03](00-decisions.md#pre-03) | EPIC_IN_PROGRESS |
-| [OPS-09](04-operations-assistant.md#ops-09) | Answer cited questions and scoped ticket/asset lookup | [OPS-07](04-operations-assistant.md#ops-07), [OPS-08](04-operations-assistant.md#ops-08), [OPS-02](04-operations-assistant.md#ops-02) | EPIC_IN_PROGRESS |
-| [OPS-10](04-operations-assistant.md#ops-10) | Generate audience-safe summaries and reply drafts | [OPS-08](04-operations-assistant.md#ops-08), [FND-12](01-foundation.md#fnd-12) | EPIC_IN_PROGRESS |
-| [OPS-11](04-operations-assistant.md#ops-11) | Confirm conversational ticket creation | [OPS-08](04-operations-assistant.md#ops-08), [FND-09](01-foundation.md#fnd-09), [OPS-02](04-operations-assistant.md#ops-02), [OPS-05](04-operations-assistant.md#ops-05) | EPIC_IN_PROGRESS |
-| [OPS-12](04-operations-assistant.md#ops-12) | Confirm ticket replies and lifecycle actions in cards | [OPS-10](04-operations-assistant.md#ops-10), [OPS-11](04-operations-assistant.md#ops-11) | EPIC_IN_PROGRESS |
-| [OPS-13](04-operations-assistant.md#ops-13) | Confirm specialist task progress in cards | [OPS-12](04-operations-assistant.md#ops-12), [FND-16](01-foundation.md#fnd-16), [WF-01](02-workflows.md#wf-01) | EPIC_IN_PROGRESS |
-| [OPS-14](04-operations-assistant.md#ops-14) | Confirm authorized management actions through trusted forms | [OPS-13](04-operations-assistant.md#ops-13), [WF-06](02-workflows.md#wf-06), [WF-07](02-workflows.md#wf-07), [FND-17](01-foundation.md#fnd-17), [OPS-02](04-operations-assistant.md#ops-02) | EPIC_IN_PROGRESS |
-| [OPS-15](04-operations-assistant.md#ops-15) | Compose one independent AI Workspace | [OPS-09](04-operations-assistant.md#ops-09), [OPS-12](04-operations-assistant.md#ops-12), [OPS-13](04-operations-assistant.md#ops-13), [OPS-14](04-operations-assistant.md#ops-14), [WF-10](02-workflows.md#wf-10) | EPIC_IN_PROGRESS |
-| [OPS-16](04-operations-assistant.md#ops-16) | Build requester and technician dashboards | [OPS-02](04-operations-assistant.md#ops-02), [OPS-03](04-operations-assistant.md#ops-03), [OPS-04](04-operations-assistant.md#ops-04), [FND-16](01-foundation.md#fnd-16) | EPIC_IN_PROGRESS |
-| [OPS-17](04-operations-assistant.md#ops-17) | Build management ticket, workload and warranty reports | [OPS-02](04-operations-assistant.md#ops-02), [OPS-03](04-operations-assistant.md#ops-03), [FND-13](01-foundation.md#fnd-13) | EPIC_IN_PROGRESS |
-| [OPS-18](04-operations-assistant.md#ops-18) | Report coordination facts and sourced AI usage | [WF-10](02-workflows.md#wf-10), [AI-07](03-ai-automation.md#ai-07), [OPS-07](04-operations-assistant.md#ops-07) | EPIC_IN_PROGRESS |
-| [OPS-19](04-operations-assistant.md#ops-19) | Explain authorized reports through the assistant | [OPS-08](04-operations-assistant.md#ops-08), [OPS-17](04-operations-assistant.md#ops-17), [OPS-18](04-operations-assistant.md#ops-18) | EPIC_IN_PROGRESS |
+| [OPS-04](04-operations-assistant.md#ops-04) | Deliver authorized in-app notifications | [OPS-03](04-operations-assistant.md#ops-03), [WF-05](02-workflows.md#wf-05) | EPIC_DONE |
+| [OPS-05](04-operations-assistant.md#ops-05) | Implement private attachments and recovery | [FND-12](01-foundation.md#fnd-12) | EPIC_DONE |
+| [OPS-06](04-operations-assistant.md#ops-06) | Complete KB authoring, publishing and ACL UI | [AI-01](03-ai-automation.md#ai-01) | EPIC_DONE |
+| [OPS-07](04-operations-assistant.md#ops-07) | Build pgvector indexing and authorized retrieval | [OPS-06](04-operations-assistant.md#ops-06), [AI-03](03-ai-automation.md#ai-03), [WF-05](02-workflows.md#wf-05) | EPIC_DONE |
+| [OPS-08](04-operations-assistant.md#ops-08) | Implement private chats and assistant availability | [FND-04](01-foundation.md#fnd-04), [AI-03](03-ai-automation.md#ai-03), [PRE-03](00-decisions.md#pre-03) | EPIC_DONE |
+| [OPS-09](04-operations-assistant.md#ops-09) | Answer cited questions and scoped ticket/asset lookup | [OPS-07](04-operations-assistant.md#ops-07), [OPS-08](04-operations-assistant.md#ops-08), [OPS-02](04-operations-assistant.md#ops-02) | EPIC_DONE |
+| [OPS-10](04-operations-assistant.md#ops-10) | Generate audience-safe summaries and reply drafts | [OPS-08](04-operations-assistant.md#ops-08), [FND-12](01-foundation.md#fnd-12) | EPIC_DONE |
+| [OPS-11](04-operations-assistant.md#ops-11) | Confirm conversational ticket creation | [OPS-08](04-operations-assistant.md#ops-08), [FND-09](01-foundation.md#fnd-09), [OPS-02](04-operations-assistant.md#ops-02), [OPS-05](04-operations-assistant.md#ops-05) | EPIC_DONE |
+| [OPS-12](04-operations-assistant.md#ops-12) | Confirm ticket replies and lifecycle actions in cards | [OPS-10](04-operations-assistant.md#ops-10), [OPS-11](04-operations-assistant.md#ops-11) | EPIC_DONE |
+| [OPS-13](04-operations-assistant.md#ops-13) | Confirm specialist task progress in cards | [OPS-12](04-operations-assistant.md#ops-12), [FND-16](01-foundation.md#fnd-16), [WF-01](02-workflows.md#wf-01) | EPIC_DONE |
+| [OPS-14](04-operations-assistant.md#ops-14) | Confirm authorized management actions through trusted forms | [OPS-13](04-operations-assistant.md#ops-13), [WF-06](02-workflows.md#wf-06), [WF-07](02-workflows.md#wf-07), [FND-17](01-foundation.md#fnd-17), [OPS-02](04-operations-assistant.md#ops-02) | EPIC_DONE |
+| [OPS-15](04-operations-assistant.md#ops-15) | Compose one independent AI Workspace | [OPS-09](04-operations-assistant.md#ops-09), [OPS-12](04-operations-assistant.md#ops-12), [OPS-13](04-operations-assistant.md#ops-13), [OPS-14](04-operations-assistant.md#ops-14), [WF-10](02-workflows.md#wf-10) | EPIC_DONE |
+| [OPS-16](04-operations-assistant.md#ops-16) | Build requester and technician dashboards | [OPS-02](04-operations-assistant.md#ops-02), [OPS-03](04-operations-assistant.md#ops-03), [OPS-04](04-operations-assistant.md#ops-04), [FND-16](01-foundation.md#fnd-16) | EPIC_DONE |
+| [OPS-17](04-operations-assistant.md#ops-17) | Build management ticket, workload and warranty reports | [OPS-02](04-operations-assistant.md#ops-02), [OPS-03](04-operations-assistant.md#ops-03), [FND-13](01-foundation.md#fnd-13) | EPIC_DONE |
+| [OPS-18](04-operations-assistant.md#ops-18) | Report coordination facts and sourced AI usage | [WF-10](02-workflows.md#wf-10), [AI-07](03-ai-automation.md#ai-07), [OPS-07](04-operations-assistant.md#ops-07) | EPIC_DONE |
+| [OPS-19](04-operations-assistant.md#ops-19) | Explain authorized reports through the assistant | [OPS-08](04-operations-assistant.md#ops-08), [OPS-17](04-operations-assistant.md#ops-17), [OPS-18](04-operations-assistant.md#ops-18) | EPIC_DONE |
 | [QA-01](05-acceptance.md#qa-01) | Complete CI, contracts and reproducible release checks | [FND-18](01-foundation.md#fnd-18), [WF-10](02-workflows.md#wf-10), [AI-07](03-ai-automation.md#ai-07), [OPS-04](04-operations-assistant.md#ops-04), [OPS-05](04-operations-assistant.md#ops-05), [OPS-15](04-operations-assistant.md#ops-15), [OPS-16](04-operations-assistant.md#ops-16), [OPS-19](04-operations-assistant.md#ops-19), INT-01, INT-02, INT-03, INT-04, INT-05, INT-06 | EPIC_READY |
 | [QA-02](05-acceptance.md#qa-02) | Verify integrated authorization and failure recovery | [QA-01](05-acceptance.md#qa-01) | EPIC_READY |
 | [QA-03](05-acceptance.md#qa-03) | Verify responsive accessibility and measured performance | [QA-01](05-acceptance.md#qa-01) | EPIC_READY |
