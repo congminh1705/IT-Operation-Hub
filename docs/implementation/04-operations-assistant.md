@@ -38,6 +38,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [OPS-02](04-operations-assistant.md#ops-02) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-04](07-integration.md#int-04). [Criterion owners and closure](package-task-coverage.md#ops-01).
 
+**Closure correction 2026-12-10:** **EPIC_DONE**. All children done; INT-04 accepted/merged. [Correction and evidence](workflow/task-history.md#phase-c-dependent-parent-closure-correction-20261210). Previous EPIC_READY registry state was stale documentation.
+
 <a id="ops-02"></a>
 
 ## OPS-02 — Implement asset issue, return, state changes and ticket links
@@ -56,6 +58,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [INT-04](07-integration.md#int-04), [OPS-09](04-operations-assistant.md#ops-09), [OPS-11](04-operations-assistant.md#ops-11), [OPS-14](04-operations-assistant.md#ops-14), [OPS-16](04-operations-assistant.md#ops-16), [OPS-17](04-operations-assistant.md#ops-17) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-04](07-integration.md#int-04). [Criterion owners and closure](package-task-coverage.md#ops-02).
 
+**Closure correction 2026-12-10:** **EPIC_DONE**. All children done; INT-04 accepted/merged. [Correction and evidence](workflow/task-history.md#phase-c-dependent-parent-closure-correction-20261210). Previous EPIC_READY registry state was stale documentation.
+
 <a id="ops-03"></a>
 
 ## OPS-03 — Complete SLA displays and independent alert scans
@@ -73,6 +77,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 **Child tasks:** [OPS-03.01](tasks/OPS-03.01.md), [OPS-03.02](tasks/OPS-03.02.md), [OPS-03.03](tasks/OPS-03.03.md).
 
 **Handoff:** Verified outputs feed [INT-02](07-integration.md#int-02), [OPS-04](04-operations-assistant.md#ops-04), [OPS-16](04-operations-assistant.md#ops-16), [OPS-17](04-operations-assistant.md#ops-17) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-02](07-integration.md#int-02). [Criterion owners and closure](package-task-coverage.md#ops-03).
+
+**Closure correction 2026-12-10:** **EPIC_DONE**. All children done; INT-02 accepted/merged. [Correction and evidence](workflow/task-history.md#phase-c-dependent-parent-closure-correction-20261210). Previous EPIC_READY registry state was stale documentation.
 
 <a id="ops-04"></a>
 

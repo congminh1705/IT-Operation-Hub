@@ -23199,3 +23199,76 @@ Final documentation verification: **pass** ? 91 documentation files only; histor
 - Eligibility / remaining prerequisite: documentation closure is complete; no Phase D task started. Review documentation delivery separately from previously merged code.
 
 **Verified Git delivery:** documentation commit46011289027876489283130ed27a37d8631df040 pushed on docs/phase-c-dependent-parent-closure. [PR #96](https://github.com/congminh1705/IT-Operation-Hub/pull/96) created and read back: open, base main, English title/Vietnamese eight-section body verified. Main remains eaf3040 until PO merge. Link-only documentation commit follows; no runtime retest.
+
+<a id="phase-c-dependent-parent-closure-correction-20261210"></a>
+
+### Phase C closure correction — Attempt 02 — 2026-12-10T22:18:19+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: PHASE-C-CLOSURE/attempt-02
+- Task / Parent / phase: corrective documentation audit; OPS-01/02/03, Phase B closed through Phase C.
+- Executor: Codex
+- Started at / ended at: 2026-12-10T22:18:19+07:00; documentation-only correction.
+- State before / after: 3 EPIC_READY / 3 EPIC_DONE; 8 children unchanged done.
+- Previous attempt / correction: [attempt-01](#phase-c-dependent-parent-closure-20261210) omitted three stale READY registry entries by selecting IN_PROGRESS only. Its claim that all eligible predecessors were covered was incomplete. Correct total: 39 Parents / 90 service leaves reviewed across both attempts.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: resolve PO-reported OPS READY states and complete prior closure request.
+- Delivered: read all three Parent criteria, coverage owners, eight done board rows, service/PO reports and accepted INT-04/INT-02 reports. OPS-01 metadata/scope/history and OPS-02 atomic asset lifecycle/ticket links are covered by INT-04; OPS-03 two-clock/independent scans/recovery has service PG/Redis evidence plus INT-02 integration.
+- Incomplete scope / deviations: none for these mapped package gates; Phase D remains pending. No code or runtime behavior changed.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| docs/implementation/README.md; 04-operations-assistant.md; package-task-coverage.md | Three closure states/notes | Correct omitted READY Parents |
+| docs/implementation/tasks/OPS-01.*, OPS-02.*, OPS-03.* | Section6 current closure links | Synchronize eight done leaves |
+| docs/implementation/workflow/current-context.md; execution-board.md; task-history.md | Corrected latest totals and report | Preserve historical correction trail |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| OPS-01 criteria 1–3 | Children done and native integration accepted | 2 done; INT-04 accepted/merged | pass | [Service](#ops-01-service-review), [PO](#ops-01-po-acceptance), [INT](#task-int-04-02-attempt-01) |
+| OPS-02 criteria 1–3 | Children done and native integration accepted | 3 done; INT-04 accepted/merged | pass | [Service](#ops-02-service-review), [PO](#ops-02-po-acceptance), [INT](#task-int-04-02-attempt-01) |
+| OPS-03 criteria 1–3 | Children done and native integration accepted | 3 done; INT-02 accepted/merged | pass | [Service](#ops-03-service-review), [PO](#ops-03-po-acceptance), [INT](#task-int-02-03-attempt-02) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Repository root | Inspect all registry READY/IN_PROGRESS rows against board, Parent criteria and coverage | No completed OPS remains READY | Only QA-01–05 remain READY; 83 Parents DONE | pass |
+| docs/implementation | Check eight service leaf states and historical service/PO/INT links | Done plus accepted required integration | 8 done; required INT-02/04 accepted/merged in previous verified delivery | pass |
+| Repository root | Byte-prefix history and task sections1–5 comparison; git diff --check | Preserve scope/history; clean whitespace | Checked before commit | pass |
+| Runtime | New backend/frontend/browser/provider tests | No invented result | Documentation-only; not rerun | not-run |
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review; user identified omitted READY states.
+- Findings / resolution: initial selector ignored stale READY records. Expanded audit to every remaining non-DONE Parent, corrected three OPS entries; no remaining Phase A/B/C Parent is READY or IN_PROGRESS.
+
+#### 7. Remaining blockers and decisions
+
+- No mapped Phase C blocker remains for OPS-01/02/03.
+- Phase D QA-01–05 remains READY, 14 tasks pending. Historical Linux skips, Starlette warning, synthetic provider/live-quality limits remain as previously disclosed. No production readiness claim.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: OPS-01/02/03 cards section6.
+- Logs / screenshots / reports: service, PO and INT reports in section4.
+- Commit / build / environment: same docs/phase-c-dependent-parent-closure branch, PR96; documentation correction pushed after commit. No application rebuild.
+
+#### 9. Execution record synchronization
+
+- Eight cards updated; sections1–5 unchanged.
+- Board remains216 done/14 pending; current closure totals corrected to39 Parents/90 existing service leaves.
+- Registry83 EPIC_DONE/5 EPIC_READY, all five READY are QA. Group/coverage/history/current-context synchronized.
+- Earlier report remains immutable and is superseded by this correction where counts/completeness differ.
+
+#### 10. Next step
+
+- Review/merge existing PR96 with this correction; main changes only after merge.
+- Phase D starts only when authorized; no new task started.

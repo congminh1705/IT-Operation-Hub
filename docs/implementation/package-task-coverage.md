@@ -894,6 +894,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-04](07-integration.md#int-04) ([INT-04.01](tasks/INT-04.01.md), [INT-04.02](tasks/INT-04.02.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure correction 2026-12-10:** **EPIC_DONE**. All children done; INT-04 accepted/merged. [Correction and evidence](workflow/task-history.md#phase-c-dependent-parent-closure-correction-20261210). Previous EPIC_READY registry state was stale documentation.
+
 <a id="ops-02"></a>
 
 ### OPS-02 — Implement asset issue, return, state changes and ticket links
@@ -908,6 +910,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-04](07-integration.md#int-04) ([INT-04.01](tasks/INT-04.01.md), [INT-04.02](tasks/INT-04.02.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure correction 2026-12-10:** **EPIC_DONE**. All children done; INT-04 accepted/merged. [Correction and evidence](workflow/task-history.md#phase-c-dependent-parent-closure-correction-20261210). Previous EPIC_READY registry state was stale documentation.
+
 <a id="ops-03"></a>
 
 ### OPS-03 — Complete SLA displays and independent alert scans
@@ -921,6 +925,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | Broker recovery catches up from PostgreSQL without resetting time; expose scan delay, no outage-time 60-second guarantee. | [OPS-03.03](tasks/OPS-03.03.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-02](07-integration.md#int-02) ([INT-02.01](tasks/INT-02.01.md), [INT-02.02](tasks/INT-02.02.md), [INT-02.03](tasks/INT-02.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure correction 2026-12-10:** **EPIC_DONE**. All children done; INT-02 accepted/merged. [Correction and evidence](workflow/task-history.md#phase-c-dependent-parent-closure-correction-20261210). Previous EPIC_READY registry state was stale documentation.
 
 <a id="ops-04"></a>
 

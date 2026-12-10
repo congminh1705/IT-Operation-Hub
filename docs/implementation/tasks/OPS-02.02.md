@@ -90,3 +90,5 @@ A future request authorizes the selected implementation (or this decision-refine
 Keep sections 1-5 unchanged unless a justified authorized refinement is recorded. Update this handoff after every attempt, including unfinished/blocked work; retain earlier attempt reports in history. Synchronize the execution-board state/owner and current-context latest summary/history link. Do not duplicate report bodies in the board, invent evidence or mark unrelated parent/system gates passed.
 
 - Backend checks passed on PostgreSQL on 2026-12-01. PO accepted on 2026-12-01. Status done. [Verification](../workflow/task-history.md#ops-02-service-review) and [PO acceptance](../workflow/task-history.md#ops-02-po-acceptance).
+
+**Current closure 2026-12-10:** task **done**, Parent OPS-02 **EPIC_DONE** after accepted/merged INT-04. [Latest corrective audit](../workflow/task-history.md#phase-c-dependent-parent-closure-correction-20261210). Earlier planning/pending integration statements are superseded; historical evidence preserved. No new runtime tests.

@@ -91,3 +91,5 @@ Keep sections 1-5 unchanged unless a justified authorized refinement is recorded
 - Implementation and verification on 2026-12-01. [Service evidence and handoff](../workflow/task-history.md#ops-03-service-review).
 
 - PO accepted on 2026-12-01. Status done. [PO acceptance](../workflow/task-history.md#ops-03-po-acceptance).
+
+**Current closure 2026-12-10:** task **done**, Parent OPS-03 **EPIC_DONE** after accepted/merged INT-02. [Latest corrective audit](../workflow/task-history.md#phase-c-dependent-parent-closure-correction-20261210). Earlier planning/pending integration statements are superseded; historical evidence preserved. No new runtime tests.
