@@ -3,7 +3,7 @@
   "info": {
     "title": "IT Operations Hub â€” Design API",
     "version": "0.1.0-design",
-    "description": "Documentation-only target contract. No running API, code, generated client or approved deployment. D-40 open decisions remain. Synthetic DEMO examples only; never credentials or real personnel data."
+    "description": "Reviewed HTTP contract. QA-01 reconciles all operations marked x-runtime-implemented against the actual application export. Unmarked operations remain design targets. Synthetic examples only; no credentials, real personnel data or production deployment implied."
   },
   "servers": [
     {

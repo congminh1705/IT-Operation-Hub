@@ -16,13 +16,13 @@ purpose: "Define the OpenAPI contract, security, DEMO examples, and verification
 
 # OpenAPI Document
 
-**Static design contract.** The [OpenAPI 3.1.1 JSON](openapi.json) follows the contract-first approach with FastAPI/Pydantic. FND-03.01 generates and tests a selected frontend boundary from this draft. Runtime service exports are a separate verification step.
+**Reviewed contract and runtime verification.** [OpenAPI JSON](openapi.json) retains design targets and marks133 implemented operations with x-runtime-implemented. QA-01 checks the complete implemented inventory and all parameters, bodies, responses and security against an actual FastAPI export; the existing generated TypeScript slice checks74 operations separately. Unmarked operations remain design-only. Passing this check does not authorize production deployment.
 
 ## Scope and status
 
 | Topic | Artifact / outcome |
 | --- | --- |
-| Machine-readable contract | [openapi.json](openapi.json): 74 paths, 96 operations, 96 schemas |
+| Machine-readable contract | [openapi.json](openapi.json): 112 paths, 140 operations, 279 schemas;133 implemented operations verified |
 | Traceability | [Operation catalog](operations.md): API01–19 → operationId/method/path/role/scope; UC/BR in the source catalog |
 | Rules, TX, events | [API design](../technical/api-design.md): internal EVT01–17 are not HTTP routes |
 | Business rules/permissions | [BR](../requirements/business-rules.md), [permissions](../requirements/permissions-matrix.md) |
@@ -101,3 +101,7 @@ The check resolves local references and compares effective security, parameters,
 ## Action cards and shared AI screen — D-42
 
 AssistantResult includes action_cards (declarations, not effects). A trusted registry maps form_key to existing forms/APIs. Prefill contains no permissions/secrets/endpoints and only form-allowed fields. User confirmation sends the domain request with the operation's CSRF/version/idempotency controls. Tickets retain API13 draft/confirm; other forms use core APIs, not a generic proxy. Workspace unification does not change routes/operation counts; the new schema remains design-draft. Requesters see public ticket progress, not automation traces; forms/status remain available when the assistant is unavailable.
+
+## Complete implemented boundary (QA-01)
+
+Export FastAPI OpenAPI to a temporary JSON, then run `python docs/api/check_runtime_contract.py <runtime-export.json> --prove-drift` from the repository root using the backend environment. Missing/unexpected operations, operationId mismatches, parameters/request/response/security drift fail. The negative control intentionally removes a team-list parameter to demonstrate rejection outside the original generated-client slice. Run `python docs/api/generate_frontend_contract.py --check` and `python -m unittest discover -s docs/api -p "test_*.py"` separately. CI retains runtime export and build artifacts; historical actual evidence lives under docs/implementation/evidence/QA-01.01/.
