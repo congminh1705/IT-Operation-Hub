@@ -40,6 +40,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Technical handoff 2026-12-11:** QA-01.01/.02 review, Parent EPIC_IN_PROGRESS, PO pending. Hosted CI48612407434 success on source43f14fd;strict180 app+tests,Linux backend168/0skip/no warnings,frontend137/native14;installed-wheel migration6 cases verified. Earlier typing/warning/CI gaps resolved. [Latest FINAL REPORT](workflow/task-history.md#task-qa-01-01-attempt-03). No QA-02 started.
 
+**PO acceptance 2026-12-11:** QA-01.01/.02 **DONE**, Parent **EPIC_DONE**; all three criteria verified and accepted. [Acceptance and delivery](workflow/task-history.md#qa01-po-acceptance). Parent PR follows; later QA/release remains separate.
+
 <a id="qa-02"></a>
 
 ## QA-02 — Verify integrated authorization and failure recovery
