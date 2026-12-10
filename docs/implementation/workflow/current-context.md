@@ -9,6 +9,9 @@ authority: derived
 
 # Current task context
 
+**PR97 CI correction active:** pull_request48616775532 failed assignment/SLA wall-clock assertion (elapsed0→1s),push sameSHA succeeded. Injected fixed test clock;targeted4/Ruff/strict180 pass. Full corrected GitHub push+PR pending. [Current report](task-history.md#task-qa-01-01-attempt-04). Prior PO DONE retained;do not merge yet;no next Parent.
+
+
 **PO accepted QA-01 on2026-12-11:** QA-01.01/.02 **DONE**, Parent **EPIC_DONE**. Board218 done/12 pending. Hosted CI48614269221 success on43bccf4 (and code43f14fd success);strict180/backend168/frontend137/native14/contract133+74/migration6 evidence accepted. [Acceptance and delivery](task-history.md#qa01-po-acceptance). Parent [PR #97](https://github.com/congminh1705/IT-Operation-Hub/pull/97) **open**; acceptance25b786d pushed on phase-d/qa-01-build-contract-migration-verification. Review/merge before next assigned Parent; no next Parent started.
 
 **QA-01 follow-up complete, PO review pending:** .01/.02 review;Parent EPIC_IN_PROGRESS. **GitHub CI48612407434 SUCCESS on source43f14fd**: strict180 app+tests,backend168/0skip/no warnings,frontend137,14 native browser,133 runtime/74 generated. Local Linux168/0skip/no warnings;6 migration cases incl installed wheel;15 local native browser. Disclosed typing debt/Starlette warning/CI gap resolved. [Latest FINAL REPORT](task-history.md#task-qa-01-01-attempt-03). No DONE/PR/next Parent.

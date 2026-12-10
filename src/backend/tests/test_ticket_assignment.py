@@ -22,7 +22,10 @@ def test_management_assigns_and_transfers_without_resetting_sla(
     database: Database,
 ) -> None:
     category, team = prepare_catalog(database)
-    app = create_app(AuthService(database), SETTINGS)
+    # SLA views include elapsed wall-clock time. Keep the clock fixed while
+    # asserting that assignment changes preserve the entire SLA projection.
+    instant = datetime.now(UTC)
+    app = create_app(AuthService(database, clock=lambda: instant), SETTINGS)
     manager, admin, technician = (TestClient(app, base_url=ORIGIN) for _ in range(3))
     _, manager_headers = actor(database, manager, "IT_MANAGER")
     _, admin_headers = actor(database, admin, "ADMIN")

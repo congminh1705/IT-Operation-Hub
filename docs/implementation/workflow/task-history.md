@@ -23808,3 +23808,79 @@ Notes on unsuccessful diagnostics: TEMP environment had lost typing marker files
 - PO review/merge; verify merge before next assigned Parent. QA-02 is next in sequence after readiness and separate instruction; do not implement now.
 
 **Verified QA-01 PR delivery ?2026-12-11:** [PR #97](https://github.com/congminh1705/IT-Operation-Hub/pull/97) created and read back from GitHub: open,merged=false,base main,acceptance head25b786dd88abbf150abea24b74038e48cdb88560. English typed Phase D title and full Vietnamese eight-section body verified byte-for-byte; GitHub Markdown renderer confirms eight h2 headings and bold DONE/EPIC_DONE. Acceptance25b786d pushed; link-only documentation follows. Actual latest completed CI48614269221 succeeded on43bccf4; new acceptance/PR checks have their own status. PO review/merge; do not start QA-02 before verified merge and further instruction. No application rerun in this link-only step.
+
+<a id="task-qa-01-01-attempt-04"></a>
+
+### QA-01.01 — Attempt 04 — 2026-12-11T01:40:50+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-01.01/attempt-04
+- Task: [QA-01.01](../tasks/QA-01.01.md)
+- Parent / phase: QA-01 / D; existing PR97.
+- Executor: Codex
+- Started at / handoff at: 2026-12-11T01:40:50+07:00; corrective CI session.
+- State before / after: PO-accepted DONE retained; PR delivery checks failed before this correction and await rerun. No new business behavior for PO to approve.
+- Previous attempt / correction: [accepted Parent](#qa01-po-acceptance); preceding CI success remains historical, not proof that the later PR run passed.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: PO reported one failed GitHub CI and requested investigation.
+- Delivered: identified pull_request run48616775532 failing test_management_assigns_and_transfers_without_resetting_sla, while push run48616763770 at same3121283 succeeded. The assertion compared full SLA projections at separate real-clock instants: elapsed response advanced0→1s.
+- Correction: use the existing injectable AuthService clock fixed per test, matching other SLA tests. Retain all full-SLA/version/assignee/team/status/audit assertions; no retry, timeout increase, ignored assertion or production clock change.
+- Incomplete scope: updated full GitHub push and pull_request checks pending, so PR is not yet ready to merge.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/test_ticket_assignment.py | Inject fixed clock in management assignment test | Remove wall-clock-dependent SLA comparison |
+| docs/implementation/evidence/QA-01.01/pr-ci-fix/ | Failed run log and targeted JUnit/log | Preserve failure and repair evidence |
+| Task card/current-context/history | Corrective PR check status | Do not present latest failed PR run as green |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Hosted CI reliability | Assignment does not reset SLA; assertions independent of runner speed | Real-clock elapsed advanced1s, causing PR failure | fail before fix | [Failed log](../evidence/QA-01.01/pr-ci-fix/failed-pr-backend.log) |
+| Assignment and SLA regression | Full assignment/12-case SLA coverage remains intact |4 test functions passed with controlled clock | pass | [Targeted JUnit](../evidence/QA-01.01/pr-ci-fix/targeted-junit.xml) |
+| Strict/static checks | No introduced lint/type errors | Ruff pass;strict180 files pass | pass | Commands below |
+| Full hosted recheck | Both PR and push green at corrective SHA | Not yet run at this snapshot | not-run | Final CI evidence appended later |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| GitHub API | GET PR97 check-runs and failed run48616775532 logs | Identify exact failed assertion |167 pass/1 fail;elapsed_seconds0→1;push sameSHA success | pass diagnosis; PR run fail |
+| src/backend, PG55433 | .venv-qa01/Scripts/python.exe -m pytest tests/test_ticket_assignment.py tests/test_int02_sla_acceptance.py -q --junitxml=../../docs/implementation/evidence/QA-01.01/pr-ci-fix/targeted-junit.xml | Deterministic assignment + SLA regression |4 passed,7.13s,no warning | pass |
+| src/backend | python -m ruff check tests/test_ticket_assignment.py; python -m mypy app tests | Static correctness | Both pass,180 files | pass |
+| GitHub | Corrective source push triggers push and PR workflows | Actual updated check results | Pending until commit/push below | not-run |
+
+#### 6. Review
+
+- Codex self-review: failure is test wall-clock coupling; observed difference is legitimate elapsed time, not reset persisted SLA counters.
+- Test fixture clock only changed; service/domain/UI/API unchanged. No masking failures with workflow retry.
+- Prior PO acceptance retained; current PR merge is gated by corrected run results.
+
+#### 7. Remaining blockers and decisions
+
+- Do not merge PR97 until its corrected checks pass.
+- No subsequent Parent started or production deployment.
+
+#### 8. Artifacts and evidence
+
+- [Failed PR run](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48616775532), [sameSHA push success](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48616763770).
+- [Failed log](../evidence/QA-01.01/pr-ci-fix/failed-pr-backend.log), [targeted log](../evidence/QA-01.01/pr-ci-fix/targeted.log).
+- Branch phase-d/qa-01-build-contract-migration-verification, baseline3121283. Corrective commit/push and final run links recorded after actual execution; same PR97 updated.
+
+#### 9. Execution record synchronization
+
+- Existing PO DONE acceptance retained; current PR delivery gate explicitly failed/pending.
+- Card/context point here and report no merge-ready claim.
+- Board218 done/12 pending; no new task, Parent or owner changed.
+
+#### 10. Next step
+
+- Push correction into existing PR97, inspect both full hosted runs, fix additional actual failures if any.
+- Record verified final results; no next Parent/automatic merge.
