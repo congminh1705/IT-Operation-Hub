@@ -462,6 +462,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-02](07-integration.md#int-02) ([INT-02.01](tasks/INT-02.01.md), [INT-02.02](tasks/INT-02.02.md), [INT-02.03](tasks/INT-02.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="fnd-10"></a>
 
 ### FND-10 — Implement scoped ticket search and details
@@ -475,6 +477,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | Out-of-scope IDs return generic 404; requester projection contains no notes, internal metadata, plans or candidate counts. | [FND-10.02](tasks/FND-10.02.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-02](07-integration.md#int-02) ([INT-02.01](tasks/INT-02.01.md), [INT-02.02](tasks/INT-02.02.md), [INT-02.03](tasks/INT-02.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="fnd-11"></a>
 
@@ -490,6 +494,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-02](07-integration.md#int-02) ([INT-02.01](tasks/INT-02.01.md), [INT-02.02](tasks/INT-02.02.md), [INT-02.03](tasks/INT-02.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="fnd-12"></a>
 
 ### FND-12 — Implement public comments, notes and ticket lifecycle
@@ -503,6 +509,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | Closed/Cancelled are read-only; reopening preserves consumed budget/breaches; no auto-close or New→In Progress shortcut. | [FND-12.04](tasks/FND-12.04.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-02](07-integration.md#int-02) ([INT-02.01](tasks/INT-02.01.md), [INT-02.02](tasks/INT-02.02.md), [INT-02.03](tasks/INT-02.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="fnd-13"></a>
 
@@ -518,6 +526,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-02](07-integration.md#int-02) ([INT-02.01](tasks/INT-02.01.md), [INT-02.02](tasks/INT-02.02.md), [INT-02.03](tasks/INT-02.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="fnd-14"></a>
 
 ### FND-14 — Manage verified workforce skills
@@ -531,6 +541,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | Changes emit affected-work events and redacted audit in the same transaction. | [FND-14.02](tasks/FND-14.02.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-03](07-integration.md#int-03) ([INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="fnd-15"></a>
 
@@ -546,6 +558,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-03](07-integration.md#int-03) ([INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="fnd-16"></a>
 
 ### FND-16 — Create and execute manual tasks with remaining effort
@@ -559,6 +573,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | Reject invalid task transitions and requester access; finishing tasks never resolves/closes the ticket; provide keyboard/list alternative to board. | [FND-16.01](tasks/FND-16.01.md), [FND-16.03](tasks/FND-16.03.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-03](07-integration.md#int-03) ([INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="fnd-17"></a>
 
@@ -574,6 +590,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-01](07-integration.md#int-01) ([INT-01.01](tasks/INT-01.01.md), [INT-01.02](tasks/INT-01.02.md), [INT-01.03](tasks/INT-01.03.md)); [INT-03](07-integration.md#int-03) ([INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="fnd-18"></a>
 
 ### FND-18 — Expose scoped audit search
@@ -587,6 +605,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | Define reusable audit projection for later automation/assets; later slices supply their own events. | [FND-18.02](tasks/FND-18.02.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-06](07-integration.md#int-06) ([INT-06.01](tasks/INT-06.01.md), [INT-06.02](tasks/INT-06.02.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="wf-01"></a>
 
@@ -602,6 +622,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-03](07-integration.md#int-03) ([INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="wf-02"></a>
 
 ### WF-02 — Publish verified workflow templates
@@ -616,6 +638,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-03](07-integration.md#int-03) ([INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="wf-03"></a>
 
 ### WF-03 — Manage default-deny policies and grants
@@ -629,6 +653,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | UI distinguishes template publication, policy enablement and assistant availability. | [WF-03.03](tasks/WF-03.03.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-03](07-integration.md#int-03) ([INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="wf-04"></a>
 
@@ -672,6 +698,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-03](07-integration.md#int-03) ([INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="wf-07"></a>
 
 ### WF-07 — Respect manual locks, overrides and disable
@@ -685,6 +713,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | Disabling policy blocks pending effects; undo uses valid compensation without deleting history or regressing Done. | [WF-07.02](tasks/WF-07.02.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-03](07-integration.md#int-03) ([INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="wf-08"></a>
 
@@ -727,6 +757,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | UI shows committed/current/future progress, no-approval and exception paths; approved/queued is never success. | [WF-10.01](tasks/WF-10.01.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-03](07-integration.md#int-03) ([INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ai-01"></a>
 
@@ -784,6 +816,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-03](07-integration.md#int-03) ([INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ai-05"></a>
 
 ### AI-05 — Generate and commit valid sourced AI plans
@@ -797,6 +831,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | Enabled policy creates actual persisted work; disabled/out-of-scope proposals stay drafts or use the allowed approval path. | [AI-05.02](tasks/AI-05.02.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-03](07-integration.md#int-03) ([INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ai-06"></a>
 
@@ -812,6 +848,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-03](07-integration.md#int-03) ([INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ai-07"></a>
 
 ### AI-07 — Replan after absence, blocker and risk events
@@ -825,6 +863,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | Revalidate even after approval/model wait; chat lifecycle does not start/stop these background runs. | [AI-07.02](tasks/AI-07.02.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-03](07-integration.md#int-03) ([INT-03.01](tasks/INT-03.01.md), [INT-03.02](tasks/INT-03.02.md), [INT-03.03](tasks/INT-03.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ai-08"></a>
 
@@ -854,6 +894,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-04](07-integration.md#int-04) ([INT-04.01](tasks/INT-04.01.md), [INT-04.02](tasks/INT-04.02.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure correction 2026-12-10:** **EPIC_DONE**. All children done; INT-04 accepted/merged. [Correction and evidence](workflow/task-history.md#phase-c-dependent-parent-closure-correction-20261210). Previous EPIC_READY registry state was stale documentation.
+
 <a id="ops-02"></a>
 
 ### OPS-02 — Implement asset issue, return, state changes and ticket links
@@ -867,6 +909,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | Ticket asset picker/backend use actor-specific permission rules; linking never grants access to other tickets; reconcile reservations if adopted. | [OPS-02.03](tasks/OPS-02.03.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-04](07-integration.md#int-04) ([INT-04.01](tasks/INT-04.01.md), [INT-04.02](tasks/INT-04.02.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure correction 2026-12-10:** **EPIC_DONE**. All children done; INT-04 accepted/merged. [Correction and evidence](workflow/task-history.md#phase-c-dependent-parent-closure-correction-20261210). Previous EPIC_READY registry state was stale documentation.
 
 <a id="ops-03"></a>
 
@@ -882,6 +926,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-02](07-integration.md#int-02) ([INT-02.01](tasks/INT-02.01.md), [INT-02.02](tasks/INT-02.02.md), [INT-02.03](tasks/INT-02.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure correction 2026-12-10:** **EPIC_DONE**. All children done; INT-02 accepted/merged. [Correction and evidence](workflow/task-history.md#phase-c-dependent-parent-closure-correction-20261210). Previous EPIC_READY registry state was stale documentation.
+
 <a id="ops-04"></a>
 
 ### OPS-04 — Deliver authorized in-app notifications
@@ -895,6 +941,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | Notes never notify/requester-leak; disabled accounts/revoked scope lose sensitive previews; no MVP email. | [OPS-04.01](tasks/OPS-04.01.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-02](07-integration.md#int-02) ([INT-02.01](tasks/INT-02.01.md), [INT-02.02](tasks/INT-02.02.md), [INT-02.03](tasks/INT-02.03.md)); [INT-06](07-integration.md#int-06) ([INT-06.01](tasks/INT-06.01.md), [INT-06.02](tasks/INT-06.02.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ops-05"></a>
 
@@ -910,6 +958,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-02](07-integration.md#int-02) ([INT-02.01](tasks/INT-02.01.md), [INT-02.02](tasks/INT-02.02.md), [INT-02.03](tasks/INT-02.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-06"></a>
 
 ### OPS-06 — Complete KB authoring, publishing and ACL UI
@@ -923,6 +973,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | UI shows publication/index status separately, authorized source/version links and accessible empty/error states. | [OPS-06.02](tasks/OPS-06.02.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-05](07-integration.md#int-05) ([INT-05.01](tasks/INT-05.01.md), [INT-05.02](tasks/INT-05.02.md), [INT-05.03](tasks/INT-05.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ops-07"></a>
 
@@ -938,6 +990,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-05](07-integration.md#int-05) ([INT-05.01](tasks/INT-05.01.md), [INT-05.02](tasks/INT-05.02.md), [INT-05.03](tasks/INT-05.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-08"></a>
 
 ### OPS-08 — Implement private chats and assistant availability
@@ -951,6 +1005,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | Recheck source access on history/cache, clear private state on user switch and never expose secrets or other owners' chats. | [OPS-08.03](tasks/OPS-08.03.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-05](07-integration.md#int-05) ([INT-05.01](tasks/INT-05.01.md), [INT-05.02](tasks/INT-05.02.md), [INT-05.03](tasks/INT-05.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ops-09"></a>
 
@@ -966,6 +1022,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-05](07-integration.md#int-05) ([INT-05.01](tasks/INT-05.01.md), [INT-05.02](tasks/INT-05.02.md), [INT-05.03](tasks/INT-05.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-10"></a>
 
 ### OPS-10 — Generate audience-safe summaries and reply drafts
@@ -979,6 +1037,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | User edits/sends through the existing authorized composer/service and its native errors. | [OPS-10.02](tasks/OPS-10.02.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-05](07-integration.md#int-05) ([INT-05.01](tasks/INT-05.01.md), [INT-05.02](tasks/INT-05.02.md), [INT-05.03](tasks/INT-05.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ops-11"></a>
 
@@ -994,6 +1054,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-05](07-integration.md#int-05) ([INT-05.01](tasks/INT-05.01.md), [INT-05.02](tasks/INT-05.02.md), [INT-05.03](tasks/INT-05.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-12"></a>
 
 ### OPS-12 — Confirm ticket replies and lifecycle actions in cards
@@ -1007,6 +1069,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | Public requester reply resumes Pending only after commit; internal draft cannot become public, stale forms preserve safe input. | [OPS-12.02](tasks/OPS-12.02.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-05](07-integration.md#int-05) ([INT-05.01](tasks/INT-05.01.md), [INT-05.02](tasks/INT-05.02.md), [INT-05.03](tasks/INT-05.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ops-13"></a>
 
@@ -1022,6 +1086,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-05](07-integration.md#int-05) ([INT-05.01](tasks/INT-05.01.md), [INT-05.02](tasks/INT-05.02.md), [INT-05.03](tasks/INT-05.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-14"></a>
 
 ### OPS-14 — Confirm authorized management actions through trusted forms
@@ -1035,6 +1101,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | Credentials and sensitive account provisioning inputs stay in secure native form fields outside model payloads; model never autonomously creates accounts or assumes AI_COORDINATOR. | [OPS-14.01](tasks/OPS-14.01.md), [OPS-14.03](tasks/OPS-14.03.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-05](07-integration.md#int-05) ([INT-05.01](tasks/INT-05.01.md), [INT-05.02](tasks/INT-05.02.md), [INT-05.03](tasks/INT-05.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ops-15"></a>
 
@@ -1050,6 +1118,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-05](07-integration.md#int-05) ([INT-05.01](tasks/INT-05.01.md), [INT-05.02](tasks/INT-05.02.md), [INT-05.03](tasks/INT-05.03.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-16"></a>
 
 ### OPS-16 — Build requester and technician dashboards
@@ -1063,6 +1133,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | Freshness/loading/empty/error remain explicit; drill-down population equals displayed count. | [OPS-16.01](tasks/OPS-16.01.md), [OPS-16.02](tasks/OPS-16.02.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-06](07-integration.md#int-06) ([INT-06.01](tasks/INT-06.01.md), [INT-06.02](tasks/INT-06.02.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ops-17"></a>
 
@@ -1078,6 +1150,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-06](07-integration.md#int-06) ([INT-06.01](tasks/INT-06.01.md), [INT-06.02](tasks/INT-06.02.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-18"></a>
 
 ### OPS-18 — Report coordination facts and sourced AI usage
@@ -1092,6 +1166,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-06](07-integration.md#int-06) ([INT-06.01](tasks/INT-06.01.md), [INT-06.02](tasks/INT-06.02.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ops-19"></a>
 
 ### OPS-19 — Explain authorized reports through the assistant
@@ -1105,6 +1181,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 | 3 | No-data/unknown usage stays explicit; cited facts match native report and drill-down. | [OPS-19.02](tasks/OPS-19.02.md) |
 
 **Package closure:** Children establish service behavior; full parent UI/real-effect acceptance also needs [INT-05](07-integration.md#int-05) ([INT-05.01](tasks/INT-05.01.md), [INT-05.02](tasks/INT-05.02.md), [INT-05.03](tasks/INT-05.03.md)); [INT-06](07-integration.md#int-06) ([INT-06.01](tasks/INT-06.01.md), [INT-06.02](tasks/INT-06.02.md)). Reuse the FE owners linked in story coverage; do not rebuild their screens.
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="int-01"></a>
 

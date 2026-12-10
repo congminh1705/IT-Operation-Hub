@@ -94,3 +94,5 @@ Keep sections 1-5 unchanged unless a justified authorized refinement is recorded
 [Latest verification and limitations](../workflow/task-history.md#fnd-18-structured-reason-review).
 
 Git delivery 2026-11-29: [PR #45](https://github.com/congminh1705/IT-Operation-Hub/pull/45) open, phase-b/fnd-18-audit-search -> main. Title and Vietnamese report verified through GitHub API. Service leaves done following PO acceptance on 2026-11-29; Parent awaits INT-06.
+
+**Current closure — 2026-12-10:** task remains **done**; Parent FND-18 is now **EPIC_DONE** after accepted/merged INT-06. [Latest closure audit](../workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Earlier pending-integration handoffs below/above are historical and superseded for this gate. No new runtime test or live-provider call is claimed. Phase D gates remain separate.

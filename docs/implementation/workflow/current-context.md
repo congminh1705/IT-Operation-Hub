@@ -9,7 +9,11 @@ authority: derived
 
 # Current task context
 
-- INT-06 PO accepted: both leaves done, Parent EPIC_DONE; preparing Parent PR. No QA-01 started.
+**Corrected closure audit 2026-12-10:** **39 Parents / 90 existing done service leaves** across both audit attempts, including formerly stale READY OPS-01/02/03. Registry **83 EPIC_DONE / 5 EPIC_READY** (QA-01–05 only); board216 done/14 pending. [Correction and evidence](task-history.md#phase-c-dependent-parent-closure-correction-20261210). [PR96](https://github.com/congminh1705/IT-Operation-Hub/pull/96) updated on docs/phase-c-dependent-parent-closure; no new runtime tests or Phase D work.
+
+**Phase C closure audit 2026-12-10:** 36 earlier Parents now **EPIC_DONE**, 82 service leaves already done; all mapped INT gates accepted/merged. Board remains216 done/14 pending. PR95 merged at eaf3040; Phase C 6/6 Parents and16/16 leaves done. [Latest audit](task-history.md#phase-c-dependent-parent-closure-20261210). [Documentation PR #96](https://github.com/congminh1705/IT-Operation-Hub/pull/96) open; commit4601128 pushed. Main awaits this documentation merge. No Phase D implementation or new runtime/provider test.
+
+- INT-06 PO accepted and PR #95 verified merged at eaf3040. Both leaves done, Parent EPIC_DONE; no QA-01 started.
 
 - **INT-06 đã hoàn thành scope kỹ thuật, chờ PO:** .01/.02 review, Parent EPIC_IN_PROGRESS. Backend161 pass/1 Linux skip; frontend137;2 Chrome production flows incl72 native route visits,4-role/mobile/18MET review smoke; explicit DEMO27 pass/1 optional capture skip; build/types/static/runtime74 pass. Code627f621 đã push/remote verified trên phase-c/int-06-reporting-audit-integration, baseline78fd7d3 sau PR94 merged. [FINAL REPORT](task-history.md#task-int-06-02-attempt-01). Chưa PR/Phase D.
 
@@ -18,6 +22,10 @@ authority: derived
 - FE-10 is EPIC_DONE following joint PO acceptance.
 
 ## Latest task report
+
+**Corrected closure audit 2026-12-10:** **39 Parents / 90 existing done service leaves** across both audit attempts, including formerly stale READY OPS-01/02/03. Registry **83 EPIC_DONE / 5 EPIC_READY** (QA-01–05 only); board216 done/14 pending. [Correction and evidence](task-history.md#phase-c-dependent-parent-closure-correction-20261210). [PR96](https://github.com/congminh1705/IT-Operation-Hub/pull/96) updated on docs/phase-c-dependent-parent-closure; no new runtime tests or Phase D work.
+
+**Phase C closure audit 2026-12-10:** 36 earlier Parents now **EPIC_DONE**, 82 service leaves already done; all mapped INT gates accepted/merged. Board remains216 done/14 pending. PR95 merged at eaf3040; Phase C 6/6 Parents and16/16 leaves done. [Latest audit](task-history.md#phase-c-dependent-parent-closure-20261210). No Phase D implementation or new runtime/provider test.
 
 - **INT-06 đã hoàn thành scope kỹ thuật, chờ PO:** .01/.02 review, Parent EPIC_IN_PROGRESS. Backend161 pass/1 Linux skip; frontend137;2 Chrome production flows incl72 native route visits,4-role/mobile/18MET review smoke; explicit DEMO27 pass/1 optional capture skip; build/types/static/runtime74 pass. Code627f621 đã push/remote verified trên phase-c/int-06-reporting-audit-integration, baseline78fd7d3 sau PR94 merged. [FINAL REPORT](task-history.md#task-int-06-02-attempt-01). Chưa PR/Phase D.
 

@@ -40,6 +40,8 @@ PO approved the carryover rule on 2026-11-29. Activation requires explicit task 
 
 **Handoff:** Verified outputs feed [WF-02](02-workflows.md#wf-02), [WF-04](02-workflows.md#wf-04), [OPS-13](04-operations-assistant.md#ops-13) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-03](07-integration.md#int-03). [Criterion owners and closure](package-task-coverage.md#wf-01).
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="wf-02"></a>
 
 ## WF-02 — Publish verified workflow templates
@@ -58,6 +60,8 @@ PO approved the carryover rule on 2026-11-29. Activation requires explicit task 
 
 **Handoff:** Verified outputs feed [WF-03](02-workflows.md#wf-03), [AI-04](03-ai-automation.md#ai-04) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-03](07-integration.md#int-03). [Criterion owners and closure](package-task-coverage.md#wf-02).
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="wf-03"></a>
 
 ## WF-03 — Manage default-deny policies and grants
@@ -75,6 +79,8 @@ PO approved the carryover rule on 2026-11-29. Activation requires explicit task 
 **Child tasks:** [WF-03.01](tasks/WF-03.01.md), [WF-03.02](tasks/WF-03.02.md), [WF-03.03](tasks/WF-03.03.md).
 
 **Handoff:** Verified outputs feed [WF-06](02-workflows.md#wf-06) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-03](07-integration.md#int-03). [Criterion owners and closure](package-task-coverage.md#wf-03).
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="wf-04"></a>
 
@@ -130,6 +136,8 @@ PO approved the carryover rule on 2026-11-29. Activation requires explicit task 
 
 **Handoff:** Verified outputs feed [WF-07](02-workflows.md#wf-07), [OPS-14](04-operations-assistant.md#ops-14) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-03](07-integration.md#int-03). [Criterion owners and closure](package-task-coverage.md#wf-06).
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="wf-07"></a>
 
 ## WF-07 — Respect manual locks, overrides and disable
@@ -147,6 +155,8 @@ PO approved the carryover rule on 2026-11-29. Activation requires explicit task 
 **Child tasks:** [WF-07.01](tasks/WF-07.01.md), [WF-07.02](tasks/WF-07.02.md).
 
 **Handoff:** Verified outputs feed [WF-08](02-workflows.md#wf-08), [OPS-14](04-operations-assistant.md#ops-14) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-03](07-integration.md#int-03). [Criterion owners and closure](package-task-coverage.md#wf-07).
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="wf-08"></a>
 
@@ -201,3 +211,5 @@ PO approved the carryover rule on 2026-11-29. Activation requires explicit task 
 **Child tasks:** [WF-10.01](tasks/WF-10.01.md), [WF-10.02](tasks/WF-10.02.md).
 
 **Handoff:** Verified outputs feed [INT-03](07-integration.md#int-03), [AI-07](03-ai-automation.md#ai-07), [OPS-15](04-operations-assistant.md#ops-15), [OPS-18](04-operations-assistant.md#ops-18), [QA-01](05-acceptance.md#qa-01) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-03](07-integration.md#int-03). [Criterion owners and closure](package-task-coverage.md#wf-10).
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.

@@ -85,3 +85,5 @@ A future request authorizes the selected implementation (or this decision-refine
 
 
 PO previously accepted this service leaf. [Backend delivery report](../workflow/task-history.md#fnd-15-backend-delivery). Parent awaits INT-03.
+
+**Current closure — 2026-12-10:** task remains **done**; Parent FND-15 is now **EPIC_DONE** after accepted/merged INT-03. [Latest closure audit](../workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Earlier pending-integration handoffs below/above are historical and superseded for this gate. No new runtime test or live-provider call is claimed. Phase D gates remain separate.

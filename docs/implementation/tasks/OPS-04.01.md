@@ -88,3 +88,5 @@ A future request authorizes the selected implementation (or this decision-refine
 - Git: phase-b/ops-04-authorized-notifications, baseline efe48e2; final SHA/push is linked in the current-context delivery record.
 - Follow-up: TC-OPS01 was rerun with live Gemini after this consumer existed; the AI-08.02 follow-up report records model receipts and exactly one intended recipient, including replay. See the latest AI-08.02 task handoff.
 - Next: complete OPS-04.02 and joint PO review; do not start another Parent.
+
+**Current closure — 2026-12-10:** task remains **done**; Parent OPS-04 is now **EPIC_DONE** after accepted/merged INT-02, INT-06. [Latest closure audit](../workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Earlier pending-integration handoffs below/above are historical and superseded for this gate. No new runtime test or live-provider call is claimed. Phase D gates remain separate.

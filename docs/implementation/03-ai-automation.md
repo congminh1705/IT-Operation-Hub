@@ -92,6 +92,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [AI-05](03-ai-automation.md#ai-05) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-03](07-integration.md#int-03). [Criterion owners and closure](package-task-coverage.md#ai-04).
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ai-05"></a>
 
 ## AI-05 — Generate and commit valid sourced AI plans
@@ -109,6 +111,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 **Child tasks:** [AI-05.01](tasks/AI-05.01.md), [AI-05.02](tasks/AI-05.02.md).
 
 **Handoff:** Verified outputs feed [AI-06](03-ai-automation.md#ai-06) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-03](07-integration.md#int-03). [Criterion owners and closure](package-task-coverage.md#ai-05).
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ai-06"></a>
 
@@ -128,6 +132,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [AI-07](03-ai-automation.md#ai-07) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-03](07-integration.md#int-03). [Criterion owners and closure](package-task-coverage.md#ai-06).
 
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
+
 <a id="ai-07"></a>
 
 ## AI-07 — Replan after absence, blocker and risk events
@@ -145,6 +151,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 **Child tasks:** [AI-07.01](tasks/AI-07.01.md), [AI-07.02](tasks/AI-07.02.md).
 
 **Handoff:** Verified outputs feed [AI-08](03-ai-automation.md#ai-08), [OPS-18](04-operations-assistant.md#ops-18), [QA-01](05-acceptance.md#qa-01) through the exact leaf dependencies. Full group acceptance also requires real integration evidence from [INT-03](07-integration.md#int-03). [Criterion owners and closure](package-task-coverage.md#ai-07).
+
+**Closure verified 2026-12-10:** **EPIC_DONE**. All service children are done; mapped Phase C integration criteria accepted by PO and merged. [Per-Parent service/INT evidence and retained limits](workflow/task-history.md#phase-c-dependent-parent-closure-20261210). Phase D acceptance/release remains separate.
 
 <a id="ai-08"></a>
 
