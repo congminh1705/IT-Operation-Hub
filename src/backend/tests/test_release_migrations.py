@@ -4,6 +4,8 @@ import json
 import os
 import subprocess
 import sys
+import sysconfig
+import venv
 from pathlib import Path
 from uuid import uuid4
 
@@ -97,6 +99,54 @@ def test_operator_cli_records_version_and_safe_failure(empty_database: Database)
     failed = subprocess.run(argv + ["invalid"], env=env, capture_output=True, text=True, check=False)
     assert failed.returncode == 1 and "keep traffic/workers stopped" in failed.stderr
     assert "postgresql" not in failed.stderr and "local-development-only" not in failed.stderr
+
+
+def test_installed_wheel_migrates_without_source_checkout(
+    empty_database: Database, tmp_path: Path
+) -> None:
+    """A successful wheel build alone must not hide missing Alembic resources."""
+    backend = Path(__file__).resolve().parents[1]
+    distribution = tmp_path / "dist"
+    distribution.mkdir()
+    built = subprocess.run(
+        [sys.executable, "-c", ("from hatchling.build import build_wheel; "
+         f"build_wheel({str(distribution)!r})")],
+        cwd=backend, capture_output=True, text=True, check=False,
+    )
+    assert built.returncode == 0, built.stderr
+    wheel = next(distribution.glob("*.whl"))
+    environment = tmp_path / "installed"
+    venv.EnvBuilder(system_site_packages=True).create(environment)
+    python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    # Reuse frozen runtime dependencies, not the editable application or checkout.
+    # A plain path entry does not execute the source environment's editable .pth hooks.
+    installed_site = environment / (
+        "Lib/site-packages" if os.name == "nt" else
+        f"lib/python{sys.version_info.major}.{sys.version_info.minor}/site-packages"
+    )
+    (installed_site / "frozen-dependencies.pth").write_text(
+        sysconfig.get_path("purelib") + "\n", encoding="utf-8"
+    )
+    installed = subprocess.run(
+        ["uv", "pip", "install", "--python", str(python), "--no-deps",
+         "--reinstall", str(wheel)],
+        capture_output=True, text=True, check=False,
+    )
+    assert installed.returncode == 0, installed.stderr
+    env = {**os.environ, "ITOH_DATABASE_DSN":
+           empty_database.engine.url.render_as_string(hide_password=False)}
+    env.pop("PYTHONPATH", None)
+    result = subprocess.run(
+        [str(python), "-m", "app.migrate", "--artifact-sha", SHA],
+        cwd=tmp_path, env=env, capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)["after"] == HEAD
+    location = subprocess.run(
+        [str(python), "-c", "import app; print(app.__file__)"],
+        cwd=tmp_path, env=env, capture_output=True, text=True, check=False,
+    )
+    assert str(environment).lower() in location.stdout.lower()
 
 
 def test_failed_ddl_rolls_back_before_forward_retry(

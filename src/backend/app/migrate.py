@@ -36,7 +36,9 @@ def migrate_release(engine: Engine, artifact_sha: str) -> dict[str, str | None]:
         try:
             before = MigrationContext.configure(connection).get_current_revision()
             connection.commit()
-            config = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
+            checkout_config = Path(__file__).resolve().parents[1] / "alembic.ini"
+            packaged_config = Path(__file__).resolve().parent / "_release/alembic.ini"
+            config = Config(str(checkout_config if checkout_config.is_file() else packaged_config))
             with connection.begin():
                 config.attributes["connection"] = connection
                 command.upgrade(config, "head")

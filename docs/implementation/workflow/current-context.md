@@ -9,6 +9,9 @@ authority: derived
 
 # Current task context
 
+QA-01 follow-up: strict180 app+tests pass;Windows166 pass/1 Linux skip;Linux167 pass/0 skip,neither has warnings. Installed-wheel migration defect fixed;6 cases pass. Hosted CI predecessor48611627690 underway; final artifact commit triggers successor. [Correction](task-history.md#task-qa-01-02-attempt-02). .01 in-progress/.02 review;PO pending.
+
+
 QA-01 follow-up authorized: .01 in-progress for typing/deprecation/hosted CI; .02 review. Strict180 app+tests and Ruff now pass in clean frozen workspace env. Full regressions and hosted workflow pending. [Current report](task-history.md#task-qa-01-01-attempt-02). No DONE/PR/next Parent.
 
 

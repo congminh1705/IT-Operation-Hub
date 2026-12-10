@@ -19,6 +19,10 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["app"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"alembic.ini" = "app/_release/alembic.ini"
+"migrations" = "app/_release/migrations"
+
 [dependency-groups]
 dev = [
     "celery-types==0.26.0",

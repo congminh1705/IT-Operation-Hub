@@ -23543,3 +23543,76 @@ Linux attempt1 could not use exact3.13.15 because the cached image's old uv down
 
 - Finish full Windows/Linux and actual hosted CI; fix observed failures, append final results and move to review only when sufficient evidence exists.
 - Joint PO acceptance remains required before DONE/Parent PR; no next Parent.
+
+<a id="task-qa-01-02-attempt-02"></a>
+
+### QA-01.02 ? Attempt 02 ? 2026-12-11T01:07:04+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-01.02/attempt-02
+- Task: [QA-01.02](../tasks/QA-01.02.md)
+- Parent / phase: QA-01 / D
+- Executor: Codex
+- Started at / ended at: 2026-12-11T01:07:04+07:00; installed-artifact follow-up handoff.
+- State before / after: review / review; PO pending.
+- Previous attempt / correction: [attempt01](#task-qa-01-02-attempt-01). Prior build proof did not test migration resources in the installed wheel.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: resolve outstanding QA-01 verification limits.
+- Delivered: observed built wheel missing Alembic resources despite containing migration CLI. Added wheel config/migrations under app/_release and installed-resource fallback. Added test building/installing wheel outside checkout and migrating real isolated PostgreSQL.
+- Incomplete scope: final remote CI pending; no production release or certification of every historical binary.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/pyproject.toml; app/migrate.py | Force-include Alembic resources; packaged config fallback | Make installed CLI usable without checkout |
+| src/backend/tests/test_release_migrations.py | Installed-wheel regression | Validate actual artifact rather than build-only success |
+| docs/implementation cards/history/context | Current corrective handoff | Preserve historical result boundaries |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Artifact compatibility | Installed wheel owns required resources | Build/install wheel, run outside checkout, app import path under new venv, schema reaches48 | pass | [JUnit](../evidence/QA-01.01/followup/packaged-migration-junit.xml) |
+| Migration regressions | Fresh/prior/lock/rollback/receipt still work | 6 cases passed,no warnings | pass | [Log](../evidence/QA-01.01/followup/packaged-migration.log) |
+| Hosted CI | Final code verified on GitHub | Predecessor run48611627690 underway; this change triggers successor | not-run final pending | GitHub run recorded in final report |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Root | zipfile inventory of previously built wheel | Alembic resources present | Missing; observed packaging defect now fixed | fail before fix |
+| src/backend, clean .venv-qa01, PG55433 | python -m pytest tests/test_release_migrations.py -q --junitxml=../../docs/implementation/evidence/QA-01.01/followup/packaged-migration-junit.xml | Installed artifact and5 prior cases | 6 passed,8.32s,no warnings | pass |
+| src/backend | python -m ruff check app tests; python -m mypy app tests | Strict static correctness | Both pass,180 source files | pass |
+| GitHub | Final branch push checks | Actual hosted success | Pending final revision | not-run |
+
+#### 6. Review
+
+- Codex self-review; PO acceptance pending.
+- Installed-wheel test reuses frozen third-party dependency directory as ordinary path; does not execute source editable hooks. Asserts imported app is inside installed environment and runs outside repo.
+- No new schema revision or domain authorization change; API/worker startup still does not migrate.
+
+#### 7. Remaining blockers and decisions
+
+- Final hosted CI pending. Bounded47?48 compatibility remains truthful; no backup/production traffic switch.
+- No later Parent started.
+
+#### 8. Artifacts and evidence
+
+- [Task card](../tasks/QA-01.02.md#6-evidence-and-handoff), [6-case JUnit](../evidence/QA-01.01/followup/packaged-migration-junit.xml), [log](../evidence/QA-01.01/followup/packaged-migration.log).
+- Branch phase-d/qa-01-build-contract-migration-verification; scoped commit/push follows. Baseline f37d722; no deployment.
+
+#### 9. Execution record synchronization
+
+- QA-01.02 review with corrective evidence; .01 in-progress while final CI pending.
+- Board216 done/1 in-progress/1 review/12 pending; Parent EPIC_IN_PROGRESS.
+- Card/history/context updated; prior artifacts and results remain historical.
+
+#### 10. Next step
+
+- Push artifact fix and verify final CI; append whole Parent final result and correct current manifests.
+- Joint PO acceptance still required before DONE/Parent PR; no next Parent.
