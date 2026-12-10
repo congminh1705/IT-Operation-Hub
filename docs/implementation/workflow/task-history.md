@@ -23364,3 +23364,104 @@ Initial full regression was160 pass/1 fail/1 skip while contract reconciliation 
 
 - Continue QA-01.02 after this task's local checks pass under whole-Parent authorization; grouped PO acceptance after both.
 - Remote CI verification and any remaining failures remain explicit in Parent handoff; no production release.
+
+<a id="task-qa-01-02-attempt-01"></a>
+
+### QA-01.02 — Attempt 01 — 2026-12-10T22:49:17+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-01.02/attempt-01
+- Task: [QA-01.02](../tasks/QA-01.02.md)
+- Parent / phase: QA-01 / D
+- Executor: Codex
+- Started at: 2026-12-10T22:39:51+07:00
+- Ended at: 2026-12-10T22:49:17+07:00
+- State before / after: pending / review, through in-progress after .01 local checks passed.
+- Previous attempt / correction: none; continues authorized whole Parent. [QA-01.01](#task-qa-01-01-attempt-01), implementation8704301 and contract documentationfdb6997 pushed.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: explicit migration release process on empty/prior PostgreSQL; API/frontend/worker compatibility and artifact trace.
+- Delivered: operator-only python -m app.migrate --artifact-sha command; nonblocking PostgreSQL advisory lock scoped to database/schema, one transactional upgrade, UTC/before-after/SHA receipt, safe exit2 for busy runner and exit1 on handled migration failure. No API/worker/Beat startup migration.
+- Five PostgreSQL cases: empty→48 + repeated no-op; prior47→48 preserves department/account and existing API CSRF before/after, current SLA/notification worker task executes after upgrade; competing runner cannot mutate schema; operator CLI emits trace and safe failure; injected DDL error leaves old revision and no partial table, followed only then by explicit forward retry.
+- Added release instructions: keep incompatible traffic/consumers stopped, verify backup and artifacts, inspect rollback before retry, quarantine unknown/nontransactional state; no blind downgrade. Actual backups/deployment remain QA-05.
+- Full Linux regression completed167/167 with zero skips, including real SIGKILL-after-commit/before-ACK. Linux uses a separate clean frozen environment on supported Python3.13.18; exact pinned3.13.15 clean Windows build remains separately recorded.
+- Incomplete scope / deviations: GitHub-hosted workflow execution not run yet; no production rollout, backup restore, live model or every historical binary/schema combination certified.
+
+| Task / Parent | Delivered behavior | Actual status / remaining condition |
+| --- | --- | --- |
+| QA-01.01 | Clean frozen build,133-operation complete contract guard,74-operation generated client, native browser CI checks | **review**; agent checks pass, PO pending; remote GitHub Actions not-run |
+| QA-01.02 | Single-runner migration/trace, fresh and47→48 compatibility, lock/failure recovery; Linux full regression | **review**; agent checks pass, PO pending |
+| QA-01 | Reproducible full-stack verification and controlled migration readiness | **EPIC_IN_PROGRESS**, technical scope ready for joint PO review; not DONE, not production-ready |
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/migrate.py | migrate_release, MigrationBusy, operator CLI | Explicit locked upgrade/receipt, safe failure |
+| src/backend/tests/test_release_migrations.py | Five real PostgreSQL cases, actual worker apply, CLI subprocess | Validate empty/upgrade/concurrency/transaction guarantees |
+| src/backend/README.md | Single-runner command and bounded failure/compatibility runbook | Correct operator steps without deployment |
+| docs/implementation/evidence/QA-01.02/ | Windows/Linux JUnit/logs, artifact/lock/source SHA manifest | Reproducible actual evidence |
+| docs/implementation/tasks/QA-01.01.md; QA-01.02.md; 05-acceptance.md; workflow records | Technical review handoff, not PO acceptance | Consistent tracking |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Empty migration | All revisions apply on fresh PostgreSQL; repeat safe | None→0048_assignment_refusal; repeat stays48 | pass | [Migration JUnit](../evidence/QA-01.02/migrations-junit.xml) |
+| Supported upgrade / data | Prior release schema upgrade preserves existing records and compatible interfaces | 0047_task_actions→48; account/department retained; API CSRF before/after; actual SLA/notification task after | pass | Five migration cases; current production frontend native14 checks in .01 |
+| One migration process | Another runner blocked without partial mutation | Advisory lock blocks runner2; no Alembic table appears until runner1 lock released | pass | test_only_one_runner_can_migrate |
+| Failed transaction / recovery | No partial DDL/revision advancement; no automatic downgrade/retry | Injected CREATE TABLE then failure rolls back; prior47 remains; explicit verified forward retry succeeds | pass | test_failed_ddl_rolls_back_before_forward_retry |
+| Artifact / version trace | UTC/SHA/revisions and checksums retained | CLI receipt assertions; package/lock/source SHA256 manifest | pass | [Release manifest](../evidence/QA-01.02/release-manifest.json) |
+| Parent criterion1/2/3 | Clean build/tests/contracts plus migration/compatibility | .01 evidence + final Linux167 pass,0 skip; static109 app files/build pass; required local checks complete | pass local; PO pending | [.01](#task-qa-01-01-attempt-01), [Linux JUnit](../evidence/QA-01.02/linux-junit.xml) |
+| Remote CI / production release | Separate truthful result | GitHub runner not run; no deployment/backup/traffic switch performed | not-run | Workflow configured; QA-05 retains rollout scope |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend, Windows PG55433 | python -m pytest tests/test_release_migrations.py -q --junitxml=../../docs/implementation/evidence/QA-01.02/migrations-junit.xml | Five migration/CLI/compatibility cases | 5 passed,1 existing warning,5.85s | pass |
+| src/backend | python -m ruff check .; python -m mypy app | No static defect in application/new tests | Ruff pass; strict mypy109 application files pass | pass |
+| src/backend, clean uv env | uv build --no-build-isolation --out-dir TEMP/itoh-qa01-dist | Wheel/sdist built from final source | Both built; SHA256 retained in manifest | pass |
+| Linux disposable container | Frozen uv.lock, Python3.13.18, PG55433, Redis172.28.127.208:56433; python -m pytest -q --junitxml=/evidence/linux-junit.xml | Full backend suite incl SIGKILL/migrations | **167 passed,0 skipped,1 Starlette warning,220.52s** | pass |
+| src/frontend | pnpm exec prettier --write ../../.github/workflows/verification.yml | Parse valid CI YAML without reformat churn | Valid, unchanged | pass syntax/format only |
+| Root | Generator --check; full runtime checker --prove-drift; documentation/links/diff validation | Preserve133 runtime/74 generated boundary, correct board | Contract checks pass; final record checks below | pass |
+| GitHub Actions / production | Hosted runner, release/restore/traffic switch, live provider | Separate execution | Not performed; local Windows+Linux evidence is not a hosted CI run | not-run |
+
+Linux attempt1 could not use exact3.13.15 because the cached image's old uv download catalog lacks it. Supplemental supported3.13.18 was explicitly selected; the Windows clean build remains exact3.13.15. Initial Linux SIGKILL attempt failed connecting to localhost Redis; actual binding was WSL IP. Correct endpoint followed by full167-pass rerun resolves that infrastructure failure. No failed or skipped attempt is presented as a pass.
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review; PO joint review pending, not independent acceptance.
+- Whole Parent technically implemented against all three numbered criteria. Local clean CI-equivalent checks passed; remote GitHub Actions result remains explicitly unverified until delivery triggers it.
+- Windows-only SIGKILL skip from .01 is superseded for cross-platform crash evidence by actual Linux success, not rewritten as a Windows pass.
+- Current frontend/native14 browser checks are unchanged artifacts from .01; no repeated UI test claimed in .02. Current worker execution after upgrade is eager actual task invocation without broker; Linux full suite separately covers real Redis/Celery and SIGKILL.
+- Supported prior47→48 is a bounded compatibility demonstration. No claim that every old binary or nontransactional migration can roll back safely.
+
+#### 7. Remaining blockers and decisions
+
+- No known unresolved local build/contract/migration failure after final checks. Both tasks remain review for PO acceptance.
+- Hosted GitHub Actions not-run; fixture/harness strict-mypy debt257 errors from .01 remains disclosed (application109 strict files pass); Starlette/httpx deprecation remains. No dependency upgrade or suppression applied.
+- QA-02/03/04/05 remain unstarted; authorization/failure matrix, accessibility/performance, live model quality and production restore/release remain their scope.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoffs: [QA-01.01](../tasks/QA-01.01.md#6-evidence-and-handoff), [QA-01.02](../tasks/QA-01.02.md#6-evidence-and-handoff).
+- Logs / reports: [Windows migration log](../evidence/QA-01.02/migrations.log), [Linux full log](../evidence/QA-01.02/linux.log), [Linux JUnit](../evidence/QA-01.02/linux-junit.xml), [artifact/source manifest](../evidence/QA-01.02/release-manifest.json), [.01 clean/browser evidence](#task-qa-01-01-attempt-01).
+- Commit / build / environment: phase-d/qa-01-build-contract-migration-verification; .01 implementation8704301, docs followupfdb6997 pushed. .02 implementation commit/push verified below after execution. Local ephemeral harnesses cleaned their own schemas; no new persistent review web service.
+- PO review: this Parent changes verification/migration tooling, not a business screen. Inspect workflow,133-operation negative guard and migration JUnit/manifest. Existing synthetic review accounts are not required; browser test14 cases created isolated accounts and destroyed schemas on exit. No available application URL is invented.
+
+#### 9. Execution record synchronization
+
+- Cards: both latest result/history pointers updated; sections1–5 preserved.
+- Board: both QA-01 leaves **review**,216 done/2 review/12 pending; Owner PO.
+- Registry: QA-01 **EPIC_IN_PROGRESS**, no other Parent states changed; QA-02–05 READY. Parent handoff points here.
+- Current context: latest final report/result/limits/branch. Prior not-run/planning summaries are historical.
+- No PO acceptance or PR/merge claimed; no subsequent Parent started.
+
+#### 10. Next step
+
+- PO jointly review QA-01.01/.02 and Parent results. After explicit acceptance, record done/EPIC_DONE and create the Parent PR with full Vietnamese description/API metadata matrix and bold status.
+- Hosted CI must be checked on PR before merging. QA-02 or QA-03 can start only after required predecessor acceptance/merge, readiness verification and further instruction. No auto-deploy or next Parent.

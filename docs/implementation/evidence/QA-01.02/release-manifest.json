@@ -1,0 +1,53 @@
+{
+  "baseline": "0a8bc3208729f95426cb04e6a496b5b26775fa96",
+  "qa01_01_commit": "8704301",
+  "current_source": "QA-01.02 working tree; final commit recorded in history after commit",
+  "head_revision": "0048_assignment_refusal",
+  "supported_upgrade_from": "0047_task_actions",
+  "fresh_revision_count": 48,
+  "windows_python": "3.13.15",
+  "linux_python": "3.13.18 supplemental supported patch",
+  "backend_package_sha256": {
+    ".gitignore": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+    "it_operation_hub_backend-0.1.0-py3-none-any.whl": "fbb83ddf9720093117aff65356aef1a852ece72a00931a611d7eaa3bec23030f",
+    "it_operation_hub_backend-0.1.0.tar.gz": "144017b0c2b082dd351e8b6e7fbe2b529094dfa6d3629e0ac6948605b2c90242"
+  },
+  "source_sha256": {
+    "src/backend/app/migrate.py": "fe0e1aa567a14590e4b22f93095e0766f78f53f94e0fcbd3e581da3c23750c0b",
+    "src/backend/app/main.py": "7fa28c07f2b237e4e0865ac5a41736fbcc8d1389a013e526cc89f82a8f7b5426",
+    "src/backend/app/infrastructure/openapi.py": "821fac9e15cda0d9d6a9119acbc4453c57f6422aa0c0f5f8ebf65ca213a8765a",
+    "src/backend/uv.lock": "515636060e762c79336851686b4cd9a6d90fb871495668ee1903fd0e750b9eb5",
+    "src/frontend/pnpm-lock.yaml": "17d57af72c4f439bb50b1376fda04205747155a088d3d8013da48cc75b5bf3d0"
+  },
+  "cases": [
+    "empty to head + repeated no-op",
+    "47 to48 retains department/account; CSRF before/after; actual SLA/notification worker task after",
+    "concurrent runner lock refusal, no schema mutation",
+    "operator CLI SHA/time/revision receipt and safe exit1",
+    "injected DDL failure rolls back, prior revision intact, explicit forward retry"
+  ],
+  "limits": [
+    "no production backup/deploy/traffic switch",
+    "no historic binary compatibility certification",
+    "remote GitHub Actions execution not yet run",
+    "synthetic fixtures, no model network"
+  ],
+  "api_contract_followup_commit": "fdb6997",
+  "linux_final": {
+    "tests": 167,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 220.52,
+    "warning": "existing Starlette/httpx deprecation",
+    "python": "3.13.18",
+    "dependencies": "fresh56-package Linux environment from frozen uv.lock",
+    "command": "docker run --rm --network host --user0 --workdir /repo/src/backend (repo read-only, evidence writable) --entrypoint uv itoh-wf05-smoke-worker:latest run --frozen --python /usr/local/bin/python python -m pytest -q --junitxml=/evidence/linux-junit.xml",
+    "services": "synthetic local PG55433; Redis172.28.127.208:56433"
+  },
+  "windows_migration_final": {
+    "tests": 5,
+    "failures": 0,
+    "seconds": 5.85
+  }
+}
