@@ -9,7 +9,7 @@ authority: derived
 
 # Current task context
 
-**QA-01 ready for joint PO review:** .01/.02 **review**, Parent **EPIC_IN_PROGRESS**. Clean Windows build; backend161 pass/1 Windows skip,frontend137,14 native browser cases,133 runtime/74 generated contract checks. Final supplemental Linux **167 pass/0 skip** incl SIGKILL and5 migration cases;static109 app files/package pass. Remote GitHub Actions not-run; Starlette warning/test-fixture typing debt disclosed. [FINAL REPORT](task-history.md#task-qa-01-02-attempt-01). Branch phase-d/qa-01-build-contract-migration-verification; no PO acceptance/PR/QA-02 yet.
+**QA-01 ready for joint PO review:** .01/.02 **review**, Parent **EPIC_IN_PROGRESS**. Clean Windows build; backend161 pass/1 Windows skip,frontend137,14 native browser cases,133 runtime/74 generated contract checks. Final supplemental Linux **167 pass/0 skip** incl SIGKILL and5 migration cases;static109 app files/package pass. Remote GitHub Actions not-run; Starlette warning/test-fixture typing debt disclosed. [FINAL REPORT](task-history.md#task-qa-01-02-attempt-01). Branch phase-d/qa-01-build-contract-migration-verification; implementation9dcd4f0 pushed/remote SHA verified (previous8704301/fdb6997); no PO acceptance/PR/QA-02 yet.
 
 QA-01.01 code/evidence commit8704301 pushed. QA-01.02 now in-progress after .01 local checks passed, continuing under whole-Parent grouped review authorization. No DONE before PO.
 
@@ -32,7 +32,7 @@ QA-01 activated under whole-Parent authorization. PR96 verified merged at0a8bc32
 
 ## Latest task report
 
-**QA-01 ready for joint PO review:** .01/.02 **review**, Parent **EPIC_IN_PROGRESS**. Clean Windows build; backend161 pass/1 Windows skip,frontend137,14 native browser cases,133 runtime/74 generated contract checks. Final supplemental Linux **167 pass/0 skip** incl SIGKILL and5 migration cases;static109 app files/package pass. Remote GitHub Actions not-run; Starlette warning/test-fixture typing debt disclosed. [FINAL REPORT](task-history.md#task-qa-01-02-attempt-01). Branch phase-d/qa-01-build-contract-migration-verification; no PO acceptance/PR/QA-02 yet.
+**QA-01 ready for joint PO review:** .01/.02 **review**, Parent **EPIC_IN_PROGRESS**. Clean Windows build; backend161 pass/1 Windows skip,frontend137,14 native browser cases,133 runtime/74 generated contract checks. Final supplemental Linux **167 pass/0 skip** incl SIGKILL and5 migration cases;static109 app files/package pass. Remote GitHub Actions not-run; Starlette warning/test-fixture typing debt disclosed. [FINAL REPORT](task-history.md#task-qa-01-02-attempt-01). Branch phase-d/qa-01-build-contract-migration-verification; implementation9dcd4f0 pushed/remote SHA verified (previous8704301/fdb6997); no PO acceptance/PR/QA-02 yet.
 
 QA-01.01 review: clean frozen environments/build,133 runtime/74 generated contract checks, backend161 pass/1 Linux skip,frontend137,14 native browser cases and static/package checks passed. Remote CI not-run; fixture mypy debt disclosed. [Report](task-history.md#task-qa-01-01-attempt-01). QA-01.02 pending next under whole-Parent authorization; Parent EPIC_IN_PROGRESS; PO pending.
 

@@ -23465,3 +23465,5 @@ Linux attempt1 could not use exact3.13.15 because the cached image's old uv down
 
 - PO jointly review QA-01.01/.02 and Parent results. After explicit acceptance, record done/EPIC_DONE and create the Parent PR with full Vietnamese description/API metadata matrix and bold status.
 - Hosted CI must be checked on PR before merging. QA-02 or QA-03 can start only after required predecessor acceptance/merge, readiness verification and further instruction. No auto-deploy or next Parent.
+
+**Verified QA-01 Git handoff:** QA-01.01 implementation8704301, contract documentationfdb6997, QA-01.02 implementation9dcd4f0040a3a4ac5f13e6bcf286a12e61ef3f15 pushed to phase-d/qa-01-build-contract-migration-verification. git ls-remote matched9dcd4f0 exactly; clean workspace after implementation commit. Both tasks remain review, Parent EPIC_IN_PROGRESS; no PR created before PO acceptance. Final link-only handoff commit follows, with no runtime changes.

@@ -18,7 +18,7 @@ purpose: "Summarize group scope, completion criteria, child tasks and handoff."
 
 Phase D/M5 groups collect actual integrated quality, acceptance and recovery evidence after the named integration outputs. Failed/unavailable checks remain open; designs or mock success do not establish application acceptance.
 
-These are group/epic summaries. Each heading names the group goal. Implementation context, file boundaries, detailed checks and handoff evidence live in the linked task files. The [task workflow](workflow/task-workflow.md) defines the shared completion rule: every child and group criterion must pass, including any external integration closure. [Execution board](workflow/execution-board.md) owns task status/owner; [package registry](README.md#4-task-tracker) owns epic state. Application evidence remains **NOT RUN**.
+These are group/epic summaries. Each heading names the group goal. Implementation context, file boundaries, detailed checks and handoff evidence live in the linked task files. The [task workflow](workflow/task-workflow.md) defines the shared completion rule: every child and group criterion must pass, including any external integration closure. [Execution board](workflow/execution-board.md) owns task status/owner; [package registry](README.md#4-task-tracker) owns epic state. QA-01 evidence is recorded in its technical handoff (review); other QA groups remain **NOT RUN**.
 
 <a id="qa-01"></a>
 
