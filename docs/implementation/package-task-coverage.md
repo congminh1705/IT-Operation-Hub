@@ -1282,7 +1282,7 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** All child outputs/checks plus the parent's own acceptance and relevant prerequisites; no additional UI closure owner is assigned here.
 
-**PO acceptance 2026-12-11:** QA-01.01/.02 **DONE**, Parent **EPIC_DONE**; all three criteria verified and accepted. [Acceptance and delivery](workflow/task-history.md#qa01-po-acceptance). Parent PR follows; later QA/release remains separate.
+**PO acceptance 2026-12-11:** QA-01.01/.02 **DONE**, Parent **EPIC_DONE**; all three criteria verified and accepted. [Acceptance and delivery](workflow/task-history.md#qa01-po-acceptance). Parent [PR #97](https://github.com/congminh1705/IT-Operation-Hub/pull/97) open; acceptance25b786d pushed. Later QA/release remains separate.
 
 <a id="qa-02"></a>
 
