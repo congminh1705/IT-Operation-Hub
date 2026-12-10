@@ -37,6 +37,7 @@ from app.infrastructure.events import (
     enqueue_event,
     write_audit,
 )
+from app.infrastructure.openapi import inline_model_schema
 from app.modules.assets.catalog import (
     AssetDetail,
     AssetMetadataUpdate,
@@ -2608,7 +2609,7 @@ def organization_router(
             "requestBody": {
                 "required": True,
                 "content": {
-                    "application/json": {"schema": UserCreate.model_json_schema()},
+                    "application/json": {"schema": inline_model_schema(UserCreate)},
                 },
             }
         },

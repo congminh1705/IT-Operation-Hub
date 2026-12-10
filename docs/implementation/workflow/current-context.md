@@ -3,11 +3,35 @@ id: itoh-current-context
 title: "Current task context"
 type: planning
 owner: PO
-updated: 2026-12-09
+updated: 2026-12-11
 authority: derived
 ---
 
 # Current task context
+
+**PR97 CI repaired:** previous pull_request failure was a real-clock SLA test comparison;codecaad2d1 injects fixed clock with all19 assertions unchanged. Full **push48619111708 SUCCESS** and **pull_request48619126104 SUCCESS** oncaad2d1;backend168/frontend137/native14,static/build/contract pass. [Corrective final report](task-history.md#task-qa-01-01-attempt-05). PO DONE retained;PR97 open,no merge/next Parent.
+
+**PR97 CI correction active:** pull_request48616775532 failed assignment/SLA wall-clock assertion (elapsed0→1s),push sameSHA succeeded. Injected fixed test clock;targeted4/Ruff/strict180 pass. Full corrected GitHub push+PR pending. [Current report](task-history.md#task-qa-01-01-attempt-04). Prior PO DONE retained;do not merge yet;no next Parent.
+
+
+**PO accepted QA-01 on2026-12-11:** QA-01.01/.02 **DONE**, Parent **EPIC_DONE**. Board218 done/12 pending. Hosted CI48614269221 success on43bccf4 (and code43f14fd success);strict180/backend168/frontend137/native14/contract133+74/migration6 evidence accepted. [Acceptance and delivery](task-history.md#qa01-po-acceptance). Parent [PR #97](https://github.com/congminh1705/IT-Operation-Hub/pull/97) **open**; acceptance25b786d pushed on phase-d/qa-01-build-contract-migration-verification. Review/merge before next assigned Parent; no next Parent started.
+
+**QA-01 follow-up complete, PO review pending:** .01/.02 review;Parent EPIC_IN_PROGRESS. **GitHub CI48612407434 SUCCESS on source43f14fd**: strict180 app+tests,backend168/0skip/no warnings,frontend137,14 native browser,133 runtime/74 generated. Local Linux168/0skip/no warnings;6 migration cases incl installed wheel;15 local native browser. Disclosed typing debt/Starlette warning/CI gap resolved. [Latest FINAL REPORT](task-history.md#task-qa-01-01-attempt-03). No DONE/PR/next Parent.
+
+QA-01 follow-up: strict180 app+tests pass;Windows166 pass/1 Linux skip;Linux167 pass/0 skip,neither has warnings. Installed-wheel migration defect fixed;6 cases pass. Hosted CI predecessor48611627690 underway; final artifact commit triggers successor. [Correction](task-history.md#task-qa-01-02-attempt-02). .01 in-progress/.02 review;PO pending.
+
+
+QA-01 follow-up authorized: .01 in-progress for typing/deprecation/hosted CI; .02 review. Strict180 app+tests and Ruff now pass in clean frozen workspace env. Full regressions and hosted workflow pending. [Current report](task-history.md#task-qa-01-01-attempt-02). No DONE/PR/next Parent.
+
+
+**QA-01 ready for joint PO review:** .01/.02 **review**, Parent **EPIC_IN_PROGRESS**. Clean Windows build; backend161 pass/1 Windows skip,frontend137,14 native browser cases,133 runtime/74 generated contract checks. Final supplemental Linux **167 pass/0 skip** incl SIGKILL and5 migration cases;static109 app files/package pass. Remote GitHub Actions not-run; Starlette warning/test-fixture typing debt disclosed. [FINAL REPORT](task-history.md#task-qa-01-02-attempt-01). Branch phase-d/qa-01-build-contract-migration-verification; implementation9dcd4f0 pushed/remote SHA verified (previous8704301/fdb6997); no PO acceptance/PR/QA-02 yet.
+
+QA-01.01 code/evidence commit8704301 pushed. QA-01.02 now in-progress after .01 local checks passed, continuing under whole-Parent grouped review authorization. No DONE before PO.
+
+
+QA-01.01 review: clean frozen environments/build,133 runtime/74 generated contract checks, backend161 pass/1 Linux skip,frontend137,14 native browser cases and static/package checks passed. Remote CI not-run; fixture mypy debt disclosed. [Report](task-history.md#task-qa-01-01-attempt-01). QA-01.02 pending next under whole-Parent authorization; Parent EPIC_IN_PROGRESS; PO pending.
+
+QA-01 activated under whole-Parent authorization. PR96 verified merged at0a8bc3208729f95426cb04e6a496b5b26775fa96. Branch phase-d/qa-01-build-contract-migration-verification; QA-01.01 in-progress, .02 pending. Clean build/contracts then migration compatibility; no checks passed yet.
 
 **Corrected closure audit 2026-12-10:** **39 Parents / 90 existing done service leaves** across both audit attempts, including formerly stale READY OPS-01/02/03. Registry **83 EPIC_DONE / 5 EPIC_READY** (QA-01–05 only); board216 done/14 pending. [Correction and evidence](task-history.md#phase-c-dependent-parent-closure-correction-20261210). [PR96](https://github.com/congminh1705/IT-Operation-Hub/pull/96) updated on docs/phase-c-dependent-parent-closure; no new runtime tests or Phase D work.
 
@@ -22,6 +46,16 @@ authority: derived
 - FE-10 is EPIC_DONE following joint PO acceptance.
 
 ## Latest task report
+
+**PR97 CI repaired:** previous pull_request failure was a real-clock SLA test comparison;codecaad2d1 injects fixed clock with all19 assertions unchanged. Full **push48619111708 SUCCESS** and **pull_request48619126104 SUCCESS** oncaad2d1;backend168/frontend137/native14,static/build/contract pass. [Corrective final report](task-history.md#task-qa-01-01-attempt-05). PO DONE retained;PR97 open,no merge/next Parent.
+
+**PO accepted QA-01 on2026-12-11:** QA-01.01/.02 **DONE**, Parent **EPIC_DONE**. Board218 done/12 pending. Hosted CI48614269221 success on43bccf4 (and code43f14fd success);strict180/backend168/frontend137/native14/contract133+74/migration6 evidence accepted. [Acceptance and delivery](task-history.md#qa01-po-acceptance). Parent [PR #97](https://github.com/congminh1705/IT-Operation-Hub/pull/97) **open**; acceptance25b786d pushed on phase-d/qa-01-build-contract-migration-verification. Review/merge before next assigned Parent; no next Parent started.
+
+**QA-01 follow-up complete, PO review pending:** .01/.02 review;Parent EPIC_IN_PROGRESS. **GitHub CI48612407434 SUCCESS on source43f14fd**: strict180 app+tests,backend168/0skip/no warnings,frontend137,14 native browser,133 runtime/74 generated. Local Linux168/0skip/no warnings;6 migration cases incl installed wheel;15 local native browser. Disclosed typing debt/Starlette warning/CI gap resolved. [Latest FINAL REPORT](task-history.md#task-qa-01-01-attempt-03). No DONE/PR/next Parent.
+
+**QA-01 ready for joint PO review:** .01/.02 **review**, Parent **EPIC_IN_PROGRESS**. Clean Windows build; backend161 pass/1 Windows skip,frontend137,14 native browser cases,133 runtime/74 generated contract checks. Final supplemental Linux **167 pass/0 skip** incl SIGKILL and5 migration cases;static109 app files/package pass. Remote GitHub Actions not-run; Starlette warning/test-fixture typing debt disclosed. [FINAL REPORT](task-history.md#task-qa-01-02-attempt-01). Branch phase-d/qa-01-build-contract-migration-verification; implementation9dcd4f0 pushed/remote SHA verified (previous8704301/fdb6997); no PO acceptance/PR/QA-02 yet.
+
+QA-01.01 review: clean frozen environments/build,133 runtime/74 generated contract checks, backend161 pass/1 Linux skip,frontend137,14 native browser cases and static/package checks passed. Remote CI not-run; fixture mypy debt disclosed. [Report](task-history.md#task-qa-01-01-attempt-01). QA-01.02 pending next under whole-Parent authorization; Parent EPIC_IN_PROGRESS; PO pending.
 
 **Corrected closure audit 2026-12-10:** **39 Parents / 90 existing done service leaves** across both audit attempts, including formerly stale READY OPS-01/02/03. Registry **83 EPIC_DONE / 5 EPIC_READY** (QA-01–05 only); board216 done/14 pending. [Correction and evidence](task-history.md#phase-c-dependent-parent-closure-correction-20261210). [PR96](https://github.com/congminh1705/IT-Operation-Hub/pull/96) updated on docs/phase-c-dependent-parent-closure; no new runtime tests or Phase D work.
 

@@ -23272,3 +23272,694 @@ Final documentation verification: **pass** ? 91 documentation files only; histor
 
 - Review/merge existing PR96 with this correction; main changes only after merge.
 - Phase D starts only when authorized; no new task started.
+
+<a id="task-qa-01-01-attempt-01"></a>
+
+### QA-01.01 — Attempt 01 — 2026-12-10T22:38:05+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-01.01/attempt-01
+- Task: [QA-01.01](../tasks/QA-01.01.md)
+- Parent / phase: QA-01 / D
+- Executor: Codex
+- Started at: 2026-12-10T22:24:00+07:00 (clean-environment evidence directory creation; readiness reading preceded it).
+- Ended at: 2026-12-10T22:38:05+07:00
+- State before / after: pending / review, through in-progress.
+- Previous attempt / correction: none; PR96 verified merged at0a8bc3208729f95426cb04e6a496b5b26775fa96; clean baseline.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: entire QA-01 in dependency order, starting clean build/contracts.
+- Delivered: new frozen Python environment and tracked-only frontend copy without .env/node_modules/.next; production real build and native browser checks. Added GitHub Actions verification with PostgreSQL/Redis, build/tests/contracts and retained artifacts.
+- Fixed observed defects: comprehensive133-operation audit found old contract metadata outside74 selected operations and invalid local $defs references in create-user/create-ticket schemas. Inline schema helper preserves constraints; protected runtime routes now declare cookie security consistently. Reconciled implemented wire schemas/operations in reviewed JSON while retaining future design-only entries and existing generated74-operation client. Marked implemented inventory so missing runtime routes fail too.
+- Corrected synthetic ProviderResult ok→succeeded and stale auth browser assertions (approved sidebar shows display name, not email). Native browser harness can point at the clean frontend copy. No redesign or business authorization change.
+- Incomplete scope: migration compatibility belongs to QA-01.02; remote GitHub Actions has not run; no live model calls.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| .github/workflows/verification.yml | frozen verify job, PG/vector and Redis, artifacts | Repeatable CI |
+| docs/api/check_runtime_contract.py; openapi.json | all133 implemented operation inventory, recursive contracts, negative drift control | Close coverage gap beyond generated74 |
+| src/backend/app/infrastructure/openapi.py; modules/tickets/intake.py; modules/organization/http.py | inline_model_schema | Remove invalid model-local refs from embedded schemas |
+| src/backend/app/main.py | explicit public/protected OpenAPI security | Reflect existing session checks |
+| src/backend/tests/test_runtime_openapi.py; real_auth_browser.py; int06_fixture.py; src/frontend/e2e/real-auth.spec.ts | full drift assertion, clean frontend option, valid fixture state, current UI locator | Meaningful regression |
+| src/backend/README.md; docs/implementation workflow/card/evidence | application typecheck scope and actual handoff | Accurate commands/results |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Frozen dependencies / clean build | No reused app env/build or secret files | New58-package uv env; new379-package frontend install, pnpm12.16.1/Node24.22.2; real production build | pass | [Environment](../evidence/QA-01.01/environment.json), [Build](../evidence/QA-01.01/frontend-build.log) |
+| Lint/types/unit/integration/browser | Meaningful native checks | Ruff all backend, strict mypy108 application files, frontend lint/types,161 backend/137 frontend/14 native browser cases pass | pass | [JUnit](../evidence/QA-01.01/backend-junit.xml), linked logs below |
+| Runtime/generated drift | All implemented operations and generated client checked; bad contract fails | 133 runtime operations match;74 generated operations unchanged; deliberate listTeams parameter drift rejected;5 generator tests pass | pass | [Runtime export](../evidence/QA-01.01/runtime-openapi.json), checker |
+| Parent criteria1/2 | CI config and local clean evidence | Added workflow and ran local clean equivalents; GitHub runner result not yet available | pass local; remote not-run | Workflow + commands below |
+| Parent criterion3 | Migration and compatibility evidence | Assigned QA-01.02, not claimed here | not-run | QA-01.02 |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | UV_PROJECT_ENVIRONMENT=TEMP/itoh-qa01-clean-backend uv sync --frozen --python 3.13.15 | Frozen new env | 58 packages installed | pass |
+| TEMP tracked-only frontend | pnpm install --frozen-lockfile; pnpm lint; pnpm typecheck; pnpm test; ITOH_AUTH_MODE=real ITOH_BACKEND_ORIGIN=8101 pnpm build | Clean production pipeline | 379 installed; lint/types pass;137 tests;build pass | pass |
+| src/backend, clean Python | python -m ruff check .; python -m mypy app; UV_PROJECT_ENVIRONMENT=clean uv build --no-build-isolation --out-dir TEMP/itoh-qa01-dist | Static and package build | Ruff pass;108 app files typed;wheel+sdist built | pass |
+| src/backend, clean Python, PG55433/Redis56433 | python -m pytest -q --junitxml=../../docs/implementation/evidence/QA-01.01/backend-junit.xml | Full native backend regression | 161 passed,1 Linux SIGKILL skip,1 existing Starlette warning;271.66s | pass executed; skip separate |
+| Root, clean Python | python -m unittest discover -s docs/api -p test_*.py; generator --check; full checker runtime-openapi.json --prove-drift | Contract correctness | 5 pass;74 match;133 match;negative control rejected | pass |
+| src/backend, clean Python + ITOH_REAL_E2E_FRONTEND=clean copy + PLAYWRIGHT_USE_BUILD=1 + installed Chrome | tests/real_auth_browser.py e2e/real-auth.spec.ts; separate invocation real-admin.spec.ts; separate real-reports.spec.ts real-monitoring.spec.ts | Native auth/admin/report flows on independent schemas | 9+3+2 passed,20.8/10.9/32.3s | pass |
+| src/backend | python -m mypy app tests (initial diagnostic) | Establish actual type target | 257 fixture/harness typing errors across32 files; application strict pass separately. README corrected to mypy app, no application suppression | fail diagnostic; not claimed resolved |
+| GitHub runner / Linux SIGKILL / provider | Remote CI, Linux crash and fresh live-model runs | Separate results | Not run on remote runner or live provider in this attempt; Windows skips SIGKILL | not-run / skip |
+
+Initial full regression was160 pass/1 fail/1 skip while contract reconciliation was incomplete (getCsrf/login inherited security); fixed explicit anonymous security and reran full to161 pass. Browser initial4 fail/5 pass found stale email locators; final9 pass after current sidebar assertion. A sandbox Temp cleanup failure was rerun with proper access; no failed run counted as pass.
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review; PO acceptance pending.
+- No changed API route/business rule; metadata/constraints reflect implemented current behavior. API clients keep74-operation generated output unchanged. Contract reconciliation is substantial because previously unverified implemented operations and nested schemas were stale.
+- Tests retain actor/role/cookie/revoke/return URL/cache-race assertions; UI unchanged.
+- Strict mypy covers application, pytest covers dynamic fixtures; remaining test typing debt is disclosed, not suppressed as passing.
+- CodeGraph used first; second lookup queued out and permitted bounded source fallback.
+
+#### 7. Remaining blockers and decisions
+
+- QA-01.02 must verify migration/process locking/failure recovery/compatibility.
+- Remote workflow execution pending delivery; Linux SIGKILL not run locally; existing Starlette deprecation retained. No model-provider network or deployment.
+- No open local build/contract defect after final checks.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [QA-01.01](../tasks/QA-01.01.md#6-evidence-and-handoff).
+- Logs: [Backend](../evidence/QA-01.01/backend-test.log), [frontend lint](../evidence/QA-01.01/frontend-lint.log), [types](../evidence/QA-01.01/frontend-types.log), [unit](../evidence/QA-01.01/frontend-test.log), [auth](../evidence/QA-01.01/browser-auth.log), [admin](../evidence/QA-01.01/browser-admin.log), [reports](../evidence/QA-01.01/browser-reports.log).
+- Commit / build / environment: baseline0a8bc32; phase-d/qa-01-build-contract-migration-verification; child implementation commit/push recorded after execution. Fresh local environment metadata linked above; no new persistent review application.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: replaced stale planning state with current report/results.
+- Execution-board: QA-01.01 review; QA-01.02 pending until next activation;216 done/1 review/13 pending; Owner PO.
+- Current context: latest summary/report link; Parent EPIC_IN_PROGRESS.
+- No other QA Parent started; no premature DONE or Parent PR.
+
+#### 10. Next step
+
+- Continue QA-01.02 after this task's local checks pass under whole-Parent authorization; grouped PO acceptance after both.
+- Remote CI verification and any remaining failures remain explicit in Parent handoff; no production release.
+
+<a id="task-qa-01-02-attempt-01"></a>
+
+### QA-01.02 — Attempt 01 — 2026-12-10T22:49:17+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-01.02/attempt-01
+- Task: [QA-01.02](../tasks/QA-01.02.md)
+- Parent / phase: QA-01 / D
+- Executor: Codex
+- Started at: 2026-12-10T22:39:51+07:00
+- Ended at: 2026-12-10T22:49:17+07:00
+- State before / after: pending / review, through in-progress after .01 local checks passed.
+- Previous attempt / correction: none; continues authorized whole Parent. [QA-01.01](#task-qa-01-01-attempt-01), implementation8704301 and contract documentationfdb6997 pushed.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: explicit migration release process on empty/prior PostgreSQL; API/frontend/worker compatibility and artifact trace.
+- Delivered: operator-only python -m app.migrate --artifact-sha command; nonblocking PostgreSQL advisory lock scoped to database/schema, one transactional upgrade, UTC/before-after/SHA receipt, safe exit2 for busy runner and exit1 on handled migration failure. No API/worker/Beat startup migration.
+- Five PostgreSQL cases: empty→48 + repeated no-op; prior47→48 preserves department/account and existing API CSRF before/after, current SLA/notification worker task executes after upgrade; competing runner cannot mutate schema; operator CLI emits trace and safe failure; injected DDL error leaves old revision and no partial table, followed only then by explicit forward retry.
+- Added release instructions: keep incompatible traffic/consumers stopped, verify backup and artifacts, inspect rollback before retry, quarantine unknown/nontransactional state; no blind downgrade. Actual backups/deployment remain QA-05.
+- Full Linux regression completed167/167 with zero skips, including real SIGKILL-after-commit/before-ACK. Linux uses a separate clean frozen environment on supported Python3.13.18; exact pinned3.13.15 clean Windows build remains separately recorded.
+- Incomplete scope / deviations: GitHub-hosted workflow execution not run yet; no production rollout, backup restore, live model or every historical binary/schema combination certified.
+
+| Task / Parent | Delivered behavior | Actual status / remaining condition |
+| --- | --- | --- |
+| QA-01.01 | Clean frozen build,133-operation complete contract guard,74-operation generated client, native browser CI checks | **review**; agent checks pass, PO pending; remote GitHub Actions not-run |
+| QA-01.02 | Single-runner migration/trace, fresh and47→48 compatibility, lock/failure recovery; Linux full regression | **review**; agent checks pass, PO pending |
+| QA-01 | Reproducible full-stack verification and controlled migration readiness | **EPIC_IN_PROGRESS**, technical scope ready for joint PO review; not DONE, not production-ready |
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/migrate.py | migrate_release, MigrationBusy, operator CLI | Explicit locked upgrade/receipt, safe failure |
+| src/backend/tests/test_release_migrations.py | Five real PostgreSQL cases, actual worker apply, CLI subprocess | Validate empty/upgrade/concurrency/transaction guarantees |
+| src/backend/README.md | Single-runner command and bounded failure/compatibility runbook | Correct operator steps without deployment |
+| docs/implementation/evidence/QA-01.02/ | Windows/Linux JUnit/logs, artifact/lock/source SHA manifest | Reproducible actual evidence |
+| docs/implementation/tasks/QA-01.01.md; QA-01.02.md; 05-acceptance.md; workflow records | Technical review handoff, not PO acceptance | Consistent tracking |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Empty migration | All revisions apply on fresh PostgreSQL; repeat safe | None→0048_assignment_refusal; repeat stays48 | pass | [Migration JUnit](../evidence/QA-01.02/migrations-junit.xml) |
+| Supported upgrade / data | Prior release schema upgrade preserves existing records and compatible interfaces | 0047_task_actions→48; account/department retained; API CSRF before/after; actual SLA/notification task after | pass | Five migration cases; current production frontend native14 checks in .01 |
+| One migration process | Another runner blocked without partial mutation | Advisory lock blocks runner2; no Alembic table appears until runner1 lock released | pass | test_only_one_runner_can_migrate |
+| Failed transaction / recovery | No partial DDL/revision advancement; no automatic downgrade/retry | Injected CREATE TABLE then failure rolls back; prior47 remains; explicit verified forward retry succeeds | pass | test_failed_ddl_rolls_back_before_forward_retry |
+| Artifact / version trace | UTC/SHA/revisions and checksums retained | CLI receipt assertions; package/lock/source SHA256 manifest | pass | [Release manifest](../evidence/QA-01.02/release-manifest.json) |
+| Parent criterion1/2/3 | Clean build/tests/contracts plus migration/compatibility | .01 evidence + final Linux167 pass,0 skip; static109 app files/build pass; required local checks complete | pass local; PO pending | [.01](#task-qa-01-01-attempt-01), [Linux JUnit](../evidence/QA-01.02/linux-junit.xml) |
+| Remote CI / production release | Separate truthful result | GitHub runner not run; no deployment/backup/traffic switch performed | not-run | Workflow configured; QA-05 retains rollout scope |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend, Windows PG55433 | python -m pytest tests/test_release_migrations.py -q --junitxml=../../docs/implementation/evidence/QA-01.02/migrations-junit.xml | Five migration/CLI/compatibility cases | 5 passed,1 existing warning,5.85s | pass |
+| src/backend | python -m ruff check .; python -m mypy app | No static defect in application/new tests | Ruff pass; strict mypy109 application files pass | pass |
+| src/backend, clean uv env | uv build --no-build-isolation --out-dir TEMP/itoh-qa01-dist | Wheel/sdist built from final source | Both built; SHA256 retained in manifest | pass |
+| Linux disposable container | Frozen uv.lock, Python3.13.18, PG55433, Redis172.28.127.208:56433; python -m pytest -q --junitxml=/evidence/linux-junit.xml | Full backend suite incl SIGKILL/migrations | **167 passed,0 skipped,1 Starlette warning,220.52s** | pass |
+| src/frontend | pnpm exec prettier --write ../../.github/workflows/verification.yml | Parse valid CI YAML without reformat churn | Valid, unchanged | pass syntax/format only |
+| Root | Generator --check; full runtime checker --prove-drift; documentation/links/diff validation | Preserve133 runtime/74 generated boundary, correct board | Contract checks pass; final record checks below | pass |
+| GitHub Actions / production | Hosted runner, release/restore/traffic switch, live provider | Separate execution | Not performed; local Windows+Linux evidence is not a hosted CI run | not-run |
+
+Linux attempt1 could not use exact3.13.15 because the cached image's old uv download catalog lacks it. Supplemental supported3.13.18 was explicitly selected; the Windows clean build remains exact3.13.15. Initial Linux SIGKILL attempt failed connecting to localhost Redis; actual binding was WSL IP. Correct endpoint followed by full167-pass rerun resolves that infrastructure failure. No failed or skipped attempt is presented as a pass.
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review; PO joint review pending, not independent acceptance.
+- Whole Parent technically implemented against all three numbered criteria. Local clean CI-equivalent checks passed; remote GitHub Actions result remains explicitly unverified until delivery triggers it.
+- Windows-only SIGKILL skip from .01 is superseded for cross-platform crash evidence by actual Linux success, not rewritten as a Windows pass.
+- Current frontend/native14 browser checks are unchanged artifacts from .01; no repeated UI test claimed in .02. Current worker execution after upgrade is eager actual task invocation without broker; Linux full suite separately covers real Redis/Celery and SIGKILL.
+- Supported prior47→48 is a bounded compatibility demonstration. No claim that every old binary or nontransactional migration can roll back safely.
+
+#### 7. Remaining blockers and decisions
+
+- No known unresolved local build/contract/migration failure after final checks. Both tasks remain review for PO acceptance.
+- Hosted GitHub Actions not-run; fixture/harness strict-mypy debt257 errors from .01 remains disclosed (application109 strict files pass); Starlette/httpx deprecation remains. No dependency upgrade or suppression applied.
+- QA-02/03/04/05 remain unstarted; authorization/failure matrix, accessibility/performance, live model quality and production restore/release remain their scope.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoffs: [QA-01.01](../tasks/QA-01.01.md#6-evidence-and-handoff), [QA-01.02](../tasks/QA-01.02.md#6-evidence-and-handoff).
+- Logs / reports: [Windows migration log](../evidence/QA-01.02/migrations.log), [Linux full log](../evidence/QA-01.02/linux.log), [Linux JUnit](../evidence/QA-01.02/linux-junit.xml), [artifact/source manifest](../evidence/QA-01.02/release-manifest.json), [.01 clean/browser evidence](#task-qa-01-01-attempt-01).
+- Commit / build / environment: phase-d/qa-01-build-contract-migration-verification; .01 implementation8704301, docs followupfdb6997 pushed. .02 implementation commit/push verified below after execution. Local ephemeral harnesses cleaned their own schemas; no new persistent review web service.
+- PO review: this Parent changes verification/migration tooling, not a business screen. Inspect workflow,133-operation negative guard and migration JUnit/manifest. Existing synthetic review accounts are not required; browser test14 cases created isolated accounts and destroyed schemas on exit. No available application URL is invented.
+
+#### 9. Execution record synchronization
+
+- Cards: both latest result/history pointers updated; sections1–5 preserved.
+- Board: both QA-01 leaves **review**,216 done/2 review/12 pending; Owner PO.
+- Registry: QA-01 **EPIC_IN_PROGRESS**, no other Parent states changed; QA-02–05 READY. Parent handoff points here.
+- Current context: latest final report/result/limits/branch. Prior not-run/planning summaries are historical.
+- No PO acceptance or PR/merge claimed; no subsequent Parent started.
+
+#### 10. Next step
+
+- PO jointly review QA-01.01/.02 and Parent results. After explicit acceptance, record done/EPIC_DONE and create the Parent PR with full Vietnamese description/API metadata matrix and bold status.
+- Hosted CI must be checked on PR before merging. QA-02 or QA-03 can start only after required predecessor acceptance/merge, readiness verification and further instruction. No auto-deploy or next Parent.
+
+**Verified QA-01 Git handoff:** QA-01.01 implementation8704301, contract documentationfdb6997, QA-01.02 implementation9dcd4f0040a3a4ac5f13e6bcf286a12e61ef3f15 pushed to phase-d/qa-01-build-contract-migration-verification. git ls-remote matched9dcd4f0 exactly; clean workspace after implementation commit. Both tasks remain review, Parent EPIC_IN_PROGRESS; no PR created before PO acceptance. Final link-only handoff commit follows, with no runtime changes.
+
+<a id="task-qa-01-01-attempt-02"></a>
+
+### QA-01.01 ? Attempt 02 ? 2026-12-11T01:03:08+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-01.01/attempt-02
+- Task: [QA-01.01](../tasks/QA-01.01.md)
+- Parent / phase: QA-01 / D
+- Executor: Codex
+- Started at / handoff at: 2026-12-11T01:03:08+07:00; follow-up snapshot before remote CI.
+- State before / after: review / in-progress under PO request to resolve remaining limitations.
+- Previous attempt / correction: [attempt-01](#task-qa-01-01-attempt-01); original typing debt/warning retained historically, current checks supersede only when passed.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: resolve remaining QA-01 test typing/deprecation and obtain hosted CI evidence; no QA-02+ scope.
+- Delivered: explicit helper/fixture signatures and JSON-object assertions; corrected synthetic ProviderResult states; positional transport protocol reflects actual positional calls; no runtime authorization changes. Added celery-types0.26.0 dev stubs, removed now-redundant ignores/casts; strict app+tests re-enabled in CI. Added httpx2 dev client per installed Starlette support, Response types aligned. No warning filter or strict-config relaxation.
+- Current snapshot: new frozen workspace .venv-qa01 strict180 files and Ruff pass. Full Windows/Linux runtime suites running. Workflow now triggers push on QA-01 branch for actual GitHub run before PO acceptance; no premature Parent PR.
+- Incomplete scope: full regression/hosted CI final results pending.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/ | Typed helper signatures, current response types, explicit JSON checks, unshadowed variables | Eliminate existing strict typing debt |
+| src/backend/app/modules/automation/provider.py; app/workers/ | Positional ProviderTransport protocol; remove ignores superseded by stubs | Accurate interface/static checks |
+| src/backend/pyproject.toml; uv.lock | Dev-only httpx2 and celery-types | Supported TestClient and library types |
+| .github/workflows/verification.yml | QA branch push trigger; mypy app tests | Verify remotely before merge |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Strict typing | app and fixtures pass strict without disabling errors | 180 source files pass in new frozen .venv-qa01 | pass | Command below |
+| Lint | All application/tests pass | Ruff pass | pass | Command below |
+| Deprecation / runtime | TestClient supported client and all regression pass | httpx2 installed; full Windows/Linux suites running | not-run final result pending | followup evidence directory |
+| Hosted CI | Actual GitHub workflow result | Trigger configured; execution after scoped push | not-run | GitHub run link appended after verification |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | UV_PROJECT_ENVIRONMENT=.venv-qa01 uv sync --frozen --python3.13.15; .venv-qa01/Scripts/python.exe -m mypy app tests; python -m ruff check . | Frozen strict app+tests | 62 packages installed,180 files pass,Ruff pass | pass |
+| src/backend | Full pytest PG/Redis Windows and Linux | No regression or deprecated client warning | Running; not claimed passed at snapshot | not-run final result pending |
+| GitHub API | GET actions/workflows and actions/runs before trigger | Establish actual remote state | No registered/default workflow or branch runs existed; push trigger added for QA branch | pass inspection; execution pending |
+
+#### 6. Review
+
+- Codex self-review, PO acceptance pending.
+- No new ignores or global mypy suppressions. Any annotations are bounded to heterogeneous JSON/fixture/mocking boundaries; domain models retain concrete types.
+- TEMP clean env lost typing marker files; rebuilt a separate clean self-ignored workspace env and verified strict checks there. No source workaround for toolchain corruption.
+
+#### 7. Remaining blockers and decisions
+
+- Full runtime and remote CI not yet complete; leave task in-progress. Existing migration compatibility scope unchanged.
+- No Phase D later Parent implemented; no deployment/model call.
+
+#### 8. Artifacts and evidence
+
+- Card: [QA-01.01 handoff](../tasks/QA-01.01.md#6-evidence-and-handoff).
+- Logs: docs/implementation/evidence/QA-01.01/followup/, final artifacts added after execution.
+- Git: phase-d/qa-01-build-contract-migration-verification; scoped follow-up commit/push below. Baseline d1b0e19.
+
+#### 9. Execution record synchronization
+
+- QA-01.01 in-progress; QA-01.02 review; Parent EPIC_IN_PROGRESS.
+- Board216 done/1 in-progress/1 review/12 pending; Owner PO.
+- Current context/card point to this follow-up and pending checks; original evidence remains immutable.
+
+#### 10. Next step
+
+- Finish full Windows/Linux and actual hosted CI; fix observed failures, append final results and move to review only when sufficient evidence exists.
+- Joint PO acceptance remains required before DONE/Parent PR; no next Parent.
+
+<a id="task-qa-01-02-attempt-02"></a>
+
+### QA-01.02 ? Attempt 02 ? 2026-12-11T01:07:04+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-01.02/attempt-02
+- Task: [QA-01.02](../tasks/QA-01.02.md)
+- Parent / phase: QA-01 / D
+- Executor: Codex
+- Started at / ended at: 2026-12-11T01:07:04+07:00; installed-artifact follow-up handoff.
+- State before / after: review / review; PO pending.
+- Previous attempt / correction: [attempt01](#task-qa-01-02-attempt-01). Prior build proof did not test migration resources in the installed wheel.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: resolve outstanding QA-01 verification limits.
+- Delivered: observed built wheel missing Alembic resources despite containing migration CLI. Added wheel config/migrations under app/_release and installed-resource fallback. Added test building/installing wheel outside checkout and migrating real isolated PostgreSQL.
+- Incomplete scope: final remote CI pending; no production release or certification of every historical binary.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/pyproject.toml; app/migrate.py | Force-include Alembic resources; packaged config fallback | Make installed CLI usable without checkout |
+| src/backend/tests/test_release_migrations.py | Installed-wheel regression | Validate actual artifact rather than build-only success |
+| docs/implementation cards/history/context | Current corrective handoff | Preserve historical result boundaries |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Artifact compatibility | Installed wheel owns required resources | Build/install wheel, run outside checkout, app import path under new venv, schema reaches48 | pass | [JUnit](../evidence/QA-01.01/followup/packaged-migration-junit.xml) |
+| Migration regressions | Fresh/prior/lock/rollback/receipt still work | 6 cases passed,no warnings | pass | [Log](../evidence/QA-01.01/followup/packaged-migration.log) |
+| Hosted CI | Final code verified on GitHub | Predecessor run48611627690 underway; this change triggers successor | not-run final pending | GitHub run recorded in final report |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Root | zipfile inventory of previously built wheel | Alembic resources present | Missing; observed packaging defect now fixed | fail before fix |
+| src/backend, clean .venv-qa01, PG55433 | python -m pytest tests/test_release_migrations.py -q --junitxml=../../docs/implementation/evidence/QA-01.01/followup/packaged-migration-junit.xml | Installed artifact and5 prior cases | 6 passed,8.32s,no warnings | pass |
+| src/backend | python -m ruff check app tests; python -m mypy app tests | Strict static correctness | Both pass,180 source files | pass |
+| GitHub | Final branch push checks | Actual hosted success | Pending final revision | not-run |
+
+#### 6. Review
+
+- Codex self-review; PO acceptance pending.
+- Installed-wheel test reuses frozen third-party dependency directory as ordinary path; does not execute source editable hooks. Asserts imported app is inside installed environment and runs outside repo.
+- No new schema revision or domain authorization change; API/worker startup still does not migrate.
+
+#### 7. Remaining blockers and decisions
+
+- Final hosted CI pending. Bounded47?48 compatibility remains truthful; no backup/production traffic switch.
+- No later Parent started.
+
+#### 8. Artifacts and evidence
+
+- [Task card](../tasks/QA-01.02.md#6-evidence-and-handoff), [6-case JUnit](../evidence/QA-01.01/followup/packaged-migration-junit.xml), [log](../evidence/QA-01.01/followup/packaged-migration.log).
+- Branch phase-d/qa-01-build-contract-migration-verification; scoped commit/push follows. Baseline f37d722; no deployment.
+
+#### 9. Execution record synchronization
+
+- QA-01.02 review with corrective evidence; .01 in-progress while final CI pending.
+- Board216 done/1 in-progress/1 review/12 pending; Parent EPIC_IN_PROGRESS.
+- Card/history/context updated; prior artifacts and results remain historical.
+
+#### 10. Next step
+
+- Push artifact fix and verify final CI; append whole Parent final result and correct current manifests.
+- Joint PO acceptance still required before DONE/Parent PR; no next Parent.
+
+<a id="task-qa-01-01-attempt-03"></a>
+
+### QA-01.01 / QA-01 final follow-up — Attempt 03 — 2026-12-11T01:15:50+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-01.01/attempt-03
+- Task: [QA-01.01](../tasks/QA-01.01.md), related [QA-01.02](../tasks/QA-01.02.md)
+- Parent / phase: QA-01 / D
+- Executor: Codex
+- Started at: see [attempt02](#task-qa-01-01-attempt-02) and [packaging correction](#task-qa-01-02-attempt-02); follow-up continued without a new assignment.
+- Ended at: 2026-12-11T01:15:50+07:00
+- State before / after: .01 in-progress / review; .02 remains review; Parent EPIC_IN_PROGRESS.
+- Previous attempt / correction: supersedes earlier current limitations about test typing, Starlette and not-run hosted CI only after new evidence below. Prior reports and manifests are historical and unchanged.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: PO requested resolving remaining QA-01 limitations now; no QA-02–05 implementation.
+- Delivered: eliminated disclosed257-error typing debt by checking the entire app/tests under existing strict configuration (180 files). Added concrete fixture/helper signatures, validated JSON objects, unshadowed variables, corrected invalid synthetic provider status, aligned supported Response types and positional provider callable protocol. Added dev-only Celery/Kombu stubs; removed redundant ignores/casts instead of adding global suppression.
+- Starlette deprecation resolved by supported httpx2 dev dependency. No filterwarnings or blanket suppression. Full Linux and hosted backend now run without warning summaries.
+- CI executed on actual GitHub Ubuntu runner for code43f14fd, including clean frozen dependencies, package/static checks, backend168, full contract+negative drift, frontend137/unit/types/build and14 native production-browser tests. Downloaded metadata, logs, JUnit and artifact hashes.
+- Extra artifact defect observed/fixed: CLI wheel lacked migration resources. It now carries all48 revisions plus config/env, no Python caches; six real PostgreSQL cases include installed wheel outside source.
+- Incomplete scope / deviations: none of the three requested QA-01 debts remains open. Supported47→48 compatibility remains a bounded guarantee rather than every historical binary. No production release/restore or live-model run.
+
+| Task / Parent | Behavior delivered | Actual status / condition |
+| --- | --- | --- |
+| QA-01.01 | Clean full-stack and complete runtime contract verification, strict app+tests, supported test client and successful hosted CI | **review**, technical checks pass; PO pending |
+| QA-01.02 | Locked transactional migration, bounded compatibility/rollback, actual installed-wheel resources | **review**, six cases and full Linux/hosted regression pass; PO pending |
+| QA-01 | Reproducible build/contracts and controlled migration readiness | **EPIC_IN_PROGRESS**, ready for joint PO acceptance, no unverified local/hosted check claimed |
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/ | Typed helper/fixture/JSON/mocking boundaries, supported Response, valid provider statuses | Strict typing without reducing test assertions |
+| src/backend/app/modules/automation/provider.py; app/workers/runtime.py, sla.py, transport.py | Positional transport typing; remove obsolete ignores after stubs | Accurate interfaces with unchanged domain authorization |
+| src/backend/pyproject.toml; uv.lock | Dev httpx2, celery-types; wheel Alembic resources | Supported tests, real library types and installable migration CLI |
+| src/backend/app/migrate.py; tests/test_release_migrations.py | Installed resource fallback and sixth installed-wheel case | Validate distribution outside checkout |
+| .github/workflows/verification.yml | Strict mypy app tests; QA branch push CI | Obtain hosted verification before PO/PR |
+| src/backend/README.md; QA cards/Parent/workflow records; evidence followup/ | Current supported commands, review handoff, downloaded CI evidence | Remove stale current limitations; retain history |
+
+**API/integration:** no new HTTP endpoint, DTO field, schema revision or domain permission.133 implemented operations still match reviewed contracts;74-operation generated frontend remains current. CLI packaging/resource selection changes, not API/worker auto-migration. Development dependencies do not authorize model access or production deployment.
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| NFR14 strict quality | Application plus test/harness checked, no weakened mypy rule | Strict180 files pass; Ruff pass; no new global ignores | pass | [Local mypy](../evidence/QA-01.01/followup/mypy.log), [hosted static](../evidence/QA-01.01/followup/ci-static.log) |
+| Deprecated client | Supported TestClient, no hidden warnings | httpx2 installed; Linux168 and hosted168 pass without warnings; Windows166/1 platform skip without warnings | pass | [Linux log](../evidence/QA-01.01/followup/linux-final.log), [CI log](../evidence/QA-01.01/followup/ci-backend.log) |
+| Clean hosted build | Actual GitHub result, not local equivalent | Run48612407434 **completed/success**, head43f14fd; all job steps successful | pass | [GitHub run](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48612407434), [saved metadata](../evidence/QA-01.01/followup/github-ci.json) |
+| NFR17 full contract |133 runtime/74 generated/negative failure guard | All match; deliberately changed team parameters rejected;5 generator unit tests pass | pass | [Hosted contract log](../evidence/QA-01.01/followup/ci-contract.log) |
+| Browser/native | Auth/admin/report behavior still works | Local9+3+2+1 synthetic citation; hosted9+3+2 all pass | pass | [Hosted browser](../evidence/QA-01.01/followup/ci-browser.log), local logs |
+| Release artifact / migration | Installed CLI not reliant on source resources | Six-case migration proof and full Linux/hosted168;48 bundled revisions/config/env and no cache files | pass | [Six-case JUnit](../evidence/QA-01.01/followup/packaged-migration-junit.xml), [manifest](../evidence/QA-01.01/followup/verification-manifest.json) |
+| PO acceptance | Explicit PO review | Not yet given after follow-up | not-run / pending | Both leaves review |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | UV_PROJECT_ENVIRONMENT=.venv-qa01 uv sync --frozen --python3.13.15; .venv-qa01/Scripts/python.exe -m mypy app tests; python -m ruff check . | Clean frozen strict app/tests | 62 packages,180 files,Ruff pass | pass |
+| src/backend, PG55433/Redis56433 | python -m pytest -q --junitxml=.../followup/windows-junit.xml | Full Windows regression after test-client/typing changes |166 passed,1 Linux-only skip,no warnings,221.23s; before sixth wheel case added | pass executed; skip separate |
+| src/backend, PG55433 | python -m pytest tests/test_release_migrations.py -q --junitxml=.../followup/packaged-migration-junit.xml | Final wheel and five original migration cases |6 passed,8.32s,no warnings | pass |
+| Linux disposable container; read-only repo, writable evidence | uv run --frozen --python /usr/local/bin/python python -m pytest -q --junitxml=/evidence/linux-final-junit.xml | Full final Linux regression incl actual SIGKILL and wheel case |168 passed,0 skipped,0 warnings,228.56s; Python3.13.18 supported supplemental patch | pass |
+| src/backend, clean venv + production frontend copy | tests/real_auth_browser.py real-auth; separate real-admin; separate real-reports real-monitoring; ITOH_INT05_PROVIDER_FIXTURE=1 separate real-assistant-citations | Native regression with changed test client/fixtures |9+3+2+1 pass,23.8/11.2/24.6/9.2s; no external AI call | pass |
+| GitHub Ubuntu24.04; exact Node24.22.2/Python3.13.15/uv0.10.9/pnpm12.16.1 | Actual workflow run48612407434, frozen installs and documented steps | Clean hosted full stack | Strict180;backend168/0skip/0warning in127.10s;contract133/74+5tests;frontend137/types/lint/build;14 native browser pass;artifacts uploaded | pass |
+| src/backend, clean frozen env | uv build --no-build-isolation --out-dir TEMP/itoh-qa01-followup-dist; inspect wheel ZIP | Installed resources and version trace | Wheel/sdist built,48 migration .py/config/env,no caches;local+hosted package hashes retained | pass |
+| Root | GitHub run/job/log/artifact APIs; JUnit parse; history byte-prefix/task scope/board checks | Evidence matches source and actual result | Hosted success head43f14fd verified and saved; final record checks before handoff | pass |
+| Production / live AI / later QA Parents | Release/restore/live quality work | Separate authorization and owners | Not performed; outside this Parent | not-run |
+
+Notes on unsuccessful diagnostics: TEMP environment had lost typing marker files; rebuilt a new frozen self-ignored workspace env rather than changing strict rules. Local early installed-wheel case lacked inherited third-party dependencies; corrected isolated test dependency path and reran6 cases. Hosted predecessor48611627690 was cancelled by newer code under configured concurrency, not counted as pass. First artifact download returned401 on redirect; safe redirect stripped Authorization off GitHub and a fresh signed URL succeeded. No source test failure remains in the final local/hosted runs.
+
+#### 6. Review
+
+- Type / reviewer: Codex self-review and actual GitHub-hosted checks; PO acceptance still pending.
+- No warning filter, no global mypy suppression, no deleted business assertion to obtain pass. Added runtime JSON shape checks; mock callable signatures/response types reflect their actual behavior.
+- Starlette's [supported TestClient guidance](https://starlette.dev/testclient/) and [Celery stubs](https://pypi.org/project/celery-types/) informed dev dependencies. Production dependency set/domain authorization unchanged.
+- Hosted checks use exact pinned Python3.13.15; local supplemental Linux3.13.18 evidence remains explicitly separate.
+- No extra worktree/stash or direct main changes. No unrelated UI redesign or next Parent implementation.
+
+#### 7. Remaining blockers and decisions
+
+- **Resolved:** disclosed257-error fixture typing debt, deprecated Starlette client warning and lack of hosted CI proof.
+- **Resolved additional defect:** installed wheel missing migration resources.
+- No known failing QA-01 local or hosted acceptance check. Both tasks await PO acceptance.
+- Remaining boundaries are intentional: compatibility proves fresh and47→48/current interfaces, not every historical binary; production backup/restore/traffic switch and QA-02–QA-05 remain separate. Synthetic provider citation evidence is not a live model acceptance claim.
+
+#### 8. Artifacts and evidence
+
+- [QA-01.01](../tasks/QA-01.01.md#6-evidence-and-handoff), [QA-01.02](../tasks/QA-01.02.md#6-evidence-and-handoff).
+- [Hosted backend JUnit](../evidence/QA-01.01/followup/hosted-backend-junit.xml), [CI metadata](../evidence/QA-01.01/followup/github-ci.json), [CI frontend log](../evidence/QA-01.01/followup/ci-frontend.log), [final local Linux JUnit](../evidence/QA-01.01/followup/linux-final-junit.xml), [verification and artifact manifest](../evidence/QA-01.01/followup/verification-manifest.json).
+- Code commits f37d722 (typing/client),43f14fd (installed wheel); both pushed. GitHub **success** specifically verifies full source43f14fd763ff5d431a15787f8f186b1196a24818. Final following commit only documentation/evidence; future automatically triggered run must be reported with its own status, not assumed passed.
+- Branch phase-d/qa-01-build-contract-migration-verification; no PR yet, no merge, no persistent new web environment required. QA-01 concerns CI/tooling; inspect run steps/JUnit/artifact hashes rather than a new application screen. Browser synthetic accounts/schema are ephemeral.
+
+#### 9. Execution record synchronization
+
+- Task cards: latest pointers/results corrected to this final follow-up; original reports unchanged.
+- Board216 done/2 review/12 pending; QA-01.01/.02 review, Owner PO; Parent EPIC_IN_PROGRESS, no premature DONE.
+- Parent/current-context/backend README synchronized; obsolete current typing/deprecation/not-run-CI summaries superseded by this entry.
+- Git task commits remain separate; final documentation/evidence push verified below.
+
+#### 10. Next step
+
+- PO jointly review both QA-01 leaves and this final report/green hosted run. After acceptance, record DONE/EPIC_DONE and create Parent PR; check PR CI before merge.
+- Do not implement QA-02–QA-05 or production release without the next assignment. No further task-scoped defect is currently open.
+
+<a id="qa01-po-acceptance"></a>
+
+### QA-01 — PO acceptance and Parent delivery — 2026-12-11T01:26:21+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-01/po-acceptance-01
+- Task: [QA-01.01](../tasks/QA-01.01.md), [QA-01.02](../tasks/QA-01.02.md)
+- Parent / phase: QA-01 / D
+- Executor: Codex records PO acceptance.
+- Started at / ended at: 2026-12-11T01:26:21+07:00; status/delivery-only session.
+- State before / after: both leaves review / done; Parent EPIC_IN_PROGRESS / EPIC_DONE.
+- Previous attempt / correction: [Final technical report](#task-qa-01-01-attempt-03), [installed-artifact correction](#task-qa-01-02-attempt-02). Earlier pending-PO statements are historical.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: PO explicitly accepted the Parent and requested its PR.
+- Delivered: QA-01.01/.02 **DONE**, Parent **EPIC_DONE** after checking all three Parent criteria and no additional external closure owner. Clean build/contracts, strict180 app/tests, supported TestClient, six migration cases including installed wheel and hosted CI evidence are accepted.
+- Incomplete scope / deviations: none for QA-01. Phase D whole-system acceptance and production release are not completed by this Parent.
+
+| Task / Parent | Delivered outcome | Actual status |
+| --- | --- | --- |
+| QA-01.01 | Clean frozen full-stack verification;133 runtime/74 generated contract guard;strict typing and supported tests | **DONE**, PO accepted |
+| QA-01.02 | Single-runner migration, fresh/47→48 compatibility, transactional recovery and installed wheel | **DONE**, PO accepted |
+| QA-01 | Reproducible CI/contracts and controlled migration readiness | **EPIC_DONE**, PO accepted; PR review/merge follows |
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| docs/implementation/README.md; 05-acceptance.md; package-task-coverage.md | QA-01 EPIC_DONE and closure link | Close accepted Parent |
+| docs/implementation/tasks/QA-01.01.md; QA-01.02.md | Current PO acceptance, retain technical report | Synchronize both children |
+| docs/implementation/workflow/execution-board.md; current-context.md; task-history.md | DONE counts, latest acceptance, immutable evidence | Accurate owner-facing handoff |
+| Application / CI source | None in this acceptance session | Preserve verified code |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Parent1 | Frozen clean build/lint/types/unit/integration/browser | Verified hosted and local checks; PO accepts | pass | [Technical report](#task-qa-01-01-attempt-03) |
+| Parent2 | Runtime OpenAPI/generated boundary, actual drift rejection |133 runtime/74 generated,5 contract tests and negative control; PO accepts | pass | [Contract CI log](../evidence/QA-01.01/followup/ci-contract.log) |
+| Parent3 | Empty/prior migration, compatibility and artifact trace |6 migration cases, installed wheel with48 revisions; PO accepts | pass | [Migration JUnit](../evidence/QA-01.01/followup/packaged-migration-junit.xml) |
+| PO review / child closure | Explicit acceptance | Current instruction closes both children and Parent and requests PR | pass | This acceptance record |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Repository root | git status --short; git branch; git log origin/main..HEAD; diff stat | Clean existing delivery branch with only Parent scope | Clean initial tree;7 scoped commits over0a8bc32 before acceptance | pass |
+| GitHub API | Existing PR query; latest actions runs | Avoid duplicate PR and verify actual CI | No existing QA-01 PR;48614269221 completed/success on43bccf4;48612407434 success on43f14fd | pass |
+| docs/implementation | Match board/cards/registry/coverage and retained JUnit | Every child and Parent outcome complete | Both children done, Parent EPIC_DONE, board218 done/12 pending | pass |
+| Runtime | New tests/build/browser | No invented rerun | No application changes in acceptance; reuse actual accepted technical checks | not-run |
+
+#### 6. Review
+
+- Codex verified technical behavior; GitHub runner independently executed workflow; PO explicitly accepted the declared scope/results.
+- These are separate from PR merge. No claim of production readiness or all later QA gates passing.
+- Review limitations were disclosed and accepted: bounded fresh/47→48 compatibility, synthetic provider evidence, no production deploy/restore.
+
+#### 7. Remaining blockers and decisions
+
+- No open QA-01 technical defect or closure dependency.
+- PO reviews/merges Parent PR after its checks. QA-02–QA-05 and production readiness remain their own scope.
+- No next Parent started.
+
+#### 8. Artifacts and evidence
+
+- [Final technical report](#task-qa-01-01-attempt-03), [CI success on full delivered43bccf4](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48614269221), [code CI success](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48612407434).
+- Main baseline0a8bc3208729f95426cb04e6a496b5b26775fa96; source branch phase-d/qa-01-build-contract-migration-verification. Implementation8704301/9dcd4f0/f37d722/43f14fd; prior docs43bccf4 pushed.
+- Acceptance commit/push and real PR link verified below after execution. No separate report/PR Markdown file.
+
+#### 9. Execution record synchronization
+
+- Both cards DONE with acceptance and technical pointers.
+- Board218 done/12 pending across230 leaves; Owner PO unchanged.
+- Registry84 EPIC_DONE/4 EPIC_READY (QA-02–QA-05); QA-01 group and coverage closed.
+- Current-context latest acceptance/report link; original reports preserved.
+
+#### 10. Next step
+
+- Create one QA-01 PR into main, English typed Phase D title and full Vietnamese eight-section report with bold DONE/EPIC_DONE, API/compatibility detail and actual evidence.
+- PO review/merge; verify merge before next assigned Parent. QA-02 is next in sequence after readiness and separate instruction; do not implement now.
+
+**Verified QA-01 PR delivery ?2026-12-11:** [PR #97](https://github.com/congminh1705/IT-Operation-Hub/pull/97) created and read back from GitHub: open,merged=false,base main,acceptance head25b786dd88abbf150abea24b74038e48cdb88560. English typed Phase D title and full Vietnamese eight-section body verified byte-for-byte; GitHub Markdown renderer confirms eight h2 headings and bold DONE/EPIC_DONE. Acceptance25b786d pushed; link-only documentation follows. Actual latest completed CI48614269221 succeeded on43bccf4; new acceptance/PR checks have their own status. PO review/merge; do not start QA-02 before verified merge and further instruction. No application rerun in this link-only step.
+
+<a id="task-qa-01-01-attempt-04"></a>
+
+### QA-01.01 — Attempt 04 — 2026-12-11T01:40:50+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-01.01/attempt-04
+- Task: [QA-01.01](../tasks/QA-01.01.md)
+- Parent / phase: QA-01 / D; existing PR97.
+- Executor: Codex
+- Started at / handoff at: 2026-12-11T01:40:50+07:00; corrective CI session.
+- State before / after: PO-accepted DONE retained; PR delivery checks failed before this correction and await rerun. No new business behavior for PO to approve.
+- Previous attempt / correction: [accepted Parent](#qa01-po-acceptance); preceding CI success remains historical, not proof that the later PR run passed.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: PO reported one failed GitHub CI and requested investigation.
+- Delivered: identified pull_request run48616775532 failing test_management_assigns_and_transfers_without_resetting_sla, while push run48616763770 at same3121283 succeeded. The assertion compared full SLA projections at separate real-clock instants: elapsed response advanced0→1s.
+- Correction: use the existing injectable AuthService clock fixed per test, matching other SLA tests. Retain all full-SLA/version/assignee/team/status/audit assertions; no retry, timeout increase, ignored assertion or production clock change.
+- Incomplete scope: updated full GitHub push and pull_request checks pending, so PR is not yet ready to merge.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/test_ticket_assignment.py | Inject fixed clock in management assignment test | Remove wall-clock-dependent SLA comparison |
+| docs/implementation/evidence/QA-01.01/pr-ci-fix/ | Failed run log and targeted JUnit/log | Preserve failure and repair evidence |
+| Task card/current-context/history | Corrective PR check status | Do not present latest failed PR run as green |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Hosted CI reliability | Assignment does not reset SLA; assertions independent of runner speed | Real-clock elapsed advanced1s, causing PR failure | fail before fix | [Failed log](../evidence/QA-01.01/pr-ci-fix/failed-pr-backend.log) |
+| Assignment and SLA regression | Full assignment/12-case SLA coverage remains intact |4 test functions passed with controlled clock | pass | [Targeted JUnit](../evidence/QA-01.01/pr-ci-fix/targeted-junit.xml) |
+| Strict/static checks | No introduced lint/type errors | Ruff pass;strict180 files pass | pass | Commands below |
+| Full hosted recheck | Both PR and push green at corrective SHA | Not yet run at this snapshot | not-run | Final CI evidence appended later |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| GitHub API | GET PR97 check-runs and failed run48616775532 logs | Identify exact failed assertion |167 pass/1 fail;elapsed_seconds0→1;push sameSHA success | pass diagnosis; PR run fail |
+| src/backend, PG55433 | .venv-qa01/Scripts/python.exe -m pytest tests/test_ticket_assignment.py tests/test_int02_sla_acceptance.py -q --junitxml=../../docs/implementation/evidence/QA-01.01/pr-ci-fix/targeted-junit.xml | Deterministic assignment + SLA regression |4 passed,7.13s,no warning | pass |
+| src/backend | python -m ruff check tests/test_ticket_assignment.py; python -m mypy app tests | Static correctness | Both pass,180 files | pass |
+| GitHub | Corrective source push triggers push and PR workflows | Actual updated check results | Pending until commit/push below | not-run |
+
+#### 6. Review
+
+- Codex self-review: failure is test wall-clock coupling; observed difference is legitimate elapsed time, not reset persisted SLA counters.
+- Test fixture clock only changed; service/domain/UI/API unchanged. No masking failures with workflow retry.
+- Prior PO acceptance retained; current PR merge is gated by corrected run results.
+
+#### 7. Remaining blockers and decisions
+
+- Do not merge PR97 until its corrected checks pass.
+- No subsequent Parent started or production deployment.
+
+#### 8. Artifacts and evidence
+
+- [Failed PR run](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48616775532), [sameSHA push success](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48616763770).
+- [Failed log](../evidence/QA-01.01/pr-ci-fix/failed-pr-backend.log), [targeted log](../evidence/QA-01.01/pr-ci-fix/targeted.log).
+- Branch phase-d/qa-01-build-contract-migration-verification, baseline3121283. Corrective commit/push and final run links recorded after actual execution; same PR97 updated.
+
+#### 9. Execution record synchronization
+
+- Existing PO DONE acceptance retained; current PR delivery gate explicitly failed/pending.
+- Card/context point here and report no merge-ready claim.
+- Board218 done/12 pending; no new task, Parent or owner changed.
+
+#### 10. Next step
+
+- Push correction into existing PR97, inspect both full hosted runs, fix additional actual failures if any.
+- Record verified final results; no next Parent/automatic merge.
+
+<a id="task-qa-01-01-attempt-05"></a>
+
+### QA-01.01 — Attempt 05 — 2026-12-11T01:48:27+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-01.01/attempt-05
+- Task: [QA-01.01](../tasks/QA-01.01.md)
+- Parent / phase: QA-01 / D; existing PR97.
+- Executor: Codex
+- Started at: [corrective attempt04](#task-qa-01-01-attempt-04); ended at 2026-12-11T01:48:27+07:00.
+- State before / after: PO-accepted DONE retained; PR CI failure/pending / verified success on corrected source.
+- Previous attempt / correction: [attempt04](#task-qa-01-01-attempt-04). Prior failed run is retained and superseded by two actual successful runs.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: investigate and repair the failed CI reported by PO.
+- Delivered: fixed wall-clock coupling in assignment SLA regression with an injected clock. All19 original assertions retained verbatim at AST level. No production/UI/API change, no assertion removal/retry/skip.
+- Actual full hosted results: **pull_request48619126104 SUCCESS** and **push48619111708 SUCCESS**, both on **caad2d147e0745a2a4c293acc18292352f152d74**.
+- Incomplete scope / deviations: none for observed CI defect. Existing PO acceptance of QA-01 remains valid; no subsequent Parent started.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/test_ticket_assignment.py | Per-test fixed AuthService clock | Deterministic whole-SLA comparison across requests |
+| docs/implementation/evidence/QA-01.01/pr-ci-fix/ | Failure log, targeted JUnit, successful hosted run metadata/backend/browser logs | Trace failure to verified repair |
+| QA-01.01 card/current-context/board/history | Correct current CI handoff | Supersede merge-blocked status after real success |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Assignment/SLA test | Verify no reset independent of runner speed |4 targeted functions pass;all19 assertions unchanged | pass | [Targeted JUnit](../evidence/QA-01.01/pr-ci-fix/targeted-junit.xml) |
+| Full PR checks | Re-run previously failed event through all steps |pull_request48619126104 completed/success;backend168,frontend137,native14,static/build/contracts pass | pass | [PR CI](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48619126104) |
+| Full push checks | Same source complete workflow also passes |push48619111708 completed/success | pass | [Push CI](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48619111708) |
+| Existing business semantics | No SLA counter/budget/permission change |Test fixture only;no service change | pass | Commitcaad2d1 diff |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend,PG55433 | python -m pytest tests/test_ticket_assignment.py tests/test_int02_sla_acceptance.py -q; Ruff; strict mypy app tests | Assignment/SLA and static regression |4 tests,7.13s;Ruff pass;180 files pass | pass |
+| Repository root | AST compare Assert nodes against3121283 version | No weakened assertions |All19 assertions identical | pass |
+| GitHub Ubuntu24.04 | Full pull_request workflow48619126104 | Clean frozen full stack |168 backend pass,126.79s,no skips/warnings;137 frontend tests;14 browser pass (9+3+2);contract133/74+5 tests,lint/types/build/package pass | pass |
+| GitHub Ubuntu24.04 | Full push workflow48619111708 | Complete same-source verification |Completed/success,all job steps successful | pass |
+| GitHub API | Read run/head/event/conclusion and download logs | Match correct commit and event |Both sourcecaad2d1 verified;metadata/logs stored | pass |
+| Runtime | Any additional production or provider run | Separate scope |Not performed;test-only repair | not-run |
+
+#### 6. Review
+
+- Codex self-review plus actual GitHub-hosted execution. Original failed comparison was elapsed time0→1 second, not a demonstrated persisted SLA reset.
+- Did not merely rerun until green: changed test's time dependency;retained full projection assertions and current service checks.
+- Existing PO acceptance retained. PR merge remains a separate user action; latest documentation-only pushes can trigger their own checks, whose state is visible on PR97.
+
+#### 7. Remaining blockers and decisions
+
+- Observed CI failure resolved;both full source runs passed.
+- No new business behavior or approval needed beyond existing PO-accepted scope.
+- No automatic merge,next Parent or production deployment.
+
+#### 8. Artifacts and evidence
+
+- [Failed PR log](../evidence/QA-01.01/pr-ci-fix/failed-pr-backend.log), [corrected PR backend](../evidence/QA-01.01/pr-ci-fix/corrected-pr-backend.log), [browser](../evidence/QA-01.01/pr-ci-fix/corrected-pr-browser.log).
+- [PR metadata](../evidence/QA-01.01/pr-ci-fix/corrected-pr-ci.json), [push metadata](../evidence/QA-01.01/pr-ci-fix/corrected-push-ci.json).
+- Branch phase-d/qa-01-build-contract-migration-verification;corrective codecaad2d1 pushed;same [PR97](https://github.com/congminh1705/IT-Operation-Hub/pull/97) open. Following commit contains only documentation/evidence,no source change;do not assume a new workflow result without reading it.
+
+#### 9. Execution record synchronization
+
+- QA-01.01 card/current-context/board now show correction verified;parent and both children retain PO DONE.
+- Board218 done/12 pending;no unrelated task/owner changed.
+- PR description updated with precise failed/fixed evidence and both successful source runs;history append-only.
+
+#### 10. Next step
+
+- PO merge PR97 once its current checks pass. Verify merge before next separately assigned Parent.
+- No further task-scoped change or next Parent started.

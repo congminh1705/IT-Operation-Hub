@@ -1,0 +1,92 @@
+{
+  "source_commit": "43f14fd763ff5d431a15787f8f186b1196a24818",
+  "typing_commit": "f37d722e4989f8e6026a65b8b8e534e516deb336",
+  "local_strict_mypy": {
+    "files": 180,
+    "scope": "app tests",
+    "config": "src/backend/pyproject.toml strict=true",
+    "suppression_added": false
+  },
+  "dev_changes": {
+    "httpx2": "2.18.1",
+    "celery-types": "0.26.0",
+    "reason": "supported Starlette TestClient and actual library stubs"
+  },
+  "frozen_windows_environment": {
+    "path_kind": "new self-ignored workspace .venv-qa01",
+    "python": "3.13.15",
+    "packages": 62
+  },
+  "frozen_linux_environment": {
+    "path_kind": "disposable container with read-only source",
+    "python": "3.13.18",
+    "packages": 60
+  },
+  "source_sha256": {
+    "src/backend/app/migrate.py": "2f7903a49f228c3d6850f86144723ea9cdd0b042db2a0a8e1ee6ea70debda3db",
+    "src/backend/pyproject.toml": "774b36553670854d09502c3824be2c7905a4e3ca43c2c572be85fada674634d8",
+    "src/backend/app/modules/automation/provider.py": "ca7d6f9fd6db4c8a3df55945aff959276bbd659561db8d1eb11da3c20178a02a",
+    "src/backend/uv.lock": "1fbf740ddcce45ed771063ab4fb2de4a2955fee8c52586644a9c36e167d7a739",
+    ".github/workflows/verification.yml": "c591773e7f55fb06e8a8795ba078fe0d5b4a3457da1d1380688a98897556cec9"
+  },
+  "artifact_sha256": {
+    ".gitignore": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+    "it_operation_hub_backend-0.1.0-py3-none-any.whl": "f74667a8309b3faa61980f00edca26e79fdfce67d450837f94927accd3c3f68d",
+    "it_operation_hub_backend-0.1.0.tar.gz": "1b3ebf718434ecf99e81ba4c7af14d56e1aeba28545d3c5a811b520e604bf91d"
+  },
+  "wheel_inspection": {
+    "revisions": 48,
+    "alembic_ini": true,
+    "migration_env": true,
+    "cache_files": 0
+  },
+  "provider_calls": "No external AI network; citation browser uses controlled synthetic transport",
+  "hosted_run": "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48612407434",
+  "limits": [
+    "compatibility proves fresh and47-to48, not every historical binary",
+    "no production rollout or backup/restore",
+    "PO joint acceptance pending"
+  ],
+  "final_results": {
+    "strict_mypy_files": 180,
+    "windows_regression": {
+      "passed": 166,
+      "skipped": 1,
+      "warning_count": 0
+    },
+    "linux_final": {
+      "passed": 168,
+      "skipped": 0,
+      "warning_count": 0,
+      "seconds": 228.56
+    },
+    "hosted_backend": {
+      "passed": 168,
+      "skipped": 0,
+      "warning_count": 0,
+      "seconds": 127.1
+    },
+    "installed_wheel_migrations": {
+      "passed": 6,
+      "warning_count": 0
+    },
+    "local_native_browser": {
+      "auth": 9,
+      "admin": 3,
+      "monitoring_reports": 2,
+      "synthetic_citations": 1
+    },
+    "hosted_frontend_unit": 137,
+    "hosted_native_browser": 14,
+    "contract_operations": 133,
+    "generated_operations": 74,
+    "contract_unit": 5
+  },
+  "hosted_ci": {
+    "run_id": 48612407434,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "43f14fd763ff5d431a15787f8f186b1196a24818",
+    "html_url": "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48612407434"
+  }
+}

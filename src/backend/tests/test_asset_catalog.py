@@ -2,6 +2,7 @@ from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
+from httpx2 import Response
 from test_organization import ORIGIN, SETTINGS, actor
 from test_planning_inventory import CREATE
 from test_ticket_intake import prepare_catalog, ticket_payload
@@ -123,7 +124,7 @@ def test_asset_metadata_and_scoped_catalog(database: Database) -> None:
         "listAssetTickets"
     )
 
-    def patch(client, headers, **fields):
+    def patch(client: TestClient, headers: dict[str, str], **fields: object) -> Response:
         return client.patch(
             url,
             json={"expected_version": 1, **fields},

@@ -1,0 +1,16 @@
+pnpm.cmd : $ vitest run
+At line:2 char:570
++ ... 0; exit 1}; pnpm.cmd --dir "$qaRoot/src/frontend" test *> "$qaEvidenc ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ vitest run:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v5.0.5 C:/Users/congm/AppData/Local/Temp/itoh-qa01-clean-oh30z0ch/src/frontend
+
+
+ Test Files  25 passed (25)
+      Tests  137 passed (137)
+   Start at  22:25:48
+   Duration  1.25s (transform 56%, import 34%, tests 8%, worker 3%)
+

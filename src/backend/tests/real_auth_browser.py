@@ -249,7 +249,7 @@ def run() -> int:
                 "test",
                 *(sys.argv[1:] or ["e2e/real-auth.spec.ts"]),
             ],
-            cwd=BACKEND.parent / "frontend",
+            cwd=Path(os.environ.get("ITOH_REAL_E2E_FRONTEND", BACKEND.parent / "frontend")),
             env=env,
             check=False,
         ).returncode

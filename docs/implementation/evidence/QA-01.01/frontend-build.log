@@ -1,0 +1,36 @@
+pnpm.cmd : $ next build
+At line:2 char:738
++ ... 0; exit 1}; pnpm.cmd --dir "$qaRoot/src/frontend" build *> "$qaEviden ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ next build:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 33ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.2s
+  Running TypeScript ...
+  Finished TypeScript in 7.4s ...
+  Collecting page data using 10 workers ...
+  Generating static pages using 10 workers (0/7) ...
+  Generating static pages using 10 workers (1/7) 
+  Generating static pages using 10 workers (3/7) 
+  Generating static pages using 10 workers (5/7) 
+✓ Generating static pages using 10 workers (7/7) in 618ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /[...destination]
+├ ○ /login
+├ ○ /preview/feedback
+├ ○ /preview/primitives
+├ ○ /preview/session
+└ ƒ /preview/workspace/[persona]/[[...destination]]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

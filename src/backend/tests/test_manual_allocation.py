@@ -2,12 +2,11 @@ from collections.abc import Mapping
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from threading import Barrier
-from typing import cast
 from uuid import UUID, uuid4
 
 import pytest
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 from sqlalchemy import select
 from test_manual_work import TASKS, manual_input
 from test_organization import ORIGIN, SETTINGS, actor
@@ -32,12 +31,9 @@ from app.modules.work_management.models import TaskAllocation, WorkTask
 def patch(
     client: TestClient, headers: dict[str, str], url: str, body: Mapping[str, object]
 ) -> Response:
-    return cast(
-        Response,
-        client.patch(
+    return client.patch(
             url, json=dict(body), headers={**headers, "Idempotency-Key": str(uuid4())}
-        ),
-    )
+        )
 
 
 def allocation(start: str, end: str) -> dict[str, str]:

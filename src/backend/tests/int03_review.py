@@ -5,6 +5,7 @@ import os
 import re
 import sys
 from datetime import UTC, datetime, timedelta
+from typing import Any
 from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo
 
@@ -28,7 +29,7 @@ def guard() -> str:
     return schema
 
 
-def write(client: httpx.Client, path: str, body: dict, method: str = "POST") -> dict:
+def write(client: httpx.Client, path: str, body: dict[str, Any], method: str = "POST") -> dict[str, Any]:
     token = client.get("/api/v1/auth/csrf").json()["csrf_token"]
     response = client.request(
         method,
@@ -37,7 +38,9 @@ def write(client: httpx.Client, path: str, body: dict, method: str = "POST") -> 
         headers={"X-CSRF-Token": token, "Idempotency-Key": str(uuid4())},
     )
     response.raise_for_status()
-    return response.json()
+    payload = response.json()
+    assert isinstance(payload, dict)
+    return payload
 
 
 def login(client: httpx.Client, role: str) -> None:
@@ -137,7 +140,7 @@ def seed() -> None:
         category = admin.get("/api/v1/lookups?kind=ticket_categories").json()["items"][
             0
         ]
-        result = {"url": ORIGIN, "calendar_day": day, "fixtures": []}
+        result: dict[str, Any] = {"url": ORIGIN, "calendar_day": day, "fixtures": []}
         for index, (title, minutes) in enumerate(
             (("Kiểm tra kết nối mạng", 30), ("Đối chiếu phương án phân công", 20))
         ):

@@ -1,4 +1,5 @@
 from datetime import UTC, datetime, timedelta
+from typing import Any
 from uuid import UUID, uuid4
 
 import pytest
@@ -27,7 +28,7 @@ WORKSPACE = "/api/v1/assistant/workspace"
 
 
 @pytest.fixture
-def workspace_fixture(database: Database):
+def workspace_fixture(database: Database) -> tuple[TestClient, TestClient, TestClient, TestClient, TestClient, UUID, dict[str, str], dict[str, Any]]:
     category, _ = prepare_catalog(database)
     app = create_app(AuthService(database), SETTINGS)
     admin, requester, outsider, tech, manager = (
@@ -42,9 +43,7 @@ def workspace_fixture(database: Database):
     return admin, requester, outsider, tech, manager, admin_id, ah, ticket
 
 
-def test_workspace_polling_is_scoped_and_independent_of_chat(
-    database: Database, workspace_fixture
-) -> None:
+def test_workspace_polling_is_scoped_and_independent_of_chat(database: Database, workspace_fixture: tuple[TestClient, TestClient, TestClient, TestClient, TestClient, UUID, dict[str, str], dict[str, Any]]) -> None:
     admin, requester, outsider, tech, manager, admin_id, ah, ticket = workspace_fixture
     url = WORKSPACE + "/activity"
     empty = admin.get(url)
@@ -105,9 +104,7 @@ def test_workspace_polling_is_scoped_and_independent_of_chat(
     assert manager.get(url).json()["runs"]["total"] == 0
 
 
-def test_run_detail_projects_native_effect_and_full_exception(
-    database: Database, workspace_fixture
-) -> None:
+def test_run_detail_projects_native_effect_and_full_exception(database: Database, workspace_fixture: tuple[TestClient, TestClient, TestClient, TestClient, TestClient, UUID, dict[str, str], dict[str, Any]]) -> None:
     admin, requester, _, tech, manager, admin_id, _, ticket = workspace_fixture
     tid = UUID(ticket["id"])
     now = datetime.now(UTC).replace(second=0, microsecond=0)
@@ -131,7 +128,7 @@ def test_run_detail_projects_native_effect_and_full_exception(
         run_id = run.id
     url = f"{WORKSPACE}/runs/{run_id}"
 
-    def steps():
+    def steps() -> dict[str, str]:
         response = admin.get(url)
         assert response.status_code == 200, response.text
         return {step["key"]: step["state"] for step in response.json()["steps"]}
@@ -163,7 +160,7 @@ def test_run_detail_projects_native_effect_and_full_exception(
         )
     assert steps()["effect"] == "COMMITTED"
 
-    def reference(identifier=None):
+    def reference(identifier: UUID | None = None) -> VersionReference:
         return VersionReference(id=identifier or uuid4(), version=1)
 
     team = UUID(ticket["team_id"])

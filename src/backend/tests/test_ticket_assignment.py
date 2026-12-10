@@ -1,11 +1,10 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from threading import Barrier
-from typing import cast
 from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 from sqlalchemy import select
 from test_organization import ORIGIN, SETTINGS, actor
 from test_ticket_intake import prepare_catalog
@@ -23,7 +22,10 @@ def test_management_assigns_and_transfers_without_resetting_sla(
     database: Database,
 ) -> None:
     category, team = prepare_catalog(database)
-    app = create_app(AuthService(database), SETTINGS)
+    # SLA views include elapsed wall-clock time. Keep the clock fixed while
+    # asserting that assignment changes preserve the entire SLA projection.
+    instant = datetime.now(UTC)
+    app = create_app(AuthService(database, clock=lambda: instant), SETTINGS)
     manager, admin, technician = (TestClient(app, base_url=ORIGIN) for _ in range(3))
     _, manager_headers = actor(database, manager, "IT_MANAGER")
     _, admin_headers = actor(database, admin, "ADMIN")
@@ -49,9 +51,7 @@ def test_management_assigns_and_transfers_without_resetting_sla(
     def assign(
         client: TestClient, headers: dict[str, str], **changes: object
     ) -> Response:
-        return cast(
-            Response,
-            client.post(
+        return client.post(
                 url,
                 json={
                     "team_id": team,
@@ -61,8 +61,7 @@ def test_management_assigns_and_transfers_without_resetting_sla(
                     **changes,
                 },
                 headers={**headers, "Idempotency-Key": str(uuid4())},
-            ),
-        )
+            )
 
     assert assign(technician, tech_headers, assignee_id=str(uuid4())).status_code == 403
     assert assign(manager, manager_headers, reason="    ").status_code == 422
@@ -163,14 +162,11 @@ def test_claim_and_start_check_current_actor_version_and_sla(
         action: str,
         body: dict[str, object],
     ) -> Response:
-        return cast(
-            Response,
-            client.post(
+        return client.post(
                 f"{detail_url}/{action}",
                 json=body,
                 headers={**headers, "Idempotency-Key": str(uuid4())},
-            ),
-        )
+            )
 
     def claim(
         client: TestClient, headers: dict[str, str], assignee_id: UUID

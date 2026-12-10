@@ -18,7 +18,7 @@ purpose: "Summarize group scope, completion criteria, child tasks and handoff."
 
 Phase D/M5 groups collect actual integrated quality, acceptance and recovery evidence after the named integration outputs. Failed/unavailable checks remain open; designs or mock success do not establish application acceptance.
 
-These are group/epic summaries. Each heading names the group goal. Implementation context, file boundaries, detailed checks and handoff evidence live in the linked task files. The [task workflow](workflow/task-workflow.md) defines the shared completion rule: every child and group criterion must pass, including any external integration closure. [Execution board](workflow/execution-board.md) owns task status/owner; [package registry](README.md#4-task-tracker) owns epic state. Application evidence remains **NOT RUN**.
+These are group/epic summaries. Each heading names the group goal. Implementation context, file boundaries, detailed checks and handoff evidence live in the linked task files. The [task workflow](workflow/task-workflow.md) defines the shared completion rule: every child and group criterion must pass, including any external integration closure. [Execution board](workflow/execution-board.md) owns task status/owner; [package registry](README.md#4-task-tracker) owns epic state. QA-01 evidence is recorded in its technical handoff (review); other QA groups remain **NOT RUN**.
 
 <a id="qa-01"></a>
 
@@ -37,6 +37,10 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 **Child tasks:** [QA-01.01](tasks/QA-01.01.md), [QA-01.02](tasks/QA-01.02.md).
 
 **Handoff:** Verified outputs feed [QA-02](05-acceptance.md#qa-02), [QA-03](05-acceptance.md#qa-03) through the exact leaf dependencies. [Criterion owners and closure](package-task-coverage.md#qa-01).
+
+**Technical handoff 2026-12-11:** QA-01.01/.02 review, Parent EPIC_IN_PROGRESS, PO pending. Hosted CI48612407434 success on source43f14fd;strict180 app+tests,Linux backend168/0skip/no warnings,frontend137/native14;installed-wheel migration6 cases verified. Earlier typing/warning/CI gaps resolved. [Latest FINAL REPORT](workflow/task-history.md#task-qa-01-01-attempt-03). No QA-02 started.
+
+**PO acceptance 2026-12-11:** QA-01.01/.02 **DONE**, Parent **EPIC_DONE**; all three criteria verified and accepted. [Acceptance and delivery](workflow/task-history.md#qa01-po-acceptance). Parent [PR #97](https://github.com/congminh1705/IT-Operation-Hub/pull/97) open; acceptance25b786d pushed. Later QA/release remains separate.
 
 <a id="qa-02"></a>
 

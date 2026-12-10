@@ -18,11 +18,15 @@ purpose: "Maintain the single status and owner registry for every refined execut
 
 ## 1. Scope and authority
 
-**Corrected closure audit 2026-12-10:** **39 Parents / 90 existing done service leaves** across both audit attempts, including formerly stale READY OPS-01/02/03. Registry **83 EPIC_DONE / 5 EPIC_READY** (QA-01–05 only); board216 done/14 pending. [Correction and evidence](task-history.md#phase-c-dependent-parent-closure-correction-20261210). [PR96](https://github.com/congminh1705/IT-Operation-Hub/pull/96) updated on docs/phase-c-dependent-parent-closure; no new runtime tests or Phase D work.
+QA-01 PR97 test-clock correction verified by full push+pull_request CI oncaad2d1;both success. [Corrective handoff](task-history.md#task-qa-01-01-attempt-05). Existing PO DONE states retained;merge pending.
 
-**Phase C closure audit 2026-12-10:** 36 earlier Parents now **EPIC_DONE**, 82 service leaves already done; all mapped INT gates accepted/merged. Board remains216 done/14 pending. PR95 merged at eaf3040; Phase C 6/6 Parents and16/16 leaves done. [Latest audit](task-history.md#phase-c-dependent-parent-closure-20261210). [Documentation PR #96](https://github.com/congminh1705/IT-Operation-Hub/pull/96) open; commit4601128 pushed. Main awaits this documentation merge. No Phase D implementation or new runtime/provider test.
+QA-01.01 and QA-01.02 are **DONE**, Parent **EPIC_DONE** after PO acceptance2026-12-11. [Acceptance and delivery](task-history.md#qa01-po-acceptance). [Current handoff](task-history.md#task-qa-01-02-attempt-01). Preceding Phase A/B/C closure is merged through PR96. Hosted CI run48612407434 success on source43f14fd;strict180 app+tests,no Starlette warning. [Updated final report](task-history.md#task-qa-01-01-attempt-03). Other QA Parents remain unstarted.
 
-All **88 work packages are decomposed into 230 executable tasks**: **63 frontend (A), 137 decisions/services (B), 16 real integration (C), and 14 acceptance/recovery (D)**. Execution states are **216 done**, **14 pending**. [PRE-02, PRE-03, PRE-04 and FND-02 are EPIC_DONE in the package registry](../README.md#4-task-tracker). Owner is **PO** for every task. AI Agent support is documented in the workflow; the board has no Executor column.
+
+
+
+
+All **88 work packages are decomposed into 230 executable tasks**: **63 frontend (A), 137 decisions/services (B), 16 real integration (C), and 14 acceptance/recovery (D)**. Execution states are **218 done**, **12 pending**. [PRE-02, PRE-03, PRE-04 and FND-02 are EPIC_DONE in the package registry](../README.md#4-task-tracker). Owner is **PO** for every task. AI Agent support is documented in the workflow; the board has no Executor column.
 
 The [package registry](../README.md#4-task-tracker) holds epic state; this board alone holds task state and PO ownership. Use the [task workflow](task-workflow.md). [Parent coverage and closure](../package-task-coverage.md) maps every parent criterion to outputs and names any external integration evidence. Package readiness means defined scope; dependencies, affected decisions and future coding authorization still gate execution.
 
@@ -265,8 +269,8 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 
 | Task | Parent | Deliverable | Depends on | Owner | Status |
 | --- | --- | --- | --- | --- | --- |
-| [QA-01.01](../tasks/QA-01.01.md) | [QA-01](../05-acceptance.md#qa-01) | Run reproducible full-stack build and contract CI | [INT-06.02](../tasks/INT-06.02.md) | PO | pending |
-| [QA-01.02](../tasks/QA-01.02.md) | [QA-01](../05-acceptance.md#qa-01) | Verify empty/upgrade migrations and release compatibility | [QA-01.01](../tasks/QA-01.01.md) | PO | pending |
+| [QA-01.01](../tasks/QA-01.01.md) | [QA-01](../05-acceptance.md#qa-01) | Run reproducible full-stack build and contract CI | [INT-06.02](../tasks/INT-06.02.md) | PO | done |
+| [QA-01.02](../tasks/QA-01.02.md) | [QA-01](../05-acceptance.md#qa-01) | Verify empty/upgrade migrations and release compatibility | [QA-01.01](../tasks/QA-01.01.md) | PO | done |
 | [QA-02.01](../tasks/QA-02.01.md) | [QA-02](../05-acceptance.md#qa-02) | Verify integrated authorization and source revocation | [QA-01.02](../tasks/QA-01.02.md) | PO | pending |
 | [QA-02.02](../tasks/QA-02.02.md) | [QA-02](../05-acceptance.md#qa-02) | Verify concurrency, idempotency and outage recovery | [QA-02.01](../tasks/QA-02.01.md) | PO | pending |
 | [QA-02.03](../tasks/QA-02.03.md) | [QA-02](../05-acceptance.md#qa-02) | Verify manual core continuity and regression closure | [QA-02.02](../tasks/QA-02.02.md) | PO | pending |

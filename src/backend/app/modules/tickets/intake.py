@@ -14,6 +14,7 @@ from pydantic import (
 from sqlalchemy import Sequence, select
 from sqlalchemy.orm import Session
 
+from app.infrastructure.openapi import inline_model_schema
 from app.modules.organization.models import Team
 from app.modules.organization.team_scope import lock_team_configuration
 from app.modules.sla.policy import PolicyView, Priority, snapshot_policy
@@ -90,10 +91,7 @@ class IntakeRejected(Exception):
 
 
 def ticket_create_schema() -> dict[str, Any]:
-    schema = TicketCreate.model_json_schema()
-    context = schema.pop("$defs")["IntakeContext"]
-    schema["properties"]["workflow_context"]["anyOf"][0] = context
-    return schema
+    return inline_model_schema(TicketCreate)
 
 
 @dataclass(frozen=True)

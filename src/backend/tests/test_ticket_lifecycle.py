@@ -1,11 +1,11 @@
 from collections.abc import Mapping
 from datetime import UTC, datetime, timedelta
-from typing import Never, cast
+from typing import Never
 from uuid import UUID, uuid4
 
 import pytest
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 from sqlalchemy import select, update
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -27,14 +27,11 @@ from app.modules.tickets.models import Ticket, TicketChangeReason
 def command(
     client: TestClient, url: str, headers: dict[str, str], payload: Mapping[str, object]
 ) -> Response:
-    return cast(
-        Response,
-        client.post(
+    return client.post(
             url,
             json=dict(payload),
             headers={**headers, "Idempotency-Key": str(uuid4())},
-        ),
-    )
+        )
 
 
 def test_comment_audience_and_first_response(database: Database) -> None:

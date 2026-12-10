@@ -41,7 +41,7 @@ def test_allowlisted_report_facts_use_native_filters_and_access(
                     read_report_facts(db, account, "MET08", filters, NOW)
                 assert error.value.status == 403
                 continue
-            questions = ("mean resolution", "MET10", "MET16")
+            questions: tuple[str, ...] = ("mean resolution", "MET10", "MET16")
             if role == "ADMIN":
                 questions += ("AI usage",)
             else:

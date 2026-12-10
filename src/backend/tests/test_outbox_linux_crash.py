@@ -7,10 +7,11 @@ import time
 from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
+from unittest.mock import patch
 from uuid import UUID, uuid4
 
 import pytest
-from celery import Celery  # type: ignore[import-untyped]
+from celery import Celery
 from redis import Redis
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
@@ -53,23 +54,24 @@ def worker_main() -> None:
         database, os.environ["ITOH_TEST_REDIS_URL"], os.environ["WF05_REDIS_PREFIX"]
     )
     marker = Path(os.environ["WF05_WORKER_MARKER"])
-    consume = transport.consume
+    from app.workers.delivery import consume
+
 
     def observe(
-        store: Database,
+        database: Database,
         delivery_id: UUID,
         attempt: int,
         handlers: Mapping[str, Handler],
         now: datetime,
     ) -> Effect | None:
-        result = consume(store, delivery_id, attempt, handlers, now)
+        result = consume(database, delivery_id, attempt, handlers, now)
         marker.write_text(str(result))
         if os.environ["WF05_PAUSE_BEFORE_ACK"] == "1":
             time.sleep(120)
         return result
 
-    transport.consume = observe
-    app.worker_main(["worker", "--pool=solo", "-Q", "index", "--loglevel=INFO"])
+    with patch.object(transport, "consume", observe):
+        app.worker_main(["worker", "--pool=solo", "-Q", "index", "--loglevel=INFO"])
 
 
 def wait_for(predicate: Callable[[], bool], timeout: float = 45) -> None:

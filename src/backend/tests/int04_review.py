@@ -4,6 +4,7 @@ import json
 import os
 import re
 import sys
+from typing import Any
 from uuid import UUID, uuid4
 
 import httpx
@@ -39,14 +40,16 @@ def login(client: httpx.Client, role: str) -> None:
     response.raise_for_status()
 
 
-def write(client: httpx.Client, path: str, body: dict) -> dict:
+def write(client: httpx.Client, path: str, body: dict[str, Any]) -> dict[str, Any]:
     token = client.get("/api/v1/auth/csrf").json()["csrf_token"]
     response = client.post(
         "/api/v1" + path, json=body,
         headers={"X-CSRF-Token": token, "Idempotency-Key": str(uuid4())},
     )
     response.raise_for_status()
-    return response.json()
+    payload = response.json()
+    assert isinstance(payload, dict)
+    return payload
 
 
 def seed() -> None:

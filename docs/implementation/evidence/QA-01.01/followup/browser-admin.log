@@ -1,0 +1,19 @@
+.venv-qa01/Scripts/python.exe : [WebServer] (node:18892) Warning: The 'NO_COLOR' env is ignored due to the 
+'FORCE_COLOR' env being set.
+At line:2 char:652
++ ... 8; exit 1}; .venv-qa01/Scripts/python.exe tests/real_auth_browser.py  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:3532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\real-admin.spec.ts:40:1 › profile update and password rotation revoke the other browser session (3.0s)
+  ok 2 e2e\real-admin.spec.ts:87:1 › Admin provisions a D-29 user who must rotate the temporary password (2.4s)
+  ok 3 e2e\real-admin.spec.ts:136:1 › catalog changes, team membership and role conflicts preserve drafts (3.3s)
+
+  3 passed (11.2s)

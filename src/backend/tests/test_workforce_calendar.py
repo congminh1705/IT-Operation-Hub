@@ -1,12 +1,12 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
 from threading import Barrier
-from typing import Never, cast
+from typing import Never
 from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
@@ -204,14 +204,11 @@ def test_calendar_commands_respect_scope_and_commit_atomic_effects(
     def patch(
         client: TestClient, headers: dict[str, str], target: str = url
     ) -> Response:
-        return cast(
-            Response,
-            client.patch(
+        return client.patch(
                 target,
                 json=payload,
                 headers={**headers, "Idempotency-Key": str(uuid4())},
-            ),
-        )
+            )
 
     assert tech.get(read).json()["days"][0]["status"] == "unknown"
     assert requester.get(read).status_code == 403

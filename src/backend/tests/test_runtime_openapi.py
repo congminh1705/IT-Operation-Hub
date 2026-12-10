@@ -27,6 +27,14 @@ def test_fastapi_openapi_matches_frontend_contract(tmp_path: Path) -> None:
     )
     assert result.returncode == 0, result.stderr
 
+    full_check = script.with_name("check_runtime_contract.py")
+    result = subprocess.run(
+        [sys.executable, str(full_check), str(export), "--prove-drift"],
+        capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "Negative control rejected" in result.stdout
+
 
 def test_selected_validation_errors_use_public_envelope() -> None:
     client = TestClient(create_app(settings=AuthSettings(frozenset())))

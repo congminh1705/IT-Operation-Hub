@@ -758,3 +758,21 @@ The harness generates a temporary DEMO password and uses the
 `requester@integration.invalid`, `technician@integration.invalid` and
 `it_manager@integration.invalid` accounts. It disposes its test data
 and storage on exit.
+
+## QA-01 reproducible verification
+
+The CI workflow `.github/workflows/verification.yml` uses fresh checkout/frozen uv and pnpm installs, strict application and test/harness mypy, full Ruff and pytest, production frontend lint/types/unit/build and native browser tests. All180 application and test/harness files are checked by strict mypy; Celery/Kombu dev stubs supply library types, and no strict rule is disabled. Starlette TestClient uses the supported httpx2 dev dependency; no deprecation filter hides its old httpx warning.
+
+Every implemented runtime operation is checked by `docs/api/check_runtime_contract.py`; the existing generated-client slice has its own `--check`. Migration runs are explicit operator/CI commands, never API/worker startup side effects. QA-01.02 adds empty/prior-schema and transactional-failure recovery checks; release/deployment remains QA-05.
+
+### Single-runner migration and release compatibility
+
+Run `uv run --frozen python -m app.migrate --artifact-sha <exact-40-character-Git-SHA>` with `ITOH_DATABASE_DSN` set by the operator. It acquires a PostgreSQL session advisory lock for the database/schema, records UTC times, before/after Alembic revisions and artifact SHA as JSON, and upgrades once in a transaction. Exit2 means another runner owns the lock; exit1 means migration failed. API/worker/Beat startup never migrates.
+
+Before release, verify the environment, reviewed backup/restore availability and matching frontend/API/worker artifacts; stop incompatible traffic/consumers and designate one upgrader. Production backups/traffic changes are QA-05 scope and were not performed by QA-01.
+
+On failure, keep new traffic/workers stopped. Inspect actual Alembic revision and DDL/data state. Only after verifying clean transactional rollback and old-artifact compatibility may the operator return to the old deployment or apply a reviewed forward fix. Partial/nontransactional/unknown state requires quarantine and the approved coherent restore/forward-fix plan; never blindly retry or downgrade. Tests inject transactional DDL failure, verify the prior revision and absence of partial DDL, then explicitly perform the forward retry.
+
+Compatibility evidence is bounded: all48 revisions on an empty isolated schema, prior47 to48 with retained account/department data, current API CSRF before/after and actual worker SLA/notification task after upgrade. Full PostgreSQL/Redis regression and native production frontend browser checks complement those cases. This does not certify every historical binary against every schema or authorize zero-downtime deployment; incompatible future migrations need their own release plan.
+
+The release wheel bundles Alembic configuration and all48 migration revisions under app/_release. The installed-wheel test runs outside the source checkout against an isolated PostgreSQL schema, reusing frozen third-party dependencies and asserting the imported app comes from the installed wheel. This complements checkout-based migration checks; no production upgrade is implied.

@@ -2,11 +2,10 @@ from collections.abc import Mapping
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from threading import Barrier
-from typing import cast
 from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 from sqlalchemy import func, select
 from test_organization import ORIGIN, SETTINGS, actor
 from test_ticket_intake import prepare_catalog
@@ -23,12 +22,9 @@ from app.modules.organization.models import TeamMember
 def patch(
     client: TestClient, headers: dict[str, str], url: str, body: Mapping[str, object]
 ) -> Response:
-    return cast(
-        Response,
-        client.patch(
+    return client.patch(
             url, json=dict(body), headers={**headers, "Idempotency-Key": str(uuid4())}
-        ),
-    )
+        )
 
 
 def new_session(database: Database, client: TestClient, subject: UUID) -> None:

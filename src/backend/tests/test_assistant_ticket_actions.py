@@ -1,8 +1,10 @@
 from datetime import UTC, datetime, timedelta
+from typing import Any
 from uuid import UUID, uuid4
 
 import pytest
 from fastapi.testclient import TestClient
+from httpx2 import Response
 from sqlalchemy import func, select
 from starlette.types import Message, Receive, Scope, Send
 from test_organization import ORIGIN, SETTINGS, actor
@@ -34,7 +36,7 @@ def ticket_chat(
     return str(response.json()["id"])
 
 
-def confirm_body(preview: dict) -> dict:
+def confirm_body(preview: dict[str, Any]) -> dict[str, Any]:
     return {
         "expectedVersion": preview["version"],
         "preview_digest": preview["preview_digest"],
@@ -62,7 +64,7 @@ def test_card_actions_use_native_roles_and_state(database: Database) -> None:
     private = ticket_chat(tech, th, tid, "INTERNAL")
     management = ticket_chat(admin, ah, tid, "PUBLIC")
 
-    def prepare(client, headers, chat, kind, version, **fields):
+    def prepare(client: TestClient, headers: dict[str, str], chat: str, kind: str, version: int, **fields: object) -> Response:
         return command(
             client,
             ACTIONS,
@@ -75,7 +77,7 @@ def test_card_actions_use_native_roles_and_state(database: Database) -> None:
             },
         )
 
-    def execute(client, headers, preview):
+    def execute(client: TestClient, headers: dict[str, str], preview: dict[str, Any]) -> Response:
         return command(
             client, f"{ACTIONS}/{preview['id']}/confirm", headers, confirm_body(preview)
         )

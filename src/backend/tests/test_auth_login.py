@@ -1,9 +1,8 @@
 from datetime import UTC, datetime, timedelta
-from typing import cast
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 from sqlalchemy import select
 
 from app.infrastructure.database import Database
@@ -52,14 +51,11 @@ def login(
     email: str = EMAIL,
     origin: str = ORIGIN,
 ) -> Response:
-    return cast(
-        Response,
-        client.post(
+    return client.post(
             f"{BASE}/login",
             headers={"Origin": origin, "X-CSRF-Token": token},
             json={"email": email, "password": password},
-        ),
-    )
+        )
 
 
 def test_origin_csrf_login_and_rotation(database: Database) -> None:

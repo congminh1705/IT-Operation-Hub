@@ -84,7 +84,7 @@ def test_usage_report_reconciles_shared_ledger_and_missing_usage(
         database,
         quota_id,
         retry,
-        ProviderResult("ok", "model-fixture", 20, Usage(20, 10)),
+        ProviderResult("succeeded", "model-fixture", 20, Usage(20, 10)),
         80,
         clock,
     )
@@ -120,7 +120,7 @@ def test_usage_report_reconciles_shared_ledger_and_missing_usage(
         database,
         quota_id,
         missing,
-        ProviderResult("ok", "model-fixture", 10),
+        ProviderResult("succeeded", "model-fixture", 10),
         80,
         clock,
     )

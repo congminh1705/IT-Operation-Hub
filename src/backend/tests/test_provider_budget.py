@@ -1,4 +1,5 @@
 import asyncio
+from uuid import UUID
 
 import pytest
 
@@ -20,15 +21,15 @@ def test_provider_rejects_invalid_refusal_and_timeout() -> None:
     )
     limits = ProviderLimits("fixture-gemini", 1000, 100, 0.01)
 
-    async def invalid(*args):
+    async def invalid(*args: object) -> TransportReply:
         return TransportReply(
             "fixture-gemini", '{"kind":"proposal","summary":"x","source_ids":["123"]}'
         )
 
-    async def refused(*args):
+    async def refused(*args: object) -> TransportReply:
         return TransportReply("fixture-gemini", None, refused=True)
 
-    async def timeout(*args):
+    async def timeout(*args: object) -> TransportReply:
         await asyncio.sleep(1)
         return TransportReply("fixture-gemini", None)
 
@@ -71,7 +72,7 @@ def test_atomic_shared_budget_keeps_unknown_charge(database: Database) -> None:
             )
         )
 
-    def attempt(_):
+    def attempt(_: int) -> UUID | None:
         try:
             return reserve(
                 database,
@@ -188,12 +189,13 @@ def test_provider_execution_settles_usage_and_preserves_timeout_and_cancel(
     limits = ProviderLimits("fixture-gemini", 800, 100, 0.3)
     intent = uuid4()
 
-    async def slow(*args):
+    async def slow(*args: object) -> TransportReply:
         assert isinstance(database.engine.pool, QueuePool)
         assert database.engine.pool.checkedout() == 0
         await asyncio.sleep(60)
+        raise AssertionError("Synthetic blocked provider unexpectedly completed")
 
-    async def succeeds(*args):
+    async def succeeds(*args: object) -> TransportReply:
         assert isinstance(database.engine.pool, QueuePool)
         assert database.engine.pool.checkedout() == 0
         return TransportReply(
@@ -202,13 +204,13 @@ def test_provider_execution_settles_usage_and_preserves_timeout_and_cancel(
             Usage(70, 18),
         )
 
-    async def missing(*args):
+    async def missing(*args: object) -> TransportReply:
         return TransportReply(
             "fixture-gemini",
             '{"kind":"clarification","summary":"Need synthetic evidence","source_ids":[]}',
         )
 
-    async def scenario():
+    async def scenario() -> None:
         result = await execute_provider_call(
             database, window_id, intent, 1, slow, request, limits, lambda: now
         )
@@ -227,9 +229,10 @@ def test_provider_execution_settles_usage_and_preserves_timeout_and_cancel(
         assert unknown.status == "succeeded" and unknown.usage is None
         started = asyncio.Event()
 
-        async def cancelled(*args):
+        async def cancelled(*args: object) -> TransportReply:
             started.set()
             await asyncio.sleep(60)
+            raise AssertionError("Synthetic cancelled provider unexpectedly completed")
 
         running = asyncio.create_task(
             execute_provider_call(
