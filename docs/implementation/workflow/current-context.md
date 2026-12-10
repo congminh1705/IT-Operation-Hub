@@ -3,11 +3,13 @@ id: itoh-current-context
 title: "Current task context"
 type: planning
 owner: PO
-updated: 2026-12-10
+updated: 2026-12-11
 authority: derived
 ---
 
 # Current task context
+
+**QA-01 follow-up complete, PO review pending:** .01/.02 review;Parent EPIC_IN_PROGRESS. **GitHub CI48612407434 SUCCESS on source43f14fd**: strict180 app+tests,backend168/0skip/no warnings,frontend137,14 native browser,133 runtime/74 generated. Local Linux168/0skip/no warnings;6 migration cases incl installed wheel;15 local native browser. Disclosed typing debt/Starlette warning/CI gap resolved. [Latest FINAL REPORT](task-history.md#task-qa-01-01-attempt-03). No DONE/PR/next Parent.
 
 QA-01 follow-up: strict180 app+tests pass;Windows166 pass/1 Linux skip;Linux167 pass/0 skip,neither has warnings. Installed-wheel migration defect fixed;6 cases pass. Hosted CI predecessor48611627690 underway; final artifact commit triggers successor. [Correction](task-history.md#task-qa-01-02-attempt-02). .01 in-progress/.02 review;PO pending.
 
@@ -37,6 +39,8 @@ QA-01 activated under whole-Parent authorization. PR96 verified merged at0a8bc32
 - FE-10 is EPIC_DONE following joint PO acceptance.
 
 ## Latest task report
+
+**QA-01 follow-up complete, PO review pending:** .01/.02 review;Parent EPIC_IN_PROGRESS. **GitHub CI48612407434 SUCCESS on source43f14fd**: strict180 app+tests,backend168/0skip/no warnings,frontend137,14 native browser,133 runtime/74 generated. Local Linux168/0skip/no warnings;6 migration cases incl installed wheel;15 local native browser. Disclosed typing debt/Starlette warning/CI gap resolved. [Latest FINAL REPORT](task-history.md#task-qa-01-01-attempt-03). No DONE/PR/next Parent.
 
 **QA-01 ready for joint PO review:** .01/.02 **review**, Parent **EPIC_IN_PROGRESS**. Clean Windows build; backend161 pass/1 Windows skip,frontend137,14 native browser cases,133 runtime/74 generated contract checks. Final supplemental Linux **167 pass/0 skip** incl SIGKILL and5 migration cases;static109 app files/package pass. Remote GitHub Actions not-run; Starlette warning/test-fixture typing debt disclosed. [FINAL REPORT](task-history.md#task-qa-01-02-attempt-01). Branch phase-d/qa-01-build-contract-migration-verification; implementation9dcd4f0 pushed/remote SHA verified (previous8704301/fdb6997); no PO acceptance/PR/QA-02 yet.
 

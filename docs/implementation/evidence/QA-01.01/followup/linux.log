@@ -1,0 +1,23 @@
+wsl : Using CPython 3.13.18 interpreter at: /usr/local/bin/python
+At line:2 char:1
++ wsl -d Ubuntu -- docker run --rm --network host --user 0 --workdir /r ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Using CPython 3...ocal/bin/python:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Creating virtual environment at: /tmp/qa01-venv
+   Building it-operation-hub-backend @ file:///repo/src/backend
+Downloading ruff (10.2MiB)
+Downloading pygments (1.2MiB)
+Downloading ast-serialize (1.3MiB)
+Downloading mypy (14.8MiB)
+ Downloaded pygments
+ Downloaded ast-serialize
+      Built it-operation-hub-backend @ file:///repo/src/backend
+ Downloaded ruff
+ Downloaded mypy
+Installed 60 packages in 1.51s
+........................................................................ [ 43%]
+........................................................................ [ 86%]
+.......................                                                  [100%]
+167 passed in 241.26s (0:04:01)

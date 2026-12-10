@@ -33,7 +33,7 @@ For the [real-session browser checks](../frontend/README.md#real-cookie-session-
 
 ```sh
 uv run --frozen ruff check .
-uv run --frozen mypy app
+uv run --frozen mypy app tests
 uv run --frozen python -m pytest
 uv build --no-build-isolation
 ```
@@ -761,7 +761,7 @@ and storage on exit.
 
 ## QA-01 reproducible verification
 
-The CI workflow `.github/workflows/verification.yml` uses fresh checkout/frozen uv and pnpm installs, strict application mypy, full Ruff and pytest, production frontend lint/types/unit/build and native browser tests. Test fixtures are exercised by pytest; they are not currently a strict-mypy target (the historical README command including tests reports existing fixture typing debt). No mypy application rule is disabled.
+The CI workflow `.github/workflows/verification.yml` uses fresh checkout/frozen uv and pnpm installs, strict application and test/harness mypy, full Ruff and pytest, production frontend lint/types/unit/build and native browser tests. All180 application and test/harness files are checked by strict mypy; Celery/Kombu dev stubs supply library types, and no strict rule is disabled. Starlette TestClient uses the supported httpx2 dev dependency; no deprecation filter hides its old httpx warning.
 
 Every implemented runtime operation is checked by `docs/api/check_runtime_contract.py`; the existing generated-client slice has its own `--check`. Migration runs are explicit operator/CI commands, never API/worker startup side effects. QA-01.02 adds empty/prior-schema and transactional-failure recovery checks; release/deployment remains QA-05.
 
@@ -774,3 +774,5 @@ Before release, verify the environment, reviewed backup/restore availability and
 On failure, keep new traffic/workers stopped. Inspect actual Alembic revision and DDL/data state. Only after verifying clean transactional rollback and old-artifact compatibility may the operator return to the old deployment or apply a reviewed forward fix. Partial/nontransactional/unknown state requires quarantine and the approved coherent restore/forward-fix plan; never blindly retry or downgrade. Tests inject transactional DDL failure, verify the prior revision and absence of partial DDL, then explicitly perform the forward retry.
 
 Compatibility evidence is bounded: all48 revisions on an empty isolated schema, prior47 to48 with retained account/department data, current API CSRF before/after and actual worker SLA/notification task after upgrade. Full PostgreSQL/Redis regression and native production frontend browser checks complement those cases. This does not certify every historical binary against every schema or authorize zero-downtime deployment; incompatible future migrations need their own release plan.
+
+The release wheel bundles Alembic configuration and all48 migration revisions under app/_release. The installed-wheel test runs outside the source checkout against an isolated PostgreSQL schema, reusing frozen third-party dependencies and asserting the imported app comes from the installed wheel. This complements checkout-based migration checks; no production upgrade is implied.

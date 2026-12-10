@@ -38,7 +38,7 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [QA-02](05-acceptance.md#qa-02), [QA-03](05-acceptance.md#qa-03) through the exact leaf dependencies. [Criterion owners and closure](package-task-coverage.md#qa-01).
 
-**Technical handoff 2026-12-10:** QA-01.01/.02 review; Parent EPIC_IN_PROGRESS, PO pending. Local clean build/contracts and migration compatibility complete; Linux167 pass/0 skip, native14 browser cases. Hosted CI not-run. [FINAL REPORT](workflow/task-history.md#task-qa-01-02-attempt-01). No QA-02 started.
+**Technical handoff 2026-12-11:** QA-01.01/.02 review, Parent EPIC_IN_PROGRESS, PO pending. Hosted CI48612407434 success on source43f14fd;strict180 app+tests,Linux backend168/0skip/no warnings,frontend137/native14;installed-wheel migration6 cases verified. Earlier typing/warning/CI gaps resolved. [Latest FINAL REPORT](workflow/task-history.md#task-qa-01-01-attempt-03). No QA-02 started.
 
 <a id="qa-02"></a>
 
