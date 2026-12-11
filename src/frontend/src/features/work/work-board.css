@@ -163,3 +163,9 @@
   width: auto;
   min-height: auto;
 }
+
+.work-card > details > summary {
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+}

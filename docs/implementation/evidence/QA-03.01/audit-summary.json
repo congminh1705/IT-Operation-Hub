@@ -1,0 +1,405 @@
+[
+  {
+    "file": "ADMIN-1440-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "ADMIN-1440-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "ADMIN-1440-profile-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "ADMIN-1440-work-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "ADMIN-320-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "ADMIN-320-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "ADMIN-320-profile-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "ADMIN-320-work-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "ADMIN-390-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "ADMIN-390-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "ADMIN-390-profile-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "ADMIN-390-work-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "ADMIN-768-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "ADMIN-768-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "ADMIN-768-profile-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "ADMIN-768-work-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "ADMIN-zoom200-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "IT_MANAGER-1440-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "IT_MANAGER-1440-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "IT_MANAGER-1440-profile-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "IT_MANAGER-1440-work-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "IT_MANAGER-320-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "IT_MANAGER-320-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "IT_MANAGER-320-profile-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "IT_MANAGER-320-work-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "IT_MANAGER-390-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "IT_MANAGER-390-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "IT_MANAGER-390-profile-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "IT_MANAGER-390-work-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "IT_MANAGER-768-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "IT_MANAGER-768-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "IT_MANAGER-768-profile-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "IT_MANAGER-768-work-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "IT_MANAGER-zoom200-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "login-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "populated-ticket-form-320-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "populated-work-list-320-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "REQUESTER-1440-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "REQUESTER-1440-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "REQUESTER-1440-profile-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "REQUESTER-1440-tickets-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "REQUESTER-320-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "REQUESTER-320-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "REQUESTER-320-profile-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "REQUESTER-320-tickets-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "REQUESTER-390-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "REQUESTER-390-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "REQUESTER-390-profile-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "REQUESTER-390-tickets-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "REQUESTER-768-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "REQUESTER-768-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "REQUESTER-768-profile-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "REQUESTER-768-tickets-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "REQUESTER-zoom200-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "TECHNICIAN-1440-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "TECHNICIAN-1440-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "TECHNICIAN-1440-profile-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "TECHNICIAN-1440-work-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "TECHNICIAN-320-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "TECHNICIAN-320-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "TECHNICIAN-320-profile-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "TECHNICIAN-320-work-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "TECHNICIAN-390-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "TECHNICIAN-390-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "TECHNICIAN-390-profile-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "TECHNICIAN-390-work-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "TECHNICIAN-768-assistant-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "TECHNICIAN-768-dashboard-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "TECHNICIAN-768-profile-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  },
+  {
+    "file": "TECHNICIAN-768-work-axe.json",
+    "violations": 0,
+    "manual_rules": [
+      "color-contrast"
+    ]
+  },
+  {
+    "file": "TECHNICIAN-zoom200-axe.json",
+    "violations": 0,
+    "manual_rules": []
+  }
+]

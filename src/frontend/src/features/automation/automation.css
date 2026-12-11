@@ -86,6 +86,13 @@
   gap: 8px;
   flex-wrap: wrap;
 }
+.automation-panel > a,
+.automation-actions > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 4px;
+}
 .automation [role="alert"] {
   color: #90283e;
 }

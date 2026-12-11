@@ -24370,3 +24370,78 @@ Exact reproduction commands and environment boundaries: [QA-02.01](../evidence/Q
 - Verify PR and remind PO review/merge;QA-03 starts only after verified merge/readiness and another assignment.
 
 **Git delivery verified:** Acceptance commit f32f9068258e7f0e3c202f1da208b24ac27f0995 pushed. [Parent PR #98](https://github.com/congminh1705/IT-Operation-Hub/pull/98) created into main from phase-d/qa-02-authorization-recovery;state open,not merged. Published Vietnamese report follows all eight required sections;latest PR checks are separate from the previously successful CI. PR-link documentation commit follows. PO review/merge required before any newly assigned QA-03 work.
+
+<a id="task-qa-03-01-attempt-01"></a>
+
+### QA-03.01 — Attempt 01 — 2026-12-11T23:49:12+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-03.01/attempt-01
+- Task: [task specification](../tasks/QA-03.01.md)
+- Parent / phase: QA-03 / D
+- Executor: Codex
+- Started at / ended at: 2026-12-11T23:49:12+07:00; session handoff timestamp, underlying command times in logs.
+- State before / after: pending / review
+- Previous attempt / correction: none; first attempt; failed initial checks retained.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: whole Parent QA-03, sequential child verification.
+- Delivered this attempt: Production Chrome/native PostgreSQL18 browser tests pass50.4s;four roles at320/390/768/1440,layout zoom200%,skip link/mobile dialog focus trap/return,reduced motion,password selection;native ticket creation,two-task dependency plan activation and board command access at320px.71 axe audits have0 violations;axe incomplete contrast entries retained.
+- Incomplete scope / deviations: No known open functional defect in executed scope. Axe incomplete color-contrast on gradient/pseudo/obscured content remains a tool/manual-review limitation,not a PASS certification;visual inspection does not replace full contrast or screen-reader certification.200% uses CSS layout zoom plus320px reflow,not OS/browser-chrome automation. No physical device test. PO joint review pending.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/e2e/real-qa03-accessibility.spec.ts;package.json;pnpm-lock.yaml | Native QA journeys and pinned axe4.14.1 | Responsive/accessibility verification |
+| src/frontend/src/features/automation/automation.css;src/frontend/src/features/work/work-board.css | min44px link/summary targets | Fix observed WCAG target-size defects |
+| src/backend/tests/real_auth_browser.py | Seed ticket catalog for real-qa03 suites | Native test fixture setup |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Owned Parent criterion | Task scope exercised on actual application/environment | Production Chrome/native PostgreSQL18 browser tests pass50.4s;four roles at320/390/768/1440,layout zoom200%,skip link/mobile dialog focus trap/return,reduced motion,password selection;native ticket creation,two-task dependency plan activation and board command access at320px.71 axe audits have0 violations;axe incomplete contrast entries retained. | pass for executed scope; limits below | [Evidence](../evidence/QA-03.01/) |
+| Phase/design boundary | Preserve approved UI; no production certification | Scoped changes and synthetic data only | pass | Source diff and evidence |
+| PO acceptance | Explicit PO verdict before DONE | Not yet given | not-run/pending | Board review |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python tests/real_auth_browser.py e2e/real-qa03-accessibility.spec.ts --reporter=line | Actual native journeys |18 passed50.4s;see browser-final.log | pass |
+| src/frontend | ITOH_AUTH_MODE=real ITOH_BACKEND_ORIGIN=http://127.0.0.1:8101 pnpm build;pnpm typecheck;pnpm lint;pnpm test | Production/types/static/unit | build/typecheck/lint pass;137 unit pass;initial missing-origin typegen failure disclosed | pass after rerun |
+| Browser captures | Agent visually inspected mobile assistant and dependency list plus approved05-ai reference | Usable task surfaces,preserved system | Native role/empty state differs from static DEMO;no redesign;dependency labels and main controls visible | pass scoped inspection |
+| Physical device/assistive technology | Real hardware/screen-reader/full WCAG certification | Separate explicit evidence | Not performed;emulated Chrome and axe are bounded checks | not-run |
+
+#### 6. Review
+
+- Type / reviewer: agent self-review and browser evidence inspection; not independent certification or PO acceptance.
+- Findings / resolution: Initial17-case run9 pass/8 fail due dashboard target-size;scoped CSS min44px fix then17 pass. Populated board exposed4 undersized summary targets;scoped min44px fix,full18 pass. No axe rule exclusions. Captures inspected for mobile reflow and textual dependency list;Mac/Teal preserved. Skill context engine unavailable;existing design/task context used. Initial typegen lacked backend origin;rerun with explicit real origin passes.
+
+#### 7. Remaining blockers and decisions
+
+- No known open functional defect in executed scope. Axe incomplete color-contrast on gradient/pseudo/obscured content remains a tool/manual-review limitation,not a PASS certification;visual inspection does not replace full contrast or screen-reader certification.200% uses CSS layout zoom plus320px reflow,not OS/browser-chrome automation. No physical device test. PO joint review pending.
+- QA-04/QA-05 and production gates are not accepted by this task.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/QA-03.01.md#6-evidence-and-handoff)
+- Logs/screenshots/measurements: [evidence directory](../evidence/QA-03.01/).
+- Git: branch phase-d/qa-03-accessibility-performance, baseline63ddeb5 after PR98 verified merged; separate child commit follows this report, remote SHA verified after push.
+- No persistent new DEMO server/accounts; native browser uses localhost3101/API8101 and random-password synthetic accounts, isolated schemas dropped after run.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated with this report.
+- Execution-board: QA-03.01 review, Owner PO; Parent EPIC_IN_PROGRESS.
+- Current-context: latest result and this anchor updated.
+- Historical records unchanged; no separate report Markdown.
+
+#### 10. Next step
+
+- QA-03.02 under authorized sequential Parent flow after .01 checks pass;joint PO review after all children.
+- No DONE or Parent PR before PO acceptance; no QA-04 implementation.

@@ -1,0 +1,151 @@
+{
+  "ADMIN-1440-dashboard-axe.json": [
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "targets": [
+        [
+          ".automation-panel:nth-child(1) > a[href$=\"assistant\"]"
+        ],
+        [
+          ".automation-actions > a:nth-child(1)"
+        ]
+      ]
+    }
+  ],
+  "ADMIN-320-dashboard-axe.json": [
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "targets": [
+        [
+          ".automation-panel:nth-child(1) > a[href$=\"assistant\"]"
+        ],
+        [
+          ".automation-actions > a:nth-child(1)"
+        ]
+      ]
+    }
+  ],
+  "ADMIN-390-dashboard-axe.json": [
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "targets": [
+        [
+          ".automation-panel:nth-child(1) > a[href$=\"assistant\"]"
+        ],
+        [
+          ".automation-actions > a:nth-child(1)"
+        ]
+      ]
+    }
+  ],
+  "ADMIN-768-dashboard-axe.json": [
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "targets": [
+        [
+          ".automation-panel:nth-child(1) > a[href$=\"assistant\"]"
+        ],
+        [
+          ".automation-actions > a:nth-child(1)"
+        ]
+      ]
+    }
+  ],
+  "ADMIN-zoom200-axe.json": [],
+  "IT_MANAGER-1440-dashboard-axe.json": [
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "targets": [
+        [
+          ".automation-panel:nth-child(1) > a[href$=\"assistant\"]"
+        ],
+        [
+          ".automation-actions > a:nth-child(1)"
+        ]
+      ]
+    }
+  ],
+  "IT_MANAGER-320-dashboard-axe.json": [
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "targets": [
+        [
+          ".automation-panel:nth-child(1) > a[href$=\"assistant\"]"
+        ],
+        [
+          ".automation-actions > a:nth-child(1)"
+        ]
+      ]
+    }
+  ],
+  "IT_MANAGER-390-dashboard-axe.json": [
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "targets": [
+        [
+          ".automation-panel:nth-child(1) > a[href$=\"assistant\"]"
+        ],
+        [
+          ".automation-actions > a:nth-child(1)"
+        ]
+      ]
+    }
+  ],
+  "IT_MANAGER-768-dashboard-axe.json": [
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "targets": [
+        [
+          ".automation-panel:nth-child(1) > a[href$=\"assistant\"]"
+        ],
+        [
+          ".automation-actions > a:nth-child(1)"
+        ]
+      ]
+    }
+  ],
+  "IT_MANAGER-zoom200-axe.json": [],
+  "login-axe.json": [],
+  "REQUESTER-1440-assistant-axe.json": [],
+  "REQUESTER-1440-dashboard-axe.json": [],
+  "REQUESTER-1440-profile-axe.json": [],
+  "REQUESTER-1440-tickets-axe.json": [],
+  "REQUESTER-320-assistant-axe.json": [],
+  "REQUESTER-320-dashboard-axe.json": [],
+  "REQUESTER-320-profile-axe.json": [],
+  "REQUESTER-320-tickets-axe.json": [],
+  "REQUESTER-390-assistant-axe.json": [],
+  "REQUESTER-390-dashboard-axe.json": [],
+  "REQUESTER-390-profile-axe.json": [],
+  "REQUESTER-390-tickets-axe.json": [],
+  "REQUESTER-768-assistant-axe.json": [],
+  "REQUESTER-768-dashboard-axe.json": [],
+  "REQUESTER-768-profile-axe.json": [],
+  "REQUESTER-768-tickets-axe.json": [],
+  "REQUESTER-zoom200-axe.json": [],
+  "TECHNICIAN-1440-assistant-axe.json": [],
+  "TECHNICIAN-1440-dashboard-axe.json": [],
+  "TECHNICIAN-1440-profile-axe.json": [],
+  "TECHNICIAN-1440-work-axe.json": [],
+  "TECHNICIAN-320-assistant-axe.json": [],
+  "TECHNICIAN-320-dashboard-axe.json": [],
+  "TECHNICIAN-320-profile-axe.json": [],
+  "TECHNICIAN-320-work-axe.json": [],
+  "TECHNICIAN-390-assistant-axe.json": [],
+  "TECHNICIAN-390-dashboard-axe.json": [],
+  "TECHNICIAN-390-profile-axe.json": [],
+  "TECHNICIAN-390-work-axe.json": [],
+  "TECHNICIAN-768-assistant-axe.json": [],
+  "TECHNICIAN-768-dashboard-axe.json": [],
+  "TECHNICIAN-768-profile-axe.json": [],
+  "TECHNICIAN-768-work-axe.json": [],
+  "TECHNICIAN-zoom200-axe.json": []
+}

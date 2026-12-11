@@ -1,0 +1,217 @@
+{
+  "url": "http://127.0.0.1:3101/work?scope=work",
+  "timestamp": "2026-12-11T16:45:06.853Z",
+  "testEngine": {
+    "name": "axe-core",
+    "version": "4.14.1"
+  },
+  "violations": [
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "tags": [
+        "cat.sensory-and-visual-cues",
+        "wcag22aa",
+        "wcag258",
+        "EN-301-549v4",
+        "EN-9.2.5.8"
+      ],
+      "description": "Ensure touch targets have sufficient size and space",
+      "help": "All touch targets must be 24px large, or leave sufficient space",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "target-size",
+              "data": {
+                "minSize": 24,
+                "width": 220,
+                "height": 21
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Target has insufficient size (220px by 21px, should be at least 24px by 24px)"
+            },
+            {
+              "id": "target-offset",
+              "data": {
+                "closestOffset": 18,
+                "minOffset": 24
+              },
+              "relatedNodes": [
+                {
+                  "html": "<summary>C\u1eadp nh\u1eadt c\u00f4ng vi\u1ec7c</summary>",
+                  "target": [
+                    ".work-card:nth-child(1) > details:nth-child(6) > summary"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px."
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<summary>Ph\u00e2n c\u00f4ng c\u00f4ng vi\u1ec7c</summary>",
+          "target": [
+            ".work-card:nth-child(1) > details:nth-child(5) > summary"
+          ],
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (220px by 21px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px."
+        },
+        {
+          "any": [
+            {
+              "id": "target-size",
+              "data": {
+                "minSize": 24,
+                "width": 220,
+                "height": 21
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Target has insufficient size (220px by 21px, should be at least 24px by 24px)"
+            },
+            {
+              "id": "target-offset",
+              "data": {
+                "closestOffset": 18,
+                "minOffset": 24
+              },
+              "relatedNodes": [
+                {
+                  "html": "<summary>Ph\u00e2n c\u00f4ng c\u00f4ng vi\u1ec7c</summary>",
+                  "target": [
+                    ".work-card:nth-child(1) > details:nth-child(5) > summary"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px."
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<summary>C\u1eadp nh\u1eadt c\u00f4ng vi\u1ec7c</summary>",
+          "target": [
+            ".work-card:nth-child(1) > details:nth-child(6) > summary"
+          ],
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (220px by 21px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px."
+        },
+        {
+          "any": [
+            {
+              "id": "target-size",
+              "data": {
+                "minSize": 24,
+                "width": 220,
+                "height": 21
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Target has insufficient size (220px by 21px, should be at least 24px by 24px)"
+            },
+            {
+              "id": "target-offset",
+              "data": {
+                "closestOffset": 18,
+                "minOffset": 24
+              },
+              "relatedNodes": [
+                {
+                  "html": "<summary>C\u1eadp nh\u1eadt c\u00f4ng vi\u1ec7c</summary>",
+                  "target": [
+                    ".work-card:nth-child(2) > details:nth-child(6) > summary"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px."
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<summary>Ph\u00e2n c\u00f4ng c\u00f4ng vi\u1ec7c</summary>",
+          "target": [
+            ".work-card:nth-child(2) > details:nth-child(5) > summary"
+          ],
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (220px by 21px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px."
+        },
+        {
+          "any": [
+            {
+              "id": "target-size",
+              "data": {
+                "minSize": 24,
+                "width": 220,
+                "height": 21
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Target has insufficient size (220px by 21px, should be at least 24px by 24px)"
+            },
+            {
+              "id": "target-offset",
+              "data": {
+                "closestOffset": 18,
+                "minOffset": 24
+              },
+              "relatedNodes": [
+                {
+                  "html": "<summary>Ph\u00e2n c\u00f4ng c\u00f4ng vi\u1ec7c</summary>",
+                  "target": [
+                    ".work-card:nth-child(2) > details:nth-child(5) > summary"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px."
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<summary>C\u1eadp nh\u1eadt c\u00f4ng vi\u1ec7c</summary>",
+          "target": [
+            ".work-card:nth-child(2) > details:nth-child(6) > summary"
+          ],
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (220px by 21px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px."
+        }
+      ]
+    }
+  ],
+  "incomplete": [],
+  "passedRules": [
+    "aria-allowed-attr",
+    "aria-conditional-attr",
+    "aria-deprecated-role",
+    "aria-hidden-body",
+    "aria-hidden-focus",
+    "aria-prohibited-attr",
+    "aria-required-attr",
+    "aria-roles",
+    "aria-valid-attr-value",
+    "aria-valid-attr",
+    "avoid-inline-spacing",
+    "button-name",
+    "bypass",
+    "color-contrast",
+    "document-title",
+    "duplicate-id-aria",
+    "form-field-multiple-labels",
+    "html-has-lang",
+    "html-lang-valid",
+    "image-alt",
+    "label",
+    "link-name",
+    "list",
+    "listitem",
+    "meta-viewport",
+    "nested-interactive",
+    "summary-name",
+    "target-size"
+  ]
+}

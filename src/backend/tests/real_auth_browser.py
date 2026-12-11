@@ -191,6 +191,7 @@ def run() -> int:
             int(
                 any(
                     "real-ticket" in arg
+                    or "real-qa03" in arg
                     or "real-report" in arg
                     or "real-monitoring" in arg
                     or "real-work" in arg
