@@ -24520,3 +24520,77 @@ Exact reproduction commands and environment boundaries: [QA-02.01](../evidence/Q
 
 - QA-03.03 performance/scan-lag measurement now eligible after .02 checks pass.
 - No DONE or Parent PR before PO acceptance; no QA-04 implementation.
+
+<a id="task-qa-03-03-attempt-01"></a>
+
+### QA-03.03 — Attempt 01 — 2026-12-12T00:04:53+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-03.03/attempt-01
+- Task: [task specification](../tasks/QA-03.03.md)
+- Parent / phase: QA-03 / D
+- Executor: Codex
+- Started at / ended at: 2026-12-12T00:04:53+07:00; session handoff timestamp, underlying command times in logs.
+- State before / after: pending / review
+- Previous attempt / correction: none; first attempt; failed initial checks retained.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: whole Parent QA-03, sequential child verification.
+- Delivered this attempt: Measured local20-session HTTP read p95 567.469ms (100 samples),write p95 749.576ms (40),within provisional2s/3s targets.12 Redis queue samples p95 15.983ms;14 scans p95 21.216ms;two actual periodic starts60.000139s apart. One controlled overdue ticket detected5.205s after crossing (n1,not statistical latency certification);65s stale freshness becomes fresh after worker. No API/DTO/migration change.
+- Incomplete scope / deviations: Hosted final source regression pending before final Parent handoff. NFR11 remains provisional/local,not production SLO. HTTP warm API/database,loopback,seeded authenticated sessions excludes login hashing/TLS/WAN/live AI;scan measured after HTTP load on100 tickets. Two periodic deliveries provide one interval,not interval p95;one forced overdue ticket is n1. No fresh backup/restore/live model/physical-device/full WCAG certification.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/qa03_performance.py | Explicit isolated HTTP/Redis benchmark,raw samples,nearest-rank stats,actual beat | NFR10/11/12 measurement |
+| .github/workflows/verification.yml | Add native QA-03 suites and explicit benchmark to CI | Repeat actual acceptance checks on Linux |
+| src/frontend/e2e/real-qa03-accessibility.spec.ts;real-qa03-resilience.spec.ts | Optional ITOH_QA03_EVIDENCE output | Archive current CI evidence outside historical task evidence |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Owned Parent criterion | Task scope exercised on actual application/environment | Measured local20-session HTTP read p95 567.469ms (100 samples),write p95 749.576ms (40),within provisional2s/3s targets.12 Redis queue samples p95 15.983ms;14 scans p95 21.216ms;two actual periodic starts60.000139s apart. One controlled overdue ticket detected5.205s after crossing (n1,not statistical latency certification);65s stale freshness becomes fresh after worker. No API/DTO/migration change. | pass for executed scope; limits below | [Evidence](../evidence/QA-03.03/) |
+| Phase/design boundary | Preserve approved UI; no production certification | Scoped changes and synthetic data only | pass | Source diff and evidence |
+| PO acceptance | Explicit PO verdict before DONE | Not yet given | not-run/pending | Board review |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | ITOH_TEST_DATABASE_URL=<PG55433> ITOH_TEST_REDIS_URL=<isolated test Redis> .venv-qa01/Scripts/python.exe tests/qa03_performance.py | Record actual dataset/concurrency/raw samples/p95/queue/scan | Exit0;140 HTTP requests successful;14 scans;provisional read/write targets met | pass |
+| src/backend | python -m ruff check app tests;python -m mypy app tests | Full backend static checks | Ruff pass;strict182 pass | pass |
+| GitHub | Expanded frozen verification workflow incl QA-03 native browser and measurement | Fresh Linux regression on submitted source | New code commit/run follows;not yet claimed pass | not-run/pending |
+
+#### 6. Review
+
+- Type / reviewer: agent self-review and browser evidence inspection; not independent certification or PO acceptance.
+- Findings / resolution: Actual HTTP benchmark and independent Redis worker/beat ran successfully;no production performance claim.20 session barrier,100 reads/40 writes on60 initial tickets/30 assets;40 writes yielded100 tickets,not duplicate effects.12 direct queue jobs plus2 actual60s periodic scans. Initial local static harness errors (unbound loop capture/type config and wrong root mypy cwd) corrected;strict182 pass. CI expanded to run all QA-03 browser flows and performance on frozen Linux source;new hosted run pending.
+
+#### 7. Remaining blockers and decisions
+
+- Hosted final source regression pending before final Parent handoff. NFR11 remains provisional/local,not production SLO. HTTP warm API/database,loopback,seeded authenticated sessions excludes login hashing/TLS/WAN/live AI;scan measured after HTTP load on100 tickets. Two periodic deliveries provide one interval,not interval p95;one forced overdue ticket is n1. No fresh backup/restore/live model/physical-device/full WCAG certification.
+- QA-04/QA-05 and production gates are not accepted by this task.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/QA-03.03.md#6-evidence-and-handoff)
+- Logs/screenshots/measurements: [evidence directory](../evidence/QA-03.03/).
+- Git: branch phase-d/qa-03-accessibility-performance, baseline63ddeb5 after PR98 verified merged; separate child commit follows this report, remote SHA verified after push.
+- No persistent new DEMO server/accounts; native browser uses localhost3101/API8101 and random-password synthetic accounts, isolated schemas dropped after run.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated with this report.
+- Execution-board: QA-03.03 review, Owner PO; Parent EPIC_IN_PROGRESS.
+- Current-context: latest result and this anchor updated.
+- Historical records unchanged; no separate report Markdown.
+
+#### 10. Next step
+
+- Verify hosted final-source full regression and save actual CI evidence;then joint PO review of QA-03;do not start QA-04.
+- No DONE or Parent PR before PO acceptance; no QA-04 implementation.

@@ -5,7 +5,10 @@ import { resolve } from "node:path";
 test.skip(
   !process.env.ITOH_REAL_E2E_PASSWORD || process.env.ITOH_AUTH_MODE !== "real",
 );
-const evidence = resolve("../../docs/implementation/evidence/QA-03.02");
+const evidence = resolve(
+  process.env.ITOH_QA03_EVIDENCE ??
+    "../../docs/implementation/evidence/QA-03.02",
+);
 mkdirSync(evidence, { recursive: true });
 async function login(page: Page, role = "requester") {
   await page.goto("/login");

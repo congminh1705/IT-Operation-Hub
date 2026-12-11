@@ -1,0 +1,10 @@
+{
+  "cwd": "src/backend",
+  "command": "ITOH_TEST_DATABASE_URL=<isolated PostgreSQL55433> ITOH_TEST_REDIS_URL=<test Redis> .venv-qa01/Scripts/python.exe tests/qa03_performance.py",
+  "checks": [
+    "python -m ruff check app tests",
+    "python -m mypy app tests"
+  ],
+  "cleanup": "random qa03_perf_ schema dropped;random Redis global_keyprefix and queue;temporary beat file removed",
+  "scope": "warm loopback API benchmark,not productionSLO;source CI will rerun with exact frozen tools"
+}

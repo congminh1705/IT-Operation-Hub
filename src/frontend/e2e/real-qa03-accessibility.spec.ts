@@ -7,7 +7,10 @@ import { pathToFileURL } from "node:url";
 test.skip(
   !process.env.ITOH_REAL_E2E_PASSWORD || process.env.ITOH_AUTH_MODE !== "real",
 );
-const evidence = resolve("../../docs/implementation/evidence/QA-03.01");
+const evidence = resolve(
+  process.env.ITOH_QA03_EVIDENCE ??
+    "../../docs/implementation/evidence/QA-03.01",
+);
 mkdirSync(evidence, { recursive: true });
 
 async function login(page: Page, role: string) {
