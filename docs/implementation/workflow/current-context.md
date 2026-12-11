@@ -9,6 +9,9 @@ authority: derived
 
 # Current task context
 
+QA-02.02 review: 14 integrated Linux tests passed with PostgreSQL/Redis;includes actual SIGKILL after commit before ACK,broker unavailable/recovery,two concurrent domain sessions,capacity revalidation,stale approvals and synthetic invalid/timeout/cancellation/quota branches. No skips or warnings. All assertions use persisted native facts,not model-text success. [Latest report](task-history.md#task-qa-02-02-attempt-01). Linux Python3.13.18 supplemental environment from frozen lock;provider transport controlled synthetic,no live AI. Core/manual continuity remains QA-02.03. No application defect observed in this scoped run. Next: QA-02.03 under whole-Parent authorization;joint PO acceptance later.
+
+
 QA-02.01 review: 34 authorization cases pass;12 audience cases pass/1 Redis skip;2 notification cases pass after setting Redis, closing the skipped branch. Source recheck and revocation during provider wait use controlled synthetic transport with actual PostgreSQL/current ACL; direct API assertions enforce role,scope and safe projections. [Latest report](task-history.md#task-qa-02-01-attempt-01). Initial infrastructure run:2 pass/32 setup errors because PG container was stopped; preserved initial-environment-failure.log, restarted existing containers/volumes and reran. No live-model or new persistent UI environment. Parent concurrency/recovery and core continuity still belong to .02/.03. Next: QA-02.02 under authorized whole-Parent sequence; no PO DONE yet.
 
 

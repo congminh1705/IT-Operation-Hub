@@ -24037,3 +24037,75 @@ Notes on unsuccessful diagnostics: TEMP environment had lost typing marker files
 
 - QA-02.02 under authorized whole-Parent sequence; no PO DONE yet.
 - Only whole-Parent authorized sequence; final joint PO acceptance required before DONE.
+
+<a id="task-qa-02-02-attempt-01"></a>
+
+### QA-02.02 ? Attempt 01 ? 2026-12-11T22:48:12+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-02.02/attempt-01
+- Task: [specification](../tasks/QA-02.02.md)
+- Parent / phase: QA-02 / D
+- Executor: Codex
+- Started at / ended at: this session after verified PR97 merge / 2026-12-11T22:48:12+07:00.
+- State before / after: pending / review, through in-progress.
+- Previous attempt / correction: none; baseline d33e7c6, branch phase-d/qa-02-authorization-recovery. Whole Parent authorized.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Concurrent native commands,stale approvals,broker/postcommit recovery and invalid/timeout provider outcomes.
+- Delivered: 14 integrated Linux tests passed with PostgreSQL/Redis;includes actual SIGKILL after commit before ACK,broker unavailable/recovery,two concurrent domain sessions,capacity revalidation,stale approvals and synthetic invalid/timeout/cancellation/quota branches. No skips or warnings. All assertions use persisted native facts,not model-text success.
+- Incomplete scope / deviations: Linux Python3.13.18 supplemental environment from frozen lock;provider transport controlled synthetic,no live AI. Core/manual continuity remains QA-02.03. No application defect observed in this scoped run.
+- Reused established service fixtures and native API assertions; new execution evidence rather than claiming historical passes. No redesign, model-network call or production deployment.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| docs/implementation/evidence/QA-02.02/ | JUnit/logs and case-matrix.json | Actual regression evidence with named cases |
+| docs/implementation/tasks/QA-02.02.md; workflow records | Current review state/report link | Honest handoff |
+| Application source | No change unless a separately recorded defect requires it | Verification-only scope |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Two-session capacity/claim/asset issue;approval revalidation;outbox/broker recovery;actual Linux SIGKILL;provider/budget failure | Actual native/service checks pass | {'tests': 14, 'failures': 0, 'errors': 0, 'skipped': 0} | pass executed; skip separate | [concurrency-junit.xml](../evidence/QA-02.02/concurrency-junit.xml) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv-qa01/Scripts/python.exe -m pytest selected established suites -q --junitxml=../../docs/implementation/evidence/QA-02.02/<artifact>; actual module identities in case-matrix.json and JUnit | Native PostgreSQL/Redis cases | Counts and skipped/failed cases explicitly in section4; artifacts retain exact test identities | pass executed only |
+| Source/context | Read Parent criteria, task card, permissions, named test source via CodeGraph/bounded fallback | Checks match scope and no hidden client grants | Native session/authorization/domain checks, controlled synthetic accounts/provider transport | pass inspection |
+| PO / production / live model | Separate acceptance/authorization | No fabricated result | Not performed in verification session | not-run |
+
+#### 6. Review
+
+- Codex self-review; PO acceptance pending, not DONE.
+- Preserve actual failure/skip history; synthetic transport does not prove live provider quality.
+- Linux Python3.13.18 supplemental environment from frozen lock;provider transport controlled synthetic,no live AI. Core/manual continuity remains QA-02.03. No application defect observed in this scoped run.
+
+#### 7. Remaining blockers and decisions
+
+- No failed scoped check after completed reruns in this handoff; unrun Parent outcomes remain explicit.
+- PO joint review after whole Parent; no next Parent or deployment.
+
+#### 8. Artifacts and evidence
+
+- [Case matrix](../evidence/QA-02.02/case-matrix.json), JUnit/logs in same directory; [task card](../tasks/QA-02.02.md#6-evidence-and-handoff).
+- Branch phase-d/qa-02-authorization-recovery; baseline d33e7c6 after PR97 verified merged. Scoped commit/push recorded after execution.
+- Linux Python3.13.18 supplemental environment from frozen lock;provider transport controlled synthetic,no live AI. Core/manual continuity remains QA-02.03. No application defect observed in this scoped run.
+
+#### 9. Execution record synchronization
+
+- QA-02.02 review; Owner PO. Parent EPIC_IN_PROGRESS, no early DONE.
+- Current-context/card/board synchronized; original card scope sections1?5 unchanged.
+- Existing evidence retained; no separate Markdown report/PR file.
+
+#### 10. Next step
+
+- QA-02.03 under whole-Parent authorization;joint PO acceptance later.
+- Only whole-Parent authorized sequence; final joint PO acceptance required before DONE.
