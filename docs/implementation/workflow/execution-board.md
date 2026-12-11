@@ -26,7 +26,7 @@ QA-01.01 and QA-01.02 are **DONE**, Parent **EPIC_DONE** after PO acceptance2026
 
 
 
-All **88 work packages are decomposed into 230 executable tasks**: **63 frontend (A), 137 decisions/services (B), 16 real integration (C), and 14 acceptance/recovery (D)**. Execution states are **224 done**, **6 pending**. [PRE-02, PRE-03, PRE-04 and FND-02 are EPIC_DONE in the package registry](../README.md#4-task-tracker). Owner is **PO** for every task. AI Agent support is documented in the workflow; the board has no Executor column.
+All **88 work packages are decomposed into 230 executable tasks**: **63 frontend (A), 137 decisions/services (B), 16 real integration (C), and 14 acceptance/recovery (D)**. Execution states are **224 done**, **1 review**, **1 in-progress**, **4 pending**. [PRE-02, PRE-03, PRE-04 and FND-02 are EPIC_DONE in the package registry](../README.md#4-task-tracker). Owner is **PO** for every task. AI Agent support is documented in the workflow; the board has no Executor column.
 
 The [package registry](../README.md#4-task-tracker) holds epic state; this board alone holds task state and PO ownership. Use the [task workflow](task-workflow.md). [Parent coverage and closure](../package-task-coverage.md) maps every parent criterion to outputs and names any external integration evidence. Package readiness means defined scope; dependencies, affected decisions and future coding authorization still gate execution.
 
@@ -277,8 +277,8 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [QA-03.01](../tasks/QA-03.01.md) | [QA-03](../05-acceptance.md#qa-03) | Verify responsive keyboard and accessibility journeys | [QA-01.02](../tasks/QA-01.02.md) | PO | done |
 | [QA-03.02](../tasks/QA-03.02.md) | [QA-03](../05-acceptance.md#qa-03) | Verify preserved input, polling and workspace interaction | [QA-03.01](../tasks/QA-03.01.md) | PO | done |
 | [QA-03.03](../tasks/QA-03.03.md) | [QA-03](../05-acceptance.md#qa-03) | Measure environment-specific performance and scan lag | [QA-03.02](../tasks/QA-03.02.md) | PO | done |
-| [QA-04.01](../tasks/QA-04.01.md) | [QA-04](../05-acceptance.md#qa-04) | Execute full native business acceptance journeys | [QA-02.03](../tasks/QA-02.03.md), [QA-03.03](../tasks/QA-03.03.md) | PO | pending |
-| [QA-04.02](../tasks/QA-04.02.md) | [QA-04](../05-acceptance.md#qa-04) | Complete real-model RAG and assistant scenario evidence | [QA-04.01](../tasks/QA-04.01.md) | PO | pending |
+| [QA-04.01](../tasks/QA-04.01.md) | [QA-04](../05-acceptance.md#qa-04) | Execute full native business acceptance journeys | [QA-02.03](../tasks/QA-02.03.md), [QA-03.03](../tasks/QA-03.03.md) | PO | review |
+| [QA-04.02](../tasks/QA-04.02.md) | [QA-04](../05-acceptance.md#qa-04) | Complete real-model RAG and assistant scenario evidence | [QA-04.01](../tasks/QA-04.01.md) | PO | in-progress |
 | [QA-04.03](../tasks/QA-04.03.md) | [QA-04](../05-acceptance.md#qa-04) | Reconcile every acceptance gate and outstanding defect | [QA-04.02](../tasks/QA-04.02.md) | PO | pending |
 | [QA-05.01](../tasks/QA-05.01.md) | [QA-05](../05-acceptance.md#qa-05) | Rehearse clean setup and controlled release startup | [QA-04.03](../tasks/QA-04.03.md), [PRE-04.02](../tasks/PRE-04.02.md) | PO | pending |
 | [QA-05.02](../tasks/QA-05.02.md) | [QA-05](../05-acceptance.md#qa-05) | Rehearse isolated database and private-file restore | [QA-05.01](../tasks/QA-05.01.md) | PO | pending |

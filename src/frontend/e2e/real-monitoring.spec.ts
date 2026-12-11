@@ -1,3 +1,4 @@
+import { nativeEvidenceDir } from "./native-evidence";
 import { test, expect, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
@@ -33,7 +34,7 @@ test("native inbox badge/read retry, current-rights revocation, safe audit detai
   browser,
 }) => {
   test.setTimeout(150000);
-  mkdirSync(resolve("../../docs/implementation/evidence/INT-06.02"), {
+  mkdirSync(resolve(nativeEvidenceDir("INT-06.02")), {
     recursive: true,
   });
   await login(page, "requester");
@@ -111,9 +112,7 @@ test("native inbox badge/read retry, current-rights revocation, safe audit detai
   expect(attempts).toHaveLength(2);
   expect(attempts[0]).toEqual(attempts[1]);
   await staff.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-06.02/inbox-actual.png",
-    ),
+    path: resolve(nativeEvidenceDir("INT-06.02") + "/inbox-actual.png"),
     fullPage: true,
   });
   const current = await (
@@ -167,26 +166,38 @@ test("native inbox badge/read retry, current-rights revocation, safe audit detai
     admin.getByRole("heading", { name: "Trước", exact: true }),
   ).toBeVisible();
   await admin.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-06.02/audit-actual.png",
-    ),
+    path: resolve(nativeEvidenceDir("INT-06.02") + "/audit-actual.png"),
     fullPage: true,
   });
-  await admin.setViewportSize({width:390,height:844});
-  expect(await admin.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
-  await admin.screenshot({path:resolve('../../docs/implementation/evidence/INT-06.02/audit-mobile.png'),fullPage:true});
-  await admin.setViewportSize({width:1440,height:1000});
-  await admin.goto('/reports?metric=MET01');
-  await expect(admin.locator('[data-report-total]')).toBeVisible();
-  await admin.getByLabel('Từ ngày',{exact:true}).fill('2026-12-01');
-  await admin.route(/\/api\/v1\/reports\?/,route=>route.abort('failed'));
-  await admin.evaluate(()=>window.dispatchEvent(new Event('focus')));
-  await expect(admin.getByRole('button',{name:'Thử lại',exact:true}).last()).toBeVisible();
-  await expect(admin.locator('[data-report-total]')).toHaveCount(0);
-  await expect(admin.getByLabel('Từ ngày',{exact:true})).toHaveValue('2026-12-01');
+  await admin.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await admin.evaluate(
+      () => document.documentElement.scrollWidth > innerWidth + 1,
+    ),
+  ).toBe(false);
+  await admin.screenshot({
+    path: resolve(nativeEvidenceDir("INT-06.02") + "/audit-mobile.png"),
+    fullPage: true,
+  });
+  await admin.setViewportSize({ width: 1440, height: 1000 });
+  await admin.goto("/reports?metric=MET01");
+  await expect(admin.locator("[data-report-total]")).toBeVisible();
+  await admin.getByLabel("Từ ngày", { exact: true }).fill("2026-12-01");
+  await admin.route(/\/api\/v1\/reports\?/, (route) => route.abort("failed"));
+  await admin.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await expect(
+    admin.getByRole("button", { name: "Thử lại", exact: true }).last(),
+  ).toBeVisible();
+  await expect(admin.locator("[data-report-total]")).toHaveCount(0);
+  await expect(admin.getByLabel("Từ ngày", { exact: true })).toHaveValue(
+    "2026-12-01",
+  );
   await admin.unroute(/\/api\/v1\/reports\?/);
-  await admin.getByRole('button',{name:'Thử lại',exact:true}).last().click();
-  await expect(admin.locator('[data-report-total]')).toBeVisible();
+  await admin
+    .getByRole("button", { name: "Thử lại", exact: true })
+    .last()
+    .click();
+  await expect(admin.locator("[data-report-total]")).toBeVisible();
   const inventory: Record<string, string[]> = {};
   for (const role of ["requester", "technician", "it_manager", "admin"]) {
     const context = await browser.newContext();
@@ -203,7 +214,14 @@ test("native inbox badge/read retry, current-rights revocation, safe audit detai
       "/profile",
       "/profile/security",
     ];
-    if (role !== "requester") paths.push("/work?scope=mine", "/workforce", "/tickets?scope=work", "/assets?scope=work", "/work?scope=team");
+    if (role !== "requester")
+      paths.push(
+        "/work?scope=mine",
+        "/workforce",
+        "/tickets?scope=work",
+        "/assets?scope=work",
+        "/work?scope=team",
+      );
     if (["it_manager", "admin"].includes(role))
       paths.push(
         "/reports",
@@ -234,11 +252,13 @@ test("native inbox badge/read retry, current-rights revocation, safe audit detai
       ).toBeVisible();
       inventory[role].push(path);
     }
-    await p.goto('/logout');await expect(p).toHaveURL(/\/login/);inventory[role].push('/logout');
+    await p.goto("/logout");
+    await expect(p).toHaveURL(/\/login/);
+    inventory[role].push("/logout");
     await context.close();
   }
   writeFileSync(
-    resolve("../../docs/implementation/evidence/INT-06.02/route-smoke.json"),
+    resolve(nativeEvidenceDir("INT-06.02") + "/route-smoke.json"),
     JSON.stringify(
       {
         native: true,

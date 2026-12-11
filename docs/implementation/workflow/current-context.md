@@ -9,6 +9,10 @@ authority: derived
 
 # Current task context
 
+**QA-04.01 review:**14 native production-browser cases,35 selected backend+1 linked D29 case pass;strict183/lint/types pass.Synthetic HR/handover verification remains explicit;no live-model/A11 claim.Fresh QA evidence preserves INT history.[Report](task-history.md#task-qa-04-01-attempt-01).QA-04.02 now in-progress,.03 pending;Parent EPIC_IN_PROGRESS;no PO acceptance/PR/QA-05.
+
+**QA-04 activated:** PR99 verified merged atcce43aa;existing workspace on phase-d/qa-04-native-live-model-acceptance.QA-04.01 in-progress,.02/.03 pending.Native business journeys first,then bounded real-model evidence/reuse and AC/gate reconciliation.No QA-04 pass or PO acceptance claimed yet.
+
 **QA-03 PO accepted:** three children **DONE**,Parent **EPIC_DONE**;board224 done/6 pending.[Acceptance](task-history.md#qa03-po-acceptance).CI48835210134 SUCCESS on48a4933;[Parent PR #99](https://github.com/congminh1705/IT-Operation-Hub/pull/99) open,not merged;acceptance a5a9ecb pushed;no QA-04 started.
 
 **QA-03 toàn Parent chờ PO nghiệm thu:** QA-03.01/.02/.03 **review**,Parent **EPIC_IN_PROGRESS**;board221 done/3 review/6 pending.CI[48835210134](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48835210134) **SUCCESS trên48a4933**:169 backend (0 skip),137 frontend,38 native browser,strict182,contract133/74.Hai lỗi vùng bấm đã sửa;71 axe audits0 violations,29 mẫu contrast đạt/1 trang trí N/A.P95 đọc/ghi local567/750ms,Linux461/967ms với20 phiên,60 ticket ban đầu/30 tài sản;đã đo queue và hai chu kỳ quét60s.[FINAL REPORT](task-history.md#task-qa-03-03-attempt-02).Giữ rõ giới hạn giả lập/zoom CSS/mẫu contrast và đo warm,không chứng nhận production/WCAG toàn diện.Nhánh phase-d/qa-03-accessibility-performance;source và bằng chứng đã push;chưa PO DONE/PR/QA-04.
@@ -80,6 +84,8 @@ QA-01 activated under whole-Parent authorization. PR96 verified merged at0a8bc32
 - FE-10 is EPIC_DONE following joint PO acceptance.
 
 ## Latest task report
+
+**QA-04.01 review:**14 native production-browser cases,35 selected backend+1 linked D29 case pass;strict183/lint/types pass.Synthetic HR/handover verification remains explicit;no live-model/A11 claim.Fresh QA evidence preserves INT history.[Report](task-history.md#task-qa-04-01-attempt-01).QA-04.02 now in-progress,.03 pending;Parent EPIC_IN_PROGRESS;no PO acceptance/PR/QA-05.
 
 **QA-03 PO accepted:** three children **DONE**,Parent **EPIC_DONE**;board224 done/6 pending.[Acceptance](task-history.md#qa03-po-acceptance).CI48835210134 SUCCESS on48a4933;[Parent PR #99](https://github.com/congminh1705/IT-Operation-Hub/pull/99) open,not merged;acceptance a5a9ecb pushed;no QA-04 started.
 

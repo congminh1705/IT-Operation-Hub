@@ -24938,3 +24938,93 @@ One controlled due ticket gave local5.205s crossing-to-detection (n1,not a stati
 - Verify published description/base/head/checks;remind PO review/merge.No QA-04 before verified merge/readiness and new assignment.
 
 **Git delivery verified:** Acceptance a5a9ecbb25747e16ef410bc0de6e7bcf6d4bc793 pushed.[Parent PR #99](https://github.com/congminh1705/IT-Operation-Hub/pull/99) created into main from phase-d/qa-03-accessibility-performance;open,not merged.Published body read back exact,eight headings rendered,DONE/EPIC_DONE highlighted,and linked files verified.No runtime/source changes in acceptance session.Latest PR checks remain separate from source48a4933 SUCCESS.Link-only handoff commit follows;PO review/merge before any assigned QA-04 work.
+
+<a id="task-qa-04-01-attempt-01"></a>
+
+### QA-04.01 ? Attempt 01 ? 2026-12-12T04:12:40+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-04.01/attempt-01
+- Task: [QA-04.01](../tasks/QA-04.01.md)
+- Parent / phase: QA-04 / D
+- Executor: Codex;Owner PO.
+- Started at: branch activation after verified PR99 merge;individual command results in linked logs (no earlier precise timestamp claimed).
+- Ended at: 2026-12-12T04:12:40+07:00
+- State before / after: pending / review.
+- Previous attempt / correction: none;first native acceptance run.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: whole QA-04 in dependency order;this leaf owns native business journeys.
+- Delivered:14 native production-browser cases across11 independent schemas and36 native backend cases pass. Covers requester?IT?requester acceptance,D29 creation/forced password rotation,asset issue/return/conflict,workforce/absence/plan/approval,KB/action cards and scoped reporting.
+- New D29 API journey links Admin verification to the actual department-head request;ticket alone creates no account,Requester cannot create users,only Admin provisions,original requester/SLA facts remain,and Head accepts Closed after IT resolution.
+- Incomplete scope / deviations: actual real-model RAG/A11 and all-gate reconciliation remain .02/.03,not claimed by this native run.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/test_qa04_d29_journey.py | Real request?synthetic trusted verification?native user creation?Head closure | Cross-domain D29 effect proof |
+| src/frontend/e2e/native-evidence.ts;8 existing real-* specs | Optional ITOH_NATIVE_EVIDENCE;historical defaults preserved | Fresh QA evidence without overwriting INT captures |
+| .github/workflows/verification.yml | Six additional native suites;remaining8 cases already in baseline workflow | Fresh full source coverage without duplicate counting |
+| docs/implementation/evidence/QA-04.01/;workflow/task records | Actual matrices/commands/JUnit/logs/captures | Auditable state |
+| Application HTTP/DTO/migrations/UI | No change | Preserve native contracts and approved interface |
+
+API integration: existing auth/users/ticket/assignment/transitions/assets/workforce/KB/assistant/workspace/report operations only.New test corrected its route to the actual assignment API;no new claim endpoint or changed business rule.
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Native requester?IT?requester | Actual New/Open/In Progress/Pending/reply/Resolved/Closed effects | Real-ticket case1 exercises full path and native state/SLA assertions;case2 lost-response/upload recovery | pass | [Ticket log](../evidence/QA-04.01/real-ticket.log) |
+| D29 account | Verified Head request,Admin-only create,secure credential rules,acceptance | New correlated API case1 pass;real-admin3 pass incl forced initial-password rotation;organizational verifier and secure handover are synthetic fixtures | pass within approved synthetic boundary | [D29 JUnit](../evidence/QA-04.01/d29-junit.xml),[Admin](../evidence/QA-04.01/real-admin.log) |
+| Assets/workforce/absence/approval | Real native state/history/allocations/independent worker effects | Asset2,work1,automation1,background1 pass;native selected service tests pass;worker operates with0 pages and polling does not replay effects | pass | [Case matrix](../evidence/QA-04.01/case-matrix.json) |
+| KB/confirmed actions/reporting | Current sources/rights,confirmed effects and reconciled reports | Knowledge1,assistant-actions1,reports1,monitoring1 pass;source revocation and drafts/receipts checked | pass native;not live-model proof | [Native logs](../evidence/QA-04.01/) |
+| PO acceptance | Joint review after Parent checks | Not yet given | not-run/pending | All QA-04 ownership stays PO |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | Native harness once per11 real-* specs;full commands in commands.json | Native production API/browser,independent schemas |14 pass;monitoring path-only rerun1 pass19.5s;rerun not added as new test | pass |
+| src/backend | Selected14 pytest files in commands.json | Native service negatives/effects |35 pass66.55s | pass |
+| src/backend | pytest tests/test_qa04_d29_journey.py -q | Linked D29 full effect |1 pass2.02s after fixture corrections | pass |
+| src/backend / frontend | Ruff/mypy app tests;real-origin typecheck;ESLint changed specs/helper | Static correctness |Ruff pass,strict183 files pass,frontend checks pass | pass |
+| Chrome | Open approved final/index.html;inspect current independent-assignment capture | Reference versus application boundary | Reference captured;actual worker/committed action/role layout inspected;no new visual design claim | pass scoped inspection |
+| GitHub | Expanded source workflow | Fresh full frozen regression | Follows first child commit;not yet claimed pass | not-run/pending |
+| Live provider/enterprise humans | Real model or production handover | Outside this native leaf | Not run;separate .02 or production operator validation | not-run |
+
+#### 6. Review
+
+- Type / reviewer: agent self-review and actual image inspection;not PO acceptance.
+- Initial backend invocation used nonexistent test_reporting.py,so0 tests ran;corrected actual file set and35 pass.
+- New D29 fixture first failed closed without password policy,then referenced a non-DTO timestamp and nonexistent claim route.Fixed test setup/contracts;no application guard weakened.Successful final test reads persisted timestamp and calls native assignment.
+- One monitoring capture still used an old literal path;copied the fresh image into QA04 evidence,restored only our overwritten historical image byte-for-byte from clean starting HEAD,corrected destination and reran monitoring.All previous INT evidence preserved.
+- Captures may retain INT fixture labels;they are newly produced QA04 captures,not reused historical screenshots.
+
+#### 7. Remaining blockers and decisions
+
+- No known open QA-04.01 defect after reruns.
+- D29 organizational authority/handover are explicitly synthetic under PO's no-real-users direction;not real HR/channel acceptance.
+- Real-model/aggregate budget/A11 and release gates remain assigned to .02/.03/QA05.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/QA-04.01.md#6-evidence-and-handoff).
+- [Case matrix](../evidence/QA-04.01/case-matrix.json),[commands](../evidence/QA-04.01/commands.json),[native JUnit](../evidence/QA-04.01/native-junit.xml),[D29 JUnit](../evidence/QA-04.01/d29-junit.xml).
+- [Independent worker observations](../evidence/QA-04.01/browser-captures/INT-03.03/worker-observations.json);new browser captures and per-spec Playwright outputs retained.
+- Branch phase-d/qa-04-native-live-model-acceptance;main baselinecce43aa after PR99 verified merged;separate child implementation commit follows.
+- No permanent server/new DEMO credentials: harness localhost3101/API8101 and random-password integration accounts;schemas/files dropped after run.
+
+#### 9. Execution record synchronization
+
+- QA-04.01 card/board review;.02 in-progress under whole-Parent sequence,.03 pending;Owner PO.
+- Parent EPIC_IN_PROGRESS;current-context links this report;prior history preserved.
+- Source commits remain per child;no PR or next Parent.
+
+#### 10. Next step
+
+- QA-04.02 now eligible after native checks pass;verify/reuse M3 real-model evidence and fill actual RAG/assistant gaps within D48 zero-paid boundary.
+- No A11 or Parent completion inferred from native or synthetic transport success.
