@@ -24286,3 +24286,85 @@ Exact reproduction commands and environment boundaries: [QA-02.01](../evidence/Q
 
 - PO jointly review QA-02.01/.02/.03 and Parent. On acceptance,record DONE/EPIC_DONE and create Parent PR with full Vietnamese report/API impact and highlighted states.
 - QA-03 is next in sequence only after accepted/merged QA-02,verified readiness and another assignment. Do not start it now.
+
+<a id="qa02-po-acceptance"></a>
+
+### QA-02 ? PO acceptance ? 2026-12-11T23:23:04+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-02/po-acceptance-01
+- Task: QA-02.01, QA-02.02, QA-02.03; Parent QA-02 / Phase D.
+- Executor: Codex records PO acceptance.
+- Started at / ended at: 2026-12-11T23:23:04+07:00; acceptance/documentation-only.
+- State before / after: three leaves review / done; Parent EPIC_IN_PROGRESS / EPIC_DONE.
+- Previous attempt / correction: [Final technical report](#task-qa-02-03-attempt-02); original results preserved.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: PO explicitly ch?t done and requests Parent PR.
+- Delivered: all three task outcomes and three Parent criteria accepted; no extra closure owner in coverage.
+- Incomplete scope / deviations: none for QA-02; later QA and production gates remain separate.
+
+| Task / Parent | Outcome | Status |
+| --- | --- | --- |
+| QA-02.01 | Integrated authorization,current scope/source revocation | **DONE** |
+| QA-02.02 | Concurrency,stale approvals,broker/crash/provider recovery | **DONE** |
+| QA-02.03 | Native core continuity during AI/broker unavailability | **DONE** |
+| QA-02 | Integrated access and failure recovery verification | **EPIC_DONE**, PO accepted; PR merge separate |
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| docs/implementation/README.md;05-acceptance.md;package-task-coverage.md | EPIC_DONE and acceptance | Close accepted Parent |
+| tasks/QA-02.01?03.md;workflow records | DONE/current handoff/history | Synchronize acceptance |
+| Application source | None in this session | Preserve tested source |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Parent1 | Role/session/scope/source negatives | Scoped tests passed; PO accepted | pass | [Authorization report](#task-qa-02-01-attempt-01) |
+| Parent2 | Concurrent/recovery safeguards |14 Linux tests incl SIGKILL passed; PO accepted | pass | [Recovery report](#task-qa-02-02-attempt-01) |
+| Parent3 | Manual core remains usable under outage |6 API/SLA and3 task-specific native browser pass; PO accepted | pass | [Final report](#task-qa-02-03-attempt-02) |
+| Explicit PO acceptance | Joint review before DONE | Current instruction ch?t done/t?o PR | pass | This acceptance record |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Root | git status --short;branch/log/diff inspection | Clean scoped delivery branch | Clean initial state; separate child commits retained | pass |
+| GitHub API | Read existing Parent PR and latest workflow runs | Avoid duplicate PR;actual green checks | No existing PR;48820547637 success on9b510af and48818827633 success onbca4213 | pass |
+| Docs | Compare board/cards/registry/coverage | Consistent accepted state |221 done/9 pending;Parent85 DONE/3 READY | pass |
+| Runtime | New tests/build/browser in acceptance session | No invented rerun | No source change;actual technical evidence reused | not-run |
+
+#### 6. Review
+
+- Agent performed technical verification; GitHub executed full CI; PO explicitly accepted scope.
+- PR review/merge remains separate. No production-readiness claim.
+
+#### 7. Remaining blockers and decisions
+
+- No QA-02 technical blocker. PO reviews/merges PR after checks.
+- Synthetic provider fault injection is not live-model acceptance; production/QA-03?05 remain separate.
+- No subsequent Parent started.
+
+#### 8. Artifacts and evidence
+
+- [Technical final report](#task-qa-02-03-attempt-02).
+- [Source CI](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48818827633);[full delivery CI](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48820547637).
+- Branch phase-d/qa-02-authorization-recovery;main baseline d33e7c6 after PR97 merged.
+- Child commits2344fa0,d8dba17,bca4213;technical report9b510af pushed. Acceptance commit and PR URL recorded after execution.
+
+#### 9. Execution record synchronization
+
+- Three cards DONE;Parent EPIC_DONE;board221 done/9 pending,Owner PO.
+- Context/group/coverage/registry/history updated;prior reports immutable.
+- No separate report/PR Markdown file.
+
+#### 10. Next step
+
+- Create one Parent PR with English typed Phase D title,complete Vietnamese eight-section body and highlighted DONE.
+- Verify PR and remind PO review/merge;QA-03 starts only after verified merge/readiness and another assignment.
