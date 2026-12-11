@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "entries": 89,
+  "unique_ids": 89,
+  "all_required_ids_present": true,
+  "all_evidence_paths_and_anchors_exist": true,
+  "referenced_backend_cases": 170,
+  "all_referenced_native_test_functions_passed": true,
+  "restart": "1 pass8.55s",
+  "live": "1 pass8.38s",
+  "poi": "PO pending,not auto-DONE"
+}

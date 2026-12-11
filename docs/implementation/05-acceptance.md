@@ -102,6 +102,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [QA-05](05-acceptance.md#qa-05) through the exact leaf dependencies. [Criterion owners and closure](package-task-coverage.md#qa-04).
 
+**Technical progress2026-12-12:** QA-04.01/.02 review;.03 in-progress while final hosted source regression is pending.Parent EPIC_IN_PROGRESS,PO pending;89-entry acceptance index and native restart proof retained.[Report](workflow/task-history.md#task-qa-04-03-attempt-01).No PR/QA05.
+
 <a id="qa-05"></a>
 
 ## QA-05 — Rehearse release, backup/restore and finish handover

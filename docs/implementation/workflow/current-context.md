@@ -9,7 +9,10 @@ authority: derived
 
 # Current task context
 
-**QA-04.02 review:**57 native checks pass;real Gemini RAG via assistant HTTP1 pass8.38s,correct citations,replay and revoked history.19 actual calls retained across attempts,12 embedding usage unknown;M3 live effects explicitly reused.CI48876885316 SUCCESS on e88ab95.[Report](task-history.md#task-qa-04-02-attempt-01).QA-04.03 in-progress;Parent EPIC_IN_PROGRESS;PO pending,no PR/QA-05.
+**QA-04.03 in-progress:**89 AC/gate entries reconciled;native app-process/local PostgreSQL restart1 pass8.55s;strict185/Ruff pass.Final hosted source regression pending before Parent review.[Report](task-history.md#task-qa-04-03-attempt-01).QA-04.01/.02 review;e88ab95/49c8e1e pushed;no PO DONE/PR/QA05.
+
+**QA-04.02 review:**57 native checks and live RAG/API1 pass;19 actual calls retained,12 usage-unknown;M3 effects reused.[Report](task-history.md#task-qa-04-02-attempt-01).
+
 
 **QA-04.01 review:**14 native production-browser cases,35 selected backend+1 linked D29 case pass;strict183/lint/types pass.Synthetic HR/handover verification remains explicit;no live-model/A11 claim.Fresh QA evidence preserves INT history.[Report](task-history.md#task-qa-04-01-attempt-01).QA-04.02 now in-progress,.03 pending;Parent EPIC_IN_PROGRESS;no PO acceptance/PR/QA-05.
 
@@ -86,6 +89,11 @@ QA-01 activated under whole-Parent authorization. PR96 verified merged at0a8bc32
 - FE-10 is EPIC_DONE following joint PO acceptance.
 
 ## Latest task report
+
+**QA-04.03 in-progress:**89 AC/gate entries reconciled;native app-process/local PostgreSQL restart1 pass8.55s;strict185/Ruff pass.Final hosted source regression pending before Parent review.[Report](task-history.md#task-qa-04-03-attempt-01).QA-04.01/.02 review;e88ab95/49c8e1e pushed;no PO DONE/PR/QA05.
+
+**QA-04.02 review:**57 native checks and live RAG/API1 pass;19 actual calls retained,12 usage-unknown;M3 effects reused.[Report](task-history.md#task-qa-04-02-attempt-01).
+
 
 **QA-04.01 review:**14 native production-browser cases,35 selected backend+1 linked D29 case pass;strict183/lint/types pass.Synthetic HR/handover verification remains explicit;no live-model/A11 claim.Fresh QA evidence preserves INT history.[Report](task-history.md#task-qa-04-01-attempt-01).QA-04.02 now in-progress,.03 pending;Parent EPIC_IN_PROGRESS;no PO acceptance/PR/QA-05.
 

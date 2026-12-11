@@ -25119,3 +25119,97 @@ Exact environment/commands: [commands.json](../evidence/QA-04.02/commands.json).
 
 - QA-04.03: reconcile all89 AC/gate rows with actual evidence/build/environment/defects and final hosted regression.
 - Joint PO review only after complete matrix;no QA-05 or Parent DONE/PR inferred.
+
+<a id="task-qa-04-03-attempt-01"></a>
+
+### QA-04.03 — Attempt 01 — 2026-12-12T04:36:01+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-04.03/attempt-01
+- Task: [QA-04.03](../tasks/QA-04.03.md)
+- Parent / phase: QA-04 / D;Owner PO;Executor Codex.
+- Started at: sau QA-04.02 kiểm tra đạt và push49c8e1e.
+- Ended at: 2026-12-12T04:36:01+07:00
+- State before / after: in-progress / in-progress.
+- Previous attempt / correction: chưa có;chờ CI của toàn bộ source cuối trước handoff review.
+
+#### 2. Scope and delivered result
+
+| Hạng mục | Chức năng/kết quả | Trạng thái thực tế/điều kiện |
+| --- | --- | --- |
+| QA-04.01 |14 native browser và36 backend,D29 gắn đúng ticket/Head/Admin | review,PO pending;commit e88ab95 pushed |
+| QA-04.02 |57 native safety/domain checks,live RAG/API/citations/replay/revocation,30 TC,shared ledger | review,PO pending;commit49c8e1e pushed |
+| QA-04.03 |89 AC/gate entries,primary evidence index/defect register,actual app+PG restart proof | in-progress,chờ full hosted source regression cuối |
+| Parent QA-04 |Nghiệm thu MVP native/AI thật có nguồn và kết quả persist | EPIC_IN_PROGRESS,chưa PO DONE/chưa PR |
+
+- Ma trận89 mục gồm47 core AC,10 AC-X,12 AC-OPS,8 AC-AI và12 gate A1–A12;đầy đủ ID/nguồn/expected/status/commit/environment/giới hạn.
+- Bổ sung AC-X08: hai tiến trình app độc lập,khởi động lại container PostgreSQL test thật;ticket/comment/session/asset assignment/file riêng giữ nguyên. Dùng cùng clock so sánh để elapsed SLA hợp lệ không gây false failure.
+- A13/restore/RPO/RTO ghi not-run theo owner QA-05;không suy ra sẵn sàng phát hành toàn dự án.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/qa04_restart_acceptance.py | Explicit opt-in/local URL+container guards;separate process probes;actual PG restart | Đóng bằng chứng restart AC-X08 |
+| docs/implementation/evidence/QA-04.03/acceptance-index.json |89 entries,primary references,source tree IDs | Không bỏ sót hay gộp pass chung không có nguồn |
+| docs/implementation/evidence/QA-04.03/defect-register.json | Findings/resolution/limits;no open observed product defect | Review rõ lỗi harness và giới hạn |
+| docs/implementation/evidence/QA-04.02/*initial*junit.xml | Chỉ bỏ trailing whitespace/newline,giữ nội dung lỗi | diff-check sạch,không giấu fail |
+| Task/group/coverage/context/board/history | Trạng thái và handoff thật | Không đổi PO hoặc tự DONE |
+
+API/contract: không đổi app API/DTO/migration/UI. Restart probe gọi GET ticket/comments/attachment download/asset bằng session hiện có;đối chiếu dữ liệu trước/sau,không có endpoint quản trị restart mới.
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| All AC/gates indexed | Every required ID exactly once,source/expected/evidence/status |89 unique rows;all refs/anchors exist;170 referenced hosted backend cases pass | pass index check | [Index](../evidence/QA-04.03/acceptance-index.json),[validation](../evidence/QA-04.03/evidence-validation.json) |
+| Native persistence | App/DB restart preserves business/private files | Actual local PG container restart;new app process,all4 native response/byte groups equal;1 pass8.55s | pass scoped | [Result](../evidence/QA-04.03/restart-result.json),[JUnit](../evidence/QA-04.03/restart-junit.xml) |
+| Defects/limits | Failed required gate blocks handoff | No open observed product defect;harness failures retained;full final-source CI still pending | in-progress | [Register](../evidence/QA-04.03/defect-register.json) |
+| D39/A11 | Reused real receipts plus fresh live evidence,unknown preserved | Fresh RAG/native API/M3 evidence and conservative ledger linked;no paid-fallback/invoice claim | pass evidence reconciliation;PO pending | [Aggregate](../evidence/QA-04.02/d39-aggregate-ledger.json) |
+| Parent technical review | All children checks pass | .01/.02 pass;final .03 hosted regression to verify after source commit | pending | Do not mark all3 review yet |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | ITOH_QA04_RESTART=1;local test DB;.venv-qa01/Scripts/python.exe -m pytest tests/qa04_restart_acceptance.py -q --tb=short --junitxml=../../docs/implementation/evidence/QA-04.03/restart-junit.xml | Verified isolated local restart/native persistence |1 pass8.55s;no real provider calls | pass |
+| src/backend | Ruff check app tests;mypy app tests | Source static checks | Ruff pass,strict185 files pass | pass |
+| root | Validate acceptance IDs/evidence refs against primary documents and hosted JUnit | No missing/duplicate/dead local links/failed claimed case |89 IDs/170 backend references checked | pass |
+| GitHub source e88ab95 | Frozen workflow48876885316 | Full Linux build/contracts/tests |170 backend/0skip,137 frontend,44 native browser,strict183;133runtime/74generated/5contract | pass baseline |
+| GitHub final source | Full regression after .03 source | New opt-in helper typed,frozen builds and suites | Pending after this commit | not-run/pending |
+| QA05 release/restore | Separate Parent | Not assigned | Not run;A13 owner retained | not-run |
+
+#### 6. Review
+
+- Agent self-review;không phải PO nghiệm thu.
+- Restart lần đầu so sánh hai DTO ở thời điểm thật khác nhau,elapsed SLA thay đổi hợp lệ. Inject cùng clock để giữ toàn bộ assertion trước/sau;không sửa đồng hồ sản phẩm hay coi reset SLA là pass.
+- Trước .02 commit,diff check báo whitespace trong failed JUnit nhưng shell vẫn tiếp tục commit. Đã xử lý trailing whitespace ở lượt này,giữ toàn bộ trạng thái lỗi và log;kiểm tra diff cuối phải đạt.
+- Current-context newline normalization được khôi phục theo bytes của bản trước .02,giữ tóm tắt .02/.03 và lịch sử;không xóa nội dung cũ.
+- No visual change:ảnh app/ref .01 và QA03 còn nguyên;không tự thay đổi thiết kế.
+
+#### 7. Remaining blockers and decisions
+
+- Còn full hosted regression trên source cuối;chưa bàn giao Parent review trước khi có kết quả.
+- Các giới hạn không phải lỗi sản phẩm:synthetic HR/handover,embedding usage/cost unknown,historical receipts lower-bound,Free attestation chưa phải invoice;QA03 CSS zoom/representative contrast không là chứng nhận full WCAG.
+- A13/restore/RPO/RTO và production deployment thuộc QA05/PO operations;chưa chạy trong QA04.
+
+#### 8. Artifacts and evidence
+
+- [Acceptance index](../evidence/QA-04.03/acceptance-index.json),[defects](../evidence/QA-04.03/defect-register.json),[baseline hosted JUnit](../evidence/QA-04.03/ci-e88-backend.xml),[log](../evidence/QA-04.03/ci-e88-verification.log).
+- Branch phase-d/qa-04-native-live-model-acceptance;baseline cce43aa after PR99 merged;child e88ab955494d1af96448986cd8acf41090c5f482 and49c8e1e4911cfb1b2171e464765a633ef42556d8 pushed/remote verified.
+- Separate .03 commit and final CI follow;no PR/DONE/QA05.
+- App/demo:localhost3101/API8101 only during native harness runs;no currently guaranteed permanent review server or fixed DEMO password. *@integration.invalid accounts/random passwords/schemas are temporary and deleted by harness.
+- PO reproduction:run commands.json from .01 for requester lifecycle/assets/workforce/background;explicit live runner .02 is capped and must not reset its ledger to rerun. Current captures/receipts can be inspected without more calls.
+
+#### 9. Execution record synchronization
+
+- .01/.02 review,.03 in-progress,Owner PO;Parent EPIC_IN_PROGRESS.
+- Card/history/current-context/execution-board plus Parent group/coverage updated;aggregate224 done/2 review/1 in-progress/3 pending.
+- No standalone report/PR Markdown,no worktree/stash,history append-only.
+
+#### 10. Next step
+
+- Push .03,verify final full CI and source artifact/counts;append final report and set .03 review only when checks pass.
+- Then hand off whole QA04 for PO;do not start QA05 or auto-create accepted Parent PR.

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="8.858" timestamp="2026-12-12T04:31:17.189194+07:00" hostname="Master"><testcase classname="tests.qa04_restart_acceptance" name="test_app_and_postgres_restart_preserve_native_facts" time="7.802"><failure message="AssertionError: assert {'ticket': {'...ket_ids': []}} == {'ticket': {'...ket_ids': []}}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;[+2 more lines; full report in element text]">tests\qa04_restart_acceptance.py:159: in test_app_and_postgres_restart_preserve_native_facts
+    assert after == before
+E   AssertionError: assert {'ticket': {'...ket_ids': []}} == {'ticket': {'...ket_ids': []}}
+E
+E     Omitting 3 identical items, use -vv to show
+E     Differing items:
+E     {'ticket': {'id': 'be1cffd2-af0a-487a-ba0f-38448ee23e1e', 'code': 'TKT-000001', 'title': 'Synthetic QA04 restart ticket', 'description': 'Synthetic network incident', ...}} != {'ticket': {'id': 'be1cffd2-af0a-487a-ba0f-38448ee23e1e', 'code': 'TKT-000001', 'title': 'Synthetic QA04 restart ticket', 'description': 'Synthetic network incident', ...}}
+E     Use -v to get more diff</failure></testcase></testsuite></testsuites>

@@ -21,11 +21,11 @@ check_health = True, retry_socket_connect = False
             return
         # Track actual retry attempts for error reporting
         actual_retry_attempts = [0]
-    
+
         def failure_callback(error, failure_count):
             actual_retry_attempts[0] = failure_count
             self.disconnect(error=error, failure_count=failure_count)
-    
+
         try:
             if retry_socket_connect:
                 sock = self.retry.call_with_retry(
@@ -37,7 +37,7 @@ check_health = True, retry_socket_connect = False
 &gt;               sock = self._connect()
                        ^^^^^^^^^^^^^^^
 
-.venv-qa01\Lib\site-packages\redis\connection.py:1314: 
+.venv-qa01\Lib\site-packages\redis\connection.py:1314:
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 .venv-qa01\Lib\site-packages\redis\connection.py:2055: in _connect
     raise err
@@ -50,7 +50,7 @@ self = &lt;kombu.transport.redis.Connection(host=172.28.127.208,port=56433,db=0)
         # we want to mimic what socket.create_connection does to support
         # ipv4/ipv6, but we want to set options prior to calling
         # socket.connect()
-    
+
         # Last caught connection error.
         # Re-thrown if we are unable to connect to any of the options returned
         # by getaddrinfo.
@@ -59,7 +59,7 @@ self = &lt;kombu.transport.redis.Connection(host=172.28.127.208,port=56433,db=0)
         # Clearing this lets refcounting reclaim the exception immediately
         # without deferring to the python garbage collector.
         err = None
-    
+
         for res in socket.getaddrinfo(
             self.host, self.port, self.socket_type, socket.SOCK_STREAM
         ):
@@ -69,16 +69,16 @@ self = &lt;kombu.transport.redis.Connection(host=172.28.127.208,port=56433,db=0)
                 sock = socket.socket(family, socktype, proto)
                 # TCP_NODELAY
                 sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-    
+
                 # TCP_KEEPALIVE
                 if self.socket_keepalive:
                     sock.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
                     for k, v in self.socket_keepalive_options.items():
                         sock.setsockopt(socket.IPPROTO_TCP, k, v)
-    
+
                 # set the socket_connect_timeout before we connect
                 sock.settimeout(self.socket_connect_timeout)
-    
+
                 # connect
 &gt;               sock.connect(socket_address)
 E               PermissionError: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
@@ -99,7 +99,7 @@ ChannelError = &lt;class 'kombu.exceptions.OperationalError'&gt;
         try:
 &gt;           yield
 
-.venv-qa01\Lib\site-packages\kombu\connection.py:535: 
+.venv-qa01\Lib\site-packages\kombu\connection.py:535:
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 .venv-qa01\Lib\site-packages\kombu\connection.py:522: in _ensure_connection
     return retry_over_time(
@@ -160,11 +160,11 @@ check_health = True, retry_socket_connect = False
             return
         # Track actual retry attempts for error reporting
         actual_retry_attempts = [0]
-    
+
         def failure_callback(error, failure_count):
             actual_retry_attempts[0] = failure_count
             self.disconnect(error=error, failure_count=failure_count)
-    
+
         try:
             if retry_socket_connect:
                 sock = self.retry.call_with_retry(
@@ -243,7 +243,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
                 ).status_code
                 == 200
             )
-    
+
         with database.transaction() as session:
             plan = session.scalars(select(PlanVersion)).one()
             task = session.scalars(select(WorkTask)).one()
@@ -333,7 +333,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
                 now + timedelta(hours=1),
                 clock=lambda: now,
             ).id
-    
+
         with database.transaction() as session:
             session.get_one(WorkTask, snapshot.task.id).assignment_locked = False
         prepared = prepare_assignment(
@@ -357,7 +357,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
                 revalidate_assignment(session, prepared, lambda: now)
             ticket_model.version -= 1
             session.get_one(WorkTask, snapshot.task.id).assignment_locked = True
-    
+
         with database.transaction() as session:
             temporary = session.begin_nested()
             source_task = session.get_one(WorkTask, snapshot.task.id)
@@ -398,13 +398,13 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
             session.flush()
             assert affected_tasks(session, event) == ()
             temporary.rollback()
-    
+
         with database.session() as session:
             stored = session.get_one(ExceptionProposal, proposal_id)
             assert stored.snapshot == snapshot.model_dump(mode="json")
             assert "Private requester content" not in str(stored.snapshot)
             assert stored.decision_status == stored.execution_status == "Pending"
-    
+
         with (
             TestClient(app, base_url=ORIGIN) as admin,
             TestClient(app, base_url=ORIGIN) as requester,
@@ -467,7 +467,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
             assert (
                 stale_reply.status_code == 409 and stale_reply.json()["code"] == "APPROVAL_SUPERSEDED"
             )
-    
+
             with database.transaction() as session:
                 session.get_one(AutomationPolicy, snapshot.policy.id).enabled = True
             assignment = f"{TASKS}/{snapshot.task.id}/assignment"
@@ -515,7 +515,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
                     session.get_one(ExceptionProposal, proposal_id).execution_status
                     == "Succeeded"
                 )
-    
+
             with database.transaction() as session:
                 task = session.get_one(WorkTask, snapshot.task.id)
                 task.assignment_locked = False
@@ -556,7 +556,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
                     "after"
                 ]["compensated_audit_id"] == str(history["task.assigned"].id)
             assert command(admin, endpoint, headers, compensation).status_code == 409
-    
+
         with (
             pytest.raises(TicketCommandRejected, match="STALE_APPROVAL_SNAPSHOT"),
             database.transaction() as session,
@@ -567,7 +567,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
             store_exception_snapshot(
                 session, snapshot, now + timedelta(hours=1), clock=lambda: now
             )
-    
+
         with database.transaction() as session:
             task = session.get_one(WorkTask, snapshot.task.id)
             task.assignee_id = None
@@ -612,7 +612,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
         )
         with database.transaction() as session:
             session.get_one(AutomationPolicy, executable.policy_id).enabled = True
-    
+
         async def rank(request: ProviderInput) -&gt; ProviderResult:
             aliases = tuple(source.id for source in request.sources)
             assert admin_id not in aliases
@@ -631,7 +631,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
                     candidate_order=aliases,
                 ),
             )
-    
+
         async def forged(request: ProviderInput) -&gt; ProviderResult:
             reply = await rank(request)
             assert isinstance(reply.output, Proposal)
@@ -641,7 +641,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
                 1,
                 output=reply.output.model_copy(update={"candidate_order": (uuid4(),)}),
             )
-    
+
         async def rank_for_task(
             generator: Callable[[ProviderInput], Awaitable[ProviderResult]],
         ) -&gt; tuple[AssignmentSnapshot, ...] | CandidateShortage:
@@ -653,20 +653,20 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
                 clock=lambda: now,
                 generate=generator,
             )
-    
+
         ranking = asyncio.run(rank_for_task(live_generator(database, lambda: now) or rank))
         assert isinstance(ranking, tuple) and executable in ranking
         with pytest.raises(TicketCommandRejected, match="INVALID_CANDIDATE_RANKING"):
             asyncio.run(rank_for_task(forged))
-    
+
         shortage_intent = uuid4()
         with database.transaction() as session:
             membership = session.get_one(TeamMember, (executable.team_id, admin_id))
             membership.active = False
-    
+
         async def should_not_rank(_: ProviderInput) -&gt; ProviderResult:
             pytest.fail("No candidate should be sent to the model")
-    
+
         for _ in range(2):
             shortage = asyncio.run(
                 rank_and_assign(
@@ -690,19 +690,19 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
             assert evidence.before_after_redacted["after"]["reason_code"] == "CAPACITY"
             assert session.get_one(WorkTask, executable.task_id).assignee_id is None
             session.get_one(TeamMember, (executable.team_id, admin_id)).active = True
-    
+
         intent = uuid4()
-    
+
         def commit() -&gt; CommandResult:
             return execute_assignment(database, intent, executable, lambda: now)
-    
+
         from app.modules.work_management.allocation import assign_task
         real_assign = assign_task
-    
+
         def fail_after_assignment(*args: Any, **kwargs: Any) -&gt; Never:
             real_assign(*args, **kwargs)
             raise RuntimeError("Injected failure after domain write")
-    
+
         with monkeypatch.context() as patch:
             patch.setattr(execution, "assign_task", fail_after_assignment)
             with pytest.raises(RuntimeError, match="Injected failure"):
@@ -718,7 +718,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
                 )
                 is None
             )
-    
+
         with ThreadPoolExecutor(max_workers=2) as executor:
             first, replay = list(executor.map(lambda _: commit(), range(2)))
         assert first == replay
@@ -753,7 +753,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
                 session.get_one(WorkTask, executable.task_id).assignee_id
                 == executable.candidate_id
             )
-    
+
         purpose = "fixture.automation_assignment"
         with database.transaction() as session:
             enqueue_event(
@@ -771,14 +771,14 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
         handler = assignment_delivery_handler(
             database, lambda session, event: (intent, executable), lambda: now
         )
-    
+
         def temporarily_unavailable(*args: object, **kwargs: object) -&gt; Never:
             raise OperationalError(None, None, SerializationFailure("synthetic"), False)
-    
+
         with monkeypatch.context() as patch:
             # Before the command can read its saved result, a DB transaction may fail.
             import app.modules.automation.execution_delivery as delivery_module
-    
+
             patch.setattr(delivery_module, "execute_assignment", temporarily_unavailable)
             with pytest.raises(OperationalError):
                 consume(database, claim.delivery_id, claim.attempt, {purpose: handler}, now)
@@ -806,7 +806,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
                 executable.model_copy(update={"policy_version": 99}),
                 lambda: now,
             )
-    
+
         with database.transaction() as session:
             policy = session.get_one(AutomationPolicy, executable.policy_id)
             policy.scope = {
@@ -838,11 +838,11 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
             ]
         proposal_intents: list[UUID] = []
         generate_live = live_generator(database, lambda: now)
-    
+
         async def propose(intent: UUID, request: ProviderInput) -&gt; ProviderResult:
             proposal_intents.append(intent)
             return await (generate_live or rank)(request)
-    
+
         handle = affected_work_handler(database, lambda: now, generate=propose)
         with database.session() as session:
             assert handle(session, session.get_one(DomainEvent, risk_ids[0])) == {
@@ -871,7 +871,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
             assert (
                 handle(session, session.get_one(DomainEvent, risk_ids[0]))["selected"] == 0
             )
-    
+
         with TestClient(app, base_url=ORIGIN) as technician:
             candidate_id, _ = actor(database, technician, "TECHNICIAN")
         with database.transaction() as session:
@@ -915,17 +915,17 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
                 correlation_id=uuid4(),
                 clock=lambda: now,
             )
-    
+
         assert proposal_intents == []
         generate_guarded = live_generator(database, lambda: now) or rank
-    
+
         async def revoke_during_proposal(_: UUID, request: ProviderInput) -&gt; ProviderResult:
             with database.transaction() as session:
                 session.get_one(AutomationPolicy, executable.policy_id).enabled = False
             response = await generate_guarded(request)
             assert response.status == "succeeded"
             return response
-    
+
         guarded = affected_work_handler(
             database, lambda: now, generate=revoke_during_proposal
         )
@@ -951,7 +951,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
                 )
             ).first()
             assert assignment_event is not None
-    
+
         # The same assignee can still be feasible in another slot after a partial absence.
         # Keeping the old invalid reservation would silently leave the task in conflict.
         with database.transaction() as session:
@@ -982,16 +982,16 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
             )))
             assert allocations and min(row.starts_at for row in allocations) &gt;= slot.starts_at + timedelta(minutes=10)
             assert handle(session, session.get_one(DomainEvent, partial_event))["assigned"] == 0
-    
+
         import os
         import time
-    
+
         from celery import Celery
         from celery.contrib.testing.worker import start_worker
-    
+
         from app.workers.runtime import app as runtime
         from app.workers.transport import Consumer, bind_delivery
-    
+
         redis_url = os.getenv("ITOH_TEST_REDIS_URL")
         if redis_url:
             with database.transaction() as session:
@@ -1023,7 +1023,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&g
 &gt;               with start_worker(worker, perform_ping_check=False, queues=["sla"]):
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests\test_exception_proposals.py:884: 
+tests\test_exception_proposals.py:884:
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 C:\Users\congm\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:141: in __enter__
     return next(self.gen)
@@ -1085,11 +1085,11 @@ check_health = True, retry_socket_connect = False
             return
         # Track actual retry attempts for error reporting
         actual_retry_attempts = [0]
-    
+
         def failure_callback(error, failure_count):
             actual_retry_attempts[0] = failure_count
             self.disconnect(error=error, failure_count=failure_count)
-    
+
         try:
             if retry_socket_connect:
                 sock = self.retry.call_with_retry(
@@ -1101,7 +1101,7 @@ check_health = True, retry_socket_connect = False
 &gt;               sock = self._connect()
                        ^^^^^^^^^^^^^^^
 
-.venv-qa01\Lib\site-packages\redis\connection.py:1314: 
+.venv-qa01\Lib\site-packages\redis\connection.py:1314:
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 .venv-qa01\Lib\site-packages\redis\connection.py:2055: in _connect
     raise err
@@ -1114,7 +1114,7 @@ self = &lt;kombu.transport.redis.Connection(host=172.28.127.208,port=56433,db=0)
         # we want to mimic what socket.create_connection does to support
         # ipv4/ipv6, but we want to set options prior to calling
         # socket.connect()
-    
+
         # Last caught connection error.
         # Re-thrown if we are unable to connect to any of the options returned
         # by getaddrinfo.
@@ -1123,7 +1123,7 @@ self = &lt;kombu.transport.redis.Connection(host=172.28.127.208,port=56433,db=0)
         # Clearing this lets refcounting reclaim the exception immediately
         # without deferring to the python garbage collector.
         err = None
-    
+
         for res in socket.getaddrinfo(
             self.host, self.port, self.socket_type, socket.SOCK_STREAM
         ):
@@ -1133,16 +1133,16 @@ self = &lt;kombu.transport.redis.Connection(host=172.28.127.208,port=56433,db=0)
                 sock = socket.socket(family, socktype, proto)
                 # TCP_NODELAY
                 sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-    
+
                 # TCP_KEEPALIVE
                 if self.socket_keepalive:
                     sock.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
                     for k, v in self.socket_keepalive_options.items():
                         sock.setsockopt(socket.IPPROTO_TCP, k, v)
-    
+
                 # set the socket_connect_timeout before we connect
                 sock.settimeout(self.socket_connect_timeout)
-    
+
                 # connect
 &gt;               sock.connect(socket_address)
 E               PermissionError: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
@@ -1163,7 +1163,7 @@ ChannelError = &lt;class 'kombu.exceptions.OperationalError'&gt;
         try:
 &gt;           yield
 
-.venv-qa01\Lib\site-packages\kombu\connection.py:535: 
+.venv-qa01\Lib\site-packages\kombu\connection.py:535:
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 .venv-qa01\Lib\site-packages\kombu\connection.py:522: in _ensure_connection
     return retry_over_time(
@@ -1224,11 +1224,11 @@ check_health = True, retry_socket_connect = False
             return
         # Track actual retry attempts for error reporting
         actual_retry_attempts = [0]
-    
+
         def failure_callback(error, failure_count):
             actual_retry_attempts[0] = failure_count
             self.disconnect(error=error, failure_count=failure_count)
-    
+
         try:
             if retry_socket_connect:
                 sock = self.retry.call_with_retry(
@@ -1277,19 +1277,19 @@ database = &lt;app.infrastructure.database.Database object at 0x0000027679D7F410
         import os
         import time
         from datetime import UTC, datetime
-    
+
         from celery import Celery
         from celery.contrib.testing.worker import start_worker
-    
+
         from app.workers.runtime import app as runtime
         from app.workers.transport import Consumer, bind_delivery
-    
+
         redis_url = os.getenv("ITOH_TEST_REDIS_URL")
         if redis_url is None:
             pytest.skip("Set ITOH_TEST_REDIS_URL to isolated Redis.")
-    
+
         prefix = f"wf05-{uuid4()}:"
-    
+
         def make_worker(broker: str) -&gt; Celery:
             worker = Celery("outbox-test", broker=broker)
             worker.conf.update(
@@ -1313,7 +1313,7 @@ database = &lt;app.infrastructure.database.Database object at 0x0000027679D7F410
                 },
             )
             return worker
-    
+
         enqueue(database, uuid4(), 4)
         with make_worker("redis://127.0.0.1:1/0") as unavailable:
             unavailable.tasks["itoh.outbox.dispatch"]()
@@ -1328,7 +1328,7 @@ database = &lt;app.infrastructure.database.Database object at 0x0000027679D7F410
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
         ):
 
-tests\test_outbox_delivery.py:208: 
+tests\test_outbox_delivery.py:208:
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 C:\Users\congm\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:141: in __enter__
     return next(self.gen)

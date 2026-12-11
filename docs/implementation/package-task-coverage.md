@@ -1332,6 +1332,8 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** All child outputs/checks plus the parent's own acceptance and relevant prerequisites; no additional UI closure owner is assigned here.
 
+**Technical progress2026-12-12:** QA-04.01/.02 review;.03 in-progress while final hosted source regression is pending.Parent EPIC_IN_PROGRESS,PO pending;89-entry acceptance index and native restart proof retained.[Report](workflow/task-history.md#task-qa-04-03-attempt-01).No PR/QA05.
+
 <a id="qa-05"></a>
 
 ### QA-05 — Rehearse release, backup/restore and finish handover
