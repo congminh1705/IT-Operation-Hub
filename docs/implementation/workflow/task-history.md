@@ -24181,3 +24181,108 @@ Notes on unsuccessful diagnostics: TEMP environment had lost typing marker files
 
 - Verify full hosted QA-02 regression,then hand off whole Parent for joint PO acceptance;do not start QA-03.
 - Only whole-Parent authorized sequence; final joint PO acceptance required before DONE.
+
+<a id="task-qa-02-03-attempt-02"></a>
+
+### QA-02 Parent final verification — QA-02.03 Attempt 02 — 2026-12-11T23:02:14+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-02.03/attempt-02
+- Task: [QA-02.03](../tasks/QA-02.03.md); final Parent handoff includes QA-02.01/.02.
+- Parent / phase: QA-02 / D
+- Executor: Codex
+- Started at: session after PR97 verified merged; ended at 2026-12-11T23:02:14+07:00.
+- State before / after: all three leaves review / review; Parent EPIC_IN_PROGRESS, PO pending.
+- Previous attempt / correction: [authorization](#task-qa-02-01-attempt-01), [concurrency/recovery](#task-qa-02-02-attempt-01), [continuity](#task-qa-02-03-attempt-01). This final report supersedes pending-hosted-regression statements, not original failed/skip evidence.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: implement all QA-02 children in dependency order, check each before continuing, joint PO review.
+- Delivered: new actual native authorization/revocation, concurrency/recovery and core-continuity evidence on merged main baseline d33e7c6. No product API/UI/domain rule changed. Added one combined outage regression and safer evidence destination in the browser harness; CI push trigger now covers all Phase D Parent branches.
+- Current source bca4213 has actual hosted full-stack SUCCESS. No observed unresolved application defect after the named checks.
+- Incomplete scope / deviations: PO acceptance pending. No QA-03/04/05, production rollout or live AI claim.
+
+| Task / Parent | Observable delivered result | Actual status / remaining condition |
+| --- | --- | --- |
+| QA-02.01 | Direct server-side role/team/record/session/CSRF/file/note/chat/KB/audit/action negatives and current-source rechecks | **review**; scoped checks passed, PO pending |
+| QA-02.02 | Concurrent capacity/claim/asset commands, stale approvals, broker recovery, real Linux SIGKILL and provider failure safety | **review**;14 Linux cases passed, no skips, PO pending |
+| QA-02.03 | AI503 + unavailable broker still permit native ticket creation/task Ready and SLA reads; actual browser flows and full regression | **review**;6 core functions,3 task-specific Chrome flows and full hosted169 passed, PO pending |
+| Parent QA-02 | All three acceptance outcomes technically verified with new evidence | **EPIC_IN_PROGRESS**, ready for joint PO review; not DONE or production-ready |
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/test_qa02_core_continuity.py | unavailable_broker fixture; test_native_core_with_ai_and_broker_unavailable | Explicit combined AI/broker outage regression over real native writes |
+| src/backend/tests/real_auth_browser.py | Optional ITOH_REAL_E2E_RECEIPTS output | Save new synthetic provider receipts under QA-02 rather than overwriting old INT proof |
+| .github/workflows/verification.yml | Push branches main and phase-d/* | Run the existing rigorous hosted verification on later Phase D branches |
+| docs/implementation/evidence/QA-02.01–03/ | Named-case matrices,commands,JUnit,logs,actual screenshots,receipts,hosted results | Current reproducible evidence, including initial failed/skip runs |
+| QA-02 cards,registry,05-acceptance,board,current-context,history | Review states and final result pointers | Keep PO-facing records current |
+
+API/integration: **no HTTP method/path,DTO,permission or schema-revision change**. Native endpoints for auth/ticket/task/file/knowledge/chat/actions were exercised under their current contracts.133 implemented operations and74-operation generated boundary still match. No new provider credential or live call. Broker failure creates pending outbox work, not false automation success; actual queue recovery is proven separately in .02.
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Parent1 / QA-02.01 | Server derives role/scope; private rows/counts/files/notes/chats/history/actions stay denied after access changes |34 authorization functions pass;12 audience functions pass/1 Redis skip;explicit notifications rerun2 pass closes skipped branch. Current ACL/source/session checks exercised during controlled provider wait | pass executed; original skip recorded | [Authorization cases](../evidence/QA-02.01/case-matrix.json),[commands](../evidence/QA-02.01/commands.json) |
+| Parent2 / QA-02.02 | No duplicate effects/overbooking/partial commits through races,stale approvals,broker/postcommit/provider failures |14 Linux PostgreSQL/Redis tests pass,no skip/no warning;actual worker SIGKILL after commit before ACK;native concurrent sessions and persisted ledgers checked | pass | [Recovery JUnit](../evidence/QA-02.02/concurrency-junit.xml),[cases](../evidence/QA-02.02/case-matrix.json) |
+| Parent3 / QA-02.03 | Native forms/SLA/manual work remain usable while AI/broker unavailable |Combined API outage case asserts actual Redis connection error/timeout,assistant503,native Ready commit,new ticket commit,current count2 and unchanged SLA budgets. Six core functions pass. Native ticket browser2 and synthetic outage/citation/composer browser1 pass | pass | [Core JUnit](../evidence/QA-02.03/core-junit.xml),[ticket browser](../evidence/QA-02.03/browser-ticket.log),[outage browser](../evidence/QA-02.03/browser-provider-outage.log) |
+| Whole Parent regression | Fresh full backend/contracts/frontend/browser/static checks |GitHub48818827633 SUCCESS onbca4213;169 backend,137 frontend,14 native browser,181 strict files,133 runtime/74 generated+5 contract tests | pass | [CI](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48818827633),[JUnit](../evidence/QA-02.03/hosted-backend-junit.xml) |
+| PO acceptance | Explicit review of final scope/evidence |Not yet given | not-run/pending | All three leaves review |
+
+Coverage boundary: named cases are API/service/worker assertions; synthetic role/session/grant rows are explicit fixture data in isolated PostgreSQL, not authorization bypasses in application code. Browser uses actual server cookies/login/native endpoints. Mid-call source changes use controlled provider callbacks; this is not real model quality evidence. Shared trace IDs do not certify every later whole-system/release scenario; backup/restore/performance/live-model gates remain with their designated QA owners.
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend,PG55433 | .venv-qa01/Scripts/python.exe -m pytest (exact ordered file sets and artifact flags in linked commands.json) | Direct auth/audience negative checks |34 pass;12 pass/1 skip;notifications rerun2 pass with ITOH_TEST_REDIS_URL configured | pass executed; original skip preserved |
+| Linux container,read-only source,PG55433,Redis172.28.127.208:56433 | uv run --frozen --python /usr/local/bin/python python -m pytest tests/test_manual_allocation.py tests/test_asset_lifecycle.py tests/test_ticket_assignment.py tests/test_exception_proposals.py tests/test_outbox_delivery.py tests/test_outbox_linux_crash.py tests/test_provider_budget.py -q --junitxml=/evidence/concurrency-junit.xml | Real concurrent sessions,broker crash/recovery and provider failures |14 passed,31.66s,no skips/warnings;Python3.13.18 supplemental environment | pass |
+| src/backend,PG55433 | .venv-qa01/Scripts/python.exe -m pytest tests/test_qa02_core_continuity.py tests/test_private_assistant.py tests/test_int02_sla_acceptance.py -q --junitxml=../../docs/implementation/evidence/QA-02.03/core-junit.xml | Combined outage and regression |6 passed,10.18s,no warnings | pass |
+| New tracked-only TEMP frontend | pnpm install --frozen-lockfile;ITOH_AUTH_MODE=real,ITOH_BACKEND_ORIGIN=8101 pnpm build | Production real build without copied .env/dependencies/build |379 frozen packages installed;build pass | pass |
+| src/backend + ITOH_REAL_E2E_FRONTEND=clean frontend,PLAYWRIGHT_USE_BUILD=1,Chrome | tests/real_auth_browser.py e2e/real-ticket.spec.ts with ITOH_REDIS_URL=redis://127.0.0.1:1/0 and no provider fixture;separate invocation real-assistant-citations.spec.ts with synthetic fixture+new receipts path | Actual native forms/manual composer under outage,isolated schemas |2 passed15.4s;1 passed9.4s;no external AI call | pass |
+| src/backend | python -m ruff check app tests;python -m mypy app tests | Static correctness incl new harness/test |Ruff pass;181 app/test files pass | pass |
+| GitHub Ubuntu24.04,exactPython3.13.15/Node24.22.2,frozen uv/pnpm | Actual workflow48818827633 | Complete current-source regression |169 backend passed,124.19s,0skip/0warning;frontend137;native14;contract133/74+5 tests;lint/types/wheel/sdist pass | pass |
+| Production/live model/QA-03+ | Deployment,backup restore,load/accessibility/live-model acceptance | Separate gates |Not performed,no scope expansion | not-run |
+
+Exact reproduction commands and environment boundaries: [QA-02.01](../evidence/QA-02.01/commands.json),[QA-02.02](../evidence/QA-02.02/commands.json),[QA-02.03](../evidence/QA-02.03/commands.json). Logs normalized to UTF-8 and trailing whitespace only, preserving observed failures/results. Browser screenshots copied from new TEMP execution; predecessor INT artifacts not replaced.
+
+#### 6. Review
+
+- Type / reviewer: Codex source/requirements/evidence review plus actual hosted execution; **PO not yet accepted**.
+- Initial environment run2 pass/32 setup errors: PostgreSQL container from prior session was stopped. Restarted only existing ITOH PG/Redis,retained volumes,then reran34 pass. Original failure log retained.
+- Audience run skipped Redis branch because variable was absent;reran both notification functions with real Redis and2 passed. Do not call the original skip a pass.
+- New outage harness initially expected refusal only;Windows returned timeout and deprecated Redis argument warned. Updated expected unavailable exception set and supported zero-retry config,then6 passed/no warnings. No application assertion weakened.
+- No application bug requiring a service/UI fix was observed. Added a missing combined-outage proof;did not implement new product behavior.
+- Actual composer screenshot inspected: human-edited draft remains visible and insertion is disabled rather than overwrite. No new UI design or pixel-perfect/PO visual approval claim.
+- Synthetic ledger:5 settled/1 unknown;unknown usage/cost remain unknown. No paid/live provider run or production data involved.
+
+#### 7. Remaining blockers and decisions
+
+- No known open technical defect or unexecuted named QA-02 check after final reruns; all children remain review for PO.
+- Intentional limits: synthetic provider fault injection,isolated synthetic accounts/data;no fresh live-model acceptance. No production PG restart/backup restore/traffic switch or load/accessibility certification.
+- QA-03/QA-04/QA-05 retain their assigned scope;do not treat this Parent as Phase D exit.
+- No PR created before PO joint acceptance;no next Parent started.
+
+#### 8. Artifacts and evidence
+
+- [Hosted CI](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48818827633),[saved metadata](../evidence/QA-02.03/github-ci.json),[hosted backend](../evidence/QA-02.03/ci-backend.log),[static/package](../evidence/QA-02.03/ci-static.log),[browser](../evidence/QA-02.03/ci-browser.log),[contract](../evidence/QA-02.03/ci-contract.log).
+- [Human composer actual](../evidence/QA-02.03/browser-captures/INT-05.03/draft-composer-actual.png),[revoked source actual](../evidence/QA-02.03/browser-captures/INT-05.03/revoked-source-actual.png),[synthetic receipts](../evidence/QA-02.03/provider-receipts.json). Legacy INT-05 labels inside fixture/screenshots are synthetic test labels,not evidence reuse;these images were captured in this QA-02 run.
+- PO review steps: inspect three case matrices,API-denial assertions and recovery results,hosted CI,combined-outage test and actual composer/revocation screenshots.
+- Application link/accounts: no persistent new review server;production browser harness ran localhost3101/API8101 with ephemeral random-password synthetic accounts and dropped its schemas on exit. Do not present a stopped localhost as live or provide nonexistent DEMO credentials. Commands above reproduce the native flows.
+- Git: main baseline d33e7c6 after PR97 verified merged;branch phase-d/qa-02-authorization-recovery;child commits2344fa0,d8dba17,bca4213 pushed. Hosted SUCCESS specifically verifies sourcebca4213e4185eceec709933cada97a1d40bb20cb. Final documentation/evidence commit follows and has no application source delta.
+
+#### 9. Execution record synchronization
+
+- Three task cards review and latest final pointers;sections1–5 preserved.
+- Board218 done/3 review/9 pending;Owner PO unchanged. Parent QA-02 EPIC_IN_PROGRESS.
+- Registry,Parent handoff,current-context,coverage/history synchronized. Original acceptance and failed/skip reports preserved.
+- Git child commits separate;final push verified after execution. No PR or merge claimed.
+
+#### 10. Next step
+
+- PO jointly review QA-02.01/.02/.03 and Parent. On acceptance,record DONE/EPIC_DONE and create Parent PR with full Vietnamese report/API impact and highlighted states.
+- QA-03 is next in sequence only after accepted/merged QA-02,verified readiness and another assignment. Do not start it now.

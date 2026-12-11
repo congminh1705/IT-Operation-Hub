@@ -1,0 +1,21 @@
+﻿2026-12-11T15:55:06.3338086Z ##[group]Run uv run --frozen pytest -q --junitxml=../../test-artifacts/backend.xml
+2026-12-11T15:55:06.3338627Z [36;1muv run --frozen pytest -q --junitxml=../../test-artifacts/backend.xml[0m
+2026-12-11T15:55:06.3389372Z shell: /usr/bin/bash -e {0}
+2026-12-11T15:55:06.3389674Z env:
+2026-12-11T15:55:06.3390363Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T15:55:06.3390658Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T15:55:06.3390928Z   ITOH_AUTH_MODE: real
+2026-12-11T15:55:06.3391152Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T15:55:06.3391412Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T15:55:06.3391627Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T15:55:06.3391898Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T15:55:06.3392285Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T15:55:06.3392670Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T15:55:06.3393013Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T15:55:06.3393386Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T15:55:06.3393741Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T15:55:06.3394035Z ##[endgroup]
+2026-12-11T15:55:54.3309057Z ........................................................................ [ 42%]
+2026-12-11T15:56:54.1899317Z ........................................................................ [ 85%]
+2026-12-11T15:57:13.3896874Z .........................                                                [100%]
+2026-12-11T15:57:13.3897617Z 169 passed in 124.19s (0:02:04)
