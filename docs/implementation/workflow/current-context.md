@@ -9,6 +9,8 @@ authority: derived
 
 # Current task context
 
+**QA-04 toàn Parent chờ PO nghiệm thu:**QA-04.01/.02/.03 **review**,Parent **EPIC_IN_PROGRESS**,Owner PO;board224 done/3 review/3 pending.CI48880932671 **SUCCESS** trên source8bfc0f6:170 backend/0skip,137 frontend,44 native browser,strict185,133runtime/74generated/5contract.Live RAG/API1 pass8.38s;restart app/local PG1 pass8.55s;89 AC/gate entries reconciled.19 live attempts retained,12 embedding usage unknown;M3 effects reused,not counted as fresh calls.[FINAL REPORT](task-history.md#task-qa-04-03-attempt-02).Child commits e88ab95/49c8e1e/8bfc0f6 pushed;no PO DONE/PR/QA05.A13/restore/release remains QA05.
+
 **QA-04.03 in-progress:**89 AC/gate entries reconciled;native app-process/local PostgreSQL restart1 pass8.55s;strict185/Ruff pass.Final hosted source regression pending before Parent review.[Report](task-history.md#task-qa-04-03-attempt-01).QA-04.01/.02 review;e88ab95/49c8e1e pushed;no PO DONE/PR/QA05.
 
 **QA-04.02 review:**57 native checks and live RAG/API1 pass;19 actual calls retained,12 usage-unknown;M3 effects reused.[Report](task-history.md#task-qa-04-02-attempt-01).
@@ -89,6 +91,8 @@ QA-01 activated under whole-Parent authorization. PR96 verified merged at0a8bc32
 - FE-10 is EPIC_DONE following joint PO acceptance.
 
 ## Latest task report
+
+**QA-04 toàn Parent chờ PO nghiệm thu:**QA-04.01/.02/.03 **review**,Parent **EPIC_IN_PROGRESS**,Owner PO;board224 done/3 review/3 pending.CI48880932671 **SUCCESS** trên source8bfc0f6:170 backend/0skip,137 frontend,44 native browser,strict185,133runtime/74generated/5contract.Live RAG/API1 pass8.38s;restart app/local PG1 pass8.55s;89 AC/gate entries reconciled.19 live attempts retained,12 embedding usage unknown;M3 effects reused,not counted as fresh calls.[FINAL REPORT](task-history.md#task-qa-04-03-attempt-02).Child commits e88ab95/49c8e1e/8bfc0f6 pushed;no PO DONE/PR/QA05.A13/restore/release remains QA05.
 
 **QA-04.03 in-progress:**89 AC/gate entries reconciled;native app-process/local PostgreSQL restart1 pass8.55s;strict185/Ruff pass.Final hosted source regression pending before Parent review.[Report](task-history.md#task-qa-04-03-attempt-01).QA-04.01/.02 review;e88ab95/49c8e1e pushed;no PO DONE/PR/QA05.
 

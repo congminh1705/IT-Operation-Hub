@@ -16,6 +16,8 @@ purpose: "Define planned AC and scenarios for core business and coordination."
 
 # Acceptance criteria and business scenarios
 
+**Execution evidence (QA-04, 2026-12-12):** Planning/NOT RUN labels below describe the original specification, not the current execution registry. See the [89-entry acceptance index](implementation/evidence/QA-04.03/acceptance-index.json) and [latest reconciliation](implementation/workflow/task-history.md#task-qa-04-03-attempt-02). Final-source CI48880932671 passed;PO verdict remains pending; A13/restore belongs to QA-05. The criteria themselves are unchanged.
+
 **All AC/TC are PLANNED, not run on an application.** AC numbers match their stories. Given–When–Then defines observable outcomes, not executable tests. Acceptance requires the story's own and relevant cross-cutting AC.
 
 ## Story acceptance criteria

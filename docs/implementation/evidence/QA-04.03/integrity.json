@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "checked_at": "2026-12-12T04:53:08+07:00",
+  "board": {
+    "done": 224,
+    "review": 3,
+    "pending": 3
+  },
+  "tasks": 230,
+  "acceptance_entries": 89,
+  "all_primary_links_exist": true,
+  "format_version_1_ten_sections": true,
+  "task_sections_1_to_5_unchanged": true,
+  "history_append_only": true,
+  "runtime_source_matches_successful_CI": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+  "after_source_only_docs_evidence_changed": true,
+  "application_design_migrations_and_old_INT_evidence_unchanged": true,
+  "live_key_absent": true,
+  "po_acceptance": "pending",
+  "pr": "not-created"
+}

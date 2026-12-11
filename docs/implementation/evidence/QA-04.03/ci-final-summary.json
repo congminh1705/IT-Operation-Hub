@@ -1,0 +1,124 @@
+{
+  "status": "success",
+  "run_id": 48880932671,
+  "url": "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48880932671",
+  "source_commit": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+  "event": "push",
+  "backend": {
+    "pass": 170,
+    "skip": 0,
+    "fail": 0
+  },
+  "frontend_unit_pass": 137,
+  "native_browser_pass": 44,
+  "native_suite_counts": [
+    9,
+    3,
+    2,
+    18,
+    3,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "strict_source_files": 185,
+  "runtime_operations": 133,
+  "generated_operations": 74,
+  "contract_unit_pass": 5,
+  "builds": "frozen backend package and frontend production build pass",
+  "artifact_id": 16572093635,
+  "artifact_name": "verification-8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+  "live_provider": "not run in CI;explicit local live proof in QA-04.02",
+  "extra_restart": "explicit local Windows test1 pass8.55s;not part of170 default tests",
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Initialize containers",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-python@v5",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install pinned package managers",
+      "conclusion": "success"
+    },
+    {
+      "name": "Frozen installs",
+      "conclusion": "success"
+    },
+    {
+      "name": "Backend lint, application types and package",
+      "conclusion": "success"
+    },
+    {
+      "name": "Full PostgreSQL and Redis regression including migrations",
+      "conclusion": "success"
+    },
+    {
+      "name": "Generated-client and complete runtime boundary",
+      "conclusion": "success"
+    },
+    {
+      "name": "Frontend lint, types, unit tests and production build",
+      "conclusion": "success"
+    },
+    {
+      "name": "Native production browser checks with independent schemas",
+      "conclusion": "success"
+    },
+    {
+      "name": "QA-03 native accessibility and resilient interaction",
+      "conclusion": "success"
+    },
+    {
+      "name": "QA-03 documented local-environment load and actual Redis scan cadence",
+      "conclusion": "success"
+    },
+    {
+      "name": "QA-04 additional native business journeys",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-python@v5",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Stop containers",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ]
+}

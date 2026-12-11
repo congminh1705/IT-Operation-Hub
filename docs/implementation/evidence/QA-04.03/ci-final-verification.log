@@ -1,0 +1,1332 @@
+2026-12-11T21:36:58.6902826Z Current runner version: '2.338.2'
+2026-12-11T21:36:58.6925932Z ##[group]Runner Image Provisioner
+2026-12-11T21:36:58.6926705Z Hosted Compute Agent
+2026-12-11T21:36:58.6927252Z Version: 20261111.635
+2026-12-11T21:36:58.6927833Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T21:36:58.6928448Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T21:36:58.6928995Z Worker ID: {8cbf2d42-70bb-4766-93bf-f23272903a3d}
+2026-12-11T21:36:58.6929784Z Region: westus3
+2026-12-11T21:36:58.6930295Z Cloud: Azure
+2026-12-11T21:36:58.6930786Z ##[endgroup]
+2026-12-11T21:36:58.6932005Z ##[group]Operating System
+2026-12-11T21:36:58.6932513Z Ubuntu
+2026-12-11T21:36:58.6933067Z 24.04.5
+2026-12-11T21:36:58.6933604Z LTS
+2026-12-11T21:36:58.6934063Z ##[endgroup]
+2026-12-11T21:36:58.6934571Z ##[group]Runner Image
+2026-12-11T21:36:58.6935083Z Image: ubuntu-24.04
+2026-12-11T21:36:58.6935598Z Version: 20261129.29.1
+2026-12-11T21:36:58.6936688Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T21:36:58.6938046Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T21:36:58.6938834Z ##[endgroup]
+2026-12-11T21:36:58.6940163Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T21:36:58.6941778Z Contents: read
+2026-12-11T21:36:58.6942363Z Metadata: read
+2026-12-11T21:36:58.6942852Z ##[endgroup]
+2026-12-11T21:36:58.6944747Z Secret source: Actions
+2026-12-11T21:36:58.6945575Z Cache mode: write
+2026-12-11T21:36:58.6946362Z Prepare workflow directory
+2026-12-11T21:36:58.7395941Z Prepare all required actions
+2026-12-11T21:36:58.7452042Z Getting action download info
+2026-12-11T21:36:59.2612070Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T21:36:59.4877043Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-11T21:36:59.7962607Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-11T21:37:00.1160722Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T21:37:00.4392397Z Complete job name: verify
+2026-12-11T21:37:00.5011824Z ##[group]Checking docker version
+2026-12-11T21:37:00.5023019Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-11T21:37:00.8019827Z '1.48'
+2026-12-11T21:37:00.8033320Z Docker daemon API version: '1.48'
+2026-12-11T21:37:00.8034544Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-11T21:37:00.8207934Z '1.48'
+2026-12-11T21:37:00.8222990Z Docker client API version: '1.48'
+2026-12-11T21:37:00.8229768Z ##[endgroup]
+2026-12-11T21:37:00.8232333Z ##[group]Clean up resources from previous jobs
+2026-12-11T21:37:00.8237524Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=d31adf"
+2026-12-11T21:37:00.8396251Z ##[command]/usr/bin/docker network prune --force --filter "label=d31adf"
+2026-12-11T21:37:00.8542581Z ##[endgroup]
+2026-12-11T21:37:00.8543466Z ##[group]Create local container network
+2026-12-11T21:37:00.8553882Z ##[command]/usr/bin/docker network create --label d31adf github_network_57252d5084024ba7b81b456e36c5b87f
+2026-12-11T21:37:00.9102555Z f8ecd5ce7efe5b62cf05da01813728adb268a5ccff2e9bf56a666065bdcbc044
+2026-12-11T21:37:00.9122754Z ##[endgroup]
+2026-12-11T21:37:00.9146500Z ##[group]Starting postgres service container
+2026-12-11T21:37:00.9165337Z ##[command]/usr/bin/docker pull pgvector/pgvector:0.8.3-pg18-trixie@sha256:6232c5ea178707f278d060b51747c30f310164595674e95d5f9d100f4a48b56c
+2026-12-11T21:37:01.5311432Z docker.io/pgvector/pgvector@sha256:6232c5ea178707f278d060b51747c30f310164595674e95d5f9d100f4a48b56c: Pulling from pgvector/pgvector
+2026-12-11T21:37:02.1705346Z 72c03230f136: Pulling fs layer
+2026-12-11T21:37:02.1705872Z 02e6c749fab3: Pulling fs layer
+2026-12-11T21:37:02.1706226Z e391a38c1c31: Pulling fs layer
+2026-12-11T21:37:02.1706575Z 99225b615c3c: Pulling fs layer
+2026-12-11T21:37:02.1706933Z f6e1d32857ac: Pulling fs layer
+2026-12-11T21:37:02.1707834Z 9ba25a8af2c3: Pulling fs layer
+2026-12-11T21:37:02.1708244Z 8ada4aa58337: Pulling fs layer
+2026-12-11T21:37:02.1708610Z f61d84e337a8: Pulling fs layer
+2026-12-11T21:37:02.1708952Z c842cf8435b1: Pulling fs layer
+2026-12-11T21:37:02.1709467Z e28f28da5934: Pulling fs layer
+2026-12-11T21:37:02.1709704Z 986a054d28a4: Pulling fs layer
+2026-12-11T21:37:02.1709943Z 350845c40593: Pulling fs layer
+2026-12-11T21:37:02.1710196Z 94a3bfd7d9b8: Pulling fs layer
+2026-12-11T21:37:02.1710499Z 04b17e3bcba8: Pulling fs layer
+2026-12-11T21:37:02.1710756Z 31dcc1a3bb71: Pulling fs layer
+2026-12-11T21:37:02.1711007Z c842cf8435b1: Waiting
+2026-12-11T21:37:02.1711214Z e28f28da5934: Waiting
+2026-12-11T21:37:02.1711429Z 986a054d28a4: Waiting
+2026-12-11T21:37:02.1711634Z 350845c40593: Waiting
+2026-12-11T21:37:02.1711841Z 94a3bfd7d9b8: Waiting
+2026-12-11T21:37:02.1712047Z 04b17e3bcba8: Waiting
+2026-12-11T21:37:02.1712262Z 31dcc1a3bb71: Waiting
+2026-12-11T21:37:02.1712459Z 99225b615c3c: Waiting
+2026-12-11T21:37:02.1712678Z f6e1d32857ac: Waiting
+2026-12-11T21:37:02.1712893Z 9ba25a8af2c3: Waiting
+2026-12-11T21:37:02.1713097Z 8ada4aa58337: Waiting
+2026-12-11T21:37:02.1713301Z f61d84e337a8: Waiting
+2026-12-11T21:37:02.3684164Z 02e6c749fab3: Verifying Checksum
+2026-12-11T21:37:02.3685252Z 02e6c749fab3: Download complete
+2026-12-11T21:37:02.3913226Z e391a38c1c31: Verifying Checksum
+2026-12-11T21:37:02.3913798Z e391a38c1c31: Download complete
+2026-12-11T21:37:02.4413904Z 72c03230f136: Verifying Checksum
+2026-12-11T21:37:02.5652685Z 72c03230f136: Download complete
+2026-12-11T21:37:02.5653176Z 99225b615c3c: Download complete
+2026-12-11T21:37:02.6104482Z f6e1d32857ac: Verifying Checksum
+2026-12-11T21:37:02.6104827Z f6e1d32857ac: Download complete
+2026-12-11T21:37:02.6336620Z 9ba25a8af2c3: Verifying Checksum
+2026-12-11T21:37:02.6337091Z 9ba25a8af2c3: Download complete
+2026-12-11T21:37:02.7409248Z 8ada4aa58337: Download complete
+2026-12-11T21:37:02.7892594Z f61d84e337a8: Verifying Checksum
+2026-12-11T21:37:02.7893334Z f61d84e337a8: Download complete
+2026-12-11T21:37:02.9123124Z e28f28da5934: Verifying Checksum
+2026-12-11T21:37:02.9126295Z e28f28da5934: Download complete
+2026-12-11T21:37:02.9717319Z 986a054d28a4: Verifying Checksum
+2026-12-11T21:37:02.9717780Z 986a054d28a4: Download complete
+2026-12-11T21:37:03.0854661Z 350845c40593: Verifying Checksum
+2026-12-11T21:37:03.0872594Z 350845c40593: Download complete
+2026-12-11T21:37:03.1501800Z 94a3bfd7d9b8: Verifying Checksum
+2026-12-11T21:37:03.1503261Z 94a3bfd7d9b8: Download complete
+2026-12-11T21:37:03.1630677Z c842cf8435b1: Verifying Checksum
+2026-12-11T21:37:03.1631127Z c842cf8435b1: Download complete
+2026-12-11T21:37:03.2657836Z 04b17e3bcba8: Verifying Checksum
+2026-12-11T21:37:03.2658344Z 04b17e3bcba8: Download complete
+2026-12-11T21:37:03.2948242Z 72c03230f136: Pull complete
+2026-12-11T21:37:03.3391729Z 31dcc1a3bb71: Verifying Checksum
+2026-12-11T21:37:05.9808914Z 31dcc1a3bb71: Download complete
+2026-12-11T21:37:05.9809565Z 02e6c749fab3: Pull complete
+2026-12-11T21:37:06.2888607Z e391a38c1c31: Pull complete
+2026-12-11T21:37:06.4206885Z 99225b615c3c: Pull complete
+2026-12-11T21:37:06.8328430Z f6e1d32857ac: Pull complete
+2026-12-11T21:37:07.0569328Z 9ba25a8af2c3: Pull complete
+2026-12-11T21:37:07.0691449Z 8ada4aa58337: Pull complete
+2026-12-11T21:37:07.0809536Z f61d84e337a8: Pull complete
+2026-12-11T21:37:11.2033555Z c842cf8435b1: Pull complete
+2026-12-11T21:37:11.2271185Z e28f28da5934: Pull complete
+2026-12-11T21:37:11.2350269Z 986a054d28a4: Pull complete
+2026-12-11T21:37:11.2572971Z 350845c40593: Pull complete
+2026-12-11T21:37:11.2647192Z 94a3bfd7d9b8: Pull complete
+2026-12-11T21:37:11.4210328Z 04b17e3bcba8: Pull complete
+2026-12-11T21:37:11.5296375Z 31dcc1a3bb71: Pull complete
+2026-12-11T21:37:11.5300957Z Digest: sha256:6232c5ea178707f278d060b51747c30f310164595674e95d5f9d100f4a48b56c
+2026-12-11T21:37:11.5301784Z Status: Downloaded newer image for pgvector/pgvector@sha256:6232c5ea178707f278d060b51747c30f310164595674e95d5f9d100f4a48b56c
+2026-12-11T21:37:11.5302706Z docker.io/pgvector/pgvector:0.8.3-pg18-trixie@sha256:6232c5ea178707f278d060b51747c30f310164595674e95d5f9d100f4a48b56c
+2026-12-11T21:37:11.5351391Z ##[command]/usr/bin/docker create --name 980b059d5b5f49228ad9250ad67220ff_pgvectorpgvector083pg18trixiesha2566232c5ea178707f278d060b51747c30f310164595674e95d5f9d100f4a48b56c_0a926e --label d31adf --network github_network_57252d5084024ba7b81b456e36c5b87f --network-alias postgres -p 55433:5432 --health-cmd "pg_isready -U itoh -d itoh" --health-interval 5s --health-timeout 3s --health-retries 12 -e "POSTGRES_DB=itoh" -e "POSTGRES_USER=itoh" -e "POSTGRES_PASSWORD=local-development-only" -e GITHUB_ACTIONS=true -e CI=true pgvector/pgvector:0.8.3-pg18-trixie@sha256:6232c5ea178707f278d060b51747c30f310164595674e95d5f9d100f4a48b56c
+2026-12-11T21:37:11.5774638Z 49a977472a1198d8419ce2e6ed3ac6564dd2199a404cc94df02c1db6c1cc9cbf
+2026-12-11T21:37:11.5800990Z ##[command]/usr/bin/docker start 49a977472a1198d8419ce2e6ed3ac6564dd2199a404cc94df02c1db6c1cc9cbf
+2026-12-11T21:37:11.9754059Z 49a977472a1198d8419ce2e6ed3ac6564dd2199a404cc94df02c1db6c1cc9cbf
+2026-12-11T21:37:11.9776558Z ##[command]/usr/bin/docker ps --all --filter id=49a977472a1198d8419ce2e6ed3ac6564dd2199a404cc94df02c1db6c1cc9cbf --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-11T21:37:11.9961742Z 49a977472a1198d8419ce2e6ed3ac6564dd2199a404cc94df02c1db6c1cc9cbf Up Less than a second (health: starting)
+2026-12-11T21:37:11.9984025Z ##[command]/usr/bin/docker port 49a977472a1198d8419ce2e6ed3ac6564dd2199a404cc94df02c1db6c1cc9cbf
+2026-12-11T21:37:12.0134448Z 5432/tcp -> 0.0.0.0:55433
+2026-12-11T21:37:12.0135206Z 5432/tcp -> [::]:55433
+2026-12-11T21:37:12.0182594Z ##[endgroup]
+2026-12-11T21:37:12.0183952Z ##[group]Starting redis service container
+2026-12-11T21:37:12.0185313Z ##[command]/usr/bin/docker pull redis:8-alpine
+2026-12-11T21:37:12.9397114Z 8-alpine: Pulling from library/redis
+2026-12-11T21:37:13.2109043Z 74c614fb2c68: Pulling fs layer
+2026-12-11T21:37:13.2109561Z 541e7115be5c: Pulling fs layer
+2026-12-11T21:37:13.2109895Z be6911281b58: Pulling fs layer
+2026-12-11T21:37:13.2110185Z fab26aba83d9: Pulling fs layer
+2026-12-11T21:37:13.2110459Z f576f7c3a9cf: Pulling fs layer
+2026-12-11T21:37:13.2111070Z 4f4fb700ef54: Pulling fs layer
+2026-12-11T21:37:13.2111359Z ca5e9f77f69e: Pulling fs layer
+2026-12-11T21:37:13.2111639Z fab26aba83d9: Waiting
+2026-12-11T21:37:13.2111886Z f576f7c3a9cf: Waiting
+2026-12-11T21:37:13.2112107Z 4f4fb700ef54: Waiting
+2026-12-11T21:37:13.2112341Z ca5e9f77f69e: Waiting
+2026-12-11T21:37:13.3831822Z 541e7115be5c: Verifying Checksum
+2026-12-11T21:37:13.3832575Z 541e7115be5c: Download complete
+2026-12-11T21:37:13.3913055Z be6911281b58: Verifying Checksum
+2026-12-11T21:37:13.3913430Z be6911281b58: Download complete
+2026-12-11T21:37:13.4087066Z 74c614fb2c68: Verifying Checksum
+2026-12-11T21:37:13.4089965Z 74c614fb2c68: Download complete
+2026-12-11T21:37:13.4968630Z 74c614fb2c68: Pull complete
+2026-12-11T21:37:13.5644219Z f576f7c3a9cf: Download complete
+2026-12-11T21:37:13.5865311Z 541e7115be5c: Pull complete
+2026-12-11T21:37:13.5885824Z 4f4fb700ef54: Verifying Checksum
+2026-12-11T21:37:13.5886314Z 4f4fb700ef54: Download complete
+2026-12-11T21:37:13.6628912Z fab26aba83d9: Verifying Checksum
+2026-12-11T21:37:13.6629400Z fab26aba83d9: Download complete
+2026-12-11T21:37:13.7386766Z ca5e9f77f69e: Verifying Checksum
+2026-12-11T21:37:13.7387416Z ca5e9f77f69e: Download complete
+2026-12-11T21:37:13.9342359Z be6911281b58: Pull complete
+2026-12-11T21:37:15.0119056Z fab26aba83d9: Pull complete
+2026-12-11T21:37:15.2042965Z f576f7c3a9cf: Pull complete
+2026-12-11T21:37:15.2335566Z 4f4fb700ef54: Pull complete
+2026-12-11T21:37:15.2429046Z ca5e9f77f69e: Pull complete
+2026-12-11T21:37:15.2458630Z Digest: sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+2026-12-11T21:37:15.2468547Z Status: Downloaded newer image for redis:8-alpine
+2026-12-11T21:37:15.2539946Z docker.io/library/redis:8-alpine
+2026-12-11T21:37:15.2558800Z ##[command]/usr/bin/docker create --name abfe0f65f1064af9a84d912df3caab00_redis8alpine_f0af8c --label d31adf --network github_network_57252d5084024ba7b81b456e36c5b87f --network-alias redis -p 56433:6379 --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 12 -e GITHUB_ACTIONS=true -e CI=true redis:8-alpine
+2026-12-11T21:37:15.2780539Z 30ebb4f593e8cffb9e164d782ec5e7d408cc9d6ecb5182769d4040ff71d835f9
+2026-12-11T21:37:15.2796892Z ##[command]/usr/bin/docker start 30ebb4f593e8cffb9e164d782ec5e7d408cc9d6ecb5182769d4040ff71d835f9
+2026-12-11T21:37:15.5487177Z 30ebb4f593e8cffb9e164d782ec5e7d408cc9d6ecb5182769d4040ff71d835f9
+2026-12-11T21:37:15.5506217Z ##[command]/usr/bin/docker ps --all --filter id=30ebb4f593e8cffb9e164d782ec5e7d408cc9d6ecb5182769d4040ff71d835f9 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-11T21:37:15.5648495Z 30ebb4f593e8cffb9e164d782ec5e7d408cc9d6ecb5182769d4040ff71d835f9 Up Less than a second (health: starting)
+2026-12-11T21:37:15.5664563Z ##[command]/usr/bin/docker port 30ebb4f593e8cffb9e164d782ec5e7d408cc9d6ecb5182769d4040ff71d835f9
+2026-12-11T21:37:15.5788987Z 6379/tcp -> 0.0.0.0:56433
+2026-12-11T21:37:15.5789735Z 6379/tcp -> [::]:56433
+2026-12-11T21:37:15.5806183Z ##[endgroup]
+2026-12-11T21:37:15.5817394Z ##[group]Waiting for all services to be ready
+2026-12-11T21:37:15.5828593Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 49a977472a1198d8419ce2e6ed3ac6564dd2199a404cc94df02c1db6c1cc9cbf
+2026-12-11T21:37:15.5969726Z starting
+2026-12-11T21:37:15.5985099Z postgres service is starting, waiting 2 seconds before checking again.
+2026-12-11T21:37:17.5984770Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 49a977472a1198d8419ce2e6ed3ac6564dd2199a404cc94df02c1db6c1cc9cbf
+2026-12-11T21:37:17.6113263Z healthy
+2026-12-11T21:37:17.6131155Z postgres service is healthy.
+2026-12-11T21:37:17.6131895Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 30ebb4f593e8cffb9e164d782ec5e7d408cc9d6ecb5182769d4040ff71d835f9
+2026-12-11T21:37:17.6254235Z starting
+2026-12-11T21:37:17.6268483Z redis service is starting, waiting 2 seconds before checking again.
+2026-12-11T21:37:19.6263057Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 30ebb4f593e8cffb9e164d782ec5e7d408cc9d6ecb5182769d4040ff71d835f9
+2026-12-11T21:37:19.6392274Z starting
+2026-12-11T21:37:19.6407902Z redis service is starting, waiting 3 seconds before checking again.
+2026-12-11T21:37:23.4762194Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 30ebb4f593e8cffb9e164d782ec5e7d408cc9d6ecb5182769d4040ff71d835f9
+2026-12-11T21:37:23.4895158Z healthy
+2026-12-11T21:37:23.4912875Z redis service is healthy.
+2026-12-11T21:37:23.4913574Z ##[endgroup]
+2026-12-11T21:37:23.5149076Z ##[group]Run actions/checkout@v4
+2026-12-11T21:37:23.5149778Z with:
+2026-12-11T21:37:23.5149977Z   repository: congminh1705/IT-Operation-Hub
+2026-12-11T21:37:23.5151954Z   token: ***
+2026-12-11T21:37:23.5152132Z   ssh-strict: true
+2026-12-11T21:37:23.5152306Z   ssh-user: git
+2026-12-11T21:37:23.5152484Z   persist-credentials: true
+2026-12-11T21:37:23.5152676Z   clean: true
+2026-12-11T21:37:23.5152854Z   sparse-checkout-cone-mode: true
+2026-12-11T21:37:23.5153063Z   fetch-depth: 1
+2026-12-11T21:37:23.5153235Z   fetch-tags: false
+2026-12-11T21:37:23.5153413Z   show-progress: true
+2026-12-11T21:37:23.5153586Z   lfs: false
+2026-12-11T21:37:23.5153744Z   submodules: false
+2026-12-11T21:37:23.5153932Z   set-safe-directory: true
+2026-12-11T21:37:23.5154133Z   allow-unsafe-pr-checkout: false
+2026-12-11T21:37:23.5154753Z env:
+2026-12-11T21:37:23.5155194Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T21:37:23.5155478Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T21:37:23.5155753Z   ITOH_AUTH_MODE: real
+2026-12-11T21:37:23.5155953Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T21:37:23.5156380Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T21:37:23.5156573Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T21:37:23.5156760Z ##[endgroup]
+2026-12-11T21:37:23.7460980Z Syncing repository: congminh1705/IT-Operation-Hub
+2026-12-11T21:37:23.7462492Z ##[group]Getting Git version info
+2026-12-11T21:37:23.7462843Z Working directory is '/home/runner/work/IT-Operation-Hub/IT-Operation-Hub'
+2026-12-11T21:37:23.7463368Z [command]/usr/bin/git version
+2026-12-11T21:37:23.7506126Z git version 2.56.1
+2026-12-11T21:37:23.7523789Z ##[endgroup]
+2026-12-11T21:37:23.7536322Z Temporarily overriding HOME='/home/runner/work/_temp/a61675d3-57ad-48e9-94cf-3616aa6501a1' before making global git config changes
+2026-12-11T21:37:23.7537365Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T21:37:23.7542398Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/IT-Operation-Hub/IT-Operation-Hub
+2026-12-11T21:37:23.7588229Z Deleting the contents of '/home/runner/work/IT-Operation-Hub/IT-Operation-Hub'
+2026-12-11T21:37:23.7592499Z ##[group]Initializing the repository
+2026-12-11T21:37:23.7596723Z [command]/usr/bin/git init /home/runner/work/IT-Operation-Hub/IT-Operation-Hub
+2026-12-11T21:37:23.7681689Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T21:37:23.7682349Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T21:37:23.7682823Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T21:37:23.7683258Z hint: call:
+2026-12-11T21:37:23.7683556Z hint:
+2026-12-11T21:37:23.7683831Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T21:37:23.7684138Z hint:
+2026-12-11T21:37:23.7684390Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T21:37:23.7684965Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T21:37:23.7685486Z hint:
+2026-12-11T21:37:23.7685738Z hint: 	git branch -m <name>
+2026-12-11T21:37:23.7686050Z hint:
+2026-12-11T21:37:23.7687414Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T21:37:23.7688196Z Initialized empty Git repository in /home/runner/work/IT-Operation-Hub/IT-Operation-Hub/.git/
+2026-12-11T21:37:23.7699371Z [command]/usr/bin/git remote add origin https://github.com/congminh1705/IT-Operation-Hub
+2026-12-11T21:37:23.7752552Z ##[endgroup]
+2026-12-11T21:37:23.7752936Z ##[group]Disabling automatic garbage collection
+2026-12-11T21:37:23.7756424Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T21:37:23.7788928Z ##[endgroup]
+2026-12-11T21:37:23.7789466Z ##[group]Setting up auth
+2026-12-11T21:37:23.7807240Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T21:37:23.7846413Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T21:37:23.8216540Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T21:37:23.8259987Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T21:37:23.8489360Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T21:37:23.8528638Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T21:37:23.8743993Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T21:37:23.8788847Z ##[endgroup]
+2026-12-11T21:37:23.8789657Z ##[group]Fetching the repository
+2026-12-11T21:37:23.8799451Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2:refs/remotes/origin/phase-d/qa-04-native-live-model-acceptance
+2026-12-11T21:37:27.8161987Z From https://github.com/congminh1705/IT-Operation-Hub
+2026-12-11T21:37:27.8162947Z  * [new ref]         8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2 -> origin/phase-d/qa-04-native-live-model-acceptance
+2026-12-11T21:37:27.8166890Z ##[endgroup]
+2026-12-11T21:37:27.8167460Z ##[group]Determining the checkout info
+2026-12-11T21:37:27.8169796Z ##[endgroup]
+2026-12-11T21:37:27.8176249Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T21:37:27.8241932Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T21:37:27.8279422Z ##[group]Checking out the ref
+2026-12-11T21:37:27.8284559Z [command]/usr/bin/git checkout --progress --force -B phase-d/qa-04-native-live-model-acceptance refs/remotes/origin/phase-d/qa-04-native-live-model-acceptance
+2026-12-11T21:37:28.4843815Z Switched to a new branch 'phase-d/qa-04-native-live-model-acceptance'
+2026-12-11T21:37:28.4847530Z branch 'phase-d/qa-04-native-live-model-acceptance' set up to track 'origin/phase-d/qa-04-native-live-model-acceptance'.
+2026-12-11T21:37:28.4877177Z ##[endgroup]
+2026-12-11T21:37:28.4927490Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T21:37:28.4963338Z 8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2
+2026-12-11T21:37:28.5202210Z ##[group]Run actions/setup-node@v4
+2026-12-11T21:37:28.5202449Z with:
+2026-12-11T21:37:28.5225249Z   node-version: 24.22.2
+2026-12-11T21:37:28.5225522Z   always-auth: false
+2026-12-11T21:37:28.5225719Z   check-latest: false
+2026-12-11T21:37:28.5227612Z   token: ***
+2026-12-11T21:37:28.5227783Z env:
+2026-12-11T21:37:28.5228210Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T21:37:28.5228493Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T21:37:28.5228732Z   ITOH_AUTH_MODE: real
+2026-12-11T21:37:28.5228936Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T21:37:28.5229339Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T21:37:28.5229536Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T21:37:28.5229753Z ##[endgroup]
+2026-12-11T21:37:28.7135376Z Attempting to download 24.22.2...
+2026-12-11T21:37:28.7250357Z (node:2825) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T21:37:28.7251104Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T21:37:29.7004424Z Acquiring 24.22.2 - x64 from https://github.com/actions/node-versions/releases/download/24.22.2-40806817314/node-24.22.2-linux-x64.tar.gz
+2026-12-11T21:37:30.2215257Z Extracting ...
+2026-12-11T21:37:30.2332947Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/a38015bf-7aa2-4e98-8094-d693d704dac3 -f /home/runner/work/_temp/d47e8b6f-f4e5-4020-a32d-889ab4ab78f9
+2026-12-11T21:37:31.3083218Z Adding to the cache ...
+2026-12-11T21:37:33.3694856Z ##[group]Environment details
+2026-12-11T21:37:33.5704963Z node: v24.22.2
+2026-12-11T21:37:33.5705273Z npm: 11.19.1
+2026-12-11T21:37:33.5705450Z yarn: 1.22.22
+2026-12-11T21:37:33.5705999Z ##[endgroup]
+2026-12-11T21:37:33.5900054Z ##[group]Run actions/setup-python@v5
+2026-12-11T21:37:33.5900326Z with:
+2026-12-11T21:37:33.5900503Z   python-version: 3.13.15
+2026-12-11T21:37:33.5900699Z   check-latest: false
+2026-12-11T21:37:33.5902505Z   token: ***
+2026-12-11T21:37:33.5902691Z   update-environment: true
+2026-12-11T21:37:33.5902895Z   allow-prereleases: false
+2026-12-11T21:37:33.5903084Z   freethreaded: false
+2026-12-11T21:37:33.5903258Z env:
+2026-12-11T21:37:33.5903628Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T21:37:33.5903889Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T21:37:33.5904118Z   ITOH_AUTH_MODE: real
+2026-12-11T21:37:33.5904314Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T21:37:33.5904540Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T21:37:33.5904739Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T21:37:33.5904931Z ##[endgroup]
+2026-12-11T21:37:33.7062950Z ##[group]Installed versions
+2026-12-11T21:37:33.7200097Z Version 3.13.15 was not found in the local cache
+2026-12-11T21:37:33.7303313Z (node:2898) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T21:37:33.7303968Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T21:37:34.8089069Z Version 3.13.15 is available for downloading
+2026-12-11T21:37:34.8089920Z Download from "https://github.com/actions/python-versions/releases/download/3.13.15-31064747964/python-3.13.15-linux-24.04-x64.tar.gz"
+2026-12-11T21:37:35.9933724Z Extract downloaded archive
+2026-12-11T21:37:36.0058279Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/e42c66a1-563a-4296-8e67-6b47d076f35f -f /home/runner/work/_temp/9a131070-7a5b-4b0e-820a-bb101090df60
+2026-12-11T21:37:37.7504340Z Execute installation script
+2026-12-11T21:37:37.7604095Z Check if Python hostedtoolcache folder exist...
+2026-12-11T21:37:37.7604719Z Create Python 3.13.15 folder
+2026-12-11T21:37:37.7622031Z Copy Python binaries to hostedtoolcache folder
+2026-12-11T21:37:38.1462101Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-11T21:37:38.1500673Z Upgrading pip...
+2026-12-11T21:37:40.0298680Z Collecting pip
+2026-12-11T21:37:40.0953252Z Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+2026-12-11T21:37:40.1110649Z Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+2026-12-11T21:37:40.2265444Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 19.9 MB/s  0:00:00
+2026-12-11T21:37:40.2265945Z
+2026-12-11T21:37:40.3038123Z Installing collected packages: pip
+2026-12-11T21:37:40.3038860Z Attempting uninstall: pip
+2026-12-11T21:37:40.3061076Z Found existing installation: pip 26.2.1
+2026-12-11T21:37:40.3305129Z Uninstalling pip-26.2.1:
+2026-12-11T21:37:40.3352094Z Successfully uninstalled pip-26.2.1
+2026-12-11T21:37:41.3850407Z Successfully installed pip-26.3.1
+2026-12-11T21:37:41.4498333Z Create complete file
+2026-12-11T21:37:41.4530269Z Successfully set up CPython (3.13.15)
+2026-12-11T21:37:41.4531425Z ##[endgroup]
+2026-12-11T21:37:41.4703377Z ##[group]Run python -m pip install uv==0.10.9
+2026-12-11T21:37:41.4703719Z [36;1mpython -m pip install uv==0.10.9[0m
+2026-12-11T21:37:41.4703980Z [36;1mnpm install --global pnpm@12.16.1[0m
+2026-12-11T21:37:41.4746912Z shell: /usr/bin/bash -e {0}
+2026-12-11T21:37:41.4747118Z env:
+2026-12-11T21:37:41.4747630Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T21:37:41.4747905Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T21:37:41.4748136Z   ITOH_AUTH_MODE: real
+2026-12-11T21:37:41.4748341Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T21:37:41.4748574Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T21:37:41.4748767Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T21:37:41.4749008Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:37:41.4749616Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T21:37:41.4749971Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:37:41.4750317Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:37:41.4750612Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:37:41.4750907Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T21:37:41.4751163Z ##[endgroup]
+2026-12-11T21:37:42.5920040Z Collecting uv==0.10.9
+2026-12-11T21:37:42.6303610Z   Downloading uv-0.10.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+2026-12-11T21:37:42.6386373Z Downloading uv-0.10.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (23.4 MB)
+2026-12-11T21:37:42.8947023Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 23.4/23.4 MB 97.6 MB/s  0:00:00
+2026-12-11T21:37:42.9510510Z Installing collected packages: uv
+2026-12-11T21:37:43.1634620Z Successfully installed uv-0.10.9
+2026-12-11T21:37:44.8628506Z
+2026-12-11T21:37:44.8629210Z added 2 packages in 2s
+2026-12-11T21:37:44.8640800Z npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+2026-12-11T21:37:44.8642320Z npm warn install-scripts   pnpm@12.16.1 (preinstall: node install.js; postinstall: node install.js)
+2026-12-11T21:37:44.8643083Z npm warn install-scripts
+2026-12-11T21:37:44.8644329Z npm warn install-scripts Run `npm install -g --allow-scripts=pnpm` to allow these scripts once, or `npm config set allow-scripts=pnpm --location=user` to allow them for all global installs.
+2026-12-11T21:37:44.9046546Z ##[group]Run uv sync --frozen --project src/backend --python 3.13.15
+2026-12-11T21:37:44.9046965Z [36;1muv sync --frozen --project src/backend --python 3.13.15[0m
+2026-12-11T21:37:44.9047296Z [36;1mpnpm --dir src/frontend install --frozen-lockfile[0m
+2026-12-11T21:37:44.9086350Z shell: /usr/bin/bash -e {0}
+2026-12-11T21:37:44.9086561Z env:
+2026-12-11T21:37:44.9087029Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T21:37:44.9087309Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T21:37:44.9087569Z   ITOH_AUTH_MODE: real
+2026-12-11T21:37:44.9087770Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T21:37:44.9087997Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T21:37:44.9088189Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T21:37:44.9088426Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:37:44.9088753Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T21:37:44.9089342Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:37:44.9089705Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:37:44.9090020Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:37:44.9090318Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T21:37:44.9090574Z ##[endgroup]
+2026-12-11T21:37:44.9865163Z Using CPython 3.13.15 interpreter at: /opt/hostedtoolcache/Python/3.13.15/x64/bin/python3.13
+2026-12-11T21:37:44.9865946Z Creating virtual environment at: src/backend/.venv
+2026-12-11T21:37:44.9980609Z    Building it-operation-hub-backend @ file:///home/runner/work/IT-Operation-Hub/IT-Operation-Hub/src/backend
+2026-12-11T21:37:45.0222388Z Downloading ruff (10.2MiB)
+2026-12-11T21:37:45.0222857Z Downloading sqlalchemy (4.5MiB)
+2026-12-11T21:37:45.0223751Z Downloading ast-serialize (1.3MiB)
+2026-12-11T21:37:45.0225849Z Downloading pygments (1.2MiB)
+2026-12-11T21:37:45.0227365Z Downloading mypy (14.8MiB)
+2026-12-11T21:37:45.0235383Z Downloading pydantic-core (2.2MiB)
+2026-12-11T21:37:45.0236586Z Downloading psycopg-binary (3.7MiB)
+2026-12-11T21:37:45.2397580Z  Downloaded ast-serialize
+2026-12-11T21:37:45.3265739Z  Downloaded psycopg-binary
+2026-12-11T21:37:45.3404595Z  Downloaded pydantic-core
+2026-12-11T21:37:45.4462909Z  Downloaded ruff
+2026-12-11T21:37:45.5860521Z  Downloaded sqlalchemy
+2026-12-11T21:37:45.5935779Z  Downloaded pygments
+2026-12-11T21:37:45.7148545Z  Downloaded mypy
+2026-12-11T21:37:46.6010012Z       Built it-operation-hub-backend @ file:///home/runner/work/IT-Operation-Hub/IT-Operation-Hub/src/backend
+2026-12-11T21:37:46.7456571Z Prepared 60 packages in 1.75s
+2026-12-11T21:37:47.3259420Z Installed 60 packages in 580ms
+2026-12-11T21:37:47.3259862Z  + alembic==1.20.1
+2026-12-11T21:37:47.3260154Z  + amqp==5.4.2
+2026-12-11T21:37:47.3260428Z  + annotated-doc==0.0.7
+2026-12-11T21:37:47.3260744Z  + annotated-types==0.8.0
+2026-12-11T21:37:47.3261022Z  + anyio==4.16.0
+2026-12-11T21:37:47.3261464Z  + argon2-cffi==25.1.0
+2026-12-11T21:37:47.3261921Z  + argon2-cffi-bindings==26.2.0
+2026-12-11T21:37:47.3262327Z  + ast-serialize==0.13.1
+2026-12-11T21:37:47.3262649Z  + billiard==4.3.2
+2026-12-11T21:37:47.3263128Z  + celery==5.7.0
+2026-12-11T21:37:47.3263453Z  + celery-types==0.26.0
+2026-12-11T21:37:47.3263844Z  + certifi==2026.11.20
+2026-12-11T21:37:47.3264190Z  + cffi==2.1.1
+2026-12-11T21:37:47.3264556Z  + click==8.5.1
+2026-12-11T21:37:47.3264891Z  + click-didyoumean==0.3.1
+2026-12-11T21:37:47.3265231Z  + click-plugins==1.1.1.2
+2026-12-11T21:37:47.3265601Z  + click-repl==0.4.1
+2026-12-11T21:37:47.3266219Z  + fastapi==0.165.0
+2026-12-11T21:37:47.3266580Z  + h11==0.16.0
+2026-12-11T21:37:47.3266901Z  + hatchling==1.33.0
+2026-12-11T21:37:47.3267209Z  + httpcore==1.0.9
+2026-12-11T21:37:47.3267554Z  + httpcore2==2.18.1
+2026-12-11T21:37:47.3267845Z  + httpx==0.28.1
+2026-12-11T21:37:47.3268151Z  + httpx2==2.18.1
+2026-12-11T21:37:47.3268507Z  + idna==3.20
+2026-12-11T21:37:47.3268840Z  + iniconfig==2.3.1
+2026-12-11T21:37:47.3270063Z  + it-operation-hub-backend==0.1.0 (from file:///home/runner/work/IT-Operation-Hub/IT-Operation-Hub/src/backend)
+2026-12-11T21:37:47.3270916Z  + kombu==5.7.0
+2026-12-11T21:37:47.3271269Z  + librt==0.17.0
+2026-12-11T21:37:47.3271677Z  + mako==1.4.3
+2026-12-11T21:37:47.3271999Z  + markupsafe==3.0.4
+2026-12-11T21:37:47.3272332Z  + mypy==2.4.1
+2026-12-11T21:37:47.3272700Z  + mypy-extensions==1.2.0
+2026-12-11T21:37:47.3273099Z  + opentelemetry-api==1.45.2
+2026-12-11T21:37:47.3273530Z  + packaging==26.3
+2026-12-11T21:37:47.3273864Z  + pathspec==1.1.1
+2026-12-11T21:37:47.3274224Z  + pluggy==1.7.0
+2026-12-11T21:37:47.3274580Z  + prompt-toolkit==3.0.53
+2026-12-11T21:37:47.3275018Z  + psycopg==3.3.9
+2026-12-11T21:37:47.3275391Z  + psycopg-binary==3.3.9
+2026-12-11T21:37:47.3275887Z  + pycparser==3.12
+2026-12-11T21:37:47.3276476Z  + pydantic==2.14.4
+2026-12-11T21:37:47.3276876Z  + pydantic-core==2.50.5
+2026-12-11T21:37:47.3277268Z  + pygments==2.21.0
+2026-12-11T21:37:47.3277697Z  + pytest==9.2.0
+2026-12-11T21:37:47.3278102Z  + python-dateutil==2.9.0.post0
+2026-12-11T21:37:47.3278545Z  + redis==8.2.0
+2026-12-11T21:37:47.3278884Z  + ruff==0.17.6
+2026-12-11T21:37:47.3279405Z  + six==1.17.0
+2026-12-11T21:37:47.3279742Z  + sqlalchemy==2.1.9
+2026-12-11T21:37:47.3280164Z  + starlette==1.10.0
+2026-12-11T21:37:47.3280528Z  + tomlkit==0.15.3
+2026-12-11T21:37:47.3280943Z  + trove-classifiers==2026.9.21.13
+2026-12-11T21:37:47.3281379Z  + truststore==0.10.5
+2026-12-11T21:37:47.3281802Z  + typing-extensions==4.16.0
+2026-12-11T21:37:47.3282215Z  + typing-inspection==0.4.5
+2026-12-11T21:37:47.3282630Z  + tzlocal==5.4.5
+2026-12-11T21:37:47.3282991Z  + uvicorn==0.54.0
+2026-12-11T21:37:47.3283381Z  + vine==5.1.0
+2026-12-11T21:37:47.3283736Z  + wcwidth==0.9.5
+2026-12-11T21:37:47.3833085Z ? Verifying lockfile against supply-chain policies (469 entries)...
+2026-12-11T21:37:47.5894831Z Downloading next@16.4.6: 0.00 B/43.66 MB
+2026-12-11T21:37:47.5995779Z Downloading @next/swc-linux-x64-gnu@16.4.6: 0.00 B/35.23 MB
+2026-12-11T21:37:47.6282771Z Downloading @rolldown/binding-linux-x64-gnu@1.2.18: 0.00 B/8.83 MB
+2026-12-11T21:37:47.6538420Z Downloading node@runtime:24.22.2: 0.00 B/58.29 MB
+2026-12-11T21:37:47.7531755Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-11T21:37:47.7540530Z   Content-addressable store is at: /home/runner/.local/share/pnpm/store/v11
+2026-12-11T21:37:47.7549760Z   Virtual store is at:             node_modules/.pnpm
+2026-12-11T21:37:48.0225202Z Downloading @img/sharp-libvips-linux-x64@1.3.4: 0.00 B/8.21 MB
+2026-12-11T21:37:49.0401977Z ✓ Lockfile passes supply-chain policies (469 entries in 1.7s)
+2026-12-11T21:37:49.0440497Z Lockfile is up to date, resolution step is skipped
+2026-12-11T21:37:50.0510933Z Progress: resolved 382, reused 0, downloaded 371, added 370
+2026-12-11T21:37:51.1662790Z Downloading next@16.4.6: 43.66 MB/43.66 MB, done
+2026-12-11T21:37:51.2329361Z Packages: +382
+2026-12-11T21:37:51.2330060Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-11T21:37:51.2895831Z Progress: resolved 382, reused 0, downloaded 382, added 382, done
+2026-12-11T21:37:51.4908247Z
+2026-12-11T21:37:51.4908941Z dependencies:
+2026-12-11T21:37:51.4932122Z + next 16.4.6
+2026-12-11T21:37:51.4932581Z + react 19.3.1
+2026-12-11T21:37:51.4932946Z + react-dom 19.3.1
+2026-12-11T21:37:51.4933248Z
+2026-12-11T21:37:51.4933438Z devDependencies:
+2026-12-11T21:37:51.4933896Z + @axe-core/playwright 4.14.1
+2026-12-11T21:37:51.4934512Z + @playwright/test 1.65.0
+2026-12-11T21:37:51.4934877Z + @tailwindcss/postcss 4.3.5
+2026-12-11T21:37:51.4935288Z + @types/node 24.10.1
+2026-12-11T21:37:51.4936030Z + @types/react 19.3.0
+2026-12-11T21:37:51.4936501Z + @types/react-dom 19.2.3
+2026-12-11T21:37:51.4936980Z + eslint 9.39.5
+2026-12-11T21:37:51.4937494Z + eslint-config-next 16.4.6
+2026-12-11T21:37:51.4937861Z + node 24.22.2
+2026-12-11T21:37:51.4938171Z + prettier 3.9.10
+2026-12-11T21:37:51.4938499Z + tailwindcss 4.3.5
+2026-12-11T21:37:51.4938785Z + typescript 5.9.3
+2026-12-11T21:37:51.4939032Z + vitest 5.0.5
+2026-12-11T21:37:51.4939594Z
+2026-12-11T21:37:51.6669284Z Done in 4.3s using pnpm v12.16.1
+2026-12-11T21:37:51.6902198Z ##[group]Run uv run --frozen ruff check .
+2026-12-11T21:37:51.6902644Z [36;1muv run --frozen ruff check .[0m
+2026-12-11T21:37:51.6902988Z [36;1muv run --frozen mypy app tests[0m
+2026-12-11T21:37:51.6903328Z [36;1muv build --no-build-isolation[0m
+2026-12-11T21:37:51.6958114Z shell: /usr/bin/bash -e {0}
+2026-12-11T21:37:51.6958451Z env:
+2026-12-11T21:37:51.6959482Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T21:37:51.6959949Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T21:37:51.6960335Z   ITOH_AUTH_MODE: real
+2026-12-11T21:37:51.6960638Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T21:37:51.6960969Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T21:37:51.6961245Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T21:37:51.6961607Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:37:51.6962027Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T21:37:51.6962438Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:37:51.6962748Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:37:51.6963052Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:37:51.6963357Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T21:37:51.6963613Z ##[endgroup]
+2026-12-11T21:37:51.9595036Z All checks passed!
+2026-12-11T21:38:02.2503302Z Success: no issues found in 185 source files
+2026-12-11T21:38:02.3194086Z Building source distribution...
+2026-12-11T21:38:02.6636826Z Building wheel from source distribution...
+2026-12-11T21:38:02.7977004Z Successfully built dist/it_operation_hub_backend-0.1.0.tar.gz
+2026-12-11T21:38:02.7977750Z Successfully built dist/it_operation_hub_backend-0.1.0-py3-none-any.whl
+2026-12-11T21:38:02.8022825Z ##[group]Run uv run --frozen pytest -q --junitxml=../../test-artifacts/backend.xml
+2026-12-11T21:38:02.8023276Z [36;1muv run --frozen pytest -q --junitxml=../../test-artifacts/backend.xml[0m
+2026-12-11T21:38:02.8062927Z shell: /usr/bin/bash -e {0}
+2026-12-11T21:38:02.8063138Z env:
+2026-12-11T21:38:02.8063633Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T21:38:02.8063918Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T21:38:02.8064158Z   ITOH_AUTH_MODE: real
+2026-12-11T21:38:02.8064362Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T21:38:02.8064603Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T21:38:02.8064797Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T21:38:02.8065060Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:38:02.8065397Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T21:38:02.8065732Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:38:02.8066078Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:38:02.8066379Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:38:02.8066679Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T21:38:02.8066937Z ##[endgroup]
+2026-12-11T21:39:06.7883322Z ........................................................................ [ 42%]
+2026-12-11T21:40:19.7534692Z ........................................................................ [ 84%]
+2026-12-11T21:40:47.1968504Z ..........................                                               [100%]
+2026-12-11T21:40:47.1970479Z 170 passed in 159.82s (0:02:39)
+2026-12-11T21:40:49.9485817Z ##[group]Run mkdir -p test-artifacts
+2026-12-11T21:40:49.9486274Z [36;1mmkdir -p test-artifacts[0m
+2026-12-11T21:40:49.9486892Z [36;1msrc/backend/.venv/bin/python -c "import sys,json;sys.path.insert(0,'src/backend');from app.main import app;open('test-artifacts/runtime-openapi.json','w').write(json.dumps(app.openapi()))"[0m
+2026-12-11T21:40:49.9487624Z [36;1msrc/backend/.venv/bin/python docs/api/generate_frontend_contract.py --check[0m
+2026-12-11T21:40:49.9488170Z [36;1msrc/backend/.venv/bin/python docs/api/check_runtime_contract.py test-artifacts/runtime-openapi.json --prove-drift[0m
+2026-12-11T21:40:49.9488692Z [36;1msrc/backend/.venv/bin/python -m unittest discover -s docs/api -p 'test_*.py'[0m
+2026-12-11T21:40:49.9528510Z shell: /usr/bin/bash -e {0}
+2026-12-11T21:40:49.9528721Z env:
+2026-12-11T21:40:49.9529393Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T21:40:49.9529680Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T21:40:49.9529991Z   ITOH_AUTH_MODE: real
+2026-12-11T21:40:49.9530196Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T21:40:49.9530440Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T21:40:49.9530633Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T21:40:49.9530872Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:40:49.9531200Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T21:40:49.9531531Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:40:49.9531838Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:40:49.9532129Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:40:49.9532424Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T21:40:49.9532679Z ##[endgroup]
+2026-12-11T21:40:51.8780502Z Generated frontend contract matches the 74 reviewed operations.
+2026-12-11T21:40:52.0870509Z All 133 implemented operations match the reviewed contract.
+2026-12-11T21:40:52.0871388Z Negative control rejected deliberately changed parameters: OpenAPI contract drift: listTeams.parameters
+2026-12-11T21:40:52.6337976Z .....
+2026-12-11T21:40:52.6338364Z ----------------------------------------------------------------------
+2026-12-11T21:40:52.6338697Z Ran 5 tests in 0.491s
+2026-12-11T21:40:52.6338816Z
+2026-12-11T21:40:52.6338897Z OK
+2026-12-11T21:40:52.6468362Z ##[group]Run pnpm lint
+2026-12-11T21:40:52.6468599Z [36;1mpnpm lint[0m
+2026-12-11T21:40:52.6468778Z [36;1mpnpm typecheck[0m
+2026-12-11T21:40:52.6468958Z [36;1mpnpm test[0m
+2026-12-11T21:40:52.6469293Z [36;1mpnpm build[0m
+2026-12-11T21:40:52.6469540Z [36;1mpnpm exec playwright install --with-deps chromium[0m
+2026-12-11T21:40:52.6509427Z shell: /usr/bin/bash -e {0}
+2026-12-11T21:40:52.6509637Z env:
+2026-12-11T21:40:52.6510140Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T21:40:52.6510429Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T21:40:52.6510661Z   ITOH_AUTH_MODE: real
+2026-12-11T21:40:52.6510863Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T21:40:52.6511112Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T21:40:52.6511304Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T21:40:52.6511546Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:40:52.6511888Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T21:40:52.6512249Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:40:52.6512558Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:40:52.6512848Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:40:52.6513142Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T21:40:52.6513401Z ##[endgroup]
+2026-12-11T21:40:52.6703197Z $ eslint .
+2026-12-11T21:41:03.6461761Z $ next typegen && tsc --noEmit
+2026-12-11T21:41:03.8931312Z Generating route types...
+2026-12-11T21:41:03.9074715Z ✓ Types generated successfully
+2026-12-11T21:41:10.6198378Z $ vitest run
+2026-12-11T21:41:10.8610423Z
+2026-12-11T21:41:10.8613964Z [1m[30m[46m RUN [49m[39m[22m [36mv5.0.5 [39m[90m/home/runner/work/IT-Operation-Hub/IT-Operation-Hub/src/frontend[39m
+2026-12-11T21:41:10.8614874Z
+2026-12-11T21:41:11.1050746Z  [32m✓[39m src/lib/demo/fixtures.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+2026-12-11T21:41:11.1393760Z  [32m✓[39m src/lib/demo/gateway.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+2026-12-11T21:41:11.1525790Z  [32m✓[39m src/lib/api/http-account.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 59[2mms[22m[39m
+2026-12-11T21:41:11.2875086Z  [32m✓[39m src/lib/api/query-client.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+2026-12-11T21:41:11.3120094Z  [32m✓[39m src/lib/navigation.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+2026-12-11T21:41:11.3296003Z  [32m✓[39m src/features/auth/real-session-store.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-12-11T21:41:11.4467360Z  [32m✓[39m src/lib/demo/ticket-sla.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-12-11T21:41:11.4881012Z  [32m✓[39m src/lib/demo/organization-metrics.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-12-11T21:41:11.6438967Z  [32m✓[39m src/lib/demo/assistant.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+2026-12-11T21:41:11.6569478Z  [32m✓[39m src/lib/api/production-boundary.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+2026-12-11T21:41:11.6865882Z  [32m✓[39m src/features/auth/session.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+2026-12-11T21:41:11.7828051Z  [32m✓[39m src/lib/demo/workforce.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-12-11T21:41:11.8538527Z  [32m✓[39m src/lib/demo/ticket-asset.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-12-11T21:41:11.8906947Z  [32m✓[39m src/components/feedback/feedback.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+2026-12-11T21:41:11.9268232Z  [32m✓[39m src/lib/demo/knowledge.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-12-11T21:41:12.0242192Z  [32m✓[39m src/lib/demo/ticket-attachment-download.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 20[2mms[22m[39m
+2026-12-11T21:41:12.0509394Z  [32m✓[39m src/components/ui/primitives.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+2026-12-11T21:41:12.1074204Z  [32m✓[39m src/lib/dates.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-12-11T21:41:12.1876080Z  [32m✓[39m src/lib/demo/ticket-routing.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-12-11T21:41:12.2146639Z  [32m✓[39m src/lib/demo/dashboard-metrics.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-12-11T21:41:12.2539078Z  [32m✓[39m src/lib/demo/notifications.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-12-11T21:41:12.3584373Z  [32m✓[39m src/lib/demo/assets.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-12-11T21:41:12.3655737Z  [32m✓[39m src/lib/demo/ticket-draft.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 37[2mms[22m[39m
+2026-12-11T21:41:12.3932161Z  [32m✓[39m src/lib/demo/ticket-list.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-12-11T21:41:12.4761005Z  [32m✓[39m src/lib/api/auth-mode.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+2026-12-11T21:41:12.4796562Z
+2026-12-11T21:41:12.4800897Z [2m Test Files [22m [1m[32m25 passed[39m[22m[90m (25)[39m
+2026-12-11T21:41:12.4802029Z [2m      Tests [22m [1m[32m137 passed[39m[22m[90m (137)[39m
+2026-12-11T21:41:12.4802938Z [2m   Start at [22m 21:41:10
+2026-12-11T21:41:12.4806999Z [2m   Duration [22m 1.61s[2m (transform 40%, import 30%, tests 23%, worker 6%)[22m
+2026-12-11T21:41:12.4817363Z
+2026-12-11T21:41:12.4818423Z [2m    Isolate [22m [33m25 workers spawned[39m[2m · ~109ms startup each (spawn + environment, per file)[22m
+2026-12-11T21:41:12.4819903Z [2m            [22m [2mat least ~802ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+2026-12-11T21:41:12.4820332Z
+2026-12-11T21:41:12.5511507Z $ next build
+2026-12-11T21:41:12.8742741Z ▲ Next.js 16.4.6 (Turbopack)
+2026-12-11T21:41:12.8981937Z ✓ Running next.config.ts took 23ms
+2026-12-11T21:41:12.8983510Z ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+2026-12-11T21:41:12.9087837Z
+2026-12-11T21:41:12.9306545Z   Creating an optimized production build ...
+2026-12-11T21:41:17.0216316Z ✓ Compiled successfully in 4.1s
+2026-12-11T21:41:17.0240141Z   Running TypeScript ...
+2026-12-11T21:41:24.2228293Z   Finished TypeScript in 7.2s ...
+2026-12-11T21:41:24.2246824Z   Collecting page data using 3 workers ...
+2026-12-11T21:41:24.7075031Z   Generating static pages using 3 workers (0/7) ...
+2026-12-11T21:41:24.9190386Z   Generating static pages using 3 workers (1/7)
+2026-12-11T21:41:24.9270107Z   Generating static pages using 3 workers (3/7)
+2026-12-11T21:41:24.9275878Z   Generating static pages using 3 workers (5/7)
+2026-12-11T21:41:24.9279390Z ✓ Generating static pages using 3 workers (7/7) in 221ms
+2026-12-11T21:41:24.9313205Z   Finalizing page optimization ...
+2026-12-11T21:41:24.9409521Z
+2026-12-11T21:41:24.9424152Z Route (app)
+2026-12-11T21:41:24.9424690Z ┌ ○ /
+2026-12-11T21:41:24.9425002Z ├ ○ /_not-found
+2026-12-11T21:41:24.9425324Z ├ ƒ /[...destination]
+2026-12-11T21:41:24.9425631Z ├ ○ /login
+2026-12-11T21:41:24.9425939Z ├ ○ /preview/feedback
+2026-12-11T21:41:24.9426277Z ├ ○ /preview/primitives
+2026-12-11T21:41:24.9426593Z ├ ○ /preview/session
+2026-12-11T21:41:24.9426936Z └ ƒ /preview/workspace/[persona]/[[...destination]]
+2026-12-11T21:41:24.9427126Z
+2026-12-11T21:41:24.9427132Z
+2026-12-11T21:41:24.9427305Z ○  (Static)   prerendered as static content
+2026-12-11T21:41:24.9427635Z ƒ  (Dynamic)  server-rendered on demand
+2026-12-11T21:41:24.9427829Z
+2026-12-11T21:41:25.4546294Z Installing dependencies...
+2026-12-11T21:41:25.4620978Z Switching to root user to install dependencies...
+2026-12-11T21:41:25.5948703Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-11T21:41:25.6332177Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-11T21:41:25.6355552Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-11T21:41:25.6414608Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-11T21:41:25.6441617Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-11T21:41:25.6924196Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-11T21:41:25.7987635Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+2026-12-11T21:41:25.8133549Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+2026-12-11T21:41:25.8167321Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+2026-12-11T21:41:25.8270738Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+2026-12-11T21:41:25.8304996Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+2026-12-11T21:41:25.8419044Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+2026-12-11T21:41:25.8470911Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+2026-12-11T21:41:25.8475328Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+2026-12-11T21:41:25.8492707Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-11T21:41:25.9001013Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1310 kB]
+2026-12-11T21:41:25.9424260Z Get:24 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [941 kB]
+2026-12-11T21:41:25.9479784Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [259 kB]
+2026-12-11T21:41:25.9505550Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1289 kB]
+2026-12-11T21:41:25.9584314Z Get:25 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [864 kB]
+2026-12-11T21:41:25.9603423Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [273 kB]
+2026-12-11T21:41:25.9619484Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+2026-12-11T21:41:25.9657540Z Get:26 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2026-12-11T21:41:25.9721471Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+2026-12-11T21:41:25.9756817Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-11T21:41:25.9774011Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+2026-12-11T21:41:31.8723008Z Fetched 14.5 MB in 1s (11.6 MB/s)
+2026-12-11T21:41:33.2263146Z Reading package lists...
+2026-12-11T21:41:33.2678781Z Reading package lists...
+2026-12-11T21:41:33.6099358Z Building dependency tree...
+2026-12-11T21:41:33.6106775Z Reading state information...
+2026-12-11T21:41:33.8896009Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-11T21:41:33.8896441Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-11T21:41:33.8896816Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-11T21:41:33.8897137Z libatk1.0-0t64 set to manually installed.
+2026-12-11T21:41:33.8897475Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-11T21:41:33.8897806Z libatspi2.0-0t64 set to manually installed.
+2026-12-11T21:41:33.8898138Z libcairo2 is already the newest version (1.18.0-3build1).
+2026-12-11T21:41:33.8898484Z libcairo2 set to manually installed.
+2026-12-11T21:41:33.8898821Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+2026-12-11T21:41:33.8899375Z libdrm2 set to manually installed.
+2026-12-11T21:41:33.8900123Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+2026-12-11T21:41:33.8900430Z libgbm1 set to manually installed.
+2026-12-11T21:41:33.8900759Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+2026-12-11T21:41:33.8901089Z libglib2.0-0t64 set to manually installed.
+2026-12-11T21:41:33.8901425Z libnspr4 is already the newest version (2:4.35-1.1build1).
+2026-12-11T21:41:33.8901727Z libnspr4 set to manually installed.
+2026-12-11T21:41:33.8902022Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+2026-12-11T21:41:33.8902306Z libnss3 set to manually installed.
+2026-12-11T21:41:33.8902653Z libpango-1.0-0 is already the newest version (1.52.1+ds-1build1).
+2026-12-11T21:41:33.8902983Z libpango-1.0-0 set to manually installed.
+2026-12-11T21:41:33.8903306Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+2026-12-11T21:41:33.8903608Z libx11-6 set to manually installed.
+2026-12-11T21:41:33.8903905Z libxcb1 is already the newest version (1.15-1ubuntu2).
+2026-12-11T21:41:33.8904196Z libxcb1 set to manually installed.
+2026-12-11T21:41:33.8904515Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+2026-12-11T21:41:33.8904837Z libxcomposite1 set to manually installed.
+2026-12-11T21:41:33.8905153Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+2026-12-11T21:41:33.8905445Z libxdamage1 set to manually installed.
+2026-12-11T21:41:33.8905754Z libxext6 is already the newest version (2:1.3.4-1build2).
+2026-12-11T21:41:33.8906040Z libxext6 set to manually installed.
+2026-12-11T21:41:33.8906336Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+2026-12-11T21:41:33.8906665Z libxfixes3 set to manually installed.
+2026-12-11T21:41:33.8906971Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+2026-12-11T21:41:33.8907742Z libxkbcommon0 set to manually installed.
+2026-12-11T21:41:33.8908593Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+2026-12-11T21:41:33.8909318Z libxrandr2 set to manually installed.
+2026-12-11T21:41:33.8909873Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+2026-12-11T21:41:33.8910457Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+2026-12-11T21:41:33.8910987Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+2026-12-11T21:41:33.8911493Z libfontconfig1 set to manually installed.
+2026-12-11T21:41:33.8929482Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+2026-12-11T21:41:33.8930014Z libfreetype6 set to manually installed.
+2026-12-11T21:41:33.8930449Z fonts-liberation is already the newest version (1:2.1.5-3).
+2026-12-11T21:41:33.8930879Z fonts-liberation set to manually installed.
+2026-12-11T21:41:33.8931332Z The following additional packages will be installed:
+2026-12-11T21:41:33.8931891Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-11T21:41:33.8932469Z   dbus-user-session libasound2-data xfonts-encodings xfonts-utils
+2026-12-11T21:41:33.8932873Z Suggested packages:
+2026-12-11T21:41:33.8933173Z   alsa-utils libasound2-plugins cups-common
+2026-12-11T21:41:33.8933523Z Recommended packages:
+2026-12-11T21:41:33.8933946Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+2026-12-11T21:41:33.9311296Z The following NEW packages will be installed:
+2026-12-11T21:41:33.9312035Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-11T21:41:33.9325925Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-11T21:41:33.9326370Z   xfonts-utils
+2026-12-11T21:41:33.9331717Z The following packages will be upgraded:
+2026-12-11T21:41:33.9332274Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-11T21:41:33.9343650Z   dbus-user-session libasound2-data libasound2t64 libcups2t64 libdbus-1-3
+2026-12-11T21:41:33.9584472Z 10 upgraded, 9 newly installed, 0 to remove and 103 not upgraded.
+2026-12-11T21:41:33.9585005Z Need to get 22.3 MB of archives.
+2026-12-11T21:41:33.9585865Z After this operation, 79.6 MB of additional disk space will be used.
+2026-12-11T21:41:33.9586437Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-11T21:41:33.9804592Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+2026-12-11T21:41:34.2364006Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-system-bus-common all 1.14.10-4ubuntu4.2 [82.4 kB]
+2026-12-11T21:41:34.2425018Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-session-bus-common all 1.14.10-4ubuntu4.2 [81.2 kB]
+2026-12-11T21:41:34.2484040Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-user-session amd64 1.14.10-4ubuntu4.2 [9968 B]
+2026-12-11T21:41:34.2501741Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-daemon amd64 1.14.10-4ubuntu4.2 [118 kB]
+2026-12-11T21:41:34.2575748Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-bin amd64 1.14.10-4ubuntu4.2 [39.3 kB]
+2026-12-11T21:41:34.2605990Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus amd64 1.14.10-4ubuntu4.2 [24.3 kB]
+2026-12-11T21:41:34.2630034Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdbus-1-3 amd64 1.14.10-4ubuntu4.2 [211 kB]
+2026-12-11T21:41:34.2743189Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+2026-12-11T21:41:34.5410591Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+2026-12-11T21:41:34.5517736Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+2026-12-11T21:41:34.6746367Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+2026-12-11T21:41:35.0746679Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+2026-12-11T21:41:35.1018368Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+2026-12-11T21:41:35.1051024Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 libcups2t64 amd64 2.4.7-1.2ubuntu7.17 [275 kB]
+2026-12-11T21:41:35.1238334Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+2026-12-11T21:41:35.1652230Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+2026-12-11T21:41:35.1729545Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+2026-12-11T21:41:35.2440555Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+2026-12-11T21:41:35.5745160Z Fetched 22.3 MB in 1s (16.9 MB/s)
+2026-12-11T21:41:35.5994562Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-11T21:41:35.6187972Z (Reading database ...
+2026-12-11T21:41:35.6188261Z (Reading database ... 5%
+2026-12-11T21:41:35.6188481Z (Reading database ... 10%
+2026-12-11T21:41:35.6189077Z (Reading database ... 15%
+2026-12-11T21:41:35.6189443Z (Reading database ... 20%
+2026-12-11T21:41:35.6189652Z (Reading database ... 25%
+2026-12-11T21:41:35.6189872Z (Reading database ... 30%
+2026-12-11T21:41:35.6190064Z (Reading database ... 35%
+2026-12-11T21:41:35.6190258Z (Reading database ... 40%
+2026-12-11T21:41:35.6190506Z (Reading database ... 45%
+2026-12-11T21:41:35.6190769Z (Reading database ... 50%
+2026-12-11T21:41:35.6224147Z (Reading database ... 55%
+2026-12-11T21:41:35.8053841Z (Reading database ... 60%
+2026-12-11T21:41:35.9766034Z (Reading database ... 65%
+2026-12-11T21:41:36.1055633Z (Reading database ... 70%
+2026-12-11T21:41:36.4097496Z (Reading database ... 75%
+2026-12-11T21:41:36.5643093Z (Reading database ... 80%
+2026-12-11T21:41:36.7490142Z (Reading database ... 85%
+2026-12-11T21:41:36.8706480Z (Reading database ... 90%
+2026-12-11T21:41:37.0263734Z (Reading database ... 95%
+2026-12-11T21:41:37.0264770Z (Reading database ... 100%
+2026-12-11T21:41:37.0265282Z (Reading database ... 217194 files and directories currently installed.)
+2026-12-11T21:41:37.0315684Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+2026-12-11T21:41:37.0471292Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-11T21:41:37.3093933Z Preparing to unpack .../01-dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+2026-12-11T21:41:37.3108678Z Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-11T21:41:37.3512291Z Preparing to unpack .../02-dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+2026-12-11T21:41:37.3526747Z Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-11T21:41:37.3918951Z Preparing to unpack .../03-dbus-user-session_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-11T21:41:37.3942493Z Unpacking dbus-user-session (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-11T21:41:37.4406079Z Preparing to unpack .../04-dbus-daemon_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-11T21:41:37.4425559Z Unpacking dbus-daemon (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-11T21:41:37.4851999Z Preparing to unpack .../05-dbus-bin_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-11T21:41:37.4867511Z Unpacking dbus-bin (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-11T21:41:37.5284300Z Preparing to unpack .../06-dbus_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-11T21:41:37.5377396Z Unpacking dbus (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-11T21:41:37.5855454Z Preparing to unpack .../07-libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-11T21:41:37.6020560Z Unpacking libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-11T21:41:37.6529071Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-11T21:41:37.6665329Z Preparing to unpack .../08-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+2026-12-11T21:41:37.6675600Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-11T21:41:37.7631880Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-11T21:41:37.7762452Z Preparing to unpack .../09-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+2026-12-11T21:41:37.7768750Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-11T21:41:37.8182068Z Selecting previously unselected package fonts-unifont.
+2026-12-11T21:41:37.8312185Z Preparing to unpack .../10-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+2026-12-11T21:41:37.8318207Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+2026-12-11T21:41:38.0201325Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-11T21:41:38.0330949Z Preparing to unpack .../11-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+2026-12-11T21:41:38.0440173Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-11T21:41:38.7663368Z Preparing to unpack .../12-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+2026-12-11T21:41:38.7724455Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-11T21:41:38.8482411Z Preparing to unpack .../13-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+2026-12-11T21:41:38.8504414Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-11T21:41:39.2297212Z Preparing to unpack .../14-libcups2t64_2.4.7-1.2ubuntu7.17_amd64.deb ...
+2026-12-11T21:41:39.2318534Z Unpacking libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) over (2.4.7-1.2ubuntu7.14) ...
+2026-12-11T21:41:39.2965008Z Selecting previously unselected package xfonts-encodings.
+2026-12-11T21:41:39.3097067Z Preparing to unpack .../15-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+2026-12-11T21:41:39.3103267Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-11T21:41:39.3383911Z Selecting previously unselected package xfonts-utils.
+2026-12-11T21:41:39.3515544Z Preparing to unpack .../16-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+2026-12-11T21:41:39.3521029Z Unpacking xfonts-utils (1:7.7+6build3) ...
+2026-12-11T21:41:39.4321268Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-11T21:41:39.4452424Z Preparing to unpack .../17-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+2026-12-11T21:41:39.4457631Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-11T21:41:39.4773155Z Selecting previously unselected package xfonts-scalable.
+2026-12-11T21:41:39.4905038Z Preparing to unpack .../18-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+2026-12-11T21:41:39.4911313Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-11T21:41:39.5510617Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-11T21:41:39.5615701Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-11T21:41:39.5634145Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+2026-12-11T21:41:39.5652065Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+2026-12-11T21:41:39.5668187Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-11T21:41:39.5693199Z Setting up libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) ...
+2026-12-11T21:41:39.5704365Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-11T21:41:39.5721651Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-11T21:41:39.5784670Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-11T21:41:39.5798137Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+2026-12-11T21:41:39.5814389Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+2026-12-11T21:41:39.6339070Z Setting up libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) ...
+2026-12-11T21:41:39.6353091Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+2026-12-11T21:41:39.6365997Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+2026-12-11T21:41:39.6379324Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+2026-12-11T21:41:39.6458886Z Setting up xfonts-utils (1:7.7+6build3) ...
+2026-12-11T21:41:39.6525387Z Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+2026-12-11T21:41:39.6592350Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+2026-12-11T21:41:39.6779481Z A reboot is required to replace the running dbus-daemon.
+2026-12-11T21:41:39.6779878Z Please reboot the system when convenient.
+2026-12-11T21:41:39.9241916Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-11T21:41:39.9541900Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-11T21:41:39.9793446Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-11T21:41:40.1934994Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-11T21:41:40.1955972Z Not building database; man-db/auto-update is not 'true'.
+2026-12-11T21:41:40.1967925Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+2026-12-11T21:41:41.2622899Z
+2026-12-11T21:41:41.2623555Z Running kernel seems to be up-to-date.
+2026-12-11T21:41:41.2623831Z
+2026-12-11T21:41:41.2623967Z Restarting services...
+2026-12-11T21:41:41.2772394Z
+2026-12-11T21:41:41.2772968Z Service restarts being deferred:
+2026-12-11T21:41:41.2775184Z  /etc/needrestart/restart.d/dbus.service
+2026-12-11T21:41:41.2775739Z  systemctl restart networkd-dispatcher.service
+2026-12-11T21:41:41.2776066Z
+2026-12-11T21:41:41.2776427Z No containers need to be restarted.
+2026-12-11T21:41:41.2776647Z
+2026-12-11T21:41:41.2776860Z No user sessions are running outdated binaries.
+2026-12-11T21:41:41.2777103Z
+2026-12-11T21:41:41.2777420Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-11T21:41:42.8968505Z Downloading Chrome for Testing 158.0.8127.18 (playwright chromium v1254) from https://cdn.playwright.dev/builds/cft/158.0.8127.18/linux64/chrome-linux64.zip
+2026-12-11T21:41:43.2450407Z |                                                                                |   0% of 197.8 MiB
+2026-12-11T21:41:43.3629342Z |■■■■■■■■                                                                        |  10% of 197.8 MiB
+2026-12-11T21:41:43.4618145Z |■■■■■■■■■■■■■■■■                                                                |  20% of 197.8 MiB
+2026-12-11T21:41:43.5113137Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 197.8 MiB
+2026-12-11T21:41:43.5708677Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 197.8 MiB
+2026-12-11T21:41:43.6267725Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 197.8 MiB
+2026-12-11T21:41:43.6732094Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 197.8 MiB
+2026-12-11T21:41:43.7321254Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 197.8 MiB
+2026-12-11T21:41:43.7945404Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 197.8 MiB
+2026-12-11T21:41:43.8401472Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 197.8 MiB
+2026-12-11T21:41:43.9036754Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 197.8 MiB
+2026-12-11T21:41:46.3550843Z Chrome for Testing 158.0.8127.18 (playwright chromium v1254) downloaded to /home/runner/.cache/ms-playwright/chromium-1254
+2026-12-11T21:41:46.3555156Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+2026-12-11T21:41:46.8536203Z |                                                                                |   0% of 2.2 MiB
+2026-12-11T21:41:46.8564005Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+2026-12-11T21:41:46.8584591Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+2026-12-11T21:41:46.8596896Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+2026-12-11T21:41:46.8606153Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+2026-12-11T21:41:46.8628537Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+2026-12-11T21:41:46.8647276Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+2026-12-11T21:41:46.8660107Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+2026-12-11T21:41:46.8683873Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+2026-12-11T21:41:46.8693706Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+2026-12-11T21:41:46.8700264Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+2026-12-11T21:41:46.9157253Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+2026-12-11T21:41:46.9159727Z Downloading Chrome Headless Shell 158.0.8127.18 (playwright chromium-headless-shell v1254) from https://cdn.playwright.dev/builds/cft/158.0.8127.18/linux64/chrome-headless-shell-linux64.zip
+2026-12-11T21:41:47.2537514Z |                                                                                |   0% of 125.9 MiB
+2026-12-11T21:41:47.3293163Z |■■■■■■■■                                                                        |  10% of 125.9 MiB
+2026-12-11T21:41:47.3816411Z |■■■■■■■■■■■■■■■■                                                                |  20% of 125.9 MiB
+2026-12-11T21:41:47.4429407Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.9 MiB
+2026-12-11T21:41:47.4841662Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.9 MiB
+2026-12-11T21:41:47.5199889Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.9 MiB
+2026-12-11T21:41:47.5594987Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.9 MiB
+2026-12-11T21:41:47.5875772Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.9 MiB
+2026-12-11T21:41:47.6295574Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.9 MiB
+2026-12-11T21:41:47.6573827Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.9 MiB
+2026-12-11T21:41:47.6878299Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.9 MiB
+2026-12-11T21:41:49.5006168Z Chrome Headless Shell 158.0.8127.18 (playwright chromium-headless-shell v1254) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1254
+2026-12-11T21:41:49.5278764Z ##[group]Run uv run --frozen python tests/real_auth_browser.py e2e/real-auth.spec.ts
+2026-12-11T21:41:49.5279494Z [36;1muv run --frozen python tests/real_auth_browser.py e2e/real-auth.spec.ts[0m
+2026-12-11T21:41:49.5280055Z [36;1muv run --frozen python tests/real_auth_browser.py e2e/real-admin.spec.ts[0m
+2026-12-11T21:41:49.5280555Z [36;1muv run --frozen python tests/real_auth_browser.py e2e/real-reports.spec.ts e2e/real-monitoring.spec.ts[0m
+2026-12-11T21:41:49.5321252Z shell: /usr/bin/bash -e {0}
+2026-12-11T21:41:49.5321472Z env:
+2026-12-11T21:41:49.5322020Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T21:41:49.5322294Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T21:41:49.5322528Z   ITOH_AUTH_MODE: real
+2026-12-11T21:41:49.5322727Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T21:41:49.5322959Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T21:41:49.5323150Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T21:41:49.5323434Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:41:49.5323767Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T21:41:49.5324100Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:41:49.5324393Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:41:49.5324699Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:41:49.5325089Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T21:41:49.5325345Z ##[endgroup]
+2026-12-11T21:41:53.1719440Z
+2026-12-11T21:41:53.1720134Z Running 9 tests using 1 worker
+2026-12-11T21:42:06.4693370Z ·········
+2026-12-11T21:42:06.4696302Z   9 passed (13.8s)
+2026-12-11T21:42:11.1745403Z
+2026-12-11T21:42:11.1746062Z Running 3 tests using 1 worker
+2026-12-11T21:42:18.1765167Z ···
+2026-12-11T21:42:18.1768782Z   3 passed (7.5s)
+2026-12-11T21:42:22.4413000Z
+2026-12-11T21:42:22.4413672Z Running 2 tests using 1 worker
+2026-12-11T21:42:42.9953387Z ··
+2026-12-11T21:42:42.9956197Z   2 passed (21.1s)
+2026-12-11T21:42:43.6398731Z ##[group]Run ITOH_QA03_EVIDENCE="$GITHUB_WORKSPACE/test-artifacts/qa03/01" uv run --frozen python tests/real_auth_browser.py e2e/real-qa03-accessibility.spec.ts
+2026-12-11T21:42:43.6399819Z [36;1mITOH_QA03_EVIDENCE="$GITHUB_WORKSPACE/test-artifacts/qa03/01" uv run --frozen python tests/real_auth_browser.py e2e/real-qa03-accessibility.spec.ts[0m
+2026-12-11T21:42:43.6400595Z [36;1mITOH_QA03_EVIDENCE="$GITHUB_WORKSPACE/test-artifacts/qa03/02" uv run --frozen python tests/real_auth_browser.py e2e/real-qa03-resilience.spec.ts[0m
+2026-12-11T21:42:43.6401421Z [36;1mITOH_AUTOMATION_EVIDENCE="$GITHUB_WORKSPACE/test-artifacts/qa03/02" uv run --frozen python tests/real_auth_browser.py e2e/real-automation.spec.ts[0m
+2026-12-11T21:42:43.6401998Z [36;1muv run --frozen python tests/real_auth_browser.py e2e/real-ticket.spec.ts[0m
+2026-12-11T21:42:43.6441283Z shell: /usr/bin/bash -e {0}
+2026-12-11T21:42:43.6441490Z env:
+2026-12-11T21:42:43.6442022Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T21:42:43.6442291Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T21:42:43.6442529Z   ITOH_AUTH_MODE: real
+2026-12-11T21:42:43.6442729Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T21:42:43.6443148Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T21:42:43.6443344Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T21:42:43.6443582Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:42:43.6443913Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T21:42:43.6444234Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:42:43.6444525Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:42:43.6444816Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:42:43.6445104Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T21:42:43.6445359Z ##[endgroup]
+2026-12-11T21:42:47.1810915Z
+2026-12-11T21:42:47.1811545Z Running 18 tests using 1 worker
+2026-12-11T21:43:37.4953784Z ··················
+2026-12-11T21:43:37.4956785Z   18 passed (50.9s)
+2026-12-11T21:43:42.2385501Z
+2026-12-11T21:43:42.2386151Z Running 3 tests using 1 worker
+2026-12-11T21:45:21.7971412Z ···
+2026-12-11T21:45:21.7976095Z   3 passed (1.7m)
+2026-12-11T21:45:26.1883837Z
+2026-12-11T21:45:26.1884457Z Running 1 test using 1 worker
+2026-12-11T21:45:34.4499389Z ·
+2026-12-11T21:45:34.4502368Z   1 passed (8.8s)
+2026-12-11T21:45:38.8639542Z
+2026-12-11T21:45:38.8640225Z Running 2 tests using 1 worker
+2026-12-11T21:45:48.4040378Z ··
+2026-12-11T21:45:48.4043335Z   2 passed (10.1s)
+2026-12-11T21:45:49.1054202Z ##[group]Run uv run --frozen python tests/qa03_performance.py
+2026-12-11T21:45:49.1054564Z [36;1muv run --frozen python tests/qa03_performance.py[0m
+2026-12-11T21:45:49.1093425Z shell: /usr/bin/bash -e {0}
+2026-12-11T21:45:49.1093636Z env:
+2026-12-11T21:45:49.1094129Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T21:45:49.1094411Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T21:45:49.1094652Z   ITOH_AUTH_MODE: real
+2026-12-11T21:45:49.1094852Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T21:45:49.1095075Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T21:45:49.1095267Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T21:45:49.1095521Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:45:49.1095852Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T21:45:49.1096178Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:45:49.1096514Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:45:49.1096810Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:45:49.1097103Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T21:45:49.1097571Z   ITOH_QA03_PERFORMANCE_OUTPUT: /home/runner/work/IT-Operation-Hub/IT-Operation-Hub/test-artifacts/qa03/performance.json
+2026-12-11T21:45:49.1097975Z ##[endgroup]
+2026-12-11T21:47:56.2220929Z {"read": {"n": 100, "min_ms": 61.378, "p50_ms": 118.999, "p95_ms": 304.938, "max_ms": 313.182}, "write": {"n": 40, "min_ms": 201.438, "p50_ms": 358.468, "p95_ms": 541.931, "max_ms": 555.221}, "queue": {"n": 12, "min_ms": 1.177, "p50_ms": 1.222, "p95_ms": 7.783, "max_ms": 7.783}, "scan": {"n": 14, "min_ms": 7.778, "p50_ms": 8.061, "p95_ms": 16.673, "max_ms": 16.673}, "periodic": {"configured_interval_seconds": 60, "actual_starts": ["2026-12-11T21:46:54.955153+00:00", "2026-12-11T21:47:54.952254+00:00"], "observed_interval_seconds": 59.997101, "note": "two actual Redis/beat deliveries,one interval;not an interval p95 or outage guarantee"}, "targets_met": true}
+2026-12-11T21:47:56.7933957Z ##[group]Run uv run --frozen python tests/real_auth_browser.py e2e/real-work.spec.ts
+2026-12-11T21:47:56.7934434Z [36;1muv run --frozen python tests/real_auth_browser.py e2e/real-work.spec.ts[0m
+2026-12-11T21:47:56.7934830Z [36;1muv run --frozen python tests/real_auth_browser.py e2e/real-assets.spec.ts[0m
+2026-12-11T21:47:56.7935256Z [36;1muv run --frozen python tests/real_auth_browser.py e2e/real-assets-lifecycle.spec.ts[0m
+2026-12-11T21:47:56.7935692Z [36;1muv run --frozen python tests/real_auth_browser.py e2e/real-knowledge.spec.ts[0m
+2026-12-11T21:47:56.7936126Z [36;1muv run --frozen python tests/real_auth_browser.py e2e/real-assistant-actions.spec.ts[0m
+2026-12-11T21:47:56.7936750Z [36;1muv run --frozen python tests/real_auth_browser.py e2e/real-background.spec.ts[0m
+2026-12-11T21:47:56.7976282Z shell: /usr/bin/bash -e {0}
+2026-12-11T21:47:56.7976498Z env:
+2026-12-11T21:47:56.7976969Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T21:47:56.7977294Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T21:47:56.7977527Z   ITOH_AUTH_MODE: real
+2026-12-11T21:47:56.7977723Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T21:47:56.7977950Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T21:47:56.7978142Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T21:47:56.7978381Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:47:56.7978712Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T21:47:56.7979033Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:47:56.7979459Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:47:56.7979781Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:47:56.7980071Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T21:47:56.7980501Z   ITOH_NATIVE_EVIDENCE: /home/runner/work/IT-Operation-Hub/IT-Operation-Hub/test-artifacts/qa04-native
+2026-12-11T21:47:56.7980865Z ##[endgroup]
+2026-12-11T21:48:00.3270426Z
+2026-12-11T21:48:00.3271029Z Running 1 test using 1 worker
+2026-12-11T21:48:07.9136110Z ·
+2026-12-11T21:48:07.9138485Z   1 passed (8.1s)
+2026-12-11T21:48:12.1715204Z
+2026-12-11T21:48:12.1715715Z Running 1 test using 1 worker
+2026-12-11T21:48:16.4117432Z ·
+2026-12-11T21:48:16.4120091Z   1 passed (4.8s)
+2026-12-11T21:48:20.4406479Z
+2026-12-11T21:48:20.4407095Z Running 1 test using 1 worker
+2026-12-11T21:48:26.9234165Z ·
+2026-12-11T21:48:26.9237033Z   1 passed (7.0s)
+2026-12-11T21:48:31.1839779Z
+2026-12-11T21:48:31.1840411Z Running 1 test using 1 worker
+2026-12-11T21:48:35.3120885Z ·
+2026-12-11T21:48:35.3123714Z   1 passed (4.6s)
+2026-12-11T21:48:39.6914126Z
+2026-12-11T21:48:39.6914686Z Running 1 test using 1 worker
+2026-12-11T21:48:45.6636653Z ·
+2026-12-11T21:48:45.6638885Z   1 passed (6.5s)
+2026-12-11T21:48:49.9223101Z
+2026-12-11T21:48:49.9223570Z Running 1 test using 1 worker
+2026-12-11T21:49:00.3729429Z ·
+2026-12-11T21:49:00.3733099Z   1 passed (11.0s)
+2026-12-11T21:49:01.0100523Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T21:49:01.0100755Z with:
+2026-12-11T21:49:01.0100976Z   name: verification-8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2
+2026-12-11T21:49:01.0101318Z   path: test-artifacts/
+src/backend/dist/
+src/frontend/test-results/
+
+2026-12-11T21:49:01.0101599Z   retention-days: 14
+2026-12-11T21:49:01.0101786Z   if-no-files-found: warn
+2026-12-11T21:49:01.0101973Z   compression-level: 6
+2026-12-11T21:49:01.0102148Z   overwrite: false
+2026-12-11T21:49:01.0102324Z   include-hidden-files: false
+2026-12-11T21:49:01.0102505Z env:
+2026-12-11T21:49:01.0102943Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T21:49:01.0103236Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T21:49:01.0103472Z   ITOH_AUTH_MODE: real
+2026-12-11T21:49:01.0103671Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T21:49:01.0103893Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T21:49:01.0104087Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T21:49:01.0104362Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:49:01.0104697Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T21:49:01.0105022Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:49:01.0105315Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:49:01.0105599Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T21:49:01.0105899Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T21:49:01.0106151Z ##[endgroup]
+2026-12-11T21:49:01.1560291Z (node:17263) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T21:49:01.1561328Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T21:49:01.1811064Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-11T21:49:01.1812970Z The least common ancestor is /home/runner/work/IT-Operation-Hub/IT-Operation-Hub. This will be the root directory of the artifact
+2026-12-11T21:49:01.1813961Z With the provided path, there will be 126 files uploaded
+2026-12-11T21:49:01.1814684Z Artifact name is valid!
+2026-12-11T21:49:01.1815093Z Root directory input is valid!
+2026-12-11T21:49:01.6406385Z Beginning upload of artifact content to blob storage
+2026-12-11T21:49:01.9281114Z (node:17263) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T21:49:02.6203527Z Uploaded bytes 7282081
+2026-12-11T21:49:02.6872588Z Finished uploading artifact content to blob storage!
+2026-12-11T21:49:02.6873385Z SHA256 digest of uploaded artifact zip is 73aa41caa3262eac041a3fce76df316d75629e6d000c9e689f68d4e8c52e7352
+2026-12-11T21:49:02.6874384Z Finalizing artifact upload
+2026-12-11T21:49:03.0622733Z Artifact verification-8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2.zip successfully finalized. Artifact ID 16572093635
+2026-12-11T21:49:03.0623660Z Artifact verification-8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2 has been successfully uploaded! Final size is 7282081 bytes. Artifact ID is 16572093635
+2026-12-11T21:49:03.0628531Z Artifact download URL: https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48880932671/artifacts/16572093635
+2026-12-11T21:49:03.0856621Z Post job cleanup.
+2026-12-11T21:49:03.1931309Z (node:17277) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T21:49:03.1932278Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T21:49:03.2128986Z Post job cleanup.
+2026-12-11T21:49:03.3314964Z (node:17285) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T21:49:03.3315941Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T21:49:03.3457580Z Post job cleanup.
+2026-12-11T21:49:03.4261657Z [command]/usr/bin/git version
+2026-12-11T21:49:03.4303468Z git version 2.56.1
+2026-12-11T21:49:03.4336878Z Temporarily overriding HOME='/home/runner/work/_temp/9587c800-26c7-4317-8bc9-1fc65bb97ebb' before making global git config changes
+2026-12-11T21:49:03.4338175Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T21:49:03.4342479Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/IT-Operation-Hub/IT-Operation-Hub
+2026-12-11T21:49:03.4385637Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T21:49:03.4425029Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T21:49:03.4676568Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T21:49:03.4712411Z http.https://github.com/.extraheader
+2026-12-11T21:49:03.4742527Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T21:49:03.4785276Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T21:49:03.5031202Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T21:49:03.5074254Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T21:49:03.5455194Z Print service container logs: 980b059d5b5f49228ad9250ad67220ff_pgvectorpgvector083pg18trixiesha2566232c5ea178707f278d060b51747c30f310164595674e95d5f9d100f4a48b56c_0a926e
+2026-12-11T21:49:03.5459586Z ##[command]/usr/bin/docker logs --details 49a977472a1198d8419ce2e6ed3ac6564dd2199a404cc94df02c1db6c1cc9cbf
+2026-12-11T21:49:03.5588538Z  The files belonging to this database system will be owned by user "postgres".
+2026-12-11T21:49:03.5589297Z  This user must also own the server process.
+2026-12-11T21:49:03.5589622Z
+2026-12-11T21:49:03.5591797Z  initdb: warning: enabling "trust" authentication for local connections
+2026-12-11T21:49:03.5592515Z  The database cluster will be initialized with locale "en_US.utf8".
+2026-12-11T21:49:03.5593456Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-11T21:49:03.5593986Z  The default database encoding has accordingly been set to "UTF8".
+2026-12-11T21:49:03.5594813Z  2026-12-11 21:37:13.361 UTC [1] LOG:  starting PostgreSQL 18.4 (Debian 18.4-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-11T21:49:03.5595508Z  2026-12-11 21:37:13.361 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-11T21:49:03.5596048Z  2026-12-11 21:37:13.361 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-11T21:49:03.5596661Z  2026-12-11 21:37:13.362 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-11T21:49:03.5597255Z  2026-12-11 21:37:13.394 UTC [75] LOG:  database system was shut down at 2026-12-11 21:37:13 UTC
+2026-12-11T21:49:03.5597824Z  2026-12-11 21:37:13.406 UTC [1] LOG:  database system is ready to accept connections
+2026-12-11T21:49:03.5598484Z  2026-12-11 21:38:14.374 UTC [183] ERROR:  duplicate key value violates unique constraint "uq_inventory_asset_serial"
+2026-12-11T21:49:03.5599229Z  2026-12-11 21:38:14.374 UTC [183] DETAIL:  Key (serial)=(SECRET-2) already exists.
+2026-12-11T21:49:03.5600288Z  2026-12-11 21:38:14.374 UTC [183] STATEMENT:  UPDATE inventory_asset SET serial=$1::VARCHAR, version=$2::INTEGER WHERE inventory_asset.id = $3::UUID
+2026-12-11T21:49:03.5601019Z  2026-12-11 21:38:14.389 UTC [183] ERROR:  duplicate key value violates unique constraint "uq_inventory_asset_code"
+2026-12-11T21:49:03.5601484Z  2026-12-11 21:38:14.389 UTC [183] DETAIL:  Key (code)=(REPAIR-2) already exists.
+2026-12-11T21:49:03.5602038Z  2026-12-11 21:38:14.389 UTC [183] STATEMENT:  UPDATE inventory_asset SET code=$1::VARCHAR, version=$2::INTEGER WHERE inventory_asset.id = $3::UUID
+2026-12-11T21:49:03.5602602Z  2026-12-11 21:38:41.199 UTC [271] ERROR:  relation "auth_login_budget" does not exist at character 13
+2026-12-11T21:49:03.5603321Z  2026-12-11 21:38:41.199 UTC [271] STATEMENT:  INSERT INTO auth_login_budget (identity_hash, attempts, window_until) VALUES ($1::VARCHAR, $2::INTEGER, $3::TIMESTAMP WITH TIME ZONE) ON CONFLICT (identity_hash) DO NOTHING
+2026-12-11T21:49:03.5604266Z  2026-12-11 21:39:05.590 UTC [366] ERROR:  Published source is immutable
+2026-12-11T21:49:03.5604879Z  2026-12-11 21:39:05.590 UTC [366] CONTEXT:  PL/pgSQL function protect_published_knowledge() line 4 at RAISE
+2026-12-11T21:49:03.5605600Z  2026-12-11 21:39:05.590 UTC [366] STATEMENT:  UPDATE knowledge_article_version SET content=$1::VARCHAR WHERE knowledge_article_version.article_id = $2::UUID AND knowledge_article_version.version = $3::INTEGER
+2026-12-11T21:49:03.5606339Z  2026-12-11 21:39:25.620 UTC [439] ERROR:  duplicate key value violates unique constraint "org_department_name_key_key"
+2026-12-11T21:49:03.5606821Z  2026-12-11 21:39:25.620 UTC [439] DETAIL:  Key (name_key)=(ph?ng v?n h?nh) already exists.
+2026-12-11T21:49:03.5607433Z  2026-12-11 21:39:25.620 UTC [439] STATEMENT:  INSERT INTO org_department (id, code, name, name_key, active, version) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5, $6::INTEGER)
+2026-12-11T21:49:03.5608484Z  2026-12-11 21:39:28.741 UTC [446] ERROR:  duplicate key value violates unique constraint "ticket_category_name_key_key"
+2026-12-11T21:49:03.5609219Z  2026-12-11 21:39:28.741 UTC [446] DETAIL:  Key (name_key)=(network access) already exists.
+2026-12-11T21:49:03.5609866Z  2026-12-11 21:39:28.741 UTC [446] STATEMENT:  INSERT INTO ticket_category (id, code, name, name_key, active, version) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5, $6::INTEGER)
+2026-12-11T21:49:03.5610535Z  2026-12-11 21:39:28.856 UTC [446] ERROR:  duplicate key value violates unique constraint "ticket_category_name_key_key"
+2026-12-11T21:49:03.5611045Z  2026-12-11 21:39:28.856 UTC [446] DETAIL:  Key (name_key)=(network access) already exists.
+2026-12-11T21:49:03.5611656Z  2026-12-11 21:39:28.856 UTC [446] STATEMENT:  INSERT INTO ticket_category (id, code, name, name_key, active, version) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5, $6::INTEGER)
+2026-12-11T21:49:03.5612231Z  2026-12-11 21:39:29.581 UTC [455] ERROR:  SLA policy revisions are immutable
+2026-12-11T21:49:03.5612649Z  2026-12-11 21:39:29.581 UTC [455] CONTEXT:  PL/pgSQL function protect_sla_revision() line 3 at RAISE
+2026-12-11T21:49:03.5613131Z  2026-12-11 21:39:29.581 UTC [455] STATEMENT:  UPDATE sla_policy_revision SET reason = 'rewritten' WHERE version = 1
+2026-12-11T21:49:03.5613671Z  2026-12-11 21:39:32.797 UTC [463] ERROR:  duplicate key value violates unique constraint "auth_account_email_key"
+2026-12-11T21:49:03.5614132Z  2026-12-11 21:39:32.797 UTC [463] DETAIL:  Key (email)=(employee@example.invalid) already exists.
+2026-12-11T21:49:03.5614997Z  2026-12-11 21:39:32.797 UTC [463] STATEMENT:  INSERT INTO auth_account (id, email, display_name, role, active, version, password_hash, department_id, temporary_until) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5, $6::INTEGER, $7::VARCHAR, $8::UUID, $9::TIMESTAMP WITH TIME ZONE)
+2026-12-11T21:49:03.5616063Z  2026-12-11 21:39:49.501 UTC [524] ERROR:  insert or update on table "work_task_dependency" violates foreign key constraint "work_task_dependency_plan_version_id_predecessor_id_fkey"
+2026-12-11T21:49:03.5616934Z  2026-12-11 21:39:49.501 UTC [524] DETAIL:  Key (plan_version_id, predecessor_id)=(16dca54f-990e-46bc-b04e-ff670c4ede40, 26387ecf-78a2-44ad-8c9a-0007eff349b1) is not present in table "work_task".
+2026-12-11T21:49:03.5617993Z  2026-12-11 21:39:49.501 UTC [524] STATEMENT:  INSERT INTO work_task_dependency (task_id, predecessor_id, plan_version_id) VALUES ($1::UUID, $2::UUID, $3::UUID)
+2026-12-11T21:49:03.5618550Z  2026-12-11 21:40:23.688 UTC [644] ERROR:  Ticket SLA snapshot is immutable
+2026-12-11T21:49:03.5619208Z  2026-12-11 21:40:23.688 UTC [644] CONTEXT:  PL/pgSQL function protect_ticket_sla_snapshot() line 5 at RAISE
+2026-12-11T21:49:03.5619917Z  2026-12-11 21:40:23.688 UTC [644] STATEMENT:  UPDATE ticket SET sla_snapshot = '{}'::jsonb
+2026-12-11T21:49:03.5620387Z  2026-12-11 21:42:13.339 UTC [73] LOG:  checkpoint starting: time
+2026-12-11T21:49:03.5621275Z  2026-12-11 21:46:43.710 UTC [73] LOG:  checkpoint complete: wrote 5043 buffers (30.8%), wrote 6 SLRU buffers; 0 WAL file(s) added, 0 removed, 20 recycled; write=269.712 s, sync=0.214 s, total=270.372 s; sync files=35695, longest=0.020 s, average=0.001 s; distance=316663 kB, estimate=316663 kB; lsn=0/161F3528, redo lsn=0/150DD810
+2026-12-11T21:49:03.5622130Z  2026-12-11 21:47:13.739 UTC [73] LOG:  checkpoint starting: time
+2026-12-11T21:49:03.5622940Z  2026-12-11 21:48:30.174 UTC [73] LOG:  checkpoint complete: wrote 590 buffers (3.6%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=76.349 s, sync=0.063 s, total=76.435 s; sync files=1069, longest=0.005 s, average=0.001 s; distance=17501 kB, estimate=286746 kB; lsn=0/16C59518, redo lsn=0/161F4D60
+2026-12-11T21:49:03.5623795Z  The default text search configuration will be set to "english".
+2026-12-11T21:49:03.5624057Z
+2026-12-11T21:49:03.5624223Z  Data page checksums are enabled.
+2026-12-11T21:49:03.5624415Z
+2026-12-11T21:49:03.5624835Z  fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+2026-12-11T21:49:03.5625261Z  creating subdirectories ... ok
+2026-12-11T21:49:03.5625533Z  selecting dynamic shared memory implementation ... posix
+2026-12-11T21:49:03.5625816Z  selecting default "max_connections" ... 100
+2026-12-11T21:49:03.5626067Z  selecting default "shared_buffers" ... 128MB
+2026-12-11T21:49:03.5626313Z  selecting default time zone ... Etc/UTC
+2026-12-11T21:49:03.5626540Z  creating configuration files ... ok
+2026-12-11T21:49:03.5626760Z  running bootstrap script ... ok
+2026-12-11T21:49:03.5627001Z  performing post-bootstrap initialization ... ok
+2026-12-11T21:49:03.5627245Z  syncing data to disk ... ok
+2026-12-11T21:49:03.5627426Z
+2026-12-11T21:49:03.5627568Z
+2026-12-11T21:49:03.5627765Z  Success. You can now start the database server using:
+2026-12-11T21:49:03.5627997Z
+2026-12-11T21:49:03.5628202Z      pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+2026-12-11T21:49:03.5628461Z
+2026-12-11T21:49:03.5628938Z  waiting for server to start....2026-12-11 21:37:12.935 UTC [53] LOG:  starting PostgreSQL 18.4 (Debian 18.4-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-11T21:49:03.5629764Z  2026-12-11 21:37:12.935 UTC [53] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-11T21:49:03.5630195Z  2026-12-11 21:37:12.942 UTC [59] LOG:  database system was shut down at 2026-12-11 21:37:12 UTC
+2026-12-11T21:49:03.5630600Z  2026-12-11 21:37:12.949 UTC [53] LOG:  database system is ready to accept connections
+2026-12-11T21:49:03.5630889Z   done
+2026-12-11T21:49:03.5631055Z  server started
+2026-12-11T21:49:03.5631224Z  CREATE DATABASE
+2026-12-11T21:49:03.5631381Z
+2026-12-11T21:49:03.5631526Z
+2026-12-11T21:49:03.5631787Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-11T21:49:03.5632085Z
+2026-12-11T21:49:03.5632367Z  waiting for server to shut down...2026-12-11 21:37:13.140 UTC [53] LOG:  received fast shutdown request
+2026-12-11T21:49:03.5632770Z  .2026-12-11 21:37:13.140 UTC [53] LOG:  aborting any active transactions
+2026-12-11T21:49:03.5633208Z  2026-12-11 21:37:13.143 UTC [53] LOG:  background worker "logical replication launcher" (PID 62) exited with exit code 1
+2026-12-11T21:49:03.5633610Z  2026-12-11 21:37:13.143 UTC [57] LOG:  shutting down
+2026-12-11T21:49:03.5633912Z  2026-12-11 21:37:13.144 UTC [57] LOG:  checkpoint starting: shutdown immediate
+2026-12-11T21:49:03.5634742Z  2026-12-11 21:37:13.252 UTC [57] LOG:  checkpoint complete: wrote 943 buffers (5.8%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.099 s, sync=0.009 s, total=0.109 s; sync files=303, longest=0.004 s, average=0.001 s; distance=4352 kB, estimate=4352 kB; lsn=0/1B9FBA0, redo lsn=0/1B9FBA0
+2026-12-11T21:49:03.5635544Z  2026-12-11 21:37:13.263 UTC [53] LOG:  database system is shut down
+2026-12-11T21:49:03.5635885Z   done
+2026-12-11T21:49:03.5636043Z  server stopped
+2026-12-11T21:49:03.5636203Z
+2026-12-11T21:49:03.5636402Z  PostgreSQL init process complete; ready for start up.
+2026-12-11T21:49:03.5636641Z
+2026-12-11T21:49:03.5642905Z Stop and remove container: 980b059d5b5f49228ad9250ad67220ff_pgvectorpgvector083pg18trixiesha2566232c5ea178707f278d060b51747c30f310164595674e95d5f9d100f4a48b56c_0a926e
+2026-12-11T21:49:03.5647258Z ##[command]/usr/bin/docker rm --force 49a977472a1198d8419ce2e6ed3ac6564dd2199a404cc94df02c1db6c1cc9cbf
+2026-12-11T21:49:03.7683631Z 49a977472a1198d8419ce2e6ed3ac6564dd2199a404cc94df02c1db6c1cc9cbf
+2026-12-11T21:49:03.7706640Z Print service container logs: abfe0f65f1064af9a84d912df3caab00_redis8alpine_f0af8c
+2026-12-11T21:49:03.7707859Z ##[command]/usr/bin/docker logs --details 30ebb4f593e8cffb9e164d782ec5e7d408cc9d6ecb5182769d4040ff71d835f9
+2026-12-11T21:49:03.7844817Z  Starting Redis Server
+2026-12-11T21:49:03.7847104Z  1:C 11 Dec 2026 21:37:15.563 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+2026-12-11T21:49:03.7849349Z  1:C 11 Dec 2026 21:37:15.563 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+2026-12-11T21:49:03.7849782Z  1:C 11 Dec 2026 21:37:15.563 * Redis version=8.12.2, bits=64, commit=00000000, modified=1, pid=1, just started
+2026-12-11T21:49:03.7850159Z  1:C 11 Dec 2026 21:37:15.563 * Configuration loaded
+2026-12-11T21:49:03.7850444Z  1:M 11 Dec 2026 21:37:15.594 * monotonic clock: X86 TSC @ 2596 ticks/us
+2026-12-11T21:49:03.7850759Z  1:M 11 Dec 2026 21:37:15.595 * Running mode=standalone, port=6379.
+2026-12-11T21:49:03.7851088Z  1:M 11 Dec 2026 21:37:15.595 * <bf> RedisBloom version 8.12.0 (Git=unknown)
+2026-12-11T21:49:03.7851448Z  1:M 11 Dec 2026 21:37:15.595 * <bf> Registering configuration options: [
+2026-12-11T21:49:03.7851773Z  1:M 11 Dec 2026 21:37:15.595 * <bf> 	{ bf-error-rate       :      0.01 }
+2026-12-11T21:49:03.7852083Z  1:M 11 Dec 2026 21:37:15.595 * <bf> 	{ bf-initial-size     :       100 }
+2026-12-11T21:49:03.7852383Z  1:M 11 Dec 2026 21:37:15.595 * <bf> 	{ bf-expansion-factor :         2 }
+2026-12-11T21:49:03.7852678Z  1:M 11 Dec 2026 21:37:15.595 * <bf> 	{ cf-bucket-size      :         2 }
+2026-12-11T21:49:03.7852968Z  1:M 11 Dec 2026 21:37:15.595 * <bf> 	{ cf-initial-size     :      1024 }
+2026-12-11T21:49:03.7853270Z  1:M 11 Dec 2026 21:37:15.595 * <bf> 	{ cf-max-iterations   :        20 }
+2026-12-11T21:49:03.7853570Z  1:M 11 Dec 2026 21:37:15.595 * <bf> 	{ cf-expansion-factor :         1 }
+2026-12-11T21:49:03.7853889Z  1:M 11 Dec 2026 21:37:15.596 * <bf> 	{ cf-max-expansions   :        32 }
+2026-12-11T21:49:03.7854201Z  1:M 11 Dec 2026 21:37:15.596 * <bf> ]
+2026-12-11T21:49:03.7854528Z  1:M 11 Dec 2026 21:37:15.596 * Module 'bf' loaded from /usr/local/lib/redis/modules//redisbloom.so
+2026-12-11T21:49:03.7855003Z  1:M 11 Dec 2026 21:37:15.600 * <search> search-workers default: 4 (min of MAX_WORKER_THREADS=16 and CPU cores)
+2026-12-11T21:49:03.7855446Z  1:M 11 Dec 2026 21:37:15.600 * <search> Redis version found by RedisSearch : 8.12.2 - oss
+2026-12-11T21:49:03.7855802Z  1:M 11 Dec 2026 21:37:15.600 * <search> RediSearch version 8.12.1 (Git=)
+2026-12-11T21:49:03.7856710Z  1:M 11 Dec 2026 21:37:15.600 * <search> gc: ON, prefix min length: 2, min word length to stem: 4, prefix max expansions: 200, query timeout (ms): 500, timeout policy: return, oom policy: return, cursor read size: 1000, cursor max idle (ms): 300000, max doctable size: 1000000, max number of search results:  1000000, default scorer: BM25STD,
+2026-12-11T21:49:03.7857583Z  1:M 11 Dec 2026 21:37:15.600 * <search> Initialized thread pools!
+2026-12-11T21:49:03.7857909Z  1:M 11 Dec 2026 21:37:15.600 * <search> Enabled workers threadpool of size 4
+2026-12-11T21:49:03.7858226Z  1:M 11 Dec 2026 21:37:15.600 * <search> Subscribe to config changes
+2026-12-11T21:49:03.7858557Z  1:M 11 Dec 2026 21:37:15.600 * <search> Subscribe to cluster slot migration events
+2026-12-11T21:49:03.7858924Z  1:M 11 Dec 2026 21:37:15.600 * <search> Subscribe to cluster topology change events
+2026-12-11T21:49:03.7859500Z  1:M 11 Dec 2026 21:37:15.600 * <search> Enabled role change notification
+2026-12-11T21:49:03.7859910Z  1:M 11 Dec 2026 21:37:15.600 * <search> Cluster configuration: AUTO partitions, type: 0, coordinator timeout: 0ms
+2026-12-11T21:49:03.7860392Z  1:M 11 Dec 2026 21:37:15.600 * Module 'search' loaded from /usr/local/lib/redis/modules//redisearch.so
+2026-12-11T21:49:03.7860862Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> RedisTimeSeries version 81200, git_sha=
+2026-12-11T21:49:03.7861257Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> Redis version found by RedisTimeSeries : 8.12.2 - oss
+2026-12-11T21:49:03.7861665Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> Registering configuration options: [
+2026-12-11T21:49:03.7862188Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> 	{ ts-compaction-policy   :              }
+2026-12-11T21:49:03.7862675Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> 	{ ts-num-threads         :            3 }
+2026-12-11T21:49:03.7863039Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+2026-12-11T21:49:03.7863388Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> 	{ ts-retention-policy    :            0 }
+2026-12-11T21:49:03.7863731Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> 	{ ts-duplicate-policy    :        block }
+2026-12-11T21:49:03.7864085Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+2026-12-11T21:49:03.7864456Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> 	{ ts-encoding            :   compressed }
+2026-12-11T21:49:03.7864844Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+2026-12-11T21:49:03.7865226Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+2026-12-11T21:49:03.7865579Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> 	{ ts-topology-events     :         true }
+2026-12-11T21:49:03.7865884Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> ]
+2026-12-11T21:49:03.7866183Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> Detected redis oss (cluster-enabled=no)
+2026-12-11T21:49:03.7866520Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> Subscribe to ASM events
+2026-12-11T21:49:03.7866847Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> Subscribe to topology changes events
+2026-12-11T21:49:03.7867196Z  1:M 11 Dec 2026 21:37:15.601 * <timeseries> Enabled diskless replication
+2026-12-11T21:49:03.7867611Z  1:M 11 Dec 2026 21:37:15.601 * Module 'timeseries' loaded from /usr/local/lib/redis/modules//redistimeseries.so
+2026-12-11T21:49:03.7868031Z  1:M 11 Dec 2026 21:37:15.602 * <ReJSON> Created new data type 'ReJSON-RL'
+2026-12-11T21:49:03.7868389Z  1:M 11 Dec 2026 21:37:15.602 * <ReJSON> version: 81200 git sha: unknown branch: unknown
+2026-12-11T21:49:03.7868730Z  1:M 11 Dec 2026 21:37:15.602 * <ReJSON> Exported RedisJSON_V1 API
+2026-12-11T21:49:03.7869030Z  1:M 11 Dec 2026 21:37:15.602 * <ReJSON> Exported RedisJSON_V2 API
+2026-12-11T21:49:03.7879769Z  1:M 11 Dec 2026 21:37:15.602 * <ReJSON> Exported RedisJSON_V3 API
+2026-12-11T21:49:03.7880104Z  1:M 11 Dec 2026 21:37:15.602 * <ReJSON> Exported RedisJSON_V4 API
+2026-12-11T21:49:03.7880402Z  1:M 11 Dec 2026 21:37:15.602 * <ReJSON> Exported RedisJSON_V5 API
+2026-12-11T21:49:03.7880702Z  1:M 11 Dec 2026 21:37:15.602 * <ReJSON> Exported RedisJSON_V6 API
+2026-12-11T21:49:03.7880995Z  1:M 11 Dec 2026 21:37:15.602 * <ReJSON> Exported RedisJSON_V7 API
+2026-12-11T21:49:03.7881297Z  1:M 11 Dec 2026 21:37:15.602 * <ReJSON> Exported RedisJSON_V8 API
+2026-12-11T21:49:03.7881601Z  1:M 11 Dec 2026 21:37:15.602 * <ReJSON> Exported RedisJSON_V9 API
+2026-12-11T21:49:03.7881893Z  1:M 11 Dec 2026 21:37:15.602 * <ReJSON> Exported RedisJSON_V10 API
+2026-12-11T21:49:03.7882206Z  1:M 11 Dec 2026 21:37:15.602 * <ReJSON> Enabled diskless replication
+2026-12-11T21:49:03.7882601Z  1:M 11 Dec 2026 21:37:15.602 * <ReJSON> Initialized shared string cache, thread safe: true.
+2026-12-11T21:49:03.7883027Z  1:M 11 Dec 2026 21:37:15.602 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+2026-12-11T21:49:03.7883402Z  1:M 11 Dec 2026 21:37:15.602 * <search> Acquired RedisJSON_V10 API
+2026-12-11T21:49:03.7883698Z  1:M 11 Dec 2026 21:37:15.602 * Server initialized
+2026-12-11T21:49:03.7883975Z  1:M 11 Dec 2026 21:37:15.602 * Ready to accept connections tcp
+2026-12-11T21:49:03.7884587Z  1:M 11 Dec 2026 21:37:15.602 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+2026-12-11T21:49:03.7885206Z  1:M 11 Dec 2026 21:42:16.017 * 100 changes in 300 seconds. Saving...
+2026-12-11T21:49:03.7885517Z  1:M 11 Dec 2026 21:42:16.017 * Background saving started by pid 383
+2026-12-11T21:49:03.7885886Z  383:C 11 Dec 2026 21:42:16.019 * BGSAVE done, 16 keys saved, 0 keys skipped, 1721 bytes written.
+2026-12-11T21:49:03.7886811Z  383:C 11 Dec 2026 21:42:16.021 * DB saved on disk
+2026-12-11T21:49:03.7887418Z  383:C 11 Dec 2026 21:42:16.022 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+2026-12-11T21:49:03.7887946Z  1:M 11 Dec 2026 21:42:16.118 * Background saving terminated with success
+2026-12-11T21:49:03.7888439Z  1:M 11 Dec 2026 21:48:55.125 * 100 changes in 300 seconds. Saving...
+2026-12-11T21:49:03.7888911Z  1:M 11 Dec 2026 21:48:55.126 * Background saving started by pid 857
+2026-12-11T21:49:03.7889423Z  857:C 11 Dec 2026 21:48:55.127 * BGSAVE done, 29 keys saved, 0 keys skipped, 6038 bytes written.
+2026-12-11T21:49:03.7889768Z  857:C 11 Dec 2026 21:48:55.128 * DB saved on disk
+2026-12-11T21:49:03.7890077Z  857:C 11 Dec 2026 21:48:55.129 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+2026-12-11T21:49:03.7890422Z  1:M 11 Dec 2026 21:48:55.226 * Background saving terminated with success
+2026-12-11T21:49:03.7891474Z Stop and remove container: abfe0f65f1064af9a84d912df3caab00_redis8alpine_f0af8c
+2026-12-11T21:49:03.7892163Z ##[command]/usr/bin/docker rm --force 30ebb4f593e8cffb9e164d782ec5e7d408cc9d6ecb5182769d4040ff71d835f9
+2026-12-11T21:49:03.9073401Z 30ebb4f593e8cffb9e164d782ec5e7d408cc9d6ecb5182769d4040ff71d835f9
+2026-12-11T21:49:03.9100637Z Remove container network: github_network_57252d5084024ba7b81b456e36c5b87f
+2026-12-11T21:49:03.9104146Z ##[command]/usr/bin/docker network rm github_network_57252d5084024ba7b81b456e36c5b87f
+2026-12-11T21:49:04.0054665Z github_network_57252d5084024ba7b81b456e36c5b87f
+2026-12-11T21:49:04.0125999Z Cleaning up orphan processes
+2026-12-11T21:49:04.0485921Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

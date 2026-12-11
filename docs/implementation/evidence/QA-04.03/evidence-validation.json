@@ -8,5 +8,7 @@
   "all_referenced_native_test_functions_passed": true,
   "restart": "1 pass8.55s",
   "live": "1 pass8.38s",
-  "poi": "PO pending,not auto-DONE"
+  "po_acceptance": "pending",
+  "final_ci": "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48880932671",
+  "source_commit": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2"
 }

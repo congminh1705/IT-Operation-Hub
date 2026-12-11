@@ -1332,7 +1332,7 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** All child outputs/checks plus the parent's own acceptance and relevant prerequisites; no additional UI closure owner is assigned here.
 
-**Technical progress2026-12-12:** QA-04.01/.02 review;.03 in-progress while final hosted source regression is pending.Parent EPIC_IN_PROGRESS,PO pending;89-entry acceptance index and native restart proof retained.[Report](workflow/task-history.md#task-qa-04-03-attempt-01).No PR/QA05.
+**Technical handoff2026-12-12:** QA-04.01/.02/.03 **review**,Parent **EPIC_IN_PROGRESS**,PO pending.Full source CI48880932671 SUCCESS on8bfc0f6;170 backend/0skip,137 frontend,44 native,strict185;live RAG/restart and89-entry acceptance index verified.[FINAL REPORT](workflow/task-history.md#task-qa-04-03-attempt-02).A13/restore/release remains QA05;no PR/DONE/QA05 started.
 
 <a id="qa-05"></a>
 
