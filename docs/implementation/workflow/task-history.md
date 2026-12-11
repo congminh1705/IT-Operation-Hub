@@ -24667,3 +24667,77 @@ Exact reproduction commands and environment boundaries: [QA-02.01](../evidence/Q
 
 - Finish final hosted QA-03 regression and consolidated Parent handoff;QA-03.02/03 already review,do not start QA-04.
 - No DONE or Parent PR before PO acceptance; no QA-04 implementation.
+
+<a id="task-qa-03-02-attempt-02"></a>
+
+### QA-03.02 — Attempt 02 — 2026-12-12T00:19:07+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-03.02/attempt-02
+- Task: [task specification](../tasks/QA-03.02.md)
+- Parent / phase: QA-03 / D
+- Executor: Codex
+- Started at / ended at: 2026-12-12T00:19:07+07:00; session handoff timestamp, underlying command times in logs.
+- State before / after: review / review
+- Previous attempt / correction: [Initial QA-03.02 report](#task-qa-03-02-attempt-01); additional direct Workspace assertions.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: whole Parent QA-03, sequential child verification.
+- Delivered this attempt: Native workflow/exception Workspace mobile1 pass11.1s;native real-time polling/no-approval/preserved draft1 pass1.7min after extra assertions. Original15-browser and17-unit evidence retained,not added together as distinct tests. ESLint and typecheck pass after test extension.
+- Incomplete scope / deviations: No open observed product defect in QA-03.02. Synthetic persisted exception fixture and controlled browser lifecycle;actual session/API/UI and wall-clock polling. Not live-model behavior. PO review pending;new hosted CI for extended assertions follows push.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/e2e/real-automation.spec.ts | Workspace mobile exception link/current facts/run stepper | Exercise actual workspace exception state |
+| src/frontend/e2e/real-qa03-resilience.spec.ts | Native0-approval assertion after content load | Avoid treating pending load as no approvals |
+| docs/implementation/evidence/QA-03.02/ | New native traces/logs/mobile capture | Explicit acceptance proof |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Owned Parent criterion | Task scope exercised on actual application/environment | Native workflow/exception Workspace mobile1 pass11.1s;native real-time polling/no-approval/preserved draft1 pass1.7min after extra assertions. Original15-browser and17-unit evidence retained,not added together as distinct tests. ESLint and typecheck pass after test extension. | pass for executed scope; limits below | [Evidence](../evidence/QA-03.02/) |
+| Phase/design boundary | Preserve approved UI; no production certification | Scoped changes and synthetic data only | pass | Source diff and evidence |
+| PO acceptance | Explicit PO verdict before DONE | Not yet given | not-run/pending | Board review |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | native real_auth_browser.py e2e/real-automation.spec.ts --reporter=line with ITOH_AUTOMATION_EVIDENCE=QA-03.02 | Direct workspace exception/run/decision parity |1 passed11.1s;workspace-exception.log and workspace-exception-mobile.png | pass |
+| src/backend | native real_auth_browser.py e2e/real-qa03-resilience.spec.ts --grep polling --reporter=line | Native empty approval count,polling,draft |1 passed1.7min;workspace-no-approval.log | pass |
+| src/frontend | eslint two extended specs;explicit real-origin pnpm typecheck | Static test correctness | both pass | pass |
+
+#### 6. Review
+
+- Type / reviewer: agent self-review and browser evidence inspection; not independent certification or PO acceptance.
+- Findings / resolution: Strengthened browser proof inside actual AI Workspace instead of inferring it from the separate approvals page. Mobile activity reads native approvals/run facts,shows matching decision/execution state,opens run stepper and keyboard-navigates to the decision screen. Zero-approval case now waits for activity content,asserts native approvals.total0 and no approval links before returning to the preserved draft. No product code changed.
+
+#### 7. Remaining blockers and decisions
+
+- No open observed product defect in QA-03.02. Synthetic persisted exception fixture and controlled browser lifecycle;actual session/API/UI and wall-clock polling. Not live-model behavior. PO review pending;new hosted CI for extended assertions follows push.
+- QA-04/QA-05 and production gates are not accepted by this task.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/QA-03.02.md#6-evidence-and-handoff)
+- Logs/screenshots/measurements: [evidence directory](../evidence/QA-03.02/).
+- Git: branch phase-d/qa-03-accessibility-performance, baseline63ddeb5 after PR98 verified merged; separate child commit follows this report, remote SHA verified after push.
+- No persistent new DEMO server/accounts; native browser uses localhost3101/API8101 and random-password synthetic accounts, isolated schemas dropped after run.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated with this report.
+- Execution-board: QA-03.02 review, Owner PO; Parent EPIC_IN_PROGRESS.
+- Current-context: latest result and this anchor updated.
+- Historical records unchanged; no separate report Markdown.
+
+#### 10. Next step
+
+- Consolidate final CI/performance evidence for joint QA-03 PO review;no QA-04.
+- No DONE or Parent PR before PO acceptance; no QA-04 implementation.

@@ -245,7 +245,45 @@ test("native workflow, policy, separate approval outcome and retry stay scoped",
       { encoding: "utf8" },
     ),
   );
-  await page.goto(`/approvals?id=${fixture.approval_id}`);
+  await page.setViewportSize({ width: 390, height: 1000 });
+  await page.goto("/assistant");
+  await page.getByRole("button", { name: "Hoạt động", exact: true }).click();
+  const workspace = page.getByRole("region", {
+    name: "Hoạt động điều phối độc lập",
+  });
+  const activityFacts = await (
+    await page.request.get("/api/v1/assistant/workspace/activity")
+  ).json();
+  const exceptionFact = activityFacts.approvals.items.find(
+    (item: { id: string }) => item.id === fixture.approval_id,
+  );
+  expect(exceptionFact).toBeTruthy();
+  const exceptionLink = workspace.locator(
+    `a[href="/approvals?id=${fixture.approval_id}"]`,
+  );
+  await expect(exceptionLink).toContainText(exceptionFact.decision_status);
+  await expect(exceptionLink).toContainText(exceptionFact.execution_status);
+  await workspace
+    .getByRole("button", {
+      name: `Xem lượt chạy ${fixture.run_id.slice(0, 8)}`,
+      exact: true,
+    })
+    .click();
+  await expect(
+    workspace.getByRole("heading", { name: "Chi tiết thực thi" }),
+  ).toBeVisible();
+  await expect(
+    workspace.getByRole("list", { name: "Các bước điều phối" }),
+  ).toBeVisible();
+  await page.screenshot({
+    path: resolve(evidence, "workspace-exception-mobile.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await exceptionLink.press("Enter");
+  await expect(page).toHaveURL(
+    new RegExp(`/approvals\\?id=${fixture.approval_id}`),
+  );
   await page
     .getByLabel("Lý do quyết định")
     .fill("Synthetic authorized approval review");

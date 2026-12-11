@@ -197,6 +197,17 @@ test("native polling pauses in inactive page and resumes; no-approval workspace 
   await expect(
     page.getByRole("region", { name: "Hoạt động điều phối độc lập" }),
   ).toBeVisible();
+  const workspace = page.getByRole("region", {
+    name: "Hoạt động điều phối độc lập",
+  });
+  await expect(
+    workspace.getByRole("heading", { name: "Ngoại lệ cần đối chiếu" }),
+  ).toBeVisible();
+  const activityFacts = await (
+    await page.request.get("/api/v1/assistant/workspace/activity")
+  ).json();
+  expect(activityFacts.approvals.total).toBe(0);
+  await expect(workspace.locator('a[href^="/approvals?id="]')).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: /Xem trước quyết định|Phê duyệt/ }),
   ).toHaveCount(0);
