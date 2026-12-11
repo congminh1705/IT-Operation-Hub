@@ -23963,3 +23963,77 @@ Notes on unsuccessful diagnostics: TEMP environment had lost typing marker files
 
 - PO merge PR97 once its current checks pass. Verify merge before next separately assigned Parent.
 - No further task-scoped change or next Parent started.
+
+<a id="task-qa-02-01-attempt-01"></a>
+
+### QA-02.01 ? Attempt 01 ? 2026-12-11T22:45:42+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-02.01/attempt-01
+- Task: [specification](../tasks/QA-02.01.md)
+- Parent / phase: QA-02 / D
+- Executor: Codex
+- Started at / ended at: this session after verified PR97 merge / 2026-12-11T22:45:42+07:00.
+- State before / after: pending / review, through in-progress.
+- Previous attempt / correction: none; baseline d33e7c6, branch phase-d/qa-02-authorization-recovery. Whole Parent authorized.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Integrated role/session/record/source authorization and mid-call revocation.
+- Delivered: 34 authorization cases pass;12 audience cases pass/1 Redis skip;2 notification cases pass after setting Redis, closing the skipped branch. Source recheck and revocation during provider wait use controlled synthetic transport with actual PostgreSQL/current ACL; direct API assertions enforce role,scope and safe projections.
+- Incomplete scope / deviations: Initial infrastructure run:2 pass/32 setup errors because PG container was stopped; preserved initial-environment-failure.log, restarted existing containers/volumes and reran. No live-model or new persistent UI environment. Parent concurrency/recovery and core continuity still belong to .02/.03.
+- Reused established service fixtures and native API assertions; new execution evidence rather than claiming historical passes. No redesign, model-network call or production deployment.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| docs/implementation/evidence/QA-02.01/ | JUnit/logs and case-matrix.json | Actual regression evidence with named cases |
+| docs/implementation/tasks/QA-02.01.md; workflow records | Current review state/report link | Honest handoff |
+| Application source | No change unless a separately recorded defect requires it | Verification-only scope |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Session/CSRF/role/team/ticket/file/chat/source/action negatives | Actual native/service checks pass | {'tests': 34, 'failures': 0, 'errors': 0, 'skipped': 0} | pass executed; skip separate | [authorization-junit.xml](../evidence/QA-02.01/authorization-junit.xml) |
+| Note/timeline/asset/audit/notification audience | Actual native/service checks pass | {'tests': 13, 'failures': 0, 'errors': 0, 'skipped': 1} | pass executed; skip separate | [audience-junit.xml](../evidence/QA-02.01/audience-junit.xml) |
+| Notification Redis branch previously skipped, now actually executed | Actual native/service checks pass | {'tests': 2, 'failures': 0, 'errors': 0, 'skipped': 0} | pass executed; skip separate | [notifications-junit.xml](../evidence/QA-02.01/notifications-junit.xml) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv-qa01/Scripts/python.exe -m pytest selected established suites -q --junitxml=../../docs/implementation/evidence/QA-02.01/<artifact>; actual module identities in case-matrix.json and JUnit | Native PostgreSQL/Redis cases | Counts and skipped/failed cases explicitly in section4; artifacts retain exact test identities | pass executed only |
+| Source/context | Read Parent criteria, task card, permissions, named test source via CodeGraph/bounded fallback | Checks match scope and no hidden client grants | Native session/authorization/domain checks, controlled synthetic accounts/provider transport | pass inspection |
+| PO / production / live model | Separate acceptance/authorization | No fabricated result | Not performed in verification session | not-run |
+
+#### 6. Review
+
+- Codex self-review; PO acceptance pending, not DONE.
+- Preserve actual failure/skip history; synthetic transport does not prove live provider quality.
+- Initial infrastructure run:2 pass/32 setup errors because PG container was stopped; preserved initial-environment-failure.log, restarted existing containers/volumes and reran. No live-model or new persistent UI environment. Parent concurrency/recovery and core continuity still belong to .02/.03.
+
+#### 7. Remaining blockers and decisions
+
+- No failed scoped check after completed reruns in this handoff; unrun Parent outcomes remain explicit.
+- PO joint review after whole Parent; no next Parent or deployment.
+
+#### 8. Artifacts and evidence
+
+- [Case matrix](../evidence/QA-02.01/case-matrix.json), JUnit/logs in same directory; [task card](../tasks/QA-02.01.md#6-evidence-and-handoff).
+- Branch phase-d/qa-02-authorization-recovery; baseline d33e7c6 after PR97 verified merged. Scoped commit/push recorded after execution.
+- Initial infrastructure run:2 pass/32 setup errors because PG container was stopped; preserved initial-environment-failure.log, restarted existing containers/volumes and reran. No live-model or new persistent UI environment. Parent concurrency/recovery and core continuity still belong to .02/.03.
+
+#### 9. Execution record synchronization
+
+- QA-02.01 review; Owner PO. Parent EPIC_IN_PROGRESS, no early DONE.
+- Current-context/card/board synchronized; original card scope sections1?5 unchanged.
+- Existing evidence retained; no separate Markdown report/PR file.
+
+#### 10. Next step
+
+- QA-02.02 under authorized whole-Parent sequence; no PO DONE yet.
+- Only whole-Parent authorized sequence; final joint PO acceptance required before DONE.

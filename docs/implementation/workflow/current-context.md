@@ -9,6 +9,12 @@ authority: derived
 
 # Current task context
 
+QA-02.01 review: 34 authorization cases pass;12 audience cases pass/1 Redis skip;2 notification cases pass after setting Redis, closing the skipped branch. Source recheck and revocation during provider wait use controlled synthetic transport with actual PostgreSQL/current ACL; direct API assertions enforce role,scope and safe projections. [Latest report](task-history.md#task-qa-02-01-attempt-01). Initial infrastructure run:2 pass/32 setup errors because PG container was stopped; preserved initial-environment-failure.log, restarted existing containers/volumes and reran. No live-model or new persistent UI environment. Parent concurrency/recovery and core continuity still belong to .02/.03. Next: QA-02.02 under authorized whole-Parent sequence; no PO DONE yet.
+
+
+QA-02 whole Parent authorized; PR97 verified merged atd33e7c6. Branch phase-d/qa-02-authorization-recovery; .01 in-progress,.02/.03 pending. Direct authorization/revocation then concurrency/recovery then native continuity. No QA-02 pass claimed yet.
+
+
 **PR97 CI repaired:** previous pull_request failure was a real-clock SLA test comparison;codecaad2d1 injects fixed clock with all19 assertions unchanged. Full **push48619111708 SUCCESS** and **pull_request48619126104 SUCCESS** oncaad2d1;backend168/frontend137/native14,static/build/contract pass. [Corrective final report](task-history.md#task-qa-01-01-attempt-05). PO DONE retained;PR97 open,no merge/next Parent.
 
 **PR97 CI correction active:** pull_request48616775532 failed assignment/SLA wall-clock assertion (elapsed0→1s),push sameSHA succeeded. Injected fixed test clock;targeted4/Ruff/strict180 pass. Full corrected GitHub push+PR pending. [Current report](task-history.md#task-qa-01-01-attempt-04). Prior PO DONE retained;do not merge yet;no next Parent.

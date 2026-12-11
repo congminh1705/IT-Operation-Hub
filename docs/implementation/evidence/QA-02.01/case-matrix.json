@@ -1,0 +1,345 @@
+[
+  {
+    "class": "tests.test_auth_login",
+    "name": "test_origin_csrf_login_and_rotation",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_auth_login",
+    "name": "test_generic_errors_and_throttle",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_auth_login",
+    "name": "test_bootstrap_is_once_and_temporary_credential_is_consumed",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_auth_login",
+    "name": "test_store_failure_does_not_issue_session",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_auth_login",
+    "name": "test_validation_hides_submitted_values_and_dev_cookie_names",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_auth_login",
+    "name": "test_current_role_logout_and_replayed_session",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_auth_login",
+    "name": "test_idle_and_absolute_expiry_and_account_revocation",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_auth_login",
+    "name": "test_own_profile_rejects_forged_fields_and_preserves_session",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_auth_login",
+    "name": "test_profile_failure_rolls_back_version_and_idempotency_key",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_auth_login",
+    "name": "test_password_change_verifies_policy_and_revokes_all_sessions",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_auth_login",
+    "name": "test_temporary_password_can_only_be_rotated_after_first_use",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_organization",
+    "name": "test_departments_retain_history_and_scope_lookups",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_organization",
+    "name": "test_team_membership_scope_and_handover_guard",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_organization",
+    "name": "test_concurrent_intake_switch_keeps_exactly_one_active",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_organization",
+    "name": "test_category_history_and_public_active_choices",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_organization",
+    "name": "test_sla_publish_is_versioned_and_keeps_old_policy",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_organization",
+    "name": "test_sla_concurrent_publish_only_accepts_one_expected_version",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_organization",
+    "name": "test_provisioning_requires_trusted_evidence_and_protects_initial_password",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_organization",
+    "name": "test_concurrent_provisioning_keeps_unique_normalized_email",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_ticket_reads",
+    "name": "test_list_scope_filters_and_paging",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_ticket_reads",
+    "name": "test_detail_uses_current_role_and_team_membership",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_attachment_api",
+    "name": "test_attachment_audience_and_replay",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_attachment_api",
+    "name": "test_failed_batch_and_orphan_recovery",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_attachment_api",
+    "name": "test_attachment_openapi_runtime_matches_repository",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_private_assistant",
+    "name": "test_chat_owner_and_internal_scope",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_private_assistant",
+    "name": "test_disabled_or_unverified_assistant_preserves_native_work",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_private_assistant",
+    "name": "test_source_recheck_and_metered_assistant_replay",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_knowledge_vectors",
+    "name": "test_pgvector_index_replay_metering_and_current_acl",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_assistant_scoped_reads",
+    "name": "test_read_tools_scope_and_history",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_assistant_ticket_actions",
+    "name": "test_card_actions_use_native_roles_and_state",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_assistant_ticket_actions",
+    "name": "test_card_confirmation_revoked_or_expired_has_no_effect",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_assistant_task_actions",
+    "name": "test_specialist_cards_use_native_workflow",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_assistant_task_actions",
+    "name": "test_outcome_replays_saved_effect_and_rechecks_assignment",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_int05_read_boundaries",
+    "name": "test_availability_and_management_discovery_do_not_grant_content",
+    "outcome": "pass",
+    "artifact": "authorization-junit.xml",
+    "criterion": "Session/CSRF/role/team/ticket/file/chat/source/action negatives"
+  },
+  {
+    "class": "tests.test_ticket_lifecycle",
+    "name": "test_comment_audience_and_first_response",
+    "outcome": "pass",
+    "artifact": "audience-junit.xml",
+    "criterion": "Note/timeline/asset/audit/notification audience"
+  },
+  {
+    "class": "tests.test_ticket_lifecycle",
+    "name": "test_pending_question_and_requester_reply_are_atomic",
+    "outcome": "pass",
+    "artifact": "audience-junit.xml",
+    "criterion": "Note/timeline/asset/audit/notification audience"
+  },
+  {
+    "class": "tests.test_ticket_lifecycle",
+    "name": "test_resolve_needs_public_solution_and_only_owner_closes",
+    "outcome": "pass",
+    "artifact": "audience-junit.xml",
+    "criterion": "Note/timeline/asset/audit/notification audience"
+  },
+  {
+    "class": "tests.test_ticket_lifecycle",
+    "name": "test_reopen_preserves_usage_and_cancel_is_terminal",
+    "outcome": "pass",
+    "artifact": "audience-junit.xml",
+    "criterion": "Note/timeline/asset/audit/notification audience"
+  },
+  {
+    "class": "tests.test_ticket_lifecycle",
+    "name": "test_self_handled_ticket_keeps_no_first_response",
+    "outcome": "pass",
+    "artifact": "audience-junit.xml",
+    "criterion": "Note/timeline/asset/audit/notification audience"
+  },
+  {
+    "class": "tests.test_asset_catalog",
+    "name": "test_asset_metadata_and_scoped_catalog",
+    "outcome": "pass",
+    "artifact": "audience-junit.xml",
+    "criterion": "Note/timeline/asset/audit/notification audience"
+  },
+  {
+    "class": "tests.test_knowledge_sources",
+    "name": "test_publication_requires_separate_live_grants_and_immutable_source",
+    "outcome": "pass",
+    "artifact": "audience-junit.xml",
+    "criterion": "Note/timeline/asset/audit/notification audience"
+  },
+  {
+    "class": "tests.test_knowledge_sources",
+    "name": "test_live_acl_filters_sources_and_revalidates_citations",
+    "outcome": "pass",
+    "artifact": "audience-junit.xml",
+    "criterion": "Note/timeline/asset/audit/notification audience"
+  },
+  {
+    "class": "tests.test_scoped_audit",
+    "name": "test_audit_projection_is_scoped_and_filters_unsafe_facts",
+    "outcome": "pass",
+    "artifact": "audience-junit.xml",
+    "criterion": "Note/timeline/asset/audit/notification audience"
+  },
+  {
+    "class": "tests.test_scoped_audit",
+    "name": "test_audit_api_scopes_search_counts_and_bounds",
+    "outcome": "pass",
+    "artifact": "audience-junit.xml",
+    "criterion": "Note/timeline/asset/audit/notification audience"
+  },
+  {
+    "class": "tests.test_scoped_audit",
+    "name": "test_reason_projection_rejects_untrusted_codes",
+    "outcome": "pass",
+    "artifact": "audience-junit.xml",
+    "criterion": "Note/timeline/asset/audit/notification audience"
+  },
+  {
+    "class": "tests.test_notifications",
+    "name": "test_recipient_rules_replay_and_revoked_projection",
+    "outcome": "pass",
+    "artifact": "audience-junit.xml",
+    "criterion": "Note/timeline/asset/audit/notification audience"
+  },
+  {
+    "class": "tests.test_notifications",
+    "name": "test_state_actor_exclusion_and_comment_delivery_through_redis",
+    "outcome": "skip",
+    "artifact": "audience-junit.xml",
+    "criterion": "Note/timeline/asset/audit/notification audience"
+  },
+  {
+    "class": "tests.test_notifications",
+    "name": "test_recipient_rules_replay_and_revoked_projection",
+    "outcome": "pass",
+    "artifact": "notifications-junit.xml",
+    "criterion": "Notification Redis branch previously skipped, now actually executed"
+  },
+  {
+    "class": "tests.test_notifications",
+    "name": "test_state_actor_exclusion_and_comment_delivery_through_redis",
+    "outcome": "pass",
+    "artifact": "notifications-junit.xml",
+    "criterion": "Notification Redis branch previously skipped, now actually executed"
+  }
+]
