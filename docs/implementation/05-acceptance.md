@@ -82,7 +82,7 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [QA-04](05-acceptance.md#qa-04) through the exact leaf dependencies. [Criterion owners and closure](package-task-coverage.md#qa-03).
 
-**Technical handoff 2026-12-12:** QA-03.01/.02/.03 **review**,Parent **EPIC_IN_PROGRESS**;all owned checks have actual evidence and CI48835210134 success on48a4933.[FINAL REPORT](workflow/task-history.md#task-qa-03-03-attempt-02).PO joint acceptance pending;measurement/certification limits remain explicit.No QA-04 started.
+**PO acceptance2026-12-12:** QA-03.01/.02/.03 **DONE**,Parent **EPIC_DONE**.[Acceptance/delivery](workflow/task-history.md#qa03-po-acceptance).All owned criteria accepted with documented measurement/certification boundaries;Parent PR follows.No QA-04 started.
 
 <a id="qa-04"></a>
 

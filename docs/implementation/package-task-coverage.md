@@ -1316,7 +1316,7 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** All child outputs/checks plus the parent's own acceptance and relevant prerequisites; no additional UI closure owner is assigned here.
 
-**Technical handoff 2026-12-12:** QA-03.01/.02/.03 **review**,Parent **EPIC_IN_PROGRESS**;all owned checks have actual evidence and CI48835210134 success on48a4933.[FINAL REPORT](workflow/task-history.md#task-qa-03-03-attempt-02).PO joint acceptance pending;measurement/certification limits remain explicit.No QA-04 started.
+**PO acceptance2026-12-12:** QA-03.01/.02/.03 **DONE**,Parent **EPIC_DONE**.[Acceptance/delivery](workflow/task-history.md#qa03-po-acceptance).All owned criteria accepted with documented measurement/certification boundaries;Parent PR follows.No QA-04 started.
 
 <a id="qa-04"></a>
 

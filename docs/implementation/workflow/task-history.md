@@ -24853,3 +24853,86 @@ One controlled due ticket gave local5.205s crossing-to-detection (n1,not a stati
 
 - PO jointly reviews QA-03.01/.02/.03 and Parent.After explicit acceptance,record DONE/EPIC_DONE and create one Parent PR with the required complete Vietnamese report/English typed title.
 - QA-04.01 is next only after QA-03 acceptance/verified merge,prerequisite checks and another assignment.No QA-04 implementation started.
+
+<a id="qa03-po-acceptance"></a>
+
+### QA-03 — PO acceptance — 2026-12-12T00:42:18+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-03/po-acceptance-01
+- Task: QA-03.01,QA-03.02,QA-03.03;Parent QA-03 / Phase D.
+- Executor: Codex records PO acceptance;Owner PO.
+- Started at: 2026-12-12T00:42:18+07:00 (acceptance/documentation session).
+- Ended at: 2026-12-12T00:42:18+07:00
+- State before / after: three leaves review / done;Parent EPIC_IN_PROGRESS / EPIC_DONE.
+- Previous attempt / correction: [Technical final report](#task-qa-03-03-attempt-02);earlier results unchanged.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: PO explicitly chốt done,tạo PR.
+- Delivered: all three children and Parent accepted;publish one scoped Parent PR into main.
+- Incomplete scope / deviations: none for accepted QA-03;documented certification/production boundaries retained.
+
+| Task / Parent | Delivered outcome | Actual status |
+| --- | --- | --- |
+| QA-03.01 | Responsive/keyboard/accessibility and corrected undersized targets | **DONE**,PO accepted |
+| QA-03.02 | Native errors,drafts,polling/session and Workspace interaction | **DONE**,PO accepted |
+| QA-03.03 | Actual environment-specific p95/queue/SLA scan measurements | **DONE**,PO accepted |
+| QA-03 | Whole Parent responsive/accessibility/performance verification | **EPIC_DONE**,merge separate |
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| docs/implementation/tasks/QA-03.01–03.md;README.md;05-acceptance.md;package-task-coverage.md | Accepted DONE/EPIC_DONE and report pointers | Record explicit PO verdict |
+| workflow/execution-board.md;current-context.md;task-history.md |224 done/6 pending,latest acceptance | Synchronize delivery |
+| Application source | None this session | Preserve tested source |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Parent1 / .01 | Role/viewport/keyboard/reflow/accessibility evidence |18 native cases,71 axe audits0 violations,29 sampled text checks pass;PO accepted | pass | [Technical report](#task-qa-03-03-attempt-02) |
+| Parent2 / .02 | Safe input/session/polling/Workspace behavior | Native15 and lifecycle17 pass;extended Workspace cases included in source CI;PO accepted | pass | [Workspace report](#task-qa-03-02-attempt-02) |
+| Parent3 / .03 | Recorded p95/queue/scan actual environment | Local/CI targets meet provisional2s/3s;real Redis/beat;PO accepted | pass | [Measurements](../evidence/QA-03.03/ci-performance.json) |
+| PO approval | Explicit acceptance before DONE | Current user instruction chốt done,tạo PR | pass | This acceptance record |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Root | git status,branch/log/diff;fetch origin main | Scoped clean branch,retain separate commits | Clean initial tree;main baseline63ddeb5;only QA-03 scope | pass |
+| GitHub API | Read CI48835210134,CI48838019608 and existing head PR | Actual checks,avoid duplicate PR | Source48a4933 SUCCESS;docs8d13581 CI in-progress when read;no existing PR;PR98 merged | pass for source;docs CI pending |
+| Docs | Compare cards/board/registry/coverage | Consistent accepted states |224 done/6 pending;QA-03 EPIC_DONE | pass |
+| Runtime | No new tests/build in documentation-only acceptance | Do not invent reruns | Prior verified source evidence reused | not-run |
+
+#### 6. Review
+
+- Agent verified technical scope/evidence;GitHub ran full source CI;PO explicitly accepted.
+- PR review/merge remains separate;no new production/WCAG certification claim.
+
+#### 7. Remaining blockers and decisions
+
+- No known QA-03 technical blocker;review/merge Parent PR after actual checks.
+- CSS layout zoom,emulated Chromium,representative contrast and warm synthetic load boundaries remain accepted/disclosed.
+- QA-04/QA-05 gates remain separate;no next Parent started.
+
+#### 8. Artifacts and evidence
+
+- [Technical final report](#task-qa-03-03-attempt-02),[source CI](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48835210134).
+- Branch phase-d/qa-03-accessibility-performance;main63ddeb5 after PR98 merged.
+- Child commits34bdddd/fb128a7/e8d6b9c;supplement9db31ba/48a4933;final technical report8d13581 pushed.Acceptance commit and real PR URL recorded after execution.
+- No persistent new DEMO server/accounts;native harness replay commands in technical report.
+
+#### 9. Execution record synchronization
+
+- Three cards DONE,Parent EPIC_DONE;board224 done/6 pending,Owner PO.
+- Registry,group,coverage,context and append-only history synchronized.
+- No standalone report/PR Markdown file.
+
+#### 10. Next step
+
+- Create one Parent PR with typed English Phase D title,complete Vietnamese eight-section report and highlighted DONE.
+- Verify published description/base/head/checks;remind PO review/merge.No QA-04 before verified merge/readiness and new assignment.
