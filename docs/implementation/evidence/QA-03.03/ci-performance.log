@@ -1,0 +1,19 @@
+2026-12-11T17:31:20.7003772Z ##[group]Run uv run --frozen python tests/qa03_performance.py
+2026-12-11T17:31:20.7004508Z [36;1muv run --frozen python tests/qa03_performance.py[0m
+2026-12-11T17:31:20.7051527Z shell: /usr/bin/bash -e {0}
+2026-12-11T17:31:20.7076653Z env:
+2026-12-11T17:31:20.7077830Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T17:31:20.7078332Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T17:31:20.7078643Z   ITOH_AUTH_MODE: real
+2026-12-11T17:31:20.7078890Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T17:31:20.7079176Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T17:31:20.7079499Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T17:31:20.7080035Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:31:20.7080953Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T17:31:20.7081679Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:31:20.7082324Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:31:20.7083058Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:31:20.7083709Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T17:31:20.7084467Z   ITOH_QA03_PERFORMANCE_OUTPUT: /home/runner/work/IT-Operation-Hub/IT-Operation-Hub/test-artifacts/qa03/performance.json
+2026-12-11T17:31:20.7085121Z ##[endgroup]
+2026-12-11T17:33:31.4517746Z {"read": {"n": 100, "min_ms": 105.473, "p50_ms": 223.459, "p95_ms": 460.706, "max_ms": 476.311}, "write": {"n": 40, "min_ms": 491.935, "p50_ms": 716.424, "p95_ms": 966.732, "max_ms": 1086.396}, "queue": {"n": 12, "min_ms": 2.038, "p50_ms": 2.633, "p95_ms": 15.715, "max_ms": 15.715}, "scan": {"n": 14, "min_ms": 15.016, "p50_ms": 18.111, "p95_ms": 24.9, "max_ms": 24.9}, "periodic": {"configured_interval_seconds": 60, "actual_starts": ["2026-12-11T17:32:30.291585+00:00", "2026-12-11T17:33:30.285889+00:00"], "observed_interval_seconds": 59.994304, "note": "two actual Redis/beat deliveries,one interval;not an interval p95 or outage guarantee"}, "targets_met": true}

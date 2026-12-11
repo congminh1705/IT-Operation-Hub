@@ -9,7 +9,7 @@ priority: 1
 status: planned
 owner: PO
 approval: needs-review
-updated: 2026-11-09
+updated: 2026-12-12
 authority: derived
 purpose: "Provide one task tracker and a bounded-context workflow for implementing the existing design."
 ---

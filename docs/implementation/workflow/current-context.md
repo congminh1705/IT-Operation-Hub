@@ -3,11 +3,15 @@ id: itoh-current-context
 title: "Current task context"
 type: planning
 owner: PO
-updated: 2026-12-11
+updated: 2026-12-12
 authority: derived
 ---
 
 # Current task context
+
+**QA-03 toàn Parent chờ PO nghiệm thu:** QA-03.01/.02/.03 **review**,Parent **EPIC_IN_PROGRESS**;board221 done/3 review/6 pending.CI[48835210134](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48835210134) **SUCCESS trên48a4933**:169 backend (0 skip),137 frontend,38 native browser,strict182,contract133/74.Hai lỗi vùng bấm đã sửa;71 axe audits0 violations,29 mẫu contrast đạt/1 trang trí N/A.P95 đọc/ghi local567/750ms,Linux461/967ms với20 phiên,60 ticket ban đầu/30 tài sản;đã đo queue và hai chu kỳ quét60s.[FINAL REPORT](task-history.md#task-qa-03-03-attempt-02).Giữ rõ giới hạn giả lập/zoom CSS/mẫu contrast và đo warm,không chứng nhận production/WCAG toàn diện.Nhánh phase-d/qa-03-accessibility-performance;source và bằng chứng đã push;chưa PO DONE/PR/QA-04.
+
+Visual authority: [approved v1.3 / D-51](../../design/approved-format.md);Mac/Teal after login,Night City coordination only,original login preserved.
 
 **QA-03.02 review:** Native workflow/exception Workspace mobile1 pass11.1s;native real-time polling/no-approval/preserved draft1 pass1.7min after extra assertions. Original15-browser and17-unit evidence retained,not added together as distinct tests. ESLint and typecheck pass after test extension. Limits: No open observed product defect in QA-03.02. Synthetic persisted exception fixture and controlled browser lifecycle;actual session/API/UI and wall-clock polling. Not live-model behavior. PO review pending;new hosted CI for extended assertions follows push. [Report](task-history.md#task-qa-03-02-attempt-02). Next: Consolidate final CI/performance evidence for joint QA-03 PO review;no QA-04. Branch phase-d/qa-03-accessibility-performance;no PO acceptance/Parent PR/QA-04.
 
@@ -74,6 +78,8 @@ QA-01 activated under whole-Parent authorization. PR96 verified merged at0a8bc32
 - FE-10 is EPIC_DONE following joint PO acceptance.
 
 ## Latest task report
+
+**QA-03 toàn Parent chờ PO nghiệm thu:** QA-03.01/.02/.03 **review**,Parent **EPIC_IN_PROGRESS**;board221 done/3 review/6 pending.CI[48835210134](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48835210134) **SUCCESS trên48a4933**:169 backend (0 skip),137 frontend,38 native browser,strict182,contract133/74.Hai lỗi vùng bấm đã sửa;71 axe audits0 violations,29 mẫu contrast đạt/1 trang trí N/A.P95 đọc/ghi local567/750ms,Linux461/967ms với20 phiên,60 ticket ban đầu/30 tài sản;đã đo queue và hai chu kỳ quét60s.[FINAL REPORT](task-history.md#task-qa-03-03-attempt-02).Giữ rõ giới hạn giả lập/zoom CSS/mẫu contrast và đo warm,không chứng nhận production/WCAG toàn diện.Nhánh phase-d/qa-03-accessibility-performance;source và bằng chứng đã push;chưa PO DONE/PR/QA-04.
 
 **QA-03.02 review:** Native workflow/exception Workspace mobile1 pass11.1s;native real-time polling/no-approval/preserved draft1 pass1.7min after extra assertions. Original15-browser and17-unit evidence retained,not added together as distinct tests. ESLint and typecheck pass after test extension. Limits: No open observed product defect in QA-03.02. Synthetic persisted exception fixture and controlled browser lifecycle;actual session/API/UI and wall-clock polling. Not live-model behavior. PO review pending;new hosted CI for extended assertions follows push. [Report](task-history.md#task-qa-03-02-attempt-02). Next: Consolidate final CI/performance evidence for joint QA-03 PO review;no QA-04. Branch phase-d/qa-03-accessibility-performance;no PO acceptance/Parent PR/QA-04.
 
