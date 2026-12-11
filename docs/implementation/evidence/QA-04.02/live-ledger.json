@@ -1,0 +1,355 @@
+[
+  {
+    "id": "905147c1-690c-49fe-883f-6fa87f32f281",
+    "started_at": "2026-12-11T21:18:38.229638+00:00",
+    "requested_model": "gemini-embedding-001",
+    "operation": "embedding",
+    "mode": "background",
+    "source_ids": [
+      "287a87c8-8a75-49e1-ab51-0d65d64d211b"
+    ],
+    "reserved_tokens": 4097,
+    "state": "unknown",
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_microusd": null,
+    "observed_version": null,
+    "transport_outcome": "response_received",
+    "latency_ms": 621
+  },
+  {
+    "id": "50f81b63-3923-44ff-9845-04fe1f4cafb0",
+    "started_at": "2026-12-11T21:19:50.774938+00:00",
+    "requested_model": "gemini-embedding-001",
+    "operation": "embedding",
+    "mode": "background",
+    "source_ids": [
+      "2219a093-3f4f-4d63-ac0b-7e9c421de84a"
+    ],
+    "reserved_tokens": 4097,
+    "state": "unknown",
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_microusd": null,
+    "observed_version": null,
+    "embedding_dimensions": 768,
+    "transport_outcome": "response_received",
+    "latency_ms": 1639
+  },
+  {
+    "id": "f7f04f39-793d-481e-a8b0-c5facce5da76",
+    "started_at": "2026-12-11T21:19:52.475684+00:00",
+    "requested_model": "gemini-embedding-001",
+    "operation": "embedding",
+    "mode": "assistant",
+    "source_ids": [
+      "6881b8ed-1cbc-40e9-a217-94ffac38d926"
+    ],
+    "reserved_tokens": 4097,
+    "state": "unknown",
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_microusd": null,
+    "observed_version": null,
+    "embedding_dimensions": 768,
+    "transport_outcome": "response_received",
+    "latency_ms": 536
+  },
+  {
+    "id": "96bf1a9c-cfca-4d75-bb17-0a4ab08ec248",
+    "started_at": "2026-12-11T21:19:53.097529+00:00",
+    "requested_model": "gemini-3.5-flash-lite",
+    "operation": "generation",
+    "mode": "assistant",
+    "source_ids": [
+      "2219a093-3f4f-4d63-ac0b-7e9c421de84a"
+    ],
+    "reserved_tokens": 5120,
+    "state": "settled",
+    "input_tokens": 159,
+    "output_tokens": 91,
+    "cost_microusd": 0,
+    "observed_version": "gemini-3.5-flash-lite",
+    "transport_outcome": "response_received",
+    "latency_ms": 938
+  },
+  {
+    "id": "4077c971-dcf1-4582-9f81-c1f65ccbfdb4",
+    "started_at": "2026-12-11T21:19:54.086799+00:00",
+    "requested_model": "gemini-embedding-001",
+    "operation": "embedding",
+    "mode": "assistant",
+    "source_ids": [
+      "c85be742-18d9-4744-be53-c38a0c18ad77"
+    ],
+    "reserved_tokens": 4097,
+    "state": "unknown",
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_microusd": null,
+    "observed_version": null,
+    "embedding_dimensions": 768,
+    "transport_outcome": "response_received",
+    "latency_ms": 497
+  },
+  {
+    "id": "a8d0ff68-1d14-494b-b151-900f3e01da53",
+    "started_at": "2026-12-11T21:19:54.658690+00:00",
+    "requested_model": "gemini-3.5-flash-lite",
+    "operation": "generation",
+    "mode": "assistant",
+    "source_ids": [
+      "2219a093-3f4f-4d63-ac0b-7e9c421de84a"
+    ],
+    "reserved_tokens": 5120,
+    "state": "settled",
+    "input_tokens": 159,
+    "output_tokens": 92,
+    "cost_microusd": 0,
+    "observed_version": "gemini-3.5-flash-lite",
+    "transport_outcome": "response_received",
+    "latency_ms": 3315
+  },
+  {
+    "id": "11e1f58a-12f4-41c3-a24a-595316b36e20",
+    "started_at": "2026-12-11T21:22:13.435818+00:00",
+    "requested_model": "gemini-embedding-001",
+    "operation": "embedding",
+    "mode": "background",
+    "source_ids": [
+      "2a655e8a-71d5-4445-b4db-9acb8281a840"
+    ],
+    "reserved_tokens": 4097,
+    "state": "unknown",
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_microusd": null,
+    "observed_version": null,
+    "embedding_dimensions": 768,
+    "transport_outcome": "response_received",
+    "latency_ms": 667
+  },
+  {
+    "id": "e9491dd3-8df7-4185-b8ed-86bec908eeac",
+    "started_at": "2026-12-11T21:22:14.168685+00:00",
+    "requested_model": "gemini-embedding-001",
+    "operation": "embedding",
+    "mode": "assistant",
+    "source_ids": [
+      "9503a860-abd6-44e0-8153-2c63a761aecd"
+    ],
+    "reserved_tokens": 4097,
+    "state": "unknown",
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_microusd": null,
+    "observed_version": null,
+    "embedding_dimensions": 768,
+    "transport_outcome": "response_received",
+    "latency_ms": 569
+  },
+  {
+    "id": "9948132f-fb8d-4a3d-8995-c9ee9bd4497b",
+    "started_at": "2026-12-11T21:22:14.822147+00:00",
+    "requested_model": "gemini-3.5-flash-lite",
+    "operation": "generation",
+    "mode": "assistant",
+    "source_ids": [
+      "2a655e8a-71d5-4445-b4db-9acb8281a840"
+    ],
+    "reserved_tokens": 5120,
+    "state": "settled",
+    "input_tokens": 159,
+    "output_tokens": 99,
+    "cost_microusd": 0,
+    "observed_version": "gemini-3.5-flash-lite",
+    "transport_outcome": "response_received",
+    "latency_ms": 1133
+  },
+  {
+    "id": "74e2cd46-0ab7-49a5-b0d1-ffcd024a64b7",
+    "started_at": "2026-12-11T21:23:26.678695+00:00",
+    "requested_model": "gemini-embedding-001",
+    "operation": "embedding",
+    "mode": "background",
+    "source_ids": [
+      "4ce634c9-02ea-4888-b339-ab14a61f19b3"
+    ],
+    "reserved_tokens": 4097,
+    "state": "unknown",
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_microusd": null,
+    "observed_version": null,
+    "embedding_dimensions": 768,
+    "transport_outcome": "response_received",
+    "latency_ms": 570
+  },
+  {
+    "id": "5655539b-2f66-47c4-bc0e-558b757aba92",
+    "started_at": "2026-12-11T21:23:27.310230+00:00",
+    "requested_model": "gemini-embedding-001",
+    "operation": "embedding",
+    "mode": "assistant",
+    "source_ids": [
+      "c36248be-8870-48f9-aff8-7cb8e7f6b2fb"
+    ],
+    "reserved_tokens": 4097,
+    "state": "unknown",
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_microusd": null,
+    "observed_version": null,
+    "embedding_dimensions": 768,
+    "transport_outcome": "response_received",
+    "latency_ms": 478
+  },
+  {
+    "id": "1cabeb6c-a326-4558-a15a-c769c44380df",
+    "started_at": "2026-12-11T21:23:27.872971+00:00",
+    "requested_model": "gemini-3.5-flash-lite",
+    "operation": "generation",
+    "mode": "assistant",
+    "source_ids": [
+      "4ce634c9-02ea-4888-b339-ab14a61f19b3"
+    ],
+    "reserved_tokens": 5120,
+    "state": "settled",
+    "input_tokens": 158,
+    "output_tokens": 76,
+    "cost_microusd": 0,
+    "observed_version": "gemini-3.5-flash-lite",
+    "transport_outcome": "response_received",
+    "latency_ms": 1030
+  },
+  {
+    "id": "c7914b8f-7af7-4573-ac31-9615aa484afa",
+    "started_at": "2026-12-11T21:23:48.748496+00:00",
+    "requested_model": "gemini-embedding-001",
+    "operation": "embedding",
+    "mode": "background",
+    "source_ids": [
+      "a623aa6a-9ebb-4cf4-ba0e-12aa76573104"
+    ],
+    "reserved_tokens": 4097,
+    "state": "unknown",
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_microusd": null,
+    "observed_version": null,
+    "embedding_dimensions": 768,
+    "transport_outcome": "response_received",
+    "latency_ms": 504
+  },
+  {
+    "id": "f888dccd-72a6-4749-9f04-e537f2dafefa",
+    "started_at": "2026-12-11T21:23:49.315139+00:00",
+    "requested_model": "gemini-embedding-001",
+    "operation": "embedding",
+    "mode": "assistant",
+    "source_ids": [
+      "d7242545-4002-4dc8-b40f-be3023f60c43"
+    ],
+    "reserved_tokens": 4097,
+    "state": "unknown",
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_microusd": null,
+    "observed_version": null,
+    "embedding_dimensions": 768,
+    "transport_outcome": "response_received",
+    "latency_ms": 694
+  },
+  {
+    "id": "726372d0-e721-4b06-981a-8ad0346dac1b",
+    "started_at": "2026-12-11T21:23:50.091740+00:00",
+    "requested_model": "gemini-3.5-flash-lite",
+    "operation": "generation",
+    "mode": "assistant",
+    "source_ids": [
+      "a623aa6a-9ebb-4cf4-ba0e-12aa76573104"
+    ],
+    "reserved_tokens": 5120,
+    "state": "settled",
+    "input_tokens": 155,
+    "output_tokens": 78,
+    "cost_microusd": 0,
+    "observed_version": "gemini-3.5-flash-lite",
+    "transport_outcome": "response_received",
+    "latency_ms": 1259
+  },
+  {
+    "id": "730ee274-3f5e-40d0-87d6-4afb3e6ee499",
+    "started_at": "2026-12-11T21:23:51.853627+00:00",
+    "requested_model": "gemini-embedding-001",
+    "operation": "embedding",
+    "mode": "assistant",
+    "source_ids": [
+      "0998fa21-0da6-5000-aa47-2f4fc69ea0c3"
+    ],
+    "reserved_tokens": 4097,
+    "state": "unknown",
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_microusd": null,
+    "observed_version": null,
+    "embedding_dimensions": 768,
+    "transport_outcome": "response_received",
+    "latency_ms": 489
+  },
+  {
+    "id": "4ba27a94-6117-4022-85e4-765cb7b83ec9",
+    "started_at": "2026-12-11T21:23:52.429167+00:00",
+    "requested_model": "gemini-3.5-flash-lite",
+    "operation": "generation",
+    "mode": "assistant",
+    "source_ids": [
+      "a623aa6a-9ebb-4cf4-ba0e-12aa76573104"
+    ],
+    "reserved_tokens": 5120,
+    "state": "settled",
+    "input_tokens": 155,
+    "output_tokens": 74,
+    "cost_microusd": 0,
+    "observed_version": "gemini-3.5-flash-lite",
+    "transport_outcome": "response_received",
+    "latency_ms": 851
+  },
+  {
+    "id": "a2728398-2c8d-43a8-a435-fc3203956784",
+    "started_at": "2026-12-11T21:23:53.350054+00:00",
+    "requested_model": "gemini-embedding-001",
+    "operation": "embedding",
+    "mode": "assistant",
+    "source_ids": [
+      "31e8d47d-2e69-458d-98ac-1c71a82895d1"
+    ],
+    "reserved_tokens": 4097,
+    "state": "unknown",
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_microusd": null,
+    "observed_version": null,
+    "embedding_dimensions": 768,
+    "transport_outcome": "response_received",
+    "latency_ms": 446
+  },
+  {
+    "id": "88f98c5b-a31d-446d-b519-c9da8ec91f31",
+    "started_at": "2026-12-11T21:23:53.874077+00:00",
+    "requested_model": "gemini-3.5-flash-lite",
+    "operation": "generation",
+    "mode": "assistant",
+    "source_ids": [
+      "a623aa6a-9ebb-4cf4-ba0e-12aa76573104"
+    ],
+    "reserved_tokens": 5120,
+    "state": "settled",
+    "input_tokens": 155,
+    "output_tokens": 73,
+    "cost_microusd": 0,
+    "observed_version": "gemini-3.5-flash-lite",
+    "transport_outcome": "response_received",
+    "latency_ms": 822
+  }
+]

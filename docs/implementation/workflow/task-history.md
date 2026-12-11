@@ -25028,3 +25028,94 @@ API integration: existing auth/users/ticket/assignment/transitions/assets/workfo
 
 - QA-04.02 now eligible after native checks pass;verify/reuse M3 real-model evidence and fill actual RAG/assistant gaps within D48 zero-paid boundary.
 - No A11 or Parent completion inferred from native or synthetic transport success.
+
+<a id="task-qa-04-02-attempt-01"></a>
+
+### QA-04.02 — Attempt 01 — 2026-12-12T04:28:00+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-04.02/attempt-01
+- Task: [QA-04.02](../tasks/QA-04.02.md)
+- Parent / phase: QA-04 / D; Owner PO; Executor Codex.
+- Started at: sau QA-04.01 đạt kiểm tra; các thời điểm gọi thật có trong live-ledger.json.
+- Ended at: 2026-12-12T04:28:00+07:00
+- State before / after: in-progress / review.
+- Previous attempt / correction: lần đầu; giữ log lỗi harness và cấu hình môi trường, không ghi đè kết quả cũ thành pass.
+
+#### 2. Scope and delivered result
+
+- Hoàn thiện ma trận30 tình huống TC-OPS01–12/TC-AI01–18,57 ca hồi quy native và1 ca RAG thật mở rộng qua API assistant.
+- KB giả lập được xuất bản/cấp đúng audience, lập chỉ mục pgvector bằng gemini-embedding-001/768 chiều; gemini-3.5-flash-lite trả lời đúng câu hỏi LANTERN-42 với citation phiên bản thật.
+- API hội thoại trả ANSWER/no-store; replay cùng khóa trả cùng kết quả không gọi model thêm. Thu hồi ACL sau phản hồi model nhưng trước trả domain làm suppress câu trả lời; lịch sử chat cũ cũng redacted.
+- Tái sử dụng đúng bằng chứng M3 planner/ranker/assignment/notification đã có; không gọi lại vô ích. Ca lỗi transport có kiểm soát được phân loại riêng.
+- Chưa chạy restore/RPO/RTO thuộc QA-05; không tuyên bố deployment hay xác minh hóa đơn/project billing bằng metadata.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/qa04_live_acceptance.py | Opt-in LiveTransport, ledger lock/cap, native KB/index/assistant HTTP/replay/revocation | Kiểm thử thật, không vào default CI collection và không gửi key lên GitHub |
+| docs/implementation/evidence/QA-04.02/ |30-scenario matrix,57-test index,live receipts,JUnits,failed logs,aggregate ledger | Phân biệt kết quả native/live/controlled/historical |
+| tasks/QA-04.02.md;workflow records | review và bước tiếp theo | Đồng bộ tiến độ |
+| Application API/DTO/migrations/UI | Không thay đổi | Tất cả thao tác dùng hợp đồng hiện có |
+
+API integration: POST knowledge/versions/access/publish;PATCH admin/assistant;POST assistant/conversations/messages;GET history/knowledge version. Dùng vai trò/quyền hiện có;201/200/404 và enable409 khi nguồn stale được kiểm tra. Không thêm endpoint/field hay thay điều kiện cấp quyền.
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+|30 fixed scenarios | Native facts,live where required,failures classified |30 rows explicit;M3 live planning/ranking reused;current57 native cases pass | pass trong phạm vi QA04 | [Matrix](../evidence/QA-04.02/scenario-matrix.json) |
+| Real RAG/assistant | Actual embeddings/source/citation/ownership/current ACL | Final live test1 pass8.38s;7 DB receipts;real API ANSWER,replay,history redaction | pass | [Result](../evidence/QA-04.02/rag-result.json),[JUnit](../evidence/QA-04.02/live-junit.xml) |
+| Shared D39 budget | Preserve paid0 boundary/reservations/unknown across attempts and M3 reuse |19 real calls across all attempts,85004 reserved units;1100 known input/583 known output;12 usage-unknown embedding calls retained;9 separately documented M3 receipts referenced once | pass conservative accounting;not full historic invoice | [Aggregate](../evidence/QA-04.02/d39-aggregate-ledger.json),[calls](../evidence/QA-04.02/live-ledger.json) |
+| Model versus domain failure | Do not call every mock branch live | Timeout/refusal/invalid/injection controlled;missing/shortage/locked are domain short-circuits;fresh embedding usage actually absent | pass honest classification | Matrix and failed logs |
+| A11 | Actual model evidence required | Live models available and successful;M3 real effects + fresh real RAG evidence ready for .03 reconciliation;PO pending | agent evidence ready,not PO DONE | No mock-only A11 claim |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | Explicit pytest tests/qa04_live_acceptance.py with ITOH_QA04_LIVE=1/key from ignored .env | Real provider/native PG |1 pass8.38s;final7 calls;19 overall calls within20 cap | pass |
+| src/backend |24-file pytest command in commands.json;real PostgreSQL and Redis | Current safety/actions/domain regression |57 pass75.65s,no skips/warnings | pass |
+| src/backend | Ruff check app tests;strict mypy app tests | Static checks | Ruff pass,184 files typed | pass |
+| GitHub source e88ab95 | Full frozen workflow48876885316 | Native browser/build/contracts/backend | SUCCESS incl six added native suites;full artifact reconciliation in .03 | pass hosted source |
+| Live browser/all Gemini outage variants | Separate from actual API/service live proof | Not required to disguise controlled negatives as naturally emitted errors | No fresh live browser provider session or naturally forced provider-wide outage;native browser14 passed .01 | not-run as distinct claims |
+| Restore/RPO/RTO | QA05 owner | Outside current Parent | Not run here | not-run,QA05 |
+
+Exact environment/commands: [commands.json](../evidence/QA-04.02/commands.json). Official Free availability and768-dimension support checked2026-12-12: [pricing](https://aistudio.google.com/docs/pricing#gemini-embedding),[model](https://aistudio.google.com/docs/models/gemini-embedding-001). Metadata access proves model access,not billing tier.
+
+#### 6. Review
+
+- Agent self-review;PO chưa nghiệm thu QA04.
+- Lần đầu lỗi unlink file đang mở trên Windows;embedding đã nhận vẫn giữ unknown reservation. Lần tiếp theo stale lock chặn trước network. Đóng handle trước unlink và xử lý đúng lock của chính lần chạy đã kết thúc.
+- Public chat từ chối nguồn private đúng thiết kế. Thử đổi ACL sau index làm index stale và enable409 đúng thiết kế. Fixture cuối cấp PUBLIC audience từ trước index;outsider Technician ngoài audience vẫn bị chặn. Không sửa guard sản phẩm.
+- Hồi quy đầu55 đạt/2 lỗi do sandbox chặn Redis socket,thêm lỗi cleanup temp;giữ initial XML/log và chạy lại đủ57 ngoài sandbox đạt.
+- Không phát hiện lỗi sản phẩm cần sửa trong phạm vi đã chạy. Không reset ledger để giấu các lần thử hoặc ép chi phí unknown thành0.
+
+#### 7. Remaining blockers and decisions
+
+- Không còn lỗi kỹ thuật đã biết chặn leaf .02;all-gate reconciliation thuộc .03.
+- Free project dựa trên xác nhận PO trước đây và eligibility công khai;không truy cập billing console/hóa đơn. Chỉ dữ liệu giả lập,không bật billing/fallback.
+- Lịch sử M3 còn những lượt không đủ receipt: tổng cũ là lower bound/unknown,không giả định hạn mức còn lại. Token/cost embedding thật không có usageMetadata nên unknown là kết quả đúng.
+- QA05 restore/release và PO acceptance chưa chạy;không nâng thành chứng nhận production.
+
+#### 8. Artifacts and evidence
+
+- [Task](../tasks/QA-04.02.md#6-evidence-and-handoff),[scenario matrix](../evidence/QA-04.02/scenario-matrix.json),[test index](../evidence/QA-04.02/scenario-test-index.json),[redacted model metadata](../evidence/QA-04.02/model-access.json).
+- [Live log](../evidence/QA-04.02/live-run.log),[native JUnit](../evidence/QA-04.02/scenarios-junit.xml),failed attempts preserved alongside them.
+- Source baseline e88ab955494d1af96448986cd8acf41090c5f482;application AI modules last changed f37d722;M3 reports retain their original commits,not claimed same-source reruns.
+- Branch phase-d/qa-04-native-live-model-acceptance;QA-04.01 e88ab95 pushed,remote verified;separate .02 implementation commit follows.
+- No persistent DEMO deployment/accounts:temporary schemas and random integration accounts deleted after run;no hardcoded login credentials published.
+
+#### 9. Execution record synchronization
+
+- .01/.02 review,.03 in-progress under authorized grouped Parent acceptance;Owner PO.
+- Parent EPIC_IN_PROGRESS;board224 done/2 review/1 in-progress/3 pending.
+- Card/history/context linked,previous history unchanged;no new standalone report or PR Markdown.
+
+#### 10. Next step
+
+- QA-04.03: reconcile all89 AC/gate rows with actual evidence/build/environment/defects and final hosted regression.
+- Joint PO review only after complete matrix;no QA-05 or Parent DONE/PR inferred.

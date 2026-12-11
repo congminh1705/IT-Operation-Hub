@@ -1,0 +1,287 @@
+[
+  {
+    "file": "tests.test_provider_budget",
+    "name": "test_provider_rejects_invalid_refusal_and_timeout",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_provider_budget",
+    "name": "test_atomic_shared_budget_keeps_unknown_charge",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_provider_budget",
+    "name": "test_provider_execution_settles_usage_and_preserves_timeout_and_cancel",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_private_assistant",
+    "name": "test_chat_owner_and_internal_scope",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_private_assistant",
+    "name": "test_disabled_or_unverified_assistant_preserves_native_work",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_private_assistant",
+    "name": "test_source_recheck_and_metered_assistant_replay",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_scoped_reads",
+    "name": "test_read_tools_scope_and_history",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_ticket_drafts",
+    "name": "test_preview_edit_and_native_confirmation_reconcile",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_ticket_drafts",
+    "name": "test_close_expiry_and_current_asset_rights",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_ticket_actions",
+    "name": "test_card_actions_use_native_roles_and_state",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_ticket_actions",
+    "name": "test_card_confirmation_revoked_or_expired_has_no_effect",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_task_actions",
+    "name": "test_specialist_cards_use_native_workflow",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_task_actions",
+    "name": "test_outcome_replays_saved_effect_and_rechecks_assignment",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_report_facts",
+    "name": "test_unsupported_or_ambiguous_intent[MET99]",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_report_facts",
+    "name": "test_unsupported_or_ambiguous_intent[MET11]",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_report_facts",
+    "name": "test_unsupported_or_ambiguous_intent[MET04 and MET08]",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_report_facts",
+    "name": "test_unsupported_or_ambiguous_intent[SELECT *]",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_report_facts",
+    "name": "test_allowlisted_report_facts_use_native_filters_and_access",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_report_facts",
+    "name": "test_report_chat_preserves_unknowns_and_rechecks_history",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_management_forms",
+    "name": "test_form_inventory_rejects_inputs_and_is_read_only",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_management_forms",
+    "name": "test_assignment_lock_and_approval_cards_resolve_native_commands",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_management_forms",
+    "name": "test_assets_and_d29_route_to_native_forms_only",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_workspace",
+    "name": "test_workspace_polling_is_scoped_and_independent_of_chat",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_assistant_workspace",
+    "name": "test_run_detail_projects_native_effect_and_full_exception",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_knowledge_sources",
+    "name": "test_publication_requires_separate_live_grants_and_immutable_source",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_knowledge_sources",
+    "name": "test_live_acl_filters_sources_and_revalidates_citations",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_knowledge_vectors",
+    "name": "test_pgvector_index_replay_metering_and_current_acl",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_onboarding_intake",
+    "name": "test_onboarding_requires_confirmed_ticket_fields_and_current_inventory",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_planning_inventory",
+    "name": "test_inventory_persists_unique_scoped_demo_sources",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_planning_inventory",
+    "name": "test_inventory_preview_reports_shortage_and_rejects_holds",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_plan_dag",
+    "name": "test_plan_dependencies_order_nodes",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_plan_dag",
+    "name": "test_invalid_plan_dependencies[edges0-UNKNOWN_PLAN_NODE]",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_plan_dag",
+    "name": "test_invalid_plan_dependencies[edges1-INVALID_PLAN_DEPENDENCY]",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_plan_dag",
+    "name": "test_invalid_plan_dependencies[edges2-INVALID_PLAN_DEPENDENCY]",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_plan_dag",
+    "name": "test_invalid_plan_dependencies[edges3-PLAN_DEPENDENCY_CYCLE]",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_plan_dag",
+    "name": "test_draft_persists_only_valid_plan_dependencies",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_plan_activation",
+    "name": "test_activation_rolls_back_and_replays",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_plan_activation",
+    "name": "test_competing_activations_have_one_effective_version",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_plan_activation",
+    "name": "test_carryover_preserves_identity_and_requires_review",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_plan_activation",
+    "name": "test_activation_rejects_unverified_effort_and_cross_version_edges",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_plan_activation",
+    "name": "test_readiness_rechecks_effective_version_and_cancelled_predecessor",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_plan_activation",
+    "name": "test_waiting_start_observes_concurrent_plan_activation",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_manual_allocation",
+    "name": "test_manual_capacity_concurrency_and_progress_revalidation",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_manual_allocation",
+    "name": "test_multiday_preview_and_concurrent_calendar_edit",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_manual_task_lifecycle",
+    "name": "test_task_transitions_keep_blocked_load_and_ticket_independent",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_exception_proposals",
+    "name": "test_exception_snapshot_persists_only_structured_current_evidence",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_automation_policies",
+    "name": "test_policy_requires_live_grant",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_automation_policies",
+    "name": "test_reminder_rechecks_recipient_and_cadence",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_automation_runs",
+    "name": "test_runs_are_scoped_and_project_only_safe_provenance",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_automation_runs",
+    "name": "test_recovery_requires_live_scope_and_preserves_existing_intent",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_outbox_delivery",
+    "name": "test_leased_delivery_replays_committed_effect_and_preserves_newer_version",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_outbox_delivery",
+    "name": "test_broker_outage_recovery_and_dead_letter",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_outbox_delivery",
+    "name": "test_celery_recovers_after_broker_unavailable",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_outbox_delivery",
+    "name": "test_health_distinguishes_broker_and_core_database",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_int05_read_boundaries",
+    "name": "test_availability_and_management_discovery_do_not_grant_content",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_usage_report",
+    "name": "test_usage_report_reconciles_shared_ledger_and_missing_usage",
+    "status": "pass"
+  },
+  {
+    "file": "tests.test_coordination_reports",
+    "name": "test_coordination_reports_reconcile_current_and_committed_sources",
+    "status": "pass"
+  }
+]

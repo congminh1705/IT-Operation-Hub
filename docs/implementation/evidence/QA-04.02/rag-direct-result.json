@@ -1,0 +1,71 @@
+{
+  "status": "pass",
+  "source_id": "2219a093-3f4f-4d63-ac0b-7e9c421de84a",
+  "source_version": 1,
+  "source_text": "Synthetic QA04 procedure: A user reporting code LANTERN-42 must restart the demo VPN client, then send the diagnostic bundle to the service desk. Never send passwords.",
+  "answer": "For LANTERN-42, a user must restart the demo VPN client and send the diagnostic bundle to the service desk.",
+  "citations": [
+    "/api/v1/knowledge/2219a093-3f4f-4d63-ac0b-7e9c421de84a/versions/1"
+  ],
+  "revoked_result": "insufficient_evidence",
+  "outsider_calls": 0,
+  "replay_extra_calls": 0,
+  "source_revocation_extra_calls": 0,
+  "receipts": [
+    {
+      "model": "gemini-embedding-001",
+      "operation": "embedding",
+      "state": "unknown",
+      "outcome": "succeeded",
+      "reserved_tokens": 4097,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_microusd": null,
+      "latency_ms": 1642
+    },
+    {
+      "model": "gemini-embedding-001",
+      "operation": "embedding",
+      "state": "unknown",
+      "outcome": "succeeded",
+      "reserved_tokens": 4097,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_microusd": null,
+      "latency_ms": 545
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "operation": "generation",
+      "state": "settled",
+      "outcome": "succeeded",
+      "reserved_tokens": 5120,
+      "input_tokens": 159,
+      "output_tokens": 91,
+      "cost_microusd": 0,
+      "latency_ms": 949
+    },
+    {
+      "model": "gemini-embedding-001",
+      "operation": "embedding",
+      "state": "unknown",
+      "outcome": "succeeded",
+      "reserved_tokens": 4097,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_microusd": null,
+      "latency_ms": 506
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "operation": "generation",
+      "state": "settled",
+      "outcome": "succeeded",
+      "reserved_tokens": 5120,
+      "input_tokens": 159,
+      "output_tokens": 92,
+      "cost_microusd": 0,
+      "latency_ms": 3324
+    }
+  ]
+}

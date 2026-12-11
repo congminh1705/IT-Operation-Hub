@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.256" timestamp="2026-12-12T04:18:35.818248+07:00" hostname="Master"><testcase classname="tests.qa04_live_acceptance" name="test_live_index_retrieve_cite_and_revoke" time="1.849"><failure message="AssertionError: assert {'status': 'failed'} == {'status': 'r..., 'chunks': 1}&#10;  &#10;  Differing items:&#10;  {'status': 'failed'} != {'status': 'ready'}&#10;  Right contains 1 more item:&#10;  {'chunks': 1}&#10;  Use -v to get more diff">tests\qa04_live_acceptance.py:269: in test_live_index_retrieve_cite_and_revoke
+    assert consume(database, claim.delivery_id, claim.attempt, handler, now) == {
+E   AssertionError: assert {'status': 'failed'} == {'status': 'r..., 'chunks': 1}
+E     
+E     Differing items:
+E     {'status': 'failed'} != {'status': 'ready'}
+E     Right contains 1 more item:
+E     {'chunks': 1}
+E     Use -v to get more diff</failure></testcase></testsuite></testsuites>

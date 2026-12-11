@@ -1,0 +1,114 @@
+{
+  "policy": "D48 Gemini Free; USD0 paid ceiling; prior PO Free-project attestation, not independent billing-console verification",
+  "account_scope": "approved synthetic DEMO account; single QA ledger shared across index/assistant and failed/repeated runs",
+  "pricing_sources": [
+    "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+    "https://aistudio.google.com/docs/pricing#gemini-embedding"
+  ],
+  "historical_receipts": [
+    {
+      "id": "M3-known-1",
+      "source_anchor": "ai08-five-cases",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 1132,
+      "reserved_tokens": 20480,
+      "input_tokens": 179,
+      "output_tokens": 137,
+      "cost_microusd": 0
+    },
+    {
+      "id": "M3-known-2",
+      "source_anchor": "ai08-five-cases",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 939,
+      "reserved_tokens": 20480,
+      "input_tokens": 179,
+      "output_tokens": 134,
+      "cost_microusd": 0
+    },
+    {
+      "id": "M3-known-3",
+      "source_anchor": "ai08-five-cases",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 1114,
+      "reserved_tokens": 20480,
+      "input_tokens": 148,
+      "output_tokens": 103,
+      "cost_microusd": 0
+    },
+    {
+      "id": "M3-known-4",
+      "source_anchor": "ai08-five-cases",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 936,
+      "reserved_tokens": 20480,
+      "input_tokens": 149,
+      "output_tokens": 130,
+      "cost_microusd": 0
+    },
+    {
+      "id": "M3-known-5",
+      "source_anchor": "ai08-five-cases",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 1015,
+      "reserved_tokens": 20480,
+      "input_tokens": 146,
+      "output_tokens": 97,
+      "cost_microusd": 0
+    },
+    {
+      "id": "M3-known-6",
+      "source_anchor": "ai08-five-cases",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 1327,
+      "reserved_tokens": 20480,
+      "input_tokens": 149,
+      "output_tokens": 98,
+      "cost_microusd": 0
+    },
+    {
+      "id": "M3-known-7",
+      "source_anchor": "task-ai-08-02-attempt-03",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 1076,
+      "reserved_tokens": 20480,
+      "input_tokens": 186,
+      "output_tokens": 107,
+      "cost_microusd": 0
+    },
+    {
+      "id": "M3-known-8",
+      "source_anchor": "task-ai-08-02-attempt-03",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 856,
+      "reserved_tokens": 20480,
+      "input_tokens": 186,
+      "output_tokens": 140,
+      "cost_microusd": 0
+    },
+    {
+      "id": "M3-known-9",
+      "source_anchor": "task-ai-08-02-attempt-03",
+      "model": "gemini-3.5-flash-lite",
+      "latency_ms": 905,
+      "reserved_tokens": 20480,
+      "input_tokens": 148,
+      "output_tokens": 125,
+      "cost_microusd": 0
+    }
+  ],
+  "historical_completeness": "Known-receipt lower bound only. Other prior attempts/unknown usage cannot be reconstructed as zero or remaining quota. References reused, not billed/recounted on rerun.",
+  "current_ledger": "live-ledger.json",
+  "current_calls": 19,
+  "current_cap": 20,
+  "current_reserved_tokens": 85004,
+  "current_known_input": 1100,
+  "current_known_output": 583,
+  "current_unknown_usage_calls": 12,
+  "aggregate_reserved_known_lower_bound": 269324,
+  "remaining_project_quota": "unknown; no assertion of zero other project use or paid invoice total",
+  "actual_paid_invoice": "not accessed; eligibility/PO Free attestation does not constitute an invoice",
+  "no_fallback": true,
+  "synthetic_only": true,
+  "failure_reconciliation": "Initial received embedding retained unknown after Windows open-lock unlink failure. Next failed run never reached transport (stale lock); no missing network reservation. Public chat rejected private source; ACL republish invalidated index; fixtures corrected before final 7-receipt pass."
+}

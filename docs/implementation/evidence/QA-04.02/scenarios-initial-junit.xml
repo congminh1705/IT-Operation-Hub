@@ -1,0 +1,1370 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="57" time="74.256" timestamp="2026-12-12T04:20:58.679388+07:00" hostname="Master"><testcase classname="tests.test_provider_budget" name="test_provider_rejects_invalid_refusal_and_timeout" time="0.023" /><testcase classname="tests.test_provider_budget" name="test_atomic_shared_budget_keeps_unknown_charge" time="0.439" /><testcase classname="tests.test_provider_budget" name="test_provider_execution_settles_usage_and_preserves_timeout_and_cancel" time="0.748" /><testcase classname="tests.test_private_assistant" name="test_chat_owner_and_internal_scope" time="1.004" /><testcase classname="tests.test_private_assistant" name="test_disabled_or_unverified_assistant_preserves_native_work" time="0.916" /><testcase classname="tests.test_private_assistant" name="test_source_recheck_and_metered_assistant_replay" time="2.502" /><testcase classname="tests.test_assistant_scoped_reads" name="test_read_tools_scope_and_history" time="1.263" /><testcase classname="tests.test_assistant_ticket_drafts" name="test_preview_edit_and_native_confirmation_reconcile" time="1.658" /><testcase classname="tests.test_assistant_ticket_drafts" name="test_close_expiry_and_current_asset_rights" time="1.205" /><testcase classname="tests.test_assistant_ticket_actions" name="test_card_actions_use_native_roles_and_state" time="2.015" /><testcase classname="tests.test_assistant_ticket_actions" name="test_card_confirmation_revoked_or_expired_has_no_effect" time="1.110" /><testcase classname="tests.test_assistant_task_actions" name="test_specialist_cards_use_native_workflow" time="2.441" /><testcase classname="tests.test_assistant_task_actions" name="test_outcome_replays_saved_effect_and_rechecks_assignment" time="1.812" /><testcase classname="tests.test_assistant_report_facts" name="test_unsupported_or_ambiguous_intent[MET99]" time="0.001" /><testcase classname="tests.test_assistant_report_facts" name="test_unsupported_or_ambiguous_intent[MET11]" time="0.000" /><testcase classname="tests.test_assistant_report_facts" name="test_unsupported_or_ambiguous_intent[MET04 and MET08]" time="0.000" /><testcase classname="tests.test_assistant_report_facts" name="test_unsupported_or_ambiguous_intent[SELECT *]" time="0.000" /><testcase classname="tests.test_assistant_report_facts" name="test_allowlisted_report_facts_use_native_filters_and_access" time="0.859" /><testcase classname="tests.test_assistant_report_facts" name="test_report_chat_preserves_unknowns_and_rechecks_history" time="0.998" /><testcase classname="tests.test_assistant_management_forms" name="test_form_inventory_rejects_inputs_and_is_read_only" time="0.911" /><testcase classname="tests.test_assistant_management_forms" name="test_assignment_lock_and_approval_cards_resolve_native_commands" time="1.071" /><testcase classname="tests.test_assistant_management_forms" name="test_assets_and_d29_route_to_native_forms_only" time="1.436" /><testcase classname="tests.test_assistant_workspace" name="test_workspace_polling_is_scoped_and_independent_of_chat" time="0.968" /><testcase classname="tests.test_assistant_workspace" name="test_run_detail_projects_native_effect_and_full_exception" time="0.966" /><testcase classname="tests.test_knowledge_sources" name="test_publication_requires_separate_live_grants_and_immutable_source" time="1.305" /><testcase classname="tests.test_knowledge_sources" name="test_live_acl_filters_sources_and_revalidates_citations" time="1.469" /><testcase classname="tests.test_knowledge_vectors" name="test_pgvector_index_replay_metering_and_current_acl" time="1.677" /><testcase classname="tests.test_onboarding_intake" name="test_onboarding_requires_confirmed_ticket_fields_and_current_inventory" time="2.048" /><testcase classname="tests.test_planning_inventory" name="test_inventory_persists_unique_scoped_demo_sources" time="0.898" /><testcase classname="tests.test_planning_inventory" name="test_inventory_preview_reports_shortage_and_rejects_holds" time="0.903" /><testcase classname="tests.test_plan_dag" name="test_plan_dependencies_order_nodes" time="0.000" /><testcase classname="tests.test_plan_dag" name="test_invalid_plan_dependencies[edges0-UNKNOWN_PLAN_NODE]" time="0.001" /><testcase classname="tests.test_plan_dag" name="test_invalid_plan_dependencies[edges1-INVALID_PLAN_DEPENDENCY]" time="0.000" /><testcase classname="tests.test_plan_dag" name="test_invalid_plan_dependencies[edges2-INVALID_PLAN_DEPENDENCY]" time="0.000" /><testcase classname="tests.test_plan_dag" name="test_invalid_plan_dependencies[edges3-PLAN_DEPENDENCY_CYCLE]" time="0.000" /><testcase classname="tests.test_plan_dag" name="test_draft_persists_only_valid_plan_dependencies" time="1.383" /><testcase classname="tests.test_plan_activation" name="test_activation_rolls_back_and_replays" time="0.958" /><testcase classname="tests.test_plan_activation" name="test_competing_activations_have_one_effective_version" time="0.931" /><testcase classname="tests.test_plan_activation" name="test_carryover_preserves_identity_and_requires_review" time="1.320" /><testcase classname="tests.test_plan_activation" name="test_activation_rejects_unverified_effort_and_cross_version_edges" time="0.927" /><testcase classname="tests.test_plan_activation" name="test_readiness_rechecks_effective_version_and_cancelled_predecessor" time="1.149" /><testcase classname="tests.test_plan_activation" name="test_waiting_start_observes_concurrent_plan_activation" time="0.941" /><testcase classname="tests.test_manual_allocation" name="test_manual_capacity_concurrency_and_progress_revalidation" time="1.976" /><testcase classname="tests.test_manual_allocation" name="test_multiday_preview_and_concurrent_calendar_edit" time="1.022" /><testcase classname="tests.test_manual_task_lifecycle" name="test_task_transitions_keep_blocked_load_and_ticket_independent" time="2.052" /><testcase classname="tests.test_exception_proposals" name="test_exception_snapshot_persists_only_structured_current_evidence" time="9.633"><failure message="kombu.exceptions.OperationalError: Error 13 connecting to 172.28.127.208:56433. An attempt was made to access a socket in a way forbidden by its access permissions.">self = &lt;kombu.transport.redis.Transport object at 0x00000276031663C0&gt;
+connection = &lt;kombu.transport.redis.Transport object at 0x00000276031663C0&gt;
+
+    def create_channel(self, connection):
+        try:
+&gt;           return self._avail_channels.pop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           IndexError: pop from empty list
+
+.venv-qa01\Lib\site-packages\kombu\transport\virtual\base.py:961: IndexError
+
+During handling of the above exception, another exception occurred:
+
+self = &lt;kombu.transport.redis.Connection(host=172.28.127.208,port=56433,db=0)&gt;
+check_health = True, retry_socket_connect = False
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        # Track actual retry attempts for error reporting
+        actual_retry_attempts = [0]
+    
+        def failure_callback(error, failure_count):
+            actual_retry_attempts[0] = failure_count
+            self.disconnect(error=error, failure_count=failure_count)
+    
+        try:
+            if retry_socket_connect:
+                sock = self.retry.call_with_retry(
+                    self._connect,
+                    failure_callback,
+                    with_failure_count=True,
+                )
+            else:
+&gt;               sock = self._connect()
+                       ^^^^^^^^^^^^^^^
+
+.venv-qa01\Lib\site-packages\redis\connection.py:1314: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv-qa01\Lib\site-packages\redis\connection.py:2055: in _connect
+    raise err
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;kombu.transport.redis.Connection(host=172.28.127.208,port=56433,db=0)&gt;
+
+    def _connect(self):
+        "Create a TCP socket connection"
+        # we want to mimic what socket.create_connection does to support
+        # ipv4/ipv6, but we want to set options prior to calling
+        # socket.connect()
+    
+        # Last caught connection error.
+        # Re-thrown if we are unable to connect to any of the options returned
+        # by getaddrinfo.
+        # Note that we must clear this variable before returning - otherwise,
+        # a caught err's traceback points to this frame, which points to err.
+        # Clearing this lets refcounting reclaim the exception immediately
+        # without deferring to the python garbage collector.
+        err = None
+    
+        for res in socket.getaddrinfo(
+            self.host, self.port, self.socket_type, socket.SOCK_STREAM
+        ):
+            family, socktype, proto, canonname, socket_address = res
+            sock = None
+            try:
+                sock = socket.socket(family, socktype, proto)
+                # TCP_NODELAY
+                sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+    
+                # TCP_KEEPALIVE
+                if self.socket_keepalive:
+                    sock.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
+                    for k, v in self.socket_keepalive_options.items():
+                        sock.setsockopt(socket.IPPROTO_TCP, k, v)
+    
+                # set the socket_connect_timeout before we connect
+                sock.settimeout(self.socket_connect_timeout)
+    
+                # connect
+&gt;               sock.connect(socket_address)
+E               PermissionError: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+
+.venv-qa01\Lib\site-packages\redis\connection.py:2034: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;Connection: redis://:**@172.28.127.208:56433/0 at 0x276004bc050&gt;
+ConnectionError = &lt;class 'kombu.exceptions.OperationalError'&gt;
+ChannelError = &lt;class 'kombu.exceptions.OperationalError'&gt;
+
+    @contextmanager
+    def _reraise_as_library_errors(
+            self,
+            ConnectionError=exceptions.OperationalError,
+            ChannelError=exceptions.OperationalError):
+        try:
+&gt;           yield
+
+.venv-qa01\Lib\site-packages\kombu\connection.py:535: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv-qa01\Lib\site-packages\kombu\connection.py:522: in _ensure_connection
+    return retry_over_time(
+.venv-qa01\Lib\site-packages\kombu\utils\functional.py:331: in retry_over_time
+    return fun(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\kombu\connection.py:1034: in _connection_factory
+    self._connection = self._establish_connection()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\kombu\connection.py:956: in _establish_connection
+    conn = self.transport.establish_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\kombu\transport\virtual\base.py:985: in establish_connection
+    self._avail_channels.append(self.create_channel(self))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\kombu\transport\virtual\base.py:963: in create_channel
+    channel = self.Channel(connection)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\kombu\transport\redis.py:1201: in __init__
+    self.client.ping()
+.venv-qa01\Lib\site-packages\redis\commands\core.py:2118: in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\kombu\transport\redis.py:375: in execute_command
+    return super().execute_command(*self._prefix_args(args), **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\redis\client.py:957: in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\redis\client.py:963: in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\redis\utils.py:377: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\redis\connection.py:4361: in get_connection
+    self.ensure_connection(connection)
+.venv-qa01\Lib\site-packages\redis\connection.py:4378: in ensure_connection
+    connection.connect()
+.venv-qa01\Lib\site-packages\redis\connection.py:1287: in connect
+    self.retry.call_with_retry(
+.venv-qa01\Lib\site-packages\redis\retry.py:162: in call_with_retry
+    raise error
+.venv-qa01\Lib\site-packages\redis\retry.py:142: in call_with_retry
+    return do()
+           ^^^^
+.venv-qa01\Lib\site-packages\redis\connection.py:1288: in &lt;lambda&gt;
+    lambda: self.connect_check_health(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;kombu.transport.redis.Connection(host=172.28.127.208,port=56433,db=0)&gt;
+check_health = True, retry_socket_connect = False
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        # Track actual retry attempts for error reporting
+        actual_retry_attempts = [0]
+    
+        def failure_callback(error, failure_count):
+            actual_retry_attempts[0] = failure_count
+            self.disconnect(error=error, failure_count=failure_count)
+    
+        try:
+            if retry_socket_connect:
+                sock = self.retry.call_with_retry(
+                    self._connect,
+                    failure_callback,
+                    with_failure_count=True,
+                )
+            else:
+                sock = self._connect()
+        except socket.timeout:
+            e = TimeoutError("Timeout connecting to server")
+            record_error_count(
+                server_address=self.host,
+                server_port=self.port,
+                network_peer_address=self.host,
+                network_peer_port=self.port,
+                error_type=e,
+                retry_attempts=actual_retry_attempts[0],
+            )
+            raise e
+        except OSError as e:
+            conn_error = ConnectionError(self._error_message(e))
+            record_error_count(
+                server_address=getattr(self, "host", None),
+                server_port=getattr(self, "port", None),
+                network_peer_address=getattr(self, "host", None),
+                network_peer_port=getattr(self, "port", None),
+                error_type=conn_error,
+                retry_attempts=actual_retry_attempts[0],
+            )
+            # Preserve the original OSError (with its errno) as the cause so
+            # the retry policy can tell unrecoverable failures apart. Clear the
+            # local afterwards so its traceback does not form a reference cycle
+            # with this frame.
+            try:
+&gt;               raise conn_error from e
+E               redis.exceptions.ConnectionError: Error 13 connecting to 172.28.127.208:56433. An attempt was made to access a socket in a way forbidden by its access permissions.
+
+.venv-qa01\Lib\site-packages\redis\connection.py:1341: ConnectionError
+
+The above exception was the direct cause of the following exception:
+
+database = &lt;app.infrastructure.database.Database object at 0x00000276036F2B10&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000276034EA7B0&gt;
+
+    def test_exception_snapshot_persists_only_structured_current_evidence(
+        database: Database,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -&gt; None:
+        category, team = prepare_catalog(database)
+        now = datetime(2026, 11, 25, 1, tzinfo=UTC)
+        app = create_app(AuthService(database, clock=lambda: now), SETTINGS)
+        with (
+            TestClient(app, base_url=ORIGIN) as client,
+            TestClient(app, base_url=ORIGIN) as requester,
+        ):
+            admin_id, headers = actor(database, client, "ADMIN")
+            _, requester_headers = actor(database, requester, "REQUESTER")
+            ticket = create_ticket(
+                requester, requester_headers, category, "Private requester content"
+            )
+            skill = command(
+                client, "/api/v1/workforce/skills", headers, {"name": "Proposal skill"}
+            ).json()["id"]
+            plan_response = command(
+                client, f"{TICKETS}/{ticket['id']}/plans", headers, manual_input(skill)
+            )
+            assert plan_response.status_code == 201, plan_response.text
+            workflow_id = command(client, URL, headers, draft_body()).json()["id"]
+            assert (
+                command(
+                    client,
+                    f"{URL}/versions/{workflow_id}/publish",
+                    headers,
+                    {"expectedVersion": 1},
+                ).status_code
+                == 200
+            )
+    
+        with database.transaction() as session:
+            plan = session.scalars(select(PlanVersion)).one()
+            task = session.scalars(select(WorkTask)).one()
+            ticket_row = session.scalars(select(Ticket)).one()
+            plan.workflow_version_id = UUID(workflow_id)
+            plan.state = "Effective"
+            task.assignment_locked = True
+            policy = AutomationPolicy(
+                id=uuid4(),
+                workflow_version_id=UUID(workflow_id),
+                grantor_id=admin_id,
+                version=1,
+                enabled=True,
+                starts_at=now - timedelta(minutes=1),
+                expires_at=now + timedelta(hours=1),
+                scope={
+                    "team_ids": [team],
+                    "priorities": [ticket_row.priority],
+                    "actions": ["assign"],
+                    "assignment_limit": 1,
+                },
+            )
+            session.add(policy)
+            session.flush()
+            session.add(WorkforceSkills(account_id=admin_id, version=1))
+            session.flush()
+            session.add(TeamMember(team_id=UUID(team), account_id=admin_id, active=True))
+            session.execute(
+                delete(TaskSkillRequirement).where(TaskSkillRequirement.task_id == task.id)
+            )
+            end = task.starts_at + timedelta(minutes=task.remaining_minutes)
+            slot = Interval(starts_at=task.starts_at, ends_at=end)
+            session.add(
+                CalendarDay(
+                    account_id=admin_id,
+                    local_date=date(2026, 11, 25),
+                    workforce_version=1,
+                    holiday=False,
+                    budget_minutes=60,
+                    intervals=[slot.model_dump(mode="json")],
+                )
+            )
+            snapshot = ExceptionSnapshot(
+                ticket=VersionReference(id=ticket_row.id, version=ticket_row.version),
+                plan=VersionReference(id=plan.id, version=plan.version),
+                task=VersionReference(id=task.id, version=task.version),
+                policy=VersionReference(id=policy.id, version=1),
+                workforce=(VersionReference(id=admin_id, version=1),),
+                sources=(VersionReference(id=task.id, version=task.version),),
+                before=Impact(
+                    assignee_id=task.assignee_id,
+                    minutes=task.remaining_minutes,
+                    team_id=task.team_id,
+                ),
+                proposed=Impact(
+                    assignee_id=admin_id,
+                    minutes=task.remaining_minutes,
+                    team_id=task.team_id,
+                ),
+                proposed_slots=(slot,),
+                reason="capacity",
+                impact_summary="Capacity exception",
+            )
+            proposal = store_exception_snapshot(
+                session, snapshot, now + timedelta(hours=2), clock=lambda: now
+            )
+            assert proposal.expires_at == policy.expires_at
+            proposal_id = proposal.id
+            expired = store_exception_snapshot(
+                session,
+                snapshot,
+                now + timedelta(seconds=1),
+                clock=lambda: now - timedelta(seconds=30),
+            )
+            expired.expires_at = now - timedelta(seconds=1)
+            expired_id = expired.id
+            stale = store_exception_snapshot(
+                session, snapshot, now + timedelta(hours=1), clock=lambda: now
+            )
+            stale_id = stale.id
+            rejected_id = store_exception_snapshot(
+                session, snapshot, now + timedelta(hours=1), clock=lambda: now
+            ).id
+            infeasible_id = store_exception_snapshot(
+                session,
+                snapshot.model_copy(update={"proposed_slots": ()}),
+                now + timedelta(hours=1),
+                clock=lambda: now,
+            ).id
+    
+        with database.transaction() as session:
+            session.get_one(WorkTask, snapshot.task.id).assignment_locked = False
+        prepared = prepare_assignment(
+            database,
+            actor_id=admin_id,
+            task_id=snapshot.task.id,
+            policy_id=snapshot.policy.id,
+            candidate_id=admin_id,
+            work_kind="general",
+            clock=lambda: now,
+        )
+        assert prepared.slots == (slot,)
+        pool = database.engine.pool
+        assert isinstance(pool, QueuePool) and pool.checkedout() == 0
+        with database.transaction() as session:
+            assert revalidate_assignment(session, prepared, lambda: now).id == admin_id
+            ticket_model = session.get_one(Ticket, snapshot.ticket.id)
+            ticket_model.version += 1
+            session.flush()
+            with pytest.raises(TicketCommandRejected, match="STALE_EXECUTION_SNAPSHOT"):
+                revalidate_assignment(session, prepared, lambda: now)
+            ticket_model.version -= 1
+            session.get_one(WorkTask, snapshot.task.id).assignment_locked = True
+    
+        with database.transaction() as session:
+            temporary = session.begin_nested()
+            source_task = session.get_one(WorkTask, snapshot.task.id)
+            raw = {
+                column.name: getattr(source_task, column.name)
+                for column in WorkTask.__table__.columns
+                if column.name != "id"
+            }
+            blocked = WorkTask(id=uuid4(), **{**raw, "status": "Blocked"})
+            unrelated = WorkTask(id=uuid4(), **raw)
+            session.add_all([blocked, unrelated])
+            session.flush()
+            session.add(
+                TaskDependency(
+                    task_id=blocked.id,
+                    predecessor_id=source_task.id,
+                    plan_version_id=source_task.plan_version_id,
+                )
+            )
+            event_id = enqueue_event(
+                session,
+                actor=Actor("user", admin_id),
+                target=Target("work_task", source_task.id),
+                event_type="task.progressed",
+                schema_version=1,
+                aggregate_version=source_task.version,
+                handlers=("fixture.affected_work",),
+                correlation_id=uuid4(),
+                clock=lambda: now,
+            )
+            event = session.get_one(DomainEvent, event_id)
+            selected = affected_tasks(session, event)
+            assert {item.id for item in selected} == {source_task.id, blocked.id}
+            assert (
+                next(item.status for item in selected if item.id == blocked.id) == "Blocked"
+            )
+            source_task.version += 1
+            session.flush()
+            assert affected_tasks(session, event) == ()
+            temporary.rollback()
+    
+        with database.session() as session:
+            stored = session.get_one(ExceptionProposal, proposal_id)
+            assert stored.snapshot == snapshot.model_dump(mode="json")
+            assert "Private requester content" not in str(stored.snapshot)
+            assert stored.decision_status == stored.execution_status == "Pending"
+    
+        with (
+            TestClient(app, base_url=ORIGIN) as admin,
+            TestClient(app, base_url=ORIGIN) as requester,
+        ):
+            _, headers = actor(database, admin, "ADMIN")
+            actor(database, requester, "REQUESTER")
+            operations = app.openapi()["paths"]
+            assert operations["/api/v1/approvals"]["get"]["operationId"] == "listApprovals"
+            assert (
+                operations["/api/v1/approvals/{id}"]["get"]["operationId"] == "getApproval"
+            )
+            assert (
+                operations["/api/v1/approvals/{id}/decisions"]["post"]["operationId"]
+                == "decideApproval"
+            )
+            endpoint = f"/api/v1/approvals/{proposal_id}"
+            assert requester.get(endpoint).status_code == 403
+            assert len(admin.get("/api/v1/approvals").json()["items"]) == 5
+            approval = admin.get(endpoint).json()
+            body = {
+                "expectedVersion": 1,
+                "decision": "APPROVE",
+                "reason": "Checked allocation feasibility",
+                "snapshot_versions": approval["snapshot_versions"],
+            }
+            approved = command(admin, endpoint + "/decisions", headers, body)
+            assert approved.status_code == 200, approved.text
+            assert approved.json()["decision_status"] == "Approved"
+            assert approved.json()["execution_status"] == "Pending"
+            refused = command(
+                admin,
+                f"/api/v1/approvals/{infeasible_id}/decisions",
+                headers,
+                body,
+            )
+            assert (
+                refused.status_code == 409
+                and refused.json()["code"] == "APPROVAL_SUPERSEDED"
+            )
+            rejected = command(
+                admin,
+                f"/api/v1/approvals/{rejected_id}/decisions",
+                headers,
+                {**body, "decision": "REJECT"},
+            )
+            assert (
+                rejected.status_code == 200
+                and rejected.json()["decision_status"] == "Rejected"
+            )
+            expired_reply = command(
+                admin, f"/api/v1/approvals/{expired_id}/decisions", headers, body
+            )
+            assert (
+                expired_reply.status_code == 409 and expired_reply.json()["code"] == "APPROVAL_EXPIRED"
+            )
+            with database.transaction() as session:
+                session.get_one(AutomationPolicy, snapshot.policy.id).enabled = False
+                assert session.get_one(WorkTask, snapshot.task.id).assignee_id is None
+            stale_reply = command(admin, f"/api/v1/approvals/{stale_id}/decisions", headers, body)
+            assert (
+                stale_reply.status_code == 409 and stale_reply.json()["code"] == "APPROVAL_SUPERSEDED"
+            )
+    
+            with database.transaction() as session:
+                session.get_one(AutomationPolicy, snapshot.policy.id).enabled = True
+            assignment = f"{TASKS}/{snapshot.task.id}/assignment"
+            data = {
+                "expectedVersion": snapshot.task.version,
+                "assignee_id": str(snapshot.proposed.assignee_id),
+                "team_id": str(snapshot.proposed.team_id),
+                "reason": "Execute reviewed assignment exception",
+                "allocations": [slot.model_dump(mode="json")],
+            }
+            assert (
+                command(admin, assignment, headers, data).json()["code"]
+                == "ASSIGNMENT_UNAVAILABLE"
+            )
+            assert (
+                command(
+                    admin,
+                    assignment,
+                    headers,
+                    {
+                        **data,
+                        "approval_id": str(proposal_id),
+                        "expectedVersion": snapshot.task.version + 1,
+                    },
+                ).json()["code"]
+                == "ASSIGNMENT_APPROVAL_MISMATCH"
+            )
+            assert (
+                command(
+                    admin, assignment, headers, {**data, "approval_id": str(proposal_id)}
+                ).status_code
+                == 200
+            )
+            assert (
+                command(
+                    admin, assignment, headers, {**data, "approval_id": str(proposal_id)}
+                ).json()["code"]
+                == "ASSIGNMENT_APPROVAL_REQUIRED"
+            )
+            with database.session() as session:
+                task = session.get_one(WorkTask, snapshot.task.id)
+                assert task.assignment_locked
+                assert task.assignee_id == snapshot.proposed.assignee_id
+                assert (
+                    session.get_one(ExceptionProposal, proposal_id).execution_status
+                    == "Succeeded"
+                )
+    
+            with database.transaction() as session:
+                task = session.get_one(WorkTask, snapshot.task.id)
+                task.assignment_locked = False
+                version = task.version
+            next_assignment = command(
+                admin, assignment, headers, {**data, "expectedVersion": version}
+            )
+            assert next_assignment.status_code == 200, next_assignment.text
+            endpoint = assignment + "-compensations"
+            with database.transaction() as session:
+                task = session.get_one(WorkTask, snapshot.task.id)
+                audit = session.scalars(
+                    select(AuditLog).where(
+                        AuditLog.target_id == task.id, AuditLog.action == "task.assigned"
+                    )
+                ).one()
+                compensation = {
+                    "expectedVersion": task.version,
+                    "assignment_audit_id": str(audit.id),
+                    "reason": "Restore the prior allocation",
+                }
+                task.status = "Done"
+            denied = command(admin, endpoint, headers, compensation)
+            assert (
+                denied.status_code == 409
+                and denied.json()["code"] == "COMPENSATION_UNAVAILABLE"
+            )
+            with database.transaction() as session:
+                session.get_one(WorkTask, snapshot.task.id).status = "Ready"
+            restored = command(admin, endpoint, headers, compensation)
+            assert restored.status_code == 200, restored.text
+            with database.session() as session:
+                audit_rows = session.scalars(
+                    select(AuditLog).where(AuditLog.target_id == snapshot.task.id)
+                ).all()
+                history = {row.action: row for row in audit_rows}
+                assert history["task.assignment_compensated"].before_after_redacted[
+                    "after"
+                ]["compensated_audit_id"] == str(history["task.assigned"].id)
+            assert command(admin, endpoint, headers, compensation).status_code == 409
+    
+        with (
+            pytest.raises(TicketCommandRejected, match="STALE_APPROVAL_SNAPSHOT"),
+            database.transaction() as session,
+        ):
+            task = session.scalars(select(WorkTask)).one()
+            task.version += 1
+            session.flush()
+            store_exception_snapshot(
+                session, snapshot, now + timedelta(hours=1), clock=lambda: now
+            )
+    
+        with database.transaction() as session:
+            task = session.get_one(WorkTask, snapshot.task.id)
+            task.assignee_id = None
+            for allocation in session.scalars(
+                select(TaskAllocation).where(
+                    TaskAllocation.task_id == task.id, TaskAllocation.released_at.is_(None)
+                )
+            ):
+                allocation.released_at = now
+        executable = prepare_assignment(
+            database,
+            actor_id=admin_id,
+            task_id=snapshot.task.id,
+            policy_id=snapshot.policy.id,
+            candidate_id=admin_id,
+            work_kind="general",
+            clock=lambda: now,
+        )
+        assert (
+            run_assignment_delivery(
+                database,
+                uuid4(),
+                executable.model_copy(update={"task_version": 999}),
+                lambda: now,
+            )["status"]
+            == "stale"
+        )
+        assert (
+            run_assignment_delivery(
+                database,
+                uuid4(),
+                executable.model_copy(update={"candidate_id": uuid4()}),
+                lambda: now,
+            )["status"]
+            == "infeasible"
+        )
+        with database.transaction() as session:
+            session.get_one(AutomationPolicy, executable.policy_id).enabled = False
+        assert (
+            run_assignment_delivery(database, uuid4(), executable, lambda: now)["status"]
+            == "denied"
+        )
+        with database.transaction() as session:
+            session.get_one(AutomationPolicy, executable.policy_id).enabled = True
+    
+        async def rank(request: ProviderInput) -&gt; ProviderResult:
+            aliases = tuple(source.id for source in request.sources)
+            assert admin_id not in aliases
+            assert all(
+                source.excerpt.startswith("Completion in minutes: ")
+                for source in request.sources
+            )
+            return ProviderResult(
+                "succeeded",
+                "mock",
+                1,
+                output=Proposal(
+                    kind="proposal",
+                    summary="Available slots",
+                    source_ids=aliases,
+                    candidate_order=aliases,
+                ),
+            )
+    
+        async def forged(request: ProviderInput) -&gt; ProviderResult:
+            reply = await rank(request)
+            assert isinstance(reply.output, Proposal)
+            return ProviderResult(
+                "succeeded",
+                "mock",
+                1,
+                output=reply.output.model_copy(update={"candidate_order": (uuid4(),)}),
+            )
+    
+        async def rank_for_task(
+            generator: Callable[[ProviderInput], Awaitable[ProviderResult]],
+        ) -&gt; tuple[AssignmentSnapshot, ...] | CandidateShortage:
+            return await rank_assignment_candidates(
+                database,
+                actor_id=admin_id,
+                task_id=executable.task_id,
+                policy_id=executable.policy_id,
+                clock=lambda: now,
+                generate=generator,
+            )
+    
+        ranking = asyncio.run(rank_for_task(live_generator(database, lambda: now) or rank))
+        assert isinstance(ranking, tuple) and executable in ranking
+        with pytest.raises(TicketCommandRejected, match="INVALID_CANDIDATE_RANKING"):
+            asyncio.run(rank_for_task(forged))
+    
+        shortage_intent = uuid4()
+        with database.transaction() as session:
+            membership = session.get_one(TeamMember, (executable.team_id, admin_id))
+            membership.active = False
+    
+        async def should_not_rank(_: ProviderInput) -&gt; ProviderResult:
+            pytest.fail("No candidate should be sent to the model")
+    
+        for _ in range(2):
+            shortage = asyncio.run(
+                rank_and_assign(
+                    database,
+                    shortage_intent,
+                    actor_id=admin_id,
+                    task_id=executable.task_id,
+                    policy_id=executable.policy_id,
+                    clock=lambda: now,
+                    generate=should_not_rank,
+                )
+            )
+            assert isinstance(shortage, CandidateShortage) and shortage.audit_id
+        with database.transaction() as session:
+            evidence = session.scalars(
+                select(AuditLog).where(
+                    AuditLog.target_id == executable.task_id,
+                    AuditLog.action == "task.assignment_shortage",
+                )
+            ).one()
+            assert evidence.before_after_redacted["after"]["reason_code"] == "CAPACITY"
+            assert session.get_one(WorkTask, executable.task_id).assignee_id is None
+            session.get_one(TeamMember, (executable.team_id, admin_id)).active = True
+    
+        intent = uuid4()
+    
+        def commit() -&gt; CommandResult:
+            return execute_assignment(database, intent, executable, lambda: now)
+    
+        from app.modules.work_management.allocation import assign_task
+        real_assign = assign_task
+    
+        def fail_after_assignment(*args: Any, **kwargs: Any) -&gt; Never:
+            real_assign(*args, **kwargs)
+            raise RuntimeError("Injected failure after domain write")
+    
+        with monkeypatch.context() as patch:
+            patch.setattr(execution, "assign_task", fail_after_assignment)
+            with pytest.raises(RuntimeError, match="Injected failure"):
+                commit()
+        with database.session() as session:
+            assert session.get_one(WorkTask, executable.task_id).assignee_id is None
+            assert session.get(PolicyEffect, (executable.policy_id, intent)) is None
+            assert (
+                session.scalar(
+                    select(DomainEvent).where(
+                        DomainEvent.event_type == "task.assignment_automated"
+                    )
+                )
+                is None
+            )
+    
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            first, replay = list(executor.map(lambda _: commit(), range(2)))
+        assert first == replay
+        assert first.version == executable.task_version + 1
+        assert commit() == first
+        with pytest.raises(IdempotencyConflict):
+            execute_assignment(
+                database,
+                intent,
+                executable.model_copy(
+                    update={"ticket_version": executable.ticket_version + 1}
+                ),
+                lambda: now,
+            )
+        with database.session() as session:
+            event = session.scalars(
+                select(DomainEvent).where(
+                    DomainEvent.event_type == "task.assignment_automated"
+                )
+            ).one()
+            deliveries = list(session.scalars(
+                select(OutboxDelivery).where(OutboxDelivery.event_id == event.id)
+            ))
+            assert {row.handler_purpose for row in deliveries} == {
+                "work_management.affected_work", "task.assignment_notification",
+            }
+            assert len(deliveries) == 2
+            assert session.scalars(
+                select(AuditLog).where(AuditLog.action == "task.assignment_automated")
+            ).one()
+            assert (
+                session.get_one(WorkTask, executable.task_id).assignee_id
+                == executable.candidate_id
+            )
+    
+        purpose = "fixture.automation_assignment"
+        with database.transaction() as session:
+            enqueue_event(
+                session,
+                actor=Actor("user", admin_id),
+                target=Target("work_task", executable.task_id),
+                event_type="fixture.assignment_delivery",
+                schema_version=1,
+                aggregate_version=first.version,
+                handlers=(purpose,),
+                correlation_id=uuid4(),
+                clock=lambda: now,
+            )
+        claim = claim_due(database, (purpose,), now)[0]
+        handler = assignment_delivery_handler(
+            database, lambda session, event: (intent, executable), lambda: now
+        )
+    
+        def temporarily_unavailable(*args: object, **kwargs: object) -&gt; Never:
+            raise OperationalError(None, None, SerializationFailure("synthetic"), False)
+    
+        with monkeypatch.context() as patch:
+            # Before the command can read its saved result, a DB transaction may fail.
+            import app.modules.automation.execution_delivery as delivery_module
+    
+            patch.setattr(delivery_module, "execute_assignment", temporarily_unavailable)
+            with pytest.raises(OperationalError):
+                consume(database, claim.delivery_id, claim.attempt, {purpose: handler}, now)
+        record_failure(database, claim.delivery_id, claim.attempt, now, "consumer_failed")
+        assert claim_due(database, (purpose,), now) == []
+        later = now + timedelta(minutes=1)
+        retry = claim_due(database, (purpose,), later)[0]
+        assert retry.attempt == 2
+        saved = consume(
+            database, retry.delivery_id, retry.attempt, {purpose: handler}, later
+        )
+        assert saved == {
+            "status": "succeeded",
+            "task_id": str(first.id),
+            "version": first.version,
+        }
+        with database.session() as session:
+            assert session.scalars(
+                select(AuditLog).where(AuditLog.action == "task.assignment_automated")
+            ).one()
+        with pytest.raises(IdempotencyConflict):
+            execute_assignment(
+                database,
+                intent,
+                executable.model_copy(update={"policy_version": 99}),
+                lambda: now,
+            )
+    
+        with database.transaction() as session:
+            policy = session.get_one(AutomationPolicy, executable.policy_id)
+            policy.scope = {
+                **policy.scope,
+                "actions": ["assign", "reassign", "deadline_reminder"],
+                "assignment_limit": 5,
+                "reminder_limit": 2,
+                "reminder_recipient": "assignee",
+                "reminder_interval_minutes": 30,
+            }
+            task = session.get_one(WorkTask, executable.task_id)
+            task.assignment_locked = True
+            task.status = "In Progress"
+            ticket_model = session.get_one(Ticket, executable.ticket_id)
+            sla_snapshot = ticket_model.sla_snapshot.copy()
+            risk_ids = [
+                enqueue_event(
+                    session,
+                    actor=Actor("user", admin_id),
+                    target=Target("ticket", ticket_model.id),
+                    event_type="ticket.sla_risk",
+                    schema_version=1,
+                    aggregate_version=ticket_model.version,
+                    handlers=("automation.affected_work",),
+                    correlation_id=uuid4(),
+                    clock=lambda: now,
+                )
+                for _ in range(2)
+            ]
+        proposal_intents: list[UUID] = []
+        generate_live = live_generator(database, lambda: now)
+    
+        async def propose(intent: UUID, request: ProviderInput) -&gt; ProviderResult:
+            proposal_intents.append(intent)
+            return await (generate_live or rank)(request)
+    
+        handle = affected_work_handler(database, lambda: now, generate=propose)
+        with database.session() as session:
+            assert handle(session, session.get_one(DomainEvent, risk_ids[0])) == {
+                "selected": 1,
+                "assigned": 0,
+                "reminders": 1,
+                "exceptions": 1,
+            }
+            assert handle(session, session.get_one(DomainEvent, risk_ids[1])) == {
+                "selected": 1,
+                "assigned": 0,
+                "reminders": 0,
+                "exceptions": 0,
+            }
+        with database.transaction() as session:
+            task = session.get_one(WorkTask, executable.task_id)
+            assert (
+                task.assignee_id == admin_id
+                and task.assignment_locked
+                and task.status == "In Progress"
+            )
+            ticket_model = session.get_one(Ticket, executable.ticket_id)
+            assert ticket_model.sla_snapshot == sla_snapshot
+            ticket_model.version += 1
+        with database.session() as session:
+            assert (
+                handle(session, session.get_one(DomainEvent, risk_ids[0]))["selected"] == 0
+            )
+    
+        with TestClient(app, base_url=ORIGIN) as technician:
+            candidate_id, _ = actor(database, technician, "TECHNICIAN")
+        with database.transaction() as session:
+            task = session.get_one(WorkTask, executable.task_id)
+            task.status = "Ready"
+            task.assignment_locked = False
+            session.add(
+                TeamMember(team_id=task.team_id, account_id=candidate_id, active=True)
+            )
+            session.add(WorkforceSkills(account_id=candidate_id, version=1))
+            session.flush()
+            session.add(
+                CalendarDay(
+                    account_id=candidate_id,
+                    local_date=date(2026, 11, 25),
+                    workforce_version=1,
+                    holiday=False,
+                    budget_minutes=60,
+                    intervals=[slot.model_dump(mode="json")],
+                )
+            )
+            profile = session.get_one(WorkforceSkills, admin_id)
+            profile.version += 1
+            session.add(
+                WorkforceAbsence(
+                    id=uuid4(),
+                    account_id=admin_id,
+                    workforce_version=profile.version,
+                    starts_at=slot.starts_at,
+                    ends_at=slot.ends_at,
+                )
+            )
+            event_id = enqueue_event(
+                session,
+                actor=Actor("user", admin_id),
+                target=Target("workforce", admin_id),
+                event_type="availability.changed",
+                schema_version=1,
+                aggregate_version=profile.version,
+                handlers=("workforce.affected_work",),
+                correlation_id=uuid4(),
+                clock=lambda: now,
+            )
+    
+        assert proposal_intents == []
+        generate_guarded = live_generator(database, lambda: now) or rank
+    
+        async def revoke_during_proposal(_: UUID, request: ProviderInput) -&gt; ProviderResult:
+            with database.transaction() as session:
+                session.get_one(AutomationPolicy, executable.policy_id).enabled = False
+            response = await generate_guarded(request)
+            assert response.status == "succeeded"
+            return response
+    
+        guarded = affected_work_handler(
+            database, lambda: now, generate=revoke_during_proposal
+        )
+        with database.session() as session:
+            denied_effect = guarded(session, session.get_one(DomainEvent, event_id))
+            assert denied_effect["assigned"] == 0
+            assert session.get_one(WorkTask, executable.task_id).assignee_id == admin_id
+            assert (
+                session.get_one(Ticket, executable.ticket_id).sla_snapshot == sla_snapshot
+            )
+        with database.transaction() as session:
+            session.get_one(AutomationPolicy, executable.policy_id).enabled = True
+        with database.session() as session:
+            result = handle(session, session.get_one(DomainEvent, event_id))
+            assert result["assigned"] == 1
+            assert session.get_one(WorkTask, executable.task_id).assignee_id == candidate_id
+            assert handle(session, session.get_one(DomainEvent, event_id))["assigned"] == 0
+            assert len(proposal_intents) == 1
+            assignment_event = session.scalars(
+                select(DomainEvent).where(
+                    DomainEvent.causation_id == event_id,
+                    DomainEvent.aggregate_id == executable.task_id,
+                )
+            ).first()
+            assert assignment_event is not None
+    
+        # The same assignee can still be feasible in another slot after a partial absence.
+        # Keeping the old invalid reservation would silently leave the task in conflict.
+        with database.transaction() as session:
+            partial_task = session.get_one(WorkTask, executable.task_id)
+            previous_version = partial_task.version
+            profile = session.get_one(WorkforceSkills, candidate_id)
+            profile.version += 1
+            session.add(CalendarDay(
+                account_id=candidate_id, local_date=date(2026, 11, 25),
+                workforce_version=profile.version, holiday=False, budget_minutes=60,
+                intervals=[{"starts_at": slot.starts_at.isoformat(), "ends_at": partial_task.ends_at.isoformat()}],
+            ))
+            session.add(WorkforceAbsence(
+                id=uuid4(), account_id=candidate_id, workforce_version=profile.version,
+                starts_at=slot.starts_at, ends_at=slot.starts_at + timedelta(minutes=10),
+            ))
+            partial_event = enqueue_event(
+                session, actor=Actor("user", admin_id), target=Target("workforce", candidate_id),
+                event_type="availability.changed", schema_version=1, aggregate_version=profile.version,
+                handlers=("workforce.affected_work",), correlation_id=uuid4(), clock=lambda: now,
+            )
+        with database.session() as session:
+            assert handle(session, session.get_one(DomainEvent, partial_event))["assigned"] == 1
+            adjusted = session.get_one(WorkTask, executable.task_id)
+            assert adjusted.assignee_id == candidate_id and adjusted.version == previous_version + 1
+            allocations = list(session.scalars(select(TaskAllocation).where(
+                TaskAllocation.task_id == adjusted.id, TaskAllocation.released_at.is_(None),
+            )))
+            assert allocations and min(row.starts_at for row in allocations) &gt;= slot.starts_at + timedelta(minutes=10)
+            assert handle(session, session.get_one(DomainEvent, partial_event))["assigned"] == 0
+    
+        import os
+        import time
+    
+        from celery import Celery
+        from celery.contrib.testing.worker import start_worker
+    
+        from app.workers.runtime import app as runtime
+        from app.workers.transport import Consumer, bind_delivery
+    
+        redis_url = os.getenv("ITOH_TEST_REDIS_URL")
+        if redis_url:
+            with database.transaction() as session:
+                transport_ticket = session.get_one(Ticket, executable.ticket_id)
+                transport_event = enqueue_event(
+                    session,
+                    actor=Actor("user", admin_id),
+                    target=Target("ticket", transport_ticket.id),
+                    event_type="ticket.priority_changed",
+                    schema_version=1,
+                    aggregate_version=transport_ticket.version,
+                    handlers=("automation.affected_work",),
+                    correlation_id=uuid4(),
+                    clock=lambda: now,
+                )
+            with Celery("wf09-test", broker=redis_url) as worker:
+                worker.conf.update(
+                    task_queues=runtime.conf.task_queues,
+                    task_default_queue="sla",
+                    task_create_missing_queues=False,
+                    task_ignore_result=True,
+                    broker_transport_options={"global_keyprefix": f"wf09-{uuid4()}:"},
+                )
+                bind_delivery(
+                    worker,
+                    lambda: database,
+                    {"automation.affected_work": Consumer("sla", handle)},
+                )
+&gt;               with start_worker(worker, perform_ping_check=False, queues=["sla"]):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_exception_proposals.py:884: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\congm\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\celery\contrib\testing\worker.py:121: in start_worker
+    with _start_worker_thread(app,
+C:\Users\congm\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\celery\contrib\testing\worker.py:159: in _start_worker_thread
+    conn.default_channel.queue_declare
+    ^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\kombu\connection.py:1053: in default_channel
+    self._ensure_connection(**conn_opts)
+.venv-qa01\Lib\site-packages\kombu\connection.py:521: in _ensure_connection
+    with ctx():
+         ^^^^^
+C:\Users\congm\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:162: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;Connection: redis://:**@172.28.127.208:56433/0 at 0x276004bc050&gt;
+ConnectionError = &lt;class 'kombu.exceptions.OperationalError'&gt;
+ChannelError = &lt;class 'kombu.exceptions.OperationalError'&gt;
+
+    @contextmanager
+    def _reraise_as_library_errors(
+            self,
+            ConnectionError=exceptions.OperationalError,
+            ChannelError=exceptions.OperationalError):
+        try:
+            yield
+        except (ConnectionError, ChannelError):
+            raise
+        except self.recoverable_connection_errors as exc:
+&gt;           raise ConnectionError(str(exc)) from exc
+E           kombu.exceptions.OperationalError: Error 13 connecting to 172.28.127.208:56433. An attempt was made to access a socket in a way forbidden by its access permissions.
+
+.venv-qa01\Lib\site-packages\kombu\connection.py:539: OperationalError</failure></testcase><testcase classname="tests.test_automation_policies" name="test_policy_requires_live_grant" time="1.353" /><testcase classname="tests.test_automation_policies" name="test_reminder_rechecks_recipient_and_cadence" time="1.518" /><testcase classname="tests.test_automation_runs" name="test_runs_are_scoped_and_project_only_safe_provenance" time="1.004" /><testcase classname="tests.test_automation_runs" name="test_recovery_requires_live_scope_and_preserves_existing_intent" time="1.520" /><testcase classname="tests.test_outbox_delivery" name="test_leased_delivery_replays_committed_effect_and_preserves_newer_version" time="0.637" /><testcase classname="tests.test_outbox_delivery" name="test_broker_outage_recovery_and_dead_letter" time="1.023" /><testcase classname="tests.test_outbox_delivery" name="test_celery_recovers_after_broker_unavailable" time="1.618"><failure message="kombu.exceptions.OperationalError: Error 13 connecting to 172.28.127.208:56433. An attempt was made to access a socket in a way forbidden by its access permissions.">self = &lt;kombu.transport.redis.Transport object at 0x0000027603C2E210&gt;
+connection = &lt;kombu.transport.redis.Transport object at 0x0000027603C2E210&gt;
+
+    def create_channel(self, connection):
+        try:
+&gt;           return self._avail_channels.pop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           IndexError: pop from empty list
+
+.venv-qa01\Lib\site-packages\kombu\transport\virtual\base.py:961: IndexError
+
+During handling of the above exception, another exception occurred:
+
+self = &lt;kombu.transport.redis.Connection(host=172.28.127.208,port=56433,db=0)&gt;
+check_health = True, retry_socket_connect = False
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        # Track actual retry attempts for error reporting
+        actual_retry_attempts = [0]
+    
+        def failure_callback(error, failure_count):
+            actual_retry_attempts[0] = failure_count
+            self.disconnect(error=error, failure_count=failure_count)
+    
+        try:
+            if retry_socket_connect:
+                sock = self.retry.call_with_retry(
+                    self._connect,
+                    failure_callback,
+                    with_failure_count=True,
+                )
+            else:
+&gt;               sock = self._connect()
+                       ^^^^^^^^^^^^^^^
+
+.venv-qa01\Lib\site-packages\redis\connection.py:1314: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv-qa01\Lib\site-packages\redis\connection.py:2055: in _connect
+    raise err
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;kombu.transport.redis.Connection(host=172.28.127.208,port=56433,db=0)&gt;
+
+    def _connect(self):
+        "Create a TCP socket connection"
+        # we want to mimic what socket.create_connection does to support
+        # ipv4/ipv6, but we want to set options prior to calling
+        # socket.connect()
+    
+        # Last caught connection error.
+        # Re-thrown if we are unable to connect to any of the options returned
+        # by getaddrinfo.
+        # Note that we must clear this variable before returning - otherwise,
+        # a caught err's traceback points to this frame, which points to err.
+        # Clearing this lets refcounting reclaim the exception immediately
+        # without deferring to the python garbage collector.
+        err = None
+    
+        for res in socket.getaddrinfo(
+            self.host, self.port, self.socket_type, socket.SOCK_STREAM
+        ):
+            family, socktype, proto, canonname, socket_address = res
+            sock = None
+            try:
+                sock = socket.socket(family, socktype, proto)
+                # TCP_NODELAY
+                sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+    
+                # TCP_KEEPALIVE
+                if self.socket_keepalive:
+                    sock.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
+                    for k, v in self.socket_keepalive_options.items():
+                        sock.setsockopt(socket.IPPROTO_TCP, k, v)
+    
+                # set the socket_connect_timeout before we connect
+                sock.settimeout(self.socket_connect_timeout)
+    
+                # connect
+&gt;               sock.connect(socket_address)
+E               PermissionError: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+
+.venv-qa01\Lib\site-packages\redis\connection.py:2034: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;Connection: redis://:**@172.28.127.208:56433/0 at 0x2767c9143e0&gt;
+ConnectionError = &lt;class 'kombu.exceptions.OperationalError'&gt;
+ChannelError = &lt;class 'kombu.exceptions.OperationalError'&gt;
+
+    @contextmanager
+    def _reraise_as_library_errors(
+            self,
+            ConnectionError=exceptions.OperationalError,
+            ChannelError=exceptions.OperationalError):
+        try:
+&gt;           yield
+
+.venv-qa01\Lib\site-packages\kombu\connection.py:535: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv-qa01\Lib\site-packages\kombu\connection.py:522: in _ensure_connection
+    return retry_over_time(
+.venv-qa01\Lib\site-packages\kombu\utils\functional.py:331: in retry_over_time
+    return fun(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\kombu\connection.py:1034: in _connection_factory
+    self._connection = self._establish_connection()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\kombu\connection.py:956: in _establish_connection
+    conn = self.transport.establish_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\kombu\transport\virtual\base.py:985: in establish_connection
+    self._avail_channels.append(self.create_channel(self))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\kombu\transport\virtual\base.py:963: in create_channel
+    channel = self.Channel(connection)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\kombu\transport\redis.py:1201: in __init__
+    self.client.ping()
+.venv-qa01\Lib\site-packages\redis\commands\core.py:2118: in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\kombu\transport\redis.py:375: in execute_command
+    return super().execute_command(*self._prefix_args(args), **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\redis\client.py:957: in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\redis\client.py:963: in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\redis\utils.py:377: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\redis\connection.py:4361: in get_connection
+    self.ensure_connection(connection)
+.venv-qa01\Lib\site-packages\redis\connection.py:4378: in ensure_connection
+    connection.connect()
+.venv-qa01\Lib\site-packages\redis\connection.py:1287: in connect
+    self.retry.call_with_retry(
+.venv-qa01\Lib\site-packages\redis\retry.py:162: in call_with_retry
+    raise error
+.venv-qa01\Lib\site-packages\redis\retry.py:142: in call_with_retry
+    return do()
+           ^^^^
+.venv-qa01\Lib\site-packages\redis\connection.py:1288: in &lt;lambda&gt;
+    lambda: self.connect_check_health(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;kombu.transport.redis.Connection(host=172.28.127.208,port=56433,db=0)&gt;
+check_health = True, retry_socket_connect = False
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        # Track actual retry attempts for error reporting
+        actual_retry_attempts = [0]
+    
+        def failure_callback(error, failure_count):
+            actual_retry_attempts[0] = failure_count
+            self.disconnect(error=error, failure_count=failure_count)
+    
+        try:
+            if retry_socket_connect:
+                sock = self.retry.call_with_retry(
+                    self._connect,
+                    failure_callback,
+                    with_failure_count=True,
+                )
+            else:
+                sock = self._connect()
+        except socket.timeout:
+            e = TimeoutError("Timeout connecting to server")
+            record_error_count(
+                server_address=self.host,
+                server_port=self.port,
+                network_peer_address=self.host,
+                network_peer_port=self.port,
+                error_type=e,
+                retry_attempts=actual_retry_attempts[0],
+            )
+            raise e
+        except OSError as e:
+            conn_error = ConnectionError(self._error_message(e))
+            record_error_count(
+                server_address=getattr(self, "host", None),
+                server_port=getattr(self, "port", None),
+                network_peer_address=getattr(self, "host", None),
+                network_peer_port=getattr(self, "port", None),
+                error_type=conn_error,
+                retry_attempts=actual_retry_attempts[0],
+            )
+            # Preserve the original OSError (with its errno) as the cause so
+            # the retry policy can tell unrecoverable failures apart. Clear the
+            # local afterwards so its traceback does not form a reference cycle
+            # with this frame.
+            try:
+&gt;               raise conn_error from e
+E               redis.exceptions.ConnectionError: Error 13 connecting to 172.28.127.208:56433. An attempt was made to access a socket in a way forbidden by its access permissions.
+
+.venv-qa01\Lib\site-packages\redis\connection.py:1341: ConnectionError
+
+The above exception was the direct cause of the following exception:
+
+database = &lt;app.infrastructure.database.Database object at 0x0000027679D7F410&gt;
+
+    def test_celery_recovers_after_broker_unavailable(database: Database) -&gt; None:
+        import os
+        import time
+        from datetime import UTC, datetime
+    
+        from celery import Celery
+        from celery.contrib.testing.worker import start_worker
+    
+        from app.workers.runtime import app as runtime
+        from app.workers.transport import Consumer, bind_delivery
+    
+        redis_url = os.getenv("ITOH_TEST_REDIS_URL")
+        if redis_url is None:
+            pytest.skip("Set ITOH_TEST_REDIS_URL to isolated Redis.")
+    
+        prefix = f"wf05-{uuid4()}:"
+    
+        def make_worker(broker: str) -&gt; Celery:
+            worker = Celery("outbox-test", broker=broker)
+            worker.conf.update(
+                task_queues=runtime.conf.task_queues,
+                task_default_queue="sla",
+                task_create_missing_queues=False,
+                task_ignore_result=True,
+                broker_transport_options={
+                    "max_retries": 0,
+                    "socket_connect_timeout": 1,
+                    "global_keyprefix": prefix,
+                },
+            )
+            bind_delivery(
+                worker,
+                lambda: database,
+                {
+                    PURPOSE: Consumer(
+                        "index", lambda session, event: {"version": event.aggregate_version}
+                    )
+                },
+            )
+            return worker
+    
+        enqueue(database, uuid4(), 4)
+        with make_worker("redis://127.0.0.1:1/0") as unavailable:
+            unavailable.tasks["itoh.outbox.dispatch"]()
+        with database.transaction() as session:
+            row = session.scalars(select(OutboxDelivery)).one()
+            assert row.failure_code == "broker_unavailable"
+            assert row.delivered_at is None
+            row.available_at = datetime.now(UTC) - timedelta(seconds=1)
+        with (
+            make_worker(redis_url) as recovered,
+&gt;           start_worker(recovered, perform_ping_check=False, queues=["index"]),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ):
+
+tests\test_outbox_delivery.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\congm\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\celery\contrib\testing\worker.py:121: in start_worker
+    with _start_worker_thread(app,
+C:\Users\congm\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\celery\contrib\testing\worker.py:159: in _start_worker_thread
+    conn.default_channel.queue_declare
+    ^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\kombu\connection.py:1053: in default_channel
+    self._ensure_connection(**conn_opts)
+.venv-qa01\Lib\site-packages\kombu\connection.py:521: in _ensure_connection
+    with ctx():
+         ^^^^^
+C:\Users\congm\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:162: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;Connection: redis://:**@172.28.127.208:56433/0 at 0x2767c9143e0&gt;
+ConnectionError = &lt;class 'kombu.exceptions.OperationalError'&gt;
+ChannelError = &lt;class 'kombu.exceptions.OperationalError'&gt;
+
+    @contextmanager
+    def _reraise_as_library_errors(
+            self,
+            ConnectionError=exceptions.OperationalError,
+            ChannelError=exceptions.OperationalError):
+        try:
+            yield
+        except (ConnectionError, ChannelError):
+            raise
+        except self.recoverable_connection_errors as exc:
+&gt;           raise ConnectionError(str(exc)) from exc
+E           kombu.exceptions.OperationalError: Error 13 connecting to 172.28.127.208:56433. An attempt was made to access a socket in a way forbidden by its access permissions.
+
+.venv-qa01\Lib\site-packages\kombu\connection.py:539: OperationalError</failure></testcase><testcase classname="tests.test_outbox_delivery" name="test_health_distinguishes_broker_and_core_database" time="3.258" /><testcase classname="tests.test_int05_read_boundaries" name="test_availability_and_management_discovery_do_not_grant_content" time="1.447" /><testcase classname="tests.test_usage_report" name="test_usage_report_reconciles_shared_ledger_and_missing_usage" time="1.143" /><testcase classname="tests.test_coordination_reports" name="test_coordination_reports_reconcile_current_and_committed_sources" time="2.396" /></testsuite></testsuites>
