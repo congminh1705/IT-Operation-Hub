@@ -24594,3 +24594,76 @@ Exact reproduction commands and environment boundaries: [QA-02.01](../evidence/Q
 
 - Verify hosted final-source full regression and save actual CI evidence;then joint PO review of QA-03;do not start QA-04.
 - No DONE or Parent PR before PO acceptance; no QA-04 implementation.
+
+<a id="task-qa-03-01-attempt-02"></a>
+
+### QA-03.01 — Attempt 02 — 2026-12-12T00:13:25+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-03.01/attempt-02
+- Task: [task specification](../tasks/QA-03.01.md)
+- Parent / phase: QA-03 / D
+- Executor: Codex
+- Started at / ended at: 2026-12-12T00:13:25+07:00; session handoff timestamp, underlying command times in logs.
+- State before / after: review / review
+- Previous attempt / correction: [Initial QA-03.01 report](#task-qa-03-01-attempt-01); supplemental contrast evidence,earlier findings preserved.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: whole Parent QA-03, sequential child verification.
+- Delivered this attempt: Retained18 native browser passes and71 axe audits with0 violations. Supplemental native browser capture1 pass9.3s;29 representative previously unresolved text paints pass measured contrast (minimum ordinary4.758:1;sidebar5.427:1),one decorative icon N/A. Login/design unchanged;temporary spec removed. CI48829398217 success for34bdddd;final full-Parent CI pending separately.
+- Incomplete scope / deviations: No known unaddressed defect in exercised journeys. Axe raw incomplete flags remain unmodified;29 representative painted text samples supplement them on selected login/sidebar/empty-work states,not all pixels/states or a full WCAG certification. No physical device/screen-reader certification;zoom200% is CSS layout zoom plus320px reflow. PO verdict pending.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| docs/implementation/evidence/QA-03.01/manual-contrast.spec.ts;manual-contrast.log | Executed capture recipe and actual log | Reproduce supplementary browser assessment |
+| docs/implementation/evidence/QA-03.01/contrast/ | Original painted crops,computed paint metadata,stdlib measure.py,measurements.json | Quantified check for selected axe-incomplete cases |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Owned Parent criterion | Task scope exercised on actual application/environment | Retained18 native browser passes and71 axe audits with0 violations. Supplemental native browser capture1 pass9.3s;29 representative previously unresolved text paints pass measured contrast (minimum ordinary4.758:1;sidebar5.427:1),one decorative icon N/A. Login/design unchanged;temporary spec removed. CI48829398217 success for34bdddd;final full-Parent CI pending separately. | pass for executed scope; limits below | [Evidence](../evidence/QA-03.01/) |
+| Phase/design boundary | Preserve approved UI; no production certification | Scoped changes and synthetic data only | pass | Source diff and evidence |
+| PO acceptance | Explicit PO verdict before DONE | Not yet given | not-run/pending | Board review |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Root/src/backend | Copy evidence manual-contrast.spec.ts to src/frontend/e2e/real-qa03-contrast-temp.spec.ts;native real_auth_browser.py on that spec;remove temporary copy | Capture actual background for gradient/pseudo/obscured text |1 passed9.3s;30 actual/background crop pairs+paint.json | pass |
+| Root | python docs/implementation/evidence/QA-03.01/contrast/measure.py | Resolve sampled contrast without asserting axe can do it |29 text pass,1 decorative N/A;raw measurements and calculation source retained | pass |
+| GitHub | CI48829398217 on34bdddd | Frozen source verification | SUCCESS;expanded final-source run tracked in QA-03.03 | pass |
+
+#### 6. Review
+
+- Type / reviewer: agent self-review and browser evidence inspection; not independent certification or PO acceptance.
+- Findings / resolution: Collected rendered element crops with/without text fill (temporary screenshot styling only),computed foreground and text rectangles. Standard-library PNG decoding/sRGB luminance computes conservative minimum background contrast under text rectangles. All measured ancestor opacities1;29 text samples pass their3:1 large/4.5:1 ordinary thresholds;one aria-hidden decorative icon not applicable. No UI source modified. Agent inspected actual mobile/zoom/dependency views and current HTML reference;not an independent WCAG certificate.
+
+#### 7. Remaining blockers and decisions
+
+- No known unaddressed defect in exercised journeys. Axe raw incomplete flags remain unmodified;29 representative painted text samples supplement them on selected login/sidebar/empty-work states,not all pixels/states or a full WCAG certification. No physical device/screen-reader certification;zoom200% is CSS layout zoom plus320px reflow. PO verdict pending.
+- QA-04/QA-05 and production gates are not accepted by this task.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/QA-03.01.md#6-evidence-and-handoff)
+- Logs/screenshots/measurements: [evidence directory](../evidence/QA-03.01/).
+- Git: branch phase-d/qa-03-accessibility-performance, baseline63ddeb5 after PR98 verified merged; separate child commit follows this report, remote SHA verified after push.
+- No persistent new DEMO server/accounts; native browser uses localhost3101/API8101 and random-password synthetic accounts, isolated schemas dropped after run.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated with this report.
+- Execution-board: QA-03.01 review, Owner PO; Parent EPIC_IN_PROGRESS.
+- Current-context: latest result and this anchor updated.
+- Historical records unchanged; no separate report Markdown.
+
+#### 10. Next step
+
+- Finish final hosted QA-03 regression and consolidated Parent handoff;QA-03.02/03 already review,do not start QA-04.
+- No DONE or Parent PR before PO acceptance; no QA-04 implementation.
