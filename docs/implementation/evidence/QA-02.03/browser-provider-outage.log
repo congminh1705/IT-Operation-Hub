@@ -1,0 +1,18 @@
+.venv-qa01/Scripts/python.exe : [WebServer] (node:4372) Warning: The 'NO_COLOR' env is ignored due to the
+'FORCE_COLOR' env being set.
+At line:2 char:912
++ ... ipts.json'; .venv-qa01/Scripts/python.exe tests/real_auth_browser.py  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:18880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ok 1 e2e\real-assistant-citations.spec.ts:31:1 › native citations, unknown replay, revoked source, provider outage and human composer (7.3s)
+
+  1 passed (9.4s)

@@ -1,0 +1,167 @@
+E.....                                                                   [100%]
+=================================== ERRORS ====================================
+______ ERROR at setup of test_native_core_with_ai_and_broker_unavailable ______
+
+self = <redis.connection.Connection(host=127.0.0.1,port=1,db=0)>
+check_health = True, retry_socket_connect = False
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        # Track actual retry attempts for error reporting
+        actual_retry_attempts = [0]
+
+        def failure_callback(error, failure_count):
+            actual_retry_attempts[0] = failure_count
+            self.disconnect(error=error, failure_count=failure_count)
+
+        try:
+            if retry_socket_connect:
+                sock = self.retry.call_with_retry(
+                    self._connect,
+                    failure_callback,
+                    with_failure_count=True,
+                )
+            else:
+>               sock = self._connect()
+                       ^^^^^^^^^^^^^^^
+
+.venv-qa01\Lib\site-packages\redis\connection.py:1314:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv-qa01\Lib\site-packages\redis\connection.py:2055: in _connect
+    raise err
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <redis.connection.Connection(host=127.0.0.1,port=1,db=0)>
+
+    def _connect(self):
+        "Create a TCP socket connection"
+        # we want to mimic what socket.create_connection does to support
+        # ipv4/ipv6, but we want to set options prior to calling
+        # socket.connect()
+
+        # Last caught connection error.
+        # Re-thrown if we are unable to connect to any of the options returned
+        # by getaddrinfo.
+        # Note that we must clear this variable before returning - otherwise,
+        # a caught err's traceback points to this frame, which points to err.
+        # Clearing this lets refcounting reclaim the exception immediately
+        # without deferring to the python garbage collector.
+        err = None
+
+        for res in socket.getaddrinfo(
+            self.host, self.port, self.socket_type, socket.SOCK_STREAM
+        ):
+            family, socktype, proto, canonname, socket_address = res
+            sock = None
+            try:
+                sock = socket.socket(family, socktype, proto)
+                # TCP_NODELAY
+                sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+
+                # TCP_KEEPALIVE
+                if self.socket_keepalive:
+                    sock.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
+                    for k, v in self.socket_keepalive_options.items():
+                        sock.setsockopt(socket.IPPROTO_TCP, k, v)
+
+                # set the socket_connect_timeout before we connect
+                sock.settimeout(self.socket_connect_timeout)
+
+                # connect
+>               sock.connect(socket_address)
+E               TimeoutError: timed out
+
+.venv-qa01\Lib\site-packages\redis\connection.py:2034: TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001CFE2BA35C0>
+
+    @pytest.fixture(autouse=True)
+    def unavailable_broker(monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setenv("ITOH_REDIS_URL", "redis://127.0.0.1:1/0")
+        broker = Redis(host="127.0.0.1", port=1, socket_connect_timeout=0.2,
+                       socket_timeout=0.2, retry_on_timeout=False)
+        try:
+            with pytest.raises(RedisConnectionError):
+>               broker.ping()
+
+tests\test_qa02_core_continuity.py:19:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv-qa01\Lib\site-packages\redis\commands\core.py:2118: in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\redis\client.py:957: in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\redis\client.py:963: in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\redis\utils.py:377: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv-qa01\Lib\site-packages\redis\connection.py:4361: in get_connection
+    self.ensure_connection(connection)
+.venv-qa01\Lib\site-packages\redis\connection.py:4378: in ensure_connection
+    connection.connect()
+.venv-qa01\Lib\site-packages\redis\connection.py:1287: in connect
+    self.retry.call_with_retry(
+.venv-qa01\Lib\site-packages\redis\retry.py:162: in call_with_retry
+    raise error
+.venv-qa01\Lib\site-packages\redis\retry.py:142: in call_with_retry
+    return do()
+           ^^^^
+.venv-qa01\Lib\site-packages\redis\connection.py:1288: in <lambda>
+    lambda: self.connect_check_health(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <redis.connection.Connection(host=127.0.0.1,port=1,db=0)>
+check_health = True, retry_socket_connect = False
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        # Track actual retry attempts for error reporting
+        actual_retry_attempts = [0]
+
+        def failure_callback(error, failure_count):
+            actual_retry_attempts[0] = failure_count
+            self.disconnect(error=error, failure_count=failure_count)
+
+        try:
+            if retry_socket_connect:
+                sock = self.retry.call_with_retry(
+                    self._connect,
+                    failure_callback,
+                    with_failure_count=True,
+                )
+            else:
+                sock = self._connect()
+        except socket.timeout:
+            e = TimeoutError("Timeout connecting to server")
+            record_error_count(
+                server_address=self.host,
+                server_port=self.port,
+                network_peer_address=self.host,
+                network_peer_port=self.port,
+                error_type=e,
+                retry_attempts=actual_retry_attempts[0],
+            )
+>           raise e
+E           redis.exceptions.TimeoutError: Timeout connecting to server
+
+.venv-qa01\Lib\site-packages\redis\connection.py:1325: TimeoutError
+============================== warnings summary ===============================
+tests/test_qa02_core_continuity.py::test_native_core_with_ai_and_broker_unavailable
+  D:\IT-Operation-Hub\src\backend\tests\test_qa02_core_continuity.py:15: DeprecationWarning: Call to '__init__' function with deprecated usage of input argument/s 'retry_on_timeout'. (TimeoutError is included by default.) -- Deprecated since version 6.0.0.
+    broker = Redis(host="127.0.0.1", port=1, socket_connect_timeout=0.2,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+ERROR tests/test_qa02_core_continuity.py::test_native_core_with_ai_and_broker_unavailable
+5 passed, 1 warning, 1 error in 14.66s

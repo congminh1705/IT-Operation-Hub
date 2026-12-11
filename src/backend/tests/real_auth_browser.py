@@ -293,10 +293,11 @@ def run() -> int:
                     ],
                 }
             evidence_db.engine.dispose()
-            target = (
-                BACKEND.parents[1]
-                / "docs/implementation/evidence/INT-05.03/provider-receipts.json"
-            )
+            target = Path(os.environ.get(
+                "ITOH_REAL_E2E_RECEIPTS",
+                str(BACKEND.parents[1]
+                    / "docs/implementation/evidence/INT-05.03/provider-receipts.json"),
+            ))
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
         return result

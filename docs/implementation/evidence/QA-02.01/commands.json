@@ -1,0 +1,23 @@
+[
+  {
+    "working_directory": "src/backend",
+    "command": ".venv-qa01/Scripts/python.exe -m pytest tests/test_ticket_lifecycle.py tests/test_asset_catalog.py tests/test_knowledge_sources.py tests/test_scoped_audit.py tests/test_notifications.py -q --junitxml=../../docs/implementation/evidence/QA-02.01/audience-junit.xml",
+    "artifact": "audience-junit.xml",
+    "database": "isolated PostgreSQL schemas;localPG55433",
+    "provider": "synthetic,no external calls"
+  },
+  {
+    "working_directory": "src/backend",
+    "command": ".venv-qa01/Scripts/python.exe -m pytest tests/test_auth_login.py tests/test_organization.py tests/test_ticket_reads.py tests/test_attachment_api.py tests/test_private_assistant.py tests/test_knowledge_vectors.py tests/test_assistant_scoped_reads.py tests/test_assistant_ticket_actions.py tests/test_assistant_task_actions.py tests/test_int05_read_boundaries.py -q --junitxml=../../docs/implementation/evidence/QA-02.01/authorization-junit.xml",
+    "artifact": "authorization-junit.xml",
+    "database": "isolated PostgreSQL schemas;localPG55433",
+    "provider": "synthetic,no external calls"
+  },
+  {
+    "working_directory": "src/backend",
+    "command": ".venv-qa01/Scripts/python.exe -m pytest tests/test_notifications.py -q --junitxml=../../docs/implementation/evidence/QA-02.01/notifications-junit.xml",
+    "artifact": "notifications-junit.xml",
+    "database": "isolated PostgreSQL schemas;localPG55433",
+    "provider": "synthetic,no external calls"
+  }
+]

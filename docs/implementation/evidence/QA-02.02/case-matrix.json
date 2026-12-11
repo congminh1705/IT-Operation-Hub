@@ -1,0 +1,100 @@
+[
+  {
+    "class": "tests.test_manual_allocation",
+    "name": "test_manual_capacity_concurrency_and_progress_revalidation",
+    "outcome": "pass",
+    "artifact": "concurrency-junit.xml",
+    "criterion": "Two-session capacity/claim/asset issue;approval revalidation;outbox/broker recovery;actual Linux SIGKILL;provider/budget failure"
+  },
+  {
+    "class": "tests.test_manual_allocation",
+    "name": "test_multiday_preview_and_concurrent_calendar_edit",
+    "outcome": "pass",
+    "artifact": "concurrency-junit.xml",
+    "criterion": "Two-session capacity/claim/asset issue;approval revalidation;outbox/broker recovery;actual Linux SIGKILL;provider/budget failure"
+  },
+  {
+    "class": "tests.test_asset_lifecycle",
+    "name": "test_asset_lifecycle_and_ticket_gate",
+    "outcome": "pass",
+    "artifact": "concurrency-junit.xml",
+    "criterion": "Two-session capacity/claim/asset issue;approval revalidation;outbox/broker recovery;actual Linux SIGKILL;provider/budget failure"
+  },
+  {
+    "class": "tests.test_ticket_assignment",
+    "name": "test_management_assigns_and_transfers_without_resetting_sla",
+    "outcome": "pass",
+    "artifact": "concurrency-junit.xml",
+    "criterion": "Two-session capacity/claim/asset issue;approval revalidation;outbox/broker recovery;actual Linux SIGKILL;provider/budget failure"
+  },
+  {
+    "class": "tests.test_ticket_assignment",
+    "name": "test_claim_and_start_check_current_actor_version_and_sla",
+    "outcome": "pass",
+    "artifact": "concurrency-junit.xml",
+    "criterion": "Two-session capacity/claim/asset issue;approval revalidation;outbox/broker recovery;actual Linux SIGKILL;provider/budget failure"
+  },
+  {
+    "class": "tests.test_exception_proposals",
+    "name": "test_exception_snapshot_persists_only_structured_current_evidence",
+    "outcome": "pass",
+    "artifact": "concurrency-junit.xml",
+    "criterion": "Two-session capacity/claim/asset issue;approval revalidation;outbox/broker recovery;actual Linux SIGKILL;provider/budget failure"
+  },
+  {
+    "class": "tests.test_outbox_delivery",
+    "name": "test_leased_delivery_replays_committed_effect_and_preserves_newer_version",
+    "outcome": "pass",
+    "artifact": "concurrency-junit.xml",
+    "criterion": "Two-session capacity/claim/asset issue;approval revalidation;outbox/broker recovery;actual Linux SIGKILL;provider/budget failure"
+  },
+  {
+    "class": "tests.test_outbox_delivery",
+    "name": "test_broker_outage_recovery_and_dead_letter",
+    "outcome": "pass",
+    "artifact": "concurrency-junit.xml",
+    "criterion": "Two-session capacity/claim/asset issue;approval revalidation;outbox/broker recovery;actual Linux SIGKILL;provider/budget failure"
+  },
+  {
+    "class": "tests.test_outbox_delivery",
+    "name": "test_celery_recovers_after_broker_unavailable",
+    "outcome": "pass",
+    "artifact": "concurrency-junit.xml",
+    "criterion": "Two-session capacity/claim/asset issue;approval revalidation;outbox/broker recovery;actual Linux SIGKILL;provider/budget failure"
+  },
+  {
+    "class": "tests.test_outbox_delivery",
+    "name": "test_health_distinguishes_broker_and_core_database",
+    "outcome": "pass",
+    "artifact": "concurrency-junit.xml",
+    "criterion": "Two-session capacity/claim/asset issue;approval revalidation;outbox/broker recovery;actual Linux SIGKILL;provider/budget failure"
+  },
+  {
+    "class": "tests.test_outbox_linux_crash",
+    "name": "test_worker_sigkill_after_commit_before_ack",
+    "outcome": "pass",
+    "artifact": "concurrency-junit.xml",
+    "criterion": "Two-session capacity/claim/asset issue;approval revalidation;outbox/broker recovery;actual Linux SIGKILL;provider/budget failure"
+  },
+  {
+    "class": "tests.test_provider_budget",
+    "name": "test_provider_rejects_invalid_refusal_and_timeout",
+    "outcome": "pass",
+    "artifact": "concurrency-junit.xml",
+    "criterion": "Two-session capacity/claim/asset issue;approval revalidation;outbox/broker recovery;actual Linux SIGKILL;provider/budget failure"
+  },
+  {
+    "class": "tests.test_provider_budget",
+    "name": "test_atomic_shared_budget_keeps_unknown_charge",
+    "outcome": "pass",
+    "artifact": "concurrency-junit.xml",
+    "criterion": "Two-session capacity/claim/asset issue;approval revalidation;outbox/broker recovery;actual Linux SIGKILL;provider/budget failure"
+  },
+  {
+    "class": "tests.test_provider_budget",
+    "name": "test_provider_execution_settles_usage_and_preserves_timeout_and_cancel",
+    "outcome": "pass",
+    "artifact": "concurrency-junit.xml",
+    "criterion": "Two-session capacity/claim/asset issue;approval revalidation;outbox/broker recovery;actual Linux SIGKILL;provider/budget failure"
+  }
+]

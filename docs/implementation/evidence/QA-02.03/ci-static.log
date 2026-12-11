@@ -1,0 +1,25 @@
+﻿2026-12-11T15:54:58.1180165Z ##[group]Run uv run --frozen ruff check .
+2026-12-11T15:54:58.1180895Z [36;1muv run --frozen ruff check .[0m
+2026-12-11T15:54:58.1181251Z [36;1muv run --frozen mypy app tests[0m
+2026-12-11T15:54:58.1181624Z [36;1muv build --no-build-isolation[0m
+2026-12-11T15:54:58.1238886Z shell: /usr/bin/bash -e {0}
+2026-12-11T15:54:58.1239069Z env:
+2026-12-11T15:54:58.1239498Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T15:54:58.1239699Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T15:54:58.1239870Z   ITOH_AUTH_MODE: real
+2026-12-11T15:54:58.1240009Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T15:54:58.1240168Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T15:54:58.1240300Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T15:54:58.1240469Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T15:54:58.1240708Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T15:54:58.1240946Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T15:54:58.1241237Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T15:54:58.1241458Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T15:54:58.1241672Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T15:54:58.1241855Z ##[endgroup]
+2026-12-11T15:54:58.3119608Z All checks passed!
+2026-12-11T15:55:05.8861944Z Success: no issues found in 181 source files
+2026-12-11T15:55:05.9513286Z Building source distribution...
+2026-12-11T15:55:06.2164210Z Building wheel from source distribution...
+2026-12-11T15:55:06.3290591Z Successfully built dist/it_operation_hub_backend-0.1.0.tar.gz
+2026-12-11T15:55:06.3291185Z Successfully built dist/it_operation_hub_backend-0.1.0-py3-none-any.whl

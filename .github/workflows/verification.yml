@@ -3,7 +3,7 @@ name: Frozen build, contracts and migrations
 on:
   pull_request:
   push:
-    branches: [main, "phase-d/qa-01-*"]
+    branches: [main, "phase-d/*"]
   workflow_dispatch:
 
 permissions:

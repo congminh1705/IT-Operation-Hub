@@ -1,0 +1,9 @@
+[
+  {
+    "working_directory": "src/backend",
+    "command": ".venv-qa01/Scripts/python.exe -m pytest tests/test_qa02_core_continuity.py tests/test_private_assistant.py tests/test_int02_sla_acceptance.py -q --junitxml=../../docs/implementation/evidence/QA-02.03/core-junit.xml",
+    "artifact": "core-junit.xml",
+    "database": "isolated PostgreSQL schemas;localPG55433",
+    "provider": "synthetic,no external calls"
+  }
+]

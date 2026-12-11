@@ -9,6 +9,22 @@ authority: derived
 
 # Current task context
 
+**QA-02 PO accepted:** three children DONE,Parent EPIC_DONE;board221 done/9 pending. [Acceptance](task-history.md#qa02-po-acceptance). CI48820547637 success on9b510af;[Parent PR #98](https://github.com/congminh1705/IT-Operation-Hub/pull/98) open,not merged;acceptance f32f906 pushed;no QA-03 started.
+
+**QA-02 technical scope ready for joint PO review:** .01/.02/.03 review,Parent EPIC_IN_PROGRESS;board218 done/3 review/9 pending. Authorization and revocation verified;Linux concurrency/recovery14 pass inclSIGKILL;combined outage/core6 pass;task-specific production browser3 pass. **GitHubCI48818827633 SUCCESS onbca4213**:backend169/frontend137/native14/strict181/contracts133+74. [FINAL REPORT](task-history.md#task-qa-02-03-attempt-02). Source branch phase-d/qa-02-authorization-recovery;commits2344fa0/d8dba17/bca4213 pushed. No PO acceptance/PR/QA-03 yet.
+
+QA-02.03 review: Added a combined native API test: real Redis connection refusal/timeout,configured unavailable broker and assistant503 coexist while native task transition and new ticket commit;SLA budget facts stay intact. Six core/provider/SLA functions pass. Production Chrome on a new frozen tracked-only frontend copy:two native ticket flows pass with provider unavailable and broker URL offline;one synthetic provider-outage/citation/human-composer/revocation flow passes. Ruff and strict181 app/tests pass. [Latest report](task-history.md#task-qa-02-03-attempt-01). Initial new harness expected refusal only but Windows timed out and deprecated retry_on_timeout warned;fixed expected outage exception set and supported zero-retry config,rerun6 pass/no warnings. Hosted full final regression pending. No live AI or production deployment. Browser traces use actual native API/schema/cookies and synthetic provider transport;no blanket live-model claim. Next: Verify full hosted QA-02 regression,then hand off whole Parent for joint PO acceptance;do not start QA-03.
+
+
+QA-02.02 review: 14 integrated Linux tests passed with PostgreSQL/Redis;includes actual SIGKILL after commit before ACK,broker unavailable/recovery,two concurrent domain sessions,capacity revalidation,stale approvals and synthetic invalid/timeout/cancellation/quota branches. No skips or warnings. All assertions use persisted native facts,not model-text success. [Latest report](task-history.md#task-qa-02-02-attempt-01). Linux Python3.13.18 supplemental environment from frozen lock;provider transport controlled synthetic,no live AI. Core/manual continuity remains QA-02.03. No application defect observed in this scoped run. Next: QA-02.03 under whole-Parent authorization;joint PO acceptance later.
+
+
+QA-02.01 review: 34 authorization cases pass;12 audience cases pass/1 Redis skip;2 notification cases pass after setting Redis, closing the skipped branch. Source recheck and revocation during provider wait use controlled synthetic transport with actual PostgreSQL/current ACL; direct API assertions enforce role,scope and safe projections. [Latest report](task-history.md#task-qa-02-01-attempt-01). Initial infrastructure run:2 pass/32 setup errors because PG container was stopped; preserved initial-environment-failure.log, restarted existing containers/volumes and reran. No live-model or new persistent UI environment. Parent concurrency/recovery and core continuity still belong to .02/.03. Next: QA-02.02 under authorized whole-Parent sequence; no PO DONE yet.
+
+
+QA-02 whole Parent authorized; PR97 verified merged atd33e7c6. Branch phase-d/qa-02-authorization-recovery; .01 in-progress,.02/.03 pending. Direct authorization/revocation then concurrency/recovery then native continuity. No QA-02 pass claimed yet.
+
+
 **PR97 CI repaired:** previous pull_request failure was a real-clock SLA test comparison;codecaad2d1 injects fixed clock with all19 assertions unchanged. Full **push48619111708 SUCCESS** and **pull_request48619126104 SUCCESS** oncaad2d1;backend168/frontend137/native14,static/build/contract pass. [Corrective final report](task-history.md#task-qa-01-01-attempt-05). PO DONE retained;PR97 open,no merge/next Parent.
 
 **PR97 CI correction active:** pull_request48616775532 failed assignment/SLA wall-clock assertion (elapsed0→1s),push sameSHA succeeded. Injected fixed test clock;targeted4/Ruff/strict180 pass. Full corrected GitHub push+PR pending. [Current report](task-history.md#task-qa-01-01-attempt-04). Prior PO DONE retained;do not merge yet;no next Parent.
@@ -46,6 +62,10 @@ QA-01 activated under whole-Parent authorization. PR96 verified merged at0a8bc32
 - FE-10 is EPIC_DONE following joint PO acceptance.
 
 ## Latest task report
+
+**QA-02 PO accepted:** three children DONE,Parent EPIC_DONE;board221 done/9 pending. [Acceptance](task-history.md#qa02-po-acceptance). CI48820547637 success on9b510af;[Parent PR #98](https://github.com/congminh1705/IT-Operation-Hub/pull/98) open,not merged;acceptance f32f906 pushed;no QA-03 started.
+
+**QA-02 technical scope ready for joint PO review:** .01/.02/.03 review,Parent EPIC_IN_PROGRESS;board218 done/3 review/9 pending. Authorization and revocation verified;Linux concurrency/recovery14 pass inclSIGKILL;combined outage/core6 pass;task-specific production browser3 pass. **GitHubCI48818827633 SUCCESS onbca4213**:backend169/frontend137/native14/strict181/contracts133+74. [FINAL REPORT](task-history.md#task-qa-02-03-attempt-02). Source branch phase-d/qa-02-authorization-recovery;commits2344fa0/d8dba17/bca4213 pushed. No PO acceptance/PR/QA-03 yet.
 
 **PR97 CI repaired:** previous pull_request failure was a real-clock SLA test comparison;codecaad2d1 injects fixed clock with all19 assertions unchanged. Full **push48619111708 SUCCESS** and **pull_request48619126104 SUCCESS** oncaad2d1;backend168/frontend137/native14,static/build/contract pass. [Corrective final report](task-history.md#task-qa-01-01-attempt-05). PO DONE retained;PR97 open,no merge/next Parent.
 

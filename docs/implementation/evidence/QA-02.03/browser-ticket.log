@@ -1,0 +1,19 @@
+.venv-qa01/Scripts/python.exe : [WebServer] (node:13168) Warning: The 'NO_COLOR' env is ignored due to the
+'FORCE_COLOR' env being set.
+At line:2 char:487
++ ... IXTURE='0'; .venv-qa01/Scripts/python.exe tests/real_auth_browser.py  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:24268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ok 1 e2e\real-ticket.spec.ts:37:1 › requester creates and searches real ticket; technician sees own internal reply only (11.1s)
+  ok 2 e2e\real-ticket.spec.ts:239:1 › lost create response and rejected intake file recover on the same ticket (1.7s)
+
+  2 passed (15.4s)

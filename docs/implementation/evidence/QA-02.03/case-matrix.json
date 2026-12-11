@@ -1,0 +1,44 @@
+[
+  {
+    "class": "tests.test_qa02_core_continuity",
+    "name": "test_native_core_with_ai_and_broker_unavailable",
+    "outcome": "pass",
+    "artifact": "core-junit.xml",
+    "criterion": "Combined unavailable broker+AI503;native ticket creation,task Ready transition and SLA budgets;assistant/SLA regressions"
+  },
+  {
+    "class": "tests.test_private_assistant",
+    "name": "test_chat_owner_and_internal_scope",
+    "outcome": "pass",
+    "artifact": "core-junit.xml",
+    "criterion": "Combined unavailable broker+AI503;native ticket creation,task Ready transition and SLA budgets;assistant/SLA regressions"
+  },
+  {
+    "class": "tests.test_private_assistant",
+    "name": "test_disabled_or_unverified_assistant_preserves_native_work",
+    "outcome": "pass",
+    "artifact": "core-junit.xml",
+    "criterion": "Combined unavailable broker+AI503;native ticket creation,task Ready transition and SLA budgets;assistant/SLA regressions"
+  },
+  {
+    "class": "tests.test_private_assistant",
+    "name": "test_source_recheck_and_metered_assistant_replay",
+    "outcome": "pass",
+    "artifact": "core-junit.xml",
+    "criterion": "Combined unavailable broker+AI503;native ticket creation,task Ready transition and SLA budgets;assistant/SLA regressions"
+  },
+  {
+    "class": "tests.test_int02_sla_acceptance",
+    "name": "test_tc_sla01_03_first_response_pending_and_closed_time",
+    "outcome": "pass",
+    "artifact": "core-junit.xml",
+    "criterion": "Combined unavailable broker+AI503;native ticket creation,task Ready transition and SLA budgets;assistant/SLA regressions"
+  },
+  {
+    "class": "tests.test_int02_sla_acceptance",
+    "name": "test_tc_sla06_10_resolution_thresholds_and_paused_fixture",
+    "outcome": "pass",
+    "artifact": "core-junit.xml",
+    "criterion": "Combined unavailable broker+AI503;native ticket creation,task Ready transition and SLA budgets;assistant/SLA regressions"
+  }
+]

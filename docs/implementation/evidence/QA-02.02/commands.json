@@ -1,0 +1,9 @@
+[
+  {
+    "working_directory": "Linux container /repo/src/backend",
+    "command": "uv run --frozen --python /usr/local/bin/python python -m pytest tests/test_manual_allocation.py tests/test_asset_lifecycle.py tests/test_ticket_assignment.py tests/test_exception_proposals.py tests/test_outbox_delivery.py tests/test_outbox_linux_crash.py tests/test_provider_budget.py -q --junitxml=/evidence/concurrency-junit.xml",
+    "artifact": "concurrency-junit.xml",
+    "database": "isolated PostgreSQL schemas;localPG55433",
+    "provider": "synthetic,no external calls"
+  }
+]
