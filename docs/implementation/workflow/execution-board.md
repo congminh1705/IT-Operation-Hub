@@ -273,7 +273,7 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [QA-01.02](../tasks/QA-01.02.md) | [QA-01](../05-acceptance.md#qa-01) | Verify empty/upgrade migrations and release compatibility | [QA-01.01](../tasks/QA-01.01.md) | PO | done |
 | [QA-02.01](../tasks/QA-02.01.md) | [QA-02](../05-acceptance.md#qa-02) | Verify integrated authorization and source revocation | [QA-01.02](../tasks/QA-01.02.md) | PO | review |
 | [QA-02.02](../tasks/QA-02.02.md) | [QA-02](../05-acceptance.md#qa-02) | Verify concurrency, idempotency and outage recovery | [QA-02.01](../tasks/QA-02.01.md) | PO | review |
-| [QA-02.03](../tasks/QA-02.03.md) | [QA-02](../05-acceptance.md#qa-02) | Verify manual core continuity and regression closure | [QA-02.02](../tasks/QA-02.02.md) | PO | pending |
+| [QA-02.03](../tasks/QA-02.03.md) | [QA-02](../05-acceptance.md#qa-02) | Verify manual core continuity and regression closure | [QA-02.02](../tasks/QA-02.02.md) | PO | review |
 | [QA-03.01](../tasks/QA-03.01.md) | [QA-03](../05-acceptance.md#qa-03) | Verify responsive keyboard and accessibility journeys | [QA-01.02](../tasks/QA-01.02.md) | PO | pending |
 | [QA-03.02](../tasks/QA-03.02.md) | [QA-03](../05-acceptance.md#qa-03) | Verify preserved input, polling and workspace interaction | [QA-03.01](../tasks/QA-03.01.md) | PO | pending |
 | [QA-03.03](../tasks/QA-03.03.md) | [QA-03](../05-acceptance.md#qa-03) | Measure environment-specific performance and scan lag | [QA-03.02](../tasks/QA-03.02.md) | PO | pending |

@@ -9,6 +9,9 @@ authority: derived
 
 # Current task context
 
+QA-02.03 review: Added a combined native API test: real Redis connection refusal/timeout,configured unavailable broker and assistant503 coexist while native task transition and new ticket commit;SLA budget facts stay intact. Six core/provider/SLA functions pass. Production Chrome on a new frozen tracked-only frontend copy:two native ticket flows pass with provider unavailable and broker URL offline;one synthetic provider-outage/citation/human-composer/revocation flow passes. Ruff and strict181 app/tests pass. [Latest report](task-history.md#task-qa-02-03-attempt-01). Initial new harness expected refusal only but Windows timed out and deprecated retry_on_timeout warned;fixed expected outage exception set and supported zero-retry config,rerun6 pass/no warnings. Hosted full final regression pending. No live AI or production deployment. Browser traces use actual native API/schema/cookies and synthetic provider transport;no blanket live-model claim. Next: Verify full hosted QA-02 regression,then hand off whole Parent for joint PO acceptance;do not start QA-03.
+
+
 QA-02.02 review: 14 integrated Linux tests passed with PostgreSQL/Redis;includes actual SIGKILL after commit before ACK,broker unavailable/recovery,two concurrent domain sessions,capacity revalidation,stale approvals and synthetic invalid/timeout/cancellation/quota branches. No skips or warnings. All assertions use persisted native facts,not model-text success. [Latest report](task-history.md#task-qa-02-02-attempt-01). Linux Python3.13.18 supplemental environment from frozen lock;provider transport controlled synthetic,no live AI. Core/manual continuity remains QA-02.03. No application defect observed in this scoped run. Next: QA-02.03 under whole-Parent authorization;joint PO acceptance later.
 
 

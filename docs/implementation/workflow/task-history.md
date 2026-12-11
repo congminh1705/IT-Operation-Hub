@@ -24109,3 +24109,75 @@ Notes on unsuccessful diagnostics: TEMP environment had lost typing marker files
 
 - QA-02.03 under whole-Parent authorization;joint PO acceptance later.
 - Only whole-Parent authorized sequence; final joint PO acceptance required before DONE.
+
+<a id="task-qa-02-03-attempt-01"></a>
+
+### QA-02.03 ? Attempt 01 ? 2026-12-11T22:53:50+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-02.03/attempt-01
+- Task: [specification](../tasks/QA-02.03.md)
+- Parent / phase: QA-02 / D
+- Executor: Codex
+- Started at / ended at: this session after verified PR97 merge / 2026-12-11T22:53:50+07:00.
+- State before / after: pending / review, through in-progress.
+- Previous attempt / correction: none; baseline d33e7c6, branch phase-d/qa-02-authorization-recovery. Whole Parent authorized.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: Native manual continuity during provider/broker failures and relevant SLA/AI regressions.
+- Delivered: Added a combined native API test: real Redis connection refusal/timeout,configured unavailable broker and assistant503 coexist while native task transition and new ticket commit;SLA budget facts stay intact. Six core/provider/SLA functions pass. Production Chrome on a new frozen tracked-only frontend copy:two native ticket flows pass with provider unavailable and broker URL offline;one synthetic provider-outage/citation/human-composer/revocation flow passes. Ruff and strict181 app/tests pass.
+- Incomplete scope / deviations: Initial new harness expected refusal only but Windows timed out and deprecated retry_on_timeout warned;fixed expected outage exception set and supported zero-retry config,rerun6 pass/no warnings. Hosted full final regression pending. No live AI or production deployment. Browser traces use actual native API/schema/cookies and synthetic provider transport;no blanket live-model claim.
+- Reused established service fixtures and native API assertions; new execution evidence rather than claiming historical passes. No redesign, model-network call or production deployment.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| docs/implementation/evidence/QA-02.03/ | JUnit/logs and case-matrix.json | Actual regression evidence with named cases |
+| docs/implementation/tasks/QA-02.03.md; workflow records | Current review state/report link | Honest handoff |
+| Application source | No change unless a separately recorded defect requires it | Verification-only scope |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Combined unavailable broker+AI503;native ticket creation,task Ready transition and SLA budgets;assistant/SLA regressions | Actual native/service checks pass | {'tests': 6, 'failures': 0, 'errors': 0, 'skipped': 0} | pass executed; skip separate | [core-junit.xml](../evidence/QA-02.03/core-junit.xml) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | .venv-qa01/Scripts/python.exe -m pytest selected established suites -q --junitxml=../../docs/implementation/evidence/QA-02.03/<artifact>; actual module identities in case-matrix.json and JUnit | Native PostgreSQL/Redis cases | Counts and skipped/failed cases explicitly in section4; artifacts retain exact test identities | pass executed only |
+| Source/context | Read Parent criteria, task card, permissions, named test source via CodeGraph/bounded fallback | Checks match scope and no hidden client grants | Native session/authorization/domain checks, controlled synthetic accounts/provider transport | pass inspection |
+| PO / production / live model | Separate acceptance/authorization | No fabricated result | Not performed in verification session | not-run |
+
+#### 6. Review
+
+- Codex self-review; PO acceptance pending, not DONE.
+- Preserve actual failure/skip history; synthetic transport does not prove live provider quality.
+- Initial new harness expected refusal only but Windows timed out and deprecated retry_on_timeout warned;fixed expected outage exception set and supported zero-retry config,rerun6 pass/no warnings. Hosted full final regression pending. No live AI or production deployment. Browser traces use actual native API/schema/cookies and synthetic provider transport;no blanket live-model claim.
+
+#### 7. Remaining blockers and decisions
+
+- No failed scoped check after completed reruns in this handoff; unrun Parent outcomes remain explicit.
+- PO joint review after whole Parent; no next Parent or deployment.
+
+#### 8. Artifacts and evidence
+
+- [Case matrix](../evidence/QA-02.03/case-matrix.json), JUnit/logs in same directory; [task card](../tasks/QA-02.03.md#6-evidence-and-handoff).
+- Branch phase-d/qa-02-authorization-recovery; baseline d33e7c6 after PR97 verified merged. Scoped commit/push recorded after execution.
+- Initial new harness expected refusal only but Windows timed out and deprecated retry_on_timeout warned;fixed expected outage exception set and supported zero-retry config,rerun6 pass/no warnings. Hosted full final regression pending. No live AI or production deployment. Browser traces use actual native API/schema/cookies and synthetic provider transport;no blanket live-model claim.
+
+#### 9. Execution record synchronization
+
+- QA-02.03 review; Owner PO. Parent EPIC_IN_PROGRESS, no early DONE.
+- Current-context/card/board synchronized; original card scope sections1?5 unchanged.
+- Existing evidence retained; no separate Markdown report/PR file.
+
+#### 10. Next step
+
+- Verify full hosted QA-02 regression,then hand off whole Parent for joint PO acceptance;do not start QA-03.
+- Only whole-Parent authorized sequence; final joint PO acceptance required before DONE.
