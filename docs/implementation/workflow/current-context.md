@@ -9,7 +9,7 @@ authority: derived
 
 # Current task context
 
-**QA-02 PO accepted:** three children DONE,Parent EPIC_DONE;board221 done/9 pending. [Acceptance](task-history.md#qa02-po-acceptance). CI48820547637 success on9b510af;Parent PR preparing;no QA-03 started.
+**QA-02 PO accepted:** three children DONE,Parent EPIC_DONE;board221 done/9 pending. [Acceptance](task-history.md#qa02-po-acceptance). CI48820547637 success on9b510af;[Parent PR #98](https://github.com/congminh1705/IT-Operation-Hub/pull/98) open,not merged;acceptance f32f906 pushed;no QA-03 started.
 
 **QA-02 technical scope ready for joint PO review:** .01/.02/.03 review,Parent EPIC_IN_PROGRESS;board218 done/3 review/9 pending. Authorization and revocation verified;Linux concurrency/recovery14 pass inclSIGKILL;combined outage/core6 pass;task-specific production browser3 pass. **GitHubCI48818827633 SUCCESS onbca4213**:backend169/frontend137/native14/strict181/contracts133+74. [FINAL REPORT](task-history.md#task-qa-02-03-attempt-02). Source branch phase-d/qa-02-authorization-recovery;commits2344fa0/d8dba17/bca4213 pushed. No PO acceptance/PR/QA-03 yet.
 
@@ -63,7 +63,7 @@ QA-01 activated under whole-Parent authorization. PR96 verified merged at0a8bc32
 
 ## Latest task report
 
-**QA-02 PO accepted:** three children DONE,Parent EPIC_DONE;board221 done/9 pending. [Acceptance](task-history.md#qa02-po-acceptance). CI48820547637 success on9b510af;Parent PR preparing;no QA-03 started.
+**QA-02 PO accepted:** three children DONE,Parent EPIC_DONE;board221 done/9 pending. [Acceptance](task-history.md#qa02-po-acceptance). CI48820547637 success on9b510af;[Parent PR #98](https://github.com/congminh1705/IT-Operation-Hub/pull/98) open,not merged;acceptance f32f906 pushed;no QA-03 started.
 
 **QA-02 technical scope ready for joint PO review:** .01/.02/.03 review,Parent EPIC_IN_PROGRESS;board218 done/3 review/9 pending. Authorization and revocation verified;Linux concurrency/recovery14 pass inclSIGKILL;combined outage/core6 pass;task-specific production browser3 pass. **GitHubCI48818827633 SUCCESS onbca4213**:backend169/frontend137/native14/strict181/contracts133+74. [FINAL REPORT](task-history.md#task-qa-02-03-attempt-02). Source branch phase-d/qa-02-authorization-recovery;commits2344fa0/d8dba17/bca4213 pushed. No PO acceptance/PR/QA-03 yet.
 

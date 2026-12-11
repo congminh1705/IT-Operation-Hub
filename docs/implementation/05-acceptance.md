@@ -62,7 +62,7 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Technical handoff2026-12-11:** QA-02.01/.02/.03 review,Parent EPIC_IN_PROGRESS,PO pending. Hosted regression169 pass,strict181 and native14;targeted authorization,concurrency,combined-outage and task-specific browser proofs retained. [FINAL REPORT](workflow/task-history.md#task-qa-02-03-attempt-02). No later QA Parent started.
 
-**PO acceptance2026-12-11:** QA-02.01/.02/.03 **DONE**,Parent **EPIC_DONE**. [Acceptance/delivery](workflow/task-history.md#qa02-po-acceptance). All mapped criteria accepted;Parent PR follows. Later QA gates remain separate.
+**PO acceptance2026-12-11:** QA-02.01/.02/.03 **DONE**,Parent **EPIC_DONE**. [Acceptance/delivery](workflow/task-history.md#qa02-po-acceptance). All mapped criteria accepted;[Parent PR #98](https://github.com/congminh1705/IT-Operation-Hub/pull/98) open,not merged;acceptance f32f906 pushed. Later QA gates remain separate.
 
 <a id="qa-03"></a>
 
