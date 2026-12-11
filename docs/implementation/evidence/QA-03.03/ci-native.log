@@ -1,0 +1,31 @@
+2026-12-11T17:26:39.0277287Z ##[group]Run uv run --frozen python tests/real_auth_browser.py e2e/real-auth.spec.ts
+2026-12-11T17:26:39.0278430Z [36;1muv run --frozen python tests/real_auth_browser.py e2e/real-auth.spec.ts[0m
+2026-12-11T17:26:39.0279234Z [36;1muv run --frozen python tests/real_auth_browser.py e2e/real-admin.spec.ts[0m
+2026-12-11T17:26:39.0280170Z [36;1muv run --frozen python tests/real_auth_browser.py e2e/real-reports.spec.ts e2e/real-monitoring.spec.ts[0m
+2026-12-11T17:26:39.0327776Z shell: /usr/bin/bash -e {0}
+2026-12-11T17:26:39.0328090Z env:
+2026-12-11T17:26:39.0328812Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T17:26:39.0329215Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T17:26:39.0329581Z   ITOH_AUTH_MODE: real
+2026-12-11T17:26:39.0329879Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T17:26:39.0330229Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T17:26:39.0330760Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T17:26:39.0331150Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:26:39.0331703Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T17:26:39.0332220Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:26:39.0332680Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:26:39.0333139Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:26:39.0333609Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T17:26:39.0334003Z ##[endgroup]
+2026-12-11T17:26:44.0466950Z
+2026-12-11T17:26:44.0467714Z Running 9 tests using 1 worker
+2026-12-11T17:27:00.1485147Z ·········
+2026-12-11T17:27:00.1489659Z   9 passed (16.7s)
+2026-12-11T17:27:05.6095279Z
+2026-12-11T17:27:05.6096080Z Running 3 tests using 1 worker
+2026-12-11T17:27:15.6081961Z ···
+2026-12-11T17:27:15.6088275Z   3 passed (10.8s)
+2026-12-11T17:27:21.4219988Z
+2026-12-11T17:27:21.4220892Z Running 2 tests using 1 worker
+2026-12-11T17:27:45.2308809Z ··
+2026-12-11T17:27:45.2313899Z   2 passed (24.6s)

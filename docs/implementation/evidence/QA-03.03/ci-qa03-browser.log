@@ -1,0 +1,36 @@
+2026-12-11T17:27:45.7645234Z ##[group]Run ITOH_QA03_EVIDENCE="$GITHUB_WORKSPACE/test-artifacts/qa03/01" uv run --frozen python tests/real_auth_browser.py e2e/real-qa03-accessibility.spec.ts
+2026-12-11T17:27:45.7646420Z [36;1mITOH_QA03_EVIDENCE="$GITHUB_WORKSPACE/test-artifacts/qa03/01" uv run --frozen python tests/real_auth_browser.py e2e/real-qa03-accessibility.spec.ts[0m
+2026-12-11T17:27:45.7647443Z [36;1mITOH_QA03_EVIDENCE="$GITHUB_WORKSPACE/test-artifacts/qa03/02" uv run --frozen python tests/real_auth_browser.py e2e/real-qa03-resilience.spec.ts[0m
+2026-12-11T17:27:45.7648506Z [36;1mITOH_AUTOMATION_EVIDENCE="$GITHUB_WORKSPACE/test-artifacts/qa03/02" uv run --frozen python tests/real_auth_browser.py e2e/real-automation.spec.ts[0m
+2026-12-11T17:27:45.7649343Z [36;1muv run --frozen python tests/real_auth_browser.py e2e/real-ticket.spec.ts[0m
+2026-12-11T17:27:45.7695062Z shell: /usr/bin/bash -e {0}
+2026-12-11T17:27:45.7695331Z env:
+2026-12-11T17:27:45.7695961Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T17:27:45.7696352Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T17:27:45.7696650Z   ITOH_AUTH_MODE: real
+2026-12-11T17:27:45.7696894Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T17:27:45.7697187Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T17:27:45.7697422Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T17:27:45.7697718Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:27:45.7698154Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T17:27:45.7698574Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:27:45.7699201Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:27:45.7699576Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:27:45.7699948Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T17:27:45.7700264Z ##[endgroup]
+2026-12-11T17:27:50.7523980Z
+2026-12-11T17:27:50.7524767Z Running 18 tests using 1 worker
+2026-12-11T17:28:58.8066357Z ··················
+2026-12-11T17:28:58.8070759Z   18 passed (1.1m)
+2026-12-11T17:29:04.8751033Z
+2026-12-11T17:29:04.8752169Z Running 3 tests using 1 worker
+2026-12-11T17:30:45.1944014Z ···
+2026-12-11T17:30:45.1952306Z   3 passed (1.7m)
+2026-12-11T17:30:50.5980779Z
+2026-12-11T17:30:50.5981946Z Running 1 test using 1 worker
+2026-12-11T17:31:00.6314143Z ·
+2026-12-11T17:31:00.6319640Z   1 passed (10.7s)
+2026-12-11T17:31:07.3255081Z
+2026-12-11T17:31:07.3256081Z Running 2 tests using 1 worker
+2026-12-11T17:31:19.9883043Z ··
+2026-12-11T17:31:19.9887813Z   2 passed (13.6s)

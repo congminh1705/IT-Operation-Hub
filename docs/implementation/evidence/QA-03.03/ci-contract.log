@@ -1,0 +1,29 @@
+2026-12-11T17:25:22.8916414Z ##[group]Run mkdir -p test-artifacts
+2026-12-11T17:25:22.8916807Z [36;1mmkdir -p test-artifacts[0m
+2026-12-11T17:25:22.8917666Z [36;1msrc/backend/.venv/bin/python -c "import sys,json;sys.path.insert(0,'src/backend');from app.main import app;open('test-artifacts/runtime-openapi.json','w').write(json.dumps(app.openapi()))"[0m
+2026-12-11T17:25:22.8918661Z [36;1msrc/backend/.venv/bin/python docs/api/generate_frontend_contract.py --check[0m
+2026-12-11T17:25:22.8919547Z [36;1msrc/backend/.venv/bin/python docs/api/check_runtime_contract.py test-artifacts/runtime-openapi.json --prove-drift[0m
+2026-12-11T17:25:22.8920244Z [36;1msrc/backend/.venv/bin/python -m unittest discover -s docs/api -p 'test_*.py'[0m
+2026-12-11T17:25:22.8970693Z shell: /usr/bin/bash -e {0}
+2026-12-11T17:25:22.8971008Z env:
+2026-12-11T17:25:22.8971665Z   ITOH_TEST_DATABASE_URL: ***127.0.0.1:55433/itoh
+2026-12-11T17:25:22.8972070Z   ITOH_TEST_REDIS_URL: redis://127.0.0.1:56433/0
+2026-12-11T17:25:22.8972443Z   ITOH_AUTH_MODE: real
+2026-12-11T17:25:22.8972790Z   ITOH_BACKEND_ORIGIN: http://127.0.0.1:8101
+2026-12-11T17:25:22.8973668Z   PLAYWRIGHT_USE_BUILD: 1
+2026-12-11T17:25:22.8973962Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T17:25:22.8974327Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:25:22.8974839Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib/pkgconfig
+2026-12-11T17:25:22.8975369Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:25:22.8975824Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:25:22.8976279Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.15/x64
+2026-12-11T17:25:22.8976735Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.15/x64/lib
+2026-12-11T17:25:22.8977126Z ##[endgroup]
+2026-12-11T17:25:25.3107708Z Generated frontend contract matches the 74 reviewed operations.
+2026-12-11T17:25:25.5796134Z All 133 implemented operations match the reviewed contract.
+2026-12-11T17:25:25.5797204Z Negative control rejected deliberately changed parameters: OpenAPI contract drift: listTeams.parameters
+2026-12-11T17:25:26.2955348Z .....
+2026-12-11T17:25:26.2955972Z ----------------------------------------------------------------------
+2026-12-11T17:25:26.2956474Z Ran 5 tests in 0.645s
+2026-12-11T17:25:26.2956665Z
+2026-12-11T17:25:26.2956775Z OK

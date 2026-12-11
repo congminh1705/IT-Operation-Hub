@@ -1,0 +1,16 @@
+{
+  "browser": "ITOH_TEST_DATABASE_URL=<isolated PG55433> PLAYWRIGHT_USE_BUILD=1 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=<installed Chrome> .venv-qa01/Scripts/python.exe tests/real_auth_browser.py e2e/real-qa03-accessibility.spec.ts --reporter=line",
+  "frontend": [
+    "ITOH_AUTH_MODE=real ITOH_BACKEND_ORIGIN=http://127.0.0.1:8101 pnpm build",
+    "same env pnpm typecheck",
+    "pnpm lint",
+    "pnpm test"
+  ],
+  "environment": {
+    "OS": "Windows",
+    "node": "24.22.3 local; CI pinned24.22.2",
+    "pnpm": "12.16.1",
+    "browser": "installed Chrome,headless production build",
+    "data": "isolated synthetic schema,no provider call"
+  }
+}

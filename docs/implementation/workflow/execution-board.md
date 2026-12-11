@@ -9,7 +9,7 @@ priority: 1
 status: planned
 owner: PO
 approval: needs-review
-updated: 2026-12-09
+updated: 2026-12-12
 authority: primary
 purpose: "Maintain the single status and owner registry for every refined executable task."
 ---
@@ -18,15 +18,15 @@ purpose: "Maintain the single status and owner registry for every refined execut
 
 ## 1. Scope and authority
 
-QA-01 PR97 test-clock correction verified by full push+pull_request CI oncaad2d1;both success. [Corrective handoff](task-history.md#task-qa-01-01-attempt-05). Existing PO DONE states retained;merge pending.
+QA-01 PR97 test-clock correction verified by full push+pull_request CI oncaad2d1;both success. [Corrective handoff](task-history.md#task-qa-01-01-attempt-05). Existing PO DONE states retained;PR97 merged before QA-02.
 
-QA-01.01 and QA-01.02 are **DONE**, Parent **EPIC_DONE** after PO acceptance2026-12-11. [Acceptance and delivery](task-history.md#qa01-po-acceptance). [Current handoff](task-history.md#task-qa-01-02-attempt-01). Preceding Phase A/B/C closure is merged through PR96. Hosted CI run48612407434 success on source43f14fd;strict180 app+tests,no Starlette warning. [Updated final report](task-history.md#task-qa-01-01-attempt-03). Other QA Parents remain unstarted.
-
-
+QA-01.01 and QA-01.02 are **DONE**, Parent **EPIC_DONE** after PO acceptance2026-12-11. [Acceptance and delivery](task-history.md#qa01-po-acceptance). [Current handoff](task-history.md#task-qa-01-02-attempt-01). Preceding Phase A/B/C closure is merged through PR96. Hosted CI run48612407434 success on source43f14fd;strict180 app+tests,no Starlette warning. [Updated final report](task-history.md#task-qa-01-01-attempt-03). QA-02 is done;QA-03 is done after PO acceptance;QA-04/05 remain pending.
 
 
 
-All **88 work packages are decomposed into 230 executable tasks**: **63 frontend (A), 137 decisions/services (B), 16 real integration (C), and 14 acceptance/recovery (D)**. Execution states are **221 done**, **9 pending**. [PRE-02, PRE-03, PRE-04 and FND-02 are EPIC_DONE in the package registry](../README.md#4-task-tracker). Owner is **PO** for every task. AI Agent support is documented in the workflow; the board has no Executor column.
+
+
+All **88 work packages are decomposed into 230 executable tasks**: **63 frontend (A), 137 decisions/services (B), 16 real integration (C), and 14 acceptance/recovery (D)**. Execution states are **224 done**, **6 pending**. [PRE-02, PRE-03, PRE-04 and FND-02 are EPIC_DONE in the package registry](../README.md#4-task-tracker). Owner is **PO** for every task. AI Agent support is documented in the workflow; the board has no Executor column.
 
 The [package registry](../README.md#4-task-tracker) holds epic state; this board alone holds task state and PO ownership. Use the [task workflow](task-workflow.md). [Parent coverage and closure](../package-task-coverage.md) maps every parent criterion to outputs and names any external integration evidence. Package readiness means defined scope; dependencies, affected decisions and future coding authorization still gate execution.
 
@@ -274,9 +274,9 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [QA-02.01](../tasks/QA-02.01.md) | [QA-02](../05-acceptance.md#qa-02) | Verify integrated authorization and source revocation | [QA-01.02](../tasks/QA-01.02.md) | PO | done |
 | [QA-02.02](../tasks/QA-02.02.md) | [QA-02](../05-acceptance.md#qa-02) | Verify concurrency, idempotency and outage recovery | [QA-02.01](../tasks/QA-02.01.md) | PO | done |
 | [QA-02.03](../tasks/QA-02.03.md) | [QA-02](../05-acceptance.md#qa-02) | Verify manual core continuity and regression closure | [QA-02.02](../tasks/QA-02.02.md) | PO | done |
-| [QA-03.01](../tasks/QA-03.01.md) | [QA-03](../05-acceptance.md#qa-03) | Verify responsive keyboard and accessibility journeys | [QA-01.02](../tasks/QA-01.02.md) | PO | pending |
-| [QA-03.02](../tasks/QA-03.02.md) | [QA-03](../05-acceptance.md#qa-03) | Verify preserved input, polling and workspace interaction | [QA-03.01](../tasks/QA-03.01.md) | PO | pending |
-| [QA-03.03](../tasks/QA-03.03.md) | [QA-03](../05-acceptance.md#qa-03) | Measure environment-specific performance and scan lag | [QA-03.02](../tasks/QA-03.02.md) | PO | pending |
+| [QA-03.01](../tasks/QA-03.01.md) | [QA-03](../05-acceptance.md#qa-03) | Verify responsive keyboard and accessibility journeys | [QA-01.02](../tasks/QA-01.02.md) | PO | done |
+| [QA-03.02](../tasks/QA-03.02.md) | [QA-03](../05-acceptance.md#qa-03) | Verify preserved input, polling and workspace interaction | [QA-03.01](../tasks/QA-03.01.md) | PO | done |
+| [QA-03.03](../tasks/QA-03.03.md) | [QA-03](../05-acceptance.md#qa-03) | Measure environment-specific performance and scan lag | [QA-03.02](../tasks/QA-03.02.md) | PO | done |
 | [QA-04.01](../tasks/QA-04.01.md) | [QA-04](../05-acceptance.md#qa-04) | Execute full native business acceptance journeys | [QA-02.03](../tasks/QA-02.03.md), [QA-03.03](../tasks/QA-03.03.md) | PO | pending |
 | [QA-04.02](../tasks/QA-04.02.md) | [QA-04](../05-acceptance.md#qa-04) | Complete real-model RAG and assistant scenario evidence | [QA-04.01](../tasks/QA-04.01.md) | PO | pending |
 | [QA-04.03](../tasks/QA-04.03.md) | [QA-04](../05-acceptance.md#qa-04) | Reconcile every acceptance gate and outstanding defect | [QA-04.02](../tasks/QA-04.02.md) | PO | pending |

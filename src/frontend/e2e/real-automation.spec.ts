@@ -4,6 +4,9 @@ import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+const evidence =
+  process.env.ITOH_AUTOMATION_EVIDENCE ??
+  "../../docs/implementation/evidence/INT-03.02";
 const password = process.env.ITOH_REAL_E2E_PASSWORD;
 test.skip(!password || process.env.ITOH_AUTH_MODE !== "real");
 async function login(page: Page, email: string) {
@@ -46,9 +49,7 @@ test("native workflow, policy, separate approval outcome and retry stay scoped",
     pathToFileURL(resolve("../../docs/design/final/05-ai.html")).href,
   );
   await reference.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-03.02/ai-reference.png",
-    ),
+    path: resolve(evidence + "/ai-reference.png"),
     fullPage: true,
     animations: "disabled",
   });
@@ -156,9 +157,7 @@ test("native workflow, policy, separate approval outcome and retry stay scoped",
   ).toContainText("Đang có hiệu lực");
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-03.02/policies-actual.png",
-    ),
+    path: resolve(evidence + "/policies-actual.png"),
     fullPage: true,
     animations: "disabled",
   });
@@ -171,9 +170,7 @@ test("native workflow, policy, separate approval outcome and retry stay scoped",
     )
     .toBe(true);
   await page.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-03.02/policies-mobile.png",
-    ),
+    path: resolve(evidence + "/policies-mobile.png"),
     fullPage: true,
     animations: "disabled",
   });
@@ -248,7 +245,45 @@ test("native workflow, policy, separate approval outcome and retry stay scoped",
       { encoding: "utf8" },
     ),
   );
-  await page.goto(`/approvals?id=${fixture.approval_id}`);
+  await page.setViewportSize({ width: 390, height: 1000 });
+  await page.goto("/assistant");
+  await page.getByRole("button", { name: "Hoạt động", exact: true }).click();
+  const workspace = page.getByRole("region", {
+    name: "Hoạt động điều phối độc lập",
+  });
+  const activityFacts = await (
+    await page.request.get("/api/v1/assistant/workspace/activity")
+  ).json();
+  const exceptionFact = activityFacts.approvals.items.find(
+    (item: { id: string }) => item.id === fixture.approval_id,
+  );
+  expect(exceptionFact).toBeTruthy();
+  const exceptionLink = workspace.locator(
+    `a[href="/approvals?id=${fixture.approval_id}"]`,
+  );
+  await expect(exceptionLink).toContainText(exceptionFact.decision_status);
+  await expect(exceptionLink).toContainText(exceptionFact.execution_status);
+  await workspace
+    .getByRole("button", {
+      name: `Xem lượt chạy ${fixture.run_id.slice(0, 8)}`,
+      exact: true,
+    })
+    .click();
+  await expect(
+    workspace.getByRole("heading", { name: "Chi tiết thực thi" }),
+  ).toBeVisible();
+  await expect(
+    workspace.getByRole("list", { name: "Các bước điều phối" }),
+  ).toBeVisible();
+  await page.screenshot({
+    path: resolve(evidence, "workspace-exception-mobile.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await exceptionLink.press("Enter");
+  await expect(page).toHaveURL(
+    new RegExp(`/approvals\\?id=${fixture.approval_id}`),
+  );
   await page
     .getByLabel("Lý do quyết định")
     .fill("Synthetic authorized approval review");
@@ -261,9 +296,7 @@ test("native workflow, policy, separate approval outcome and retry stay scoped",
   ).json();
   expect(task.assignee_id).toBeNull();
   await page.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-03.02/approved-pending-actual.png",
-    ),
+    path: resolve(evidence + "/approved-pending-actual.png"),
     fullPage: true,
     animations: "disabled",
   });
@@ -296,9 +329,7 @@ test("native workflow, policy, separate approval outcome and retry stay scoped",
   expect(replay.status()).toBe(202);
   expect((await replay.json()).run_id).toBe(fixture.run_id);
   await page.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-03.02/run-queued-actual.png",
-    ),
+    path: resolve(evidence + "/run-queued-actual.png"),
     fullPage: true,
     animations: "disabled",
   });

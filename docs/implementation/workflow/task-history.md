@@ -24370,3 +24370,571 @@ Exact reproduction commands and environment boundaries: [QA-02.01](../evidence/Q
 - Verify PR and remind PO review/merge;QA-03 starts only after verified merge/readiness and another assignment.
 
 **Git delivery verified:** Acceptance commit f32f9068258e7f0e3c202f1da208b24ac27f0995 pushed. [Parent PR #98](https://github.com/congminh1705/IT-Operation-Hub/pull/98) created into main from phase-d/qa-02-authorization-recovery;state open,not merged. Published Vietnamese report follows all eight required sections;latest PR checks are separate from the previously successful CI. PR-link documentation commit follows. PO review/merge required before any newly assigned QA-03 work.
+
+<a id="task-qa-03-01-attempt-01"></a>
+
+### QA-03.01 — Attempt 01 — 2026-12-11T23:49:12+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-03.01/attempt-01
+- Task: [task specification](../tasks/QA-03.01.md)
+- Parent / phase: QA-03 / D
+- Executor: Codex
+- Started at / ended at: 2026-12-11T23:49:12+07:00; session handoff timestamp, underlying command times in logs.
+- State before / after: pending / review
+- Previous attempt / correction: none; first attempt; failed initial checks retained.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: whole Parent QA-03, sequential child verification.
+- Delivered this attempt: Production Chrome/native PostgreSQL18 browser tests pass50.4s;four roles at320/390/768/1440,layout zoom200%,skip link/mobile dialog focus trap/return,reduced motion,password selection;native ticket creation,two-task dependency plan activation and board command access at320px.71 axe audits have0 violations;axe incomplete contrast entries retained.
+- Incomplete scope / deviations: No known open functional defect in executed scope. Axe incomplete color-contrast on gradient/pseudo/obscured content remains a tool/manual-review limitation,not a PASS certification;visual inspection does not replace full contrast or screen-reader certification.200% uses CSS layout zoom plus320px reflow,not OS/browser-chrome automation. No physical device test. PO joint review pending.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/e2e/real-qa03-accessibility.spec.ts;package.json;pnpm-lock.yaml | Native QA journeys and pinned axe4.14.1 | Responsive/accessibility verification |
+| src/frontend/src/features/automation/automation.css;src/frontend/src/features/work/work-board.css | min44px link/summary targets | Fix observed WCAG target-size defects |
+| src/backend/tests/real_auth_browser.py | Seed ticket catalog for real-qa03 suites | Native test fixture setup |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Owned Parent criterion | Task scope exercised on actual application/environment | Production Chrome/native PostgreSQL18 browser tests pass50.4s;four roles at320/390/768/1440,layout zoom200%,skip link/mobile dialog focus trap/return,reduced motion,password selection;native ticket creation,two-task dependency plan activation and board command access at320px.71 axe audits have0 violations;axe incomplete contrast entries retained. | pass for executed scope; limits below | [Evidence](../evidence/QA-03.01/) |
+| Phase/design boundary | Preserve approved UI; no production certification | Scoped changes and synthetic data only | pass | Source diff and evidence |
+| PO acceptance | Explicit PO verdict before DONE | Not yet given | not-run/pending | Board review |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python tests/real_auth_browser.py e2e/real-qa03-accessibility.spec.ts --reporter=line | Actual native journeys |18 passed50.4s;see browser-final.log | pass |
+| src/frontend | ITOH_AUTH_MODE=real ITOH_BACKEND_ORIGIN=http://127.0.0.1:8101 pnpm build;pnpm typecheck;pnpm lint;pnpm test | Production/types/static/unit | build/typecheck/lint pass;137 unit pass;initial missing-origin typegen failure disclosed | pass after rerun |
+| Browser captures | Agent visually inspected mobile assistant and dependency list plus approved05-ai reference | Usable task surfaces,preserved system | Native role/empty state differs from static DEMO;no redesign;dependency labels and main controls visible | pass scoped inspection |
+| Physical device/assistive technology | Real hardware/screen-reader/full WCAG certification | Separate explicit evidence | Not performed;emulated Chrome and axe are bounded checks | not-run |
+
+#### 6. Review
+
+- Type / reviewer: agent self-review and browser evidence inspection; not independent certification or PO acceptance.
+- Findings / resolution: Initial17-case run9 pass/8 fail due dashboard target-size;scoped CSS min44px fix then17 pass. Populated board exposed4 undersized summary targets;scoped min44px fix,full18 pass. No axe rule exclusions. Captures inspected for mobile reflow and textual dependency list;Mac/Teal preserved. Skill context engine unavailable;existing design/task context used. Initial typegen lacked backend origin;rerun with explicit real origin passes.
+
+#### 7. Remaining blockers and decisions
+
+- No known open functional defect in executed scope. Axe incomplete color-contrast on gradient/pseudo/obscured content remains a tool/manual-review limitation,not a PASS certification;visual inspection does not replace full contrast or screen-reader certification.200% uses CSS layout zoom plus320px reflow,not OS/browser-chrome automation. No physical device test. PO joint review pending.
+- QA-04/QA-05 and production gates are not accepted by this task.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/QA-03.01.md#6-evidence-and-handoff)
+- Logs/screenshots/measurements: [evidence directory](../evidence/QA-03.01/).
+- Git: branch phase-d/qa-03-accessibility-performance, baseline63ddeb5 after PR98 verified merged; separate child commit follows this report, remote SHA verified after push.
+- No persistent new DEMO server/accounts; native browser uses localhost3101/API8101 and random-password synthetic accounts, isolated schemas dropped after run.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated with this report.
+- Execution-board: QA-03.01 review, Owner PO; Parent EPIC_IN_PROGRESS.
+- Current-context: latest result and this anchor updated.
+- Historical records unchanged; no separate report Markdown.
+
+#### 10. Next step
+
+- QA-03.02 under authorized sequential Parent flow after .01 checks pass;joint PO review after all children.
+- No DONE or Parent PR before PO acceptance; no QA-04 implementation.
+
+<a id="task-qa-03-02-attempt-01"></a>
+
+### QA-03.02 — Attempt 01 — 2026-12-11T23:59:32+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-03.02/attempt-01
+- Task: [task specification](../tasks/QA-03.02.md)
+- Parent / phase: QA-03 / D
+- Executor: Codex
+- Started at / ended at: 2026-12-11T23:59:32+07:00; session handoff timestamp, underlying command times in logs.
+- State before / after: pending / review
+- Previous attempt / correction: none; first attempt; failed initial checks retained.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: whole Parent QA-03, sequential child verification.
+- Delivered this attempt: Native login under held/failed network does not duplicate or falsely succeed;stale409 and failed profile save preserve human input/focus;real30s polling stops/resumes across controlled visibility/focus with wall-clock waits;mobile workspace preserves unsent draft across activity/no-approval state.9 real-auth cases verify revocation,expiry,late body/account switch,BFCache/pending save/logout.2 native ticket recovery and1 native workflow/exception approval/retry case pass.17 query/session unit cases pass;lint/types pass.
+- Incomplete scope / deviations: No known remaining QA-03.02 application defect. Visibility/focus are controlled browser events on actual adapters;poll interval uses wall-clock,unit clocks provide deterministic cleanup coverage. No live provider/production access. PO joint review pending.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/e2e/real-qa03-resilience.spec.ts | New native browser error/conflict/polling/workspace cases | AC-X02/03/06,NFR16 |
+| src/frontend/e2e/real-automation.spec.ts | Optional ITOH_AUTOMATION_EVIDENCE path | Preserve historical INT-03 evidence during QA rerun |
+| docs/implementation/evidence/QA-03.02/ | Trace,logs,newcaptures | Auditable actual results |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Owned Parent criterion | Task scope exercised on actual application/environment | Native login under held/failed network does not duplicate or falsely succeed;stale409 and failed profile save preserve human input/focus;real30s polling stops/resumes across controlled visibility/focus with wall-clock waits;mobile workspace preserves unsent draft across activity/no-approval state.9 real-auth cases verify revocation,expiry,late body/account switch,BFCache/pending save/logout.2 native ticket recovery and1 native workflow/exception approval/retry case pass.17 query/session unit cases pass;lint/types pass. | pass for executed scope; limits below | [Evidence](../evidence/QA-03.02/) |
+| Phase/design boundary | Preserve approved UI; no production certification | Scoped changes and synthetic data only | pass | Source diff and evidence |
+| PO acceptance | Explicit PO verdict before DONE | Not yet given | not-run/pending | Board review |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python tests/real_auth_browser.py e2e/real-qa03-resilience.spec.ts --reporter=line | Native errors,drafts,polling/workspace |3 passed1.7min;wall-clock polling;trace preserved | pass |
+| src/backend | same harness once per e2e/real-auth.spec.ts,e2e/real-ticket.spec.ts,e2e/real-automation.spec.ts | Independent schemas,no fixture pollution |9 passed13.2s;2 passed11.9s;1 passed9.3s | pass |
+| src/frontend | pnpm exec vitest run src/lib/api/query-client.test.ts src/features/auth/real-session-store.test.ts | Deterministic identity/polling negatives |17 passed | pass |
+| src/frontend | pnpm exec eslint e2e/real-qa03-resilience.spec.ts e2e/real-automation.spec.ts;explicit real-origin pnpm typecheck | Static checks | pass | pass |
+
+#### 6. Review
+
+- Type / reviewer: agent self-review and browser evidence inspection; not independent certification or PO acceptance.
+- Findings / resolution: 15 native browser cases pass in four independent schemas:3 new resilience,9 auth,2 ticket,1 workflow/policy/exception. Initial combined schema caused revoked technician to affect later suites;isolated invocations fix test orchestration. Profile fixture initially omitted idempotency header (422),fixed. Fake-clock fast-forward timed out pending HTTP,not an application finding;replaced polling phase with actual31s active/31s inactive/31s resumed waits and native200 traces. No product change required.
+
+#### 7. Remaining blockers and decisions
+
+- No known remaining QA-03.02 application defect. Visibility/focus are controlled browser events on actual adapters;poll interval uses wall-clock,unit clocks provide deterministic cleanup coverage. No live provider/production access. PO joint review pending.
+- QA-04/QA-05 and production gates are not accepted by this task.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/QA-03.02.md#6-evidence-and-handoff)
+- Logs/screenshots/measurements: [evidence directory](../evidence/QA-03.02/).
+- Git: branch phase-d/qa-03-accessibility-performance, baseline63ddeb5 after PR98 verified merged; separate child commit follows this report, remote SHA verified after push.
+- No persistent new DEMO server/accounts; native browser uses localhost3101/API8101 and random-password synthetic accounts, isolated schemas dropped after run.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated with this report.
+- Execution-board: QA-03.02 review, Owner PO; Parent EPIC_IN_PROGRESS.
+- Current-context: latest result and this anchor updated.
+- Historical records unchanged; no separate report Markdown.
+
+#### 10. Next step
+
+- QA-03.03 performance/scan-lag measurement now eligible after .02 checks pass.
+- No DONE or Parent PR before PO acceptance; no QA-04 implementation.
+
+<a id="task-qa-03-03-attempt-01"></a>
+
+### QA-03.03 — Attempt 01 — 2026-12-12T00:04:53+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-03.03/attempt-01
+- Task: [task specification](../tasks/QA-03.03.md)
+- Parent / phase: QA-03 / D
+- Executor: Codex
+- Started at / ended at: 2026-12-12T00:04:53+07:00; session handoff timestamp, underlying command times in logs.
+- State before / after: pending / review
+- Previous attempt / correction: none; first attempt; failed initial checks retained.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: whole Parent QA-03, sequential child verification.
+- Delivered this attempt: Measured local20-session HTTP read p95 567.469ms (100 samples),write p95 749.576ms (40),within provisional2s/3s targets.12 Redis queue samples p95 15.983ms;14 scans p95 21.216ms;two actual periodic starts60.000139s apart. One controlled overdue ticket detected5.205s after crossing (n1,not statistical latency certification);65s stale freshness becomes fresh after worker. No API/DTO/migration change.
+- Incomplete scope / deviations: Hosted final source regression pending before final Parent handoff. NFR11 remains provisional/local,not production SLO. HTTP warm API/database,loopback,seeded authenticated sessions excludes login hashing/TLS/WAN/live AI;scan measured after HTTP load on100 tickets. Two periodic deliveries provide one interval,not interval p95;one forced overdue ticket is n1. No fresh backup/restore/live model/physical-device/full WCAG certification.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/qa03_performance.py | Explicit isolated HTTP/Redis benchmark,raw samples,nearest-rank stats,actual beat | NFR10/11/12 measurement |
+| .github/workflows/verification.yml | Add native QA-03 suites and explicit benchmark to CI | Repeat actual acceptance checks on Linux |
+| src/frontend/e2e/real-qa03-accessibility.spec.ts;real-qa03-resilience.spec.ts | Optional ITOH_QA03_EVIDENCE output | Archive current CI evidence outside historical task evidence |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Owned Parent criterion | Task scope exercised on actual application/environment | Measured local20-session HTTP read p95 567.469ms (100 samples),write p95 749.576ms (40),within provisional2s/3s targets.12 Redis queue samples p95 15.983ms;14 scans p95 21.216ms;two actual periodic starts60.000139s apart. One controlled overdue ticket detected5.205s after crossing (n1,not statistical latency certification);65s stale freshness becomes fresh after worker. No API/DTO/migration change. | pass for executed scope; limits below | [Evidence](../evidence/QA-03.03/) |
+| Phase/design boundary | Preserve approved UI; no production certification | Scoped changes and synthetic data only | pass | Source diff and evidence |
+| PO acceptance | Explicit PO verdict before DONE | Not yet given | not-run/pending | Board review |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | ITOH_TEST_DATABASE_URL=<PG55433> ITOH_TEST_REDIS_URL=<isolated test Redis> .venv-qa01/Scripts/python.exe tests/qa03_performance.py | Record actual dataset/concurrency/raw samples/p95/queue/scan | Exit0;140 HTTP requests successful;14 scans;provisional read/write targets met | pass |
+| src/backend | python -m ruff check app tests;python -m mypy app tests | Full backend static checks | Ruff pass;strict182 pass | pass |
+| GitHub | Expanded frozen verification workflow incl QA-03 native browser and measurement | Fresh Linux regression on submitted source | New code commit/run follows;not yet claimed pass | not-run/pending |
+
+#### 6. Review
+
+- Type / reviewer: agent self-review and browser evidence inspection; not independent certification or PO acceptance.
+- Findings / resolution: Actual HTTP benchmark and independent Redis worker/beat ran successfully;no production performance claim.20 session barrier,100 reads/40 writes on60 initial tickets/30 assets;40 writes yielded100 tickets,not duplicate effects.12 direct queue jobs plus2 actual60s periodic scans. Initial local static harness errors (unbound loop capture/type config and wrong root mypy cwd) corrected;strict182 pass. CI expanded to run all QA-03 browser flows and performance on frozen Linux source;new hosted run pending.
+
+#### 7. Remaining blockers and decisions
+
+- Hosted final source regression pending before final Parent handoff. NFR11 remains provisional/local,not production SLO. HTTP warm API/database,loopback,seeded authenticated sessions excludes login hashing/TLS/WAN/live AI;scan measured after HTTP load on100 tickets. Two periodic deliveries provide one interval,not interval p95;one forced overdue ticket is n1. No fresh backup/restore/live model/physical-device/full WCAG certification.
+- QA-04/QA-05 and production gates are not accepted by this task.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/QA-03.03.md#6-evidence-and-handoff)
+- Logs/screenshots/measurements: [evidence directory](../evidence/QA-03.03/).
+- Git: branch phase-d/qa-03-accessibility-performance, baseline63ddeb5 after PR98 verified merged; separate child commit follows this report, remote SHA verified after push.
+- No persistent new DEMO server/accounts; native browser uses localhost3101/API8101 and random-password synthetic accounts, isolated schemas dropped after run.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated with this report.
+- Execution-board: QA-03.03 review, Owner PO; Parent EPIC_IN_PROGRESS.
+- Current-context: latest result and this anchor updated.
+- Historical records unchanged; no separate report Markdown.
+
+#### 10. Next step
+
+- Verify hosted final-source full regression and save actual CI evidence;then joint PO review of QA-03;do not start QA-04.
+- No DONE or Parent PR before PO acceptance; no QA-04 implementation.
+
+<a id="task-qa-03-01-attempt-02"></a>
+
+### QA-03.01 — Attempt 02 — 2026-12-12T00:13:25+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-03.01/attempt-02
+- Task: [task specification](../tasks/QA-03.01.md)
+- Parent / phase: QA-03 / D
+- Executor: Codex
+- Started at / ended at: 2026-12-12T00:13:25+07:00; session handoff timestamp, underlying command times in logs.
+- State before / after: review / review
+- Previous attempt / correction: [Initial QA-03.01 report](#task-qa-03-01-attempt-01); supplemental contrast evidence,earlier findings preserved.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: whole Parent QA-03, sequential child verification.
+- Delivered this attempt: Retained18 native browser passes and71 axe audits with0 violations. Supplemental native browser capture1 pass9.3s;29 representative previously unresolved text paints pass measured contrast (minimum ordinary4.758:1;sidebar5.427:1),one decorative icon N/A. Login/design unchanged;temporary spec removed. CI48829398217 success for34bdddd;final full-Parent CI pending separately.
+- Incomplete scope / deviations: No known unaddressed defect in exercised journeys. Axe raw incomplete flags remain unmodified;29 representative painted text samples supplement them on selected login/sidebar/empty-work states,not all pixels/states or a full WCAG certification. No physical device/screen-reader certification;zoom200% is CSS layout zoom plus320px reflow. PO verdict pending.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| docs/implementation/evidence/QA-03.01/manual-contrast.spec.ts;manual-contrast.log | Executed capture recipe and actual log | Reproduce supplementary browser assessment |
+| docs/implementation/evidence/QA-03.01/contrast/ | Original painted crops,computed paint metadata,stdlib measure.py,measurements.json | Quantified check for selected axe-incomplete cases |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Owned Parent criterion | Task scope exercised on actual application/environment | Retained18 native browser passes and71 axe audits with0 violations. Supplemental native browser capture1 pass9.3s;29 representative previously unresolved text paints pass measured contrast (minimum ordinary4.758:1;sidebar5.427:1),one decorative icon N/A. Login/design unchanged;temporary spec removed. CI48829398217 success for34bdddd;final full-Parent CI pending separately. | pass for executed scope; limits below | [Evidence](../evidence/QA-03.01/) |
+| Phase/design boundary | Preserve approved UI; no production certification | Scoped changes and synthetic data only | pass | Source diff and evidence |
+| PO acceptance | Explicit PO verdict before DONE | Not yet given | not-run/pending | Board review |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Root/src/backend | Copy evidence manual-contrast.spec.ts to src/frontend/e2e/real-qa03-contrast-temp.spec.ts;native real_auth_browser.py on that spec;remove temporary copy | Capture actual background for gradient/pseudo/obscured text |1 passed9.3s;30 actual/background crop pairs+paint.json | pass |
+| Root | python docs/implementation/evidence/QA-03.01/contrast/measure.py | Resolve sampled contrast without asserting axe can do it |29 text pass,1 decorative N/A;raw measurements and calculation source retained | pass |
+| GitHub | CI48829398217 on34bdddd | Frozen source verification | SUCCESS;expanded final-source run tracked in QA-03.03 | pass |
+
+#### 6. Review
+
+- Type / reviewer: agent self-review and browser evidence inspection; not independent certification or PO acceptance.
+- Findings / resolution: Collected rendered element crops with/without text fill (temporary screenshot styling only),computed foreground and text rectangles. Standard-library PNG decoding/sRGB luminance computes conservative minimum background contrast under text rectangles. All measured ancestor opacities1;29 text samples pass their3:1 large/4.5:1 ordinary thresholds;one aria-hidden decorative icon not applicable. No UI source modified. Agent inspected actual mobile/zoom/dependency views and current HTML reference;not an independent WCAG certificate.
+
+#### 7. Remaining blockers and decisions
+
+- No known unaddressed defect in exercised journeys. Axe raw incomplete flags remain unmodified;29 representative painted text samples supplement them on selected login/sidebar/empty-work states,not all pixels/states or a full WCAG certification. No physical device/screen-reader certification;zoom200% is CSS layout zoom plus320px reflow. PO verdict pending.
+- QA-04/QA-05 and production gates are not accepted by this task.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/QA-03.01.md#6-evidence-and-handoff)
+- Logs/screenshots/measurements: [evidence directory](../evidence/QA-03.01/).
+- Git: branch phase-d/qa-03-accessibility-performance, baseline63ddeb5 after PR98 verified merged; separate child commit follows this report, remote SHA verified after push.
+- No persistent new DEMO server/accounts; native browser uses localhost3101/API8101 and random-password synthetic accounts, isolated schemas dropped after run.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated with this report.
+- Execution-board: QA-03.01 review, Owner PO; Parent EPIC_IN_PROGRESS.
+- Current-context: latest result and this anchor updated.
+- Historical records unchanged; no separate report Markdown.
+
+#### 10. Next step
+
+- Finish final hosted QA-03 regression and consolidated Parent handoff;QA-03.02/03 already review,do not start QA-04.
+- No DONE or Parent PR before PO acceptance; no QA-04 implementation.
+
+<a id="task-qa-03-02-attempt-02"></a>
+
+### QA-03.02 — Attempt 02 — 2026-12-12T00:19:07+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-03.02/attempt-02
+- Task: [task specification](../tasks/QA-03.02.md)
+- Parent / phase: QA-03 / D
+- Executor: Codex
+- Started at / ended at: 2026-12-12T00:19:07+07:00; session handoff timestamp, underlying command times in logs.
+- State before / after: review / review
+- Previous attempt / correction: [Initial QA-03.02 report](#task-qa-03-02-attempt-01); additional direct Workspace assertions.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: whole Parent QA-03, sequential child verification.
+- Delivered this attempt: Native workflow/exception Workspace mobile1 pass11.1s;native real-time polling/no-approval/preserved draft1 pass1.7min after extra assertions. Original15-browser and17-unit evidence retained,not added together as distinct tests. ESLint and typecheck pass after test extension.
+- Incomplete scope / deviations: No open observed product defect in QA-03.02. Synthetic persisted exception fixture and controlled browser lifecycle;actual session/API/UI and wall-clock polling. Not live-model behavior. PO review pending;new hosted CI for extended assertions follows push.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/e2e/real-automation.spec.ts | Workspace mobile exception link/current facts/run stepper | Exercise actual workspace exception state |
+| src/frontend/e2e/real-qa03-resilience.spec.ts | Native0-approval assertion after content load | Avoid treating pending load as no approvals |
+| docs/implementation/evidence/QA-03.02/ | New native traces/logs/mobile capture | Explicit acceptance proof |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Owned Parent criterion | Task scope exercised on actual application/environment | Native workflow/exception Workspace mobile1 pass11.1s;native real-time polling/no-approval/preserved draft1 pass1.7min after extra assertions. Original15-browser and17-unit evidence retained,not added together as distinct tests. ESLint and typecheck pass after test extension. | pass for executed scope; limits below | [Evidence](../evidence/QA-03.02/) |
+| Phase/design boundary | Preserve approved UI; no production certification | Scoped changes and synthetic data only | pass | Source diff and evidence |
+| PO acceptance | Explicit PO verdict before DONE | Not yet given | not-run/pending | Board review |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | native real_auth_browser.py e2e/real-automation.spec.ts --reporter=line with ITOH_AUTOMATION_EVIDENCE=QA-03.02 | Direct workspace exception/run/decision parity |1 passed11.1s;workspace-exception.log and workspace-exception-mobile.png | pass |
+| src/backend | native real_auth_browser.py e2e/real-qa03-resilience.spec.ts --grep polling --reporter=line | Native empty approval count,polling,draft |1 passed1.7min;workspace-no-approval.log | pass |
+| src/frontend | eslint two extended specs;explicit real-origin pnpm typecheck | Static test correctness | both pass | pass |
+
+#### 6. Review
+
+- Type / reviewer: agent self-review and browser evidence inspection; not independent certification or PO acceptance.
+- Findings / resolution: Strengthened browser proof inside actual AI Workspace instead of inferring it from the separate approvals page. Mobile activity reads native approvals/run facts,shows matching decision/execution state,opens run stepper and keyboard-navigates to the decision screen. Zero-approval case now waits for activity content,asserts native approvals.total0 and no approval links before returning to the preserved draft. No product code changed.
+
+#### 7. Remaining blockers and decisions
+
+- No open observed product defect in QA-03.02. Synthetic persisted exception fixture and controlled browser lifecycle;actual session/API/UI and wall-clock polling. Not live-model behavior. PO review pending;new hosted CI for extended assertions follows push.
+- QA-04/QA-05 and production gates are not accepted by this task.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/QA-03.02.md#6-evidence-and-handoff)
+- Logs/screenshots/measurements: [evidence directory](../evidence/QA-03.02/).
+- Git: branch phase-d/qa-03-accessibility-performance, baseline63ddeb5 after PR98 verified merged; separate child commit follows this report, remote SHA verified after push.
+- No persistent new DEMO server/accounts; native browser uses localhost3101/API8101 and random-password synthetic accounts, isolated schemas dropped after run.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated with this report.
+- Execution-board: QA-03.02 review, Owner PO; Parent EPIC_IN_PROGRESS.
+- Current-context: latest result and this anchor updated.
+- Historical records unchanged; no separate report Markdown.
+
+#### 10. Next step
+
+- Consolidate final CI/performance evidence for joint QA-03 PO review;no QA-04.
+- No DONE or Parent PR before PO acceptance; no QA-04 implementation.
+
+<a id="task-qa-03-03-attempt-02"></a>
+
+### QA-03.03 — Attempt 02 / Parent QA-03 FINAL REPORT — 2026-12-12T00:34:14+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-03.03/attempt-02
+- Task: [QA-03.03](../tasks/QA-03.03.md); consolidated handoff for [QA-03.01](../tasks/QA-03.01.md) and [QA-03.02](../tasks/QA-03.02.md).
+- Parent / phase: QA-03 / D — Verify responsive accessibility and measured performance.
+- Executor: Codex; task Owner remains PO.
+- Started at: 2026-12-11T23:36:35+07:00 (recorded branch activation; consolidated Parent execution window).
+- Ended at: 2026-12-12T00:34:14+07:00
+- State before / after: three children review / review; Parent EPIC_IN_PROGRESS. PO acceptance is pending.
+- Previous attempt / correction: [initial measurement](#task-qa-03-03-attempt-01), [supplemental contrast](#task-qa-03-01-attempt-02), [direct Workspace checks](#task-qa-03-02-attempt-02). This closes the previously pending hosted source check; earlier failed/unrun records stay unchanged.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: implement/verify the whole next Parent in dependency order, retain the approved interface, save actual evidence and stop for joint PO review.
+- Delivered: native responsive/accessibility, resilient interaction and measured performance evidence; two observed undersized-target defects fixed.
+- Incomplete scope / deviations: no known unaddressed defect in the executed task scope; the measurement/certification boundaries in section 7 remain explicit.
+
+| Task / Parent | Observable delivered behavior | Actual state |
+| --- | --- | --- |
+| QA-03.01 | Four roles at320/390/768/1440 on dashboard/profile/ticket-or-work/assistant;keyboard skip/mobile modal focus/reduced motion/password selection;layout zoom200%;populated native ticket and dependency-list/board journey at320px.18 native browser cases pass;71 axe audits0 violations;29 representative painted text checks pass,1 decorative icon N/A | **review**, technical evidence ready; PO pending |
+| QA-03.02 | Slow/failed login,stale409 and failed save preserve inputs/focus;real30s active/inactive/resumed polling;revocation/expiry/account-switch/late response/BFCache/logout guards;ticket unknown-outcome recovery;normal/no-approval/exception Workspace reads current native facts and retains draft.15 native cases plus17 query/session unit cases pass;extended Workspace cases rerun | **review**, technical evidence ready; PO pending |
+| QA-03.03 | Documented warm HTTP benchmark20 authenticated sessions,60 initial tickets/30 assets,100 reads/40 writes;actual isolated Redis queue/worker and two60s periodic scans;local and Linux p95 results retained | **review**, technical evidence ready; PO pending |
+| QA-03 | All three owned completion criteria exercised;full hosted source regression **SUCCESS** | **EPIC_IN_PROGRESS** until explicit PO acceptance; not Phase D completion |
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/src/features/automation/automation.css | min44px for panel/action links | Fix actual dashboard WCAG target-size violations |
+| src/frontend/src/features/work/work-board.css | min44px for work-card details summaries | Keyboard/touch work controls remain separable |
+| src/frontend/e2e/real-qa03-accessibility.spec.ts;package.json;pnpm-lock.yaml | Native viewport/focus/axe4.14.1 tests and pinned test dependency | Reproducible application checks |
+| src/frontend/e2e/real-qa03-resilience.spec.ts;real-automation.spec.ts | Actual network/conflict/polling/draft/Workspace evidence;optional evidence destinations | Verify current adapters and preserve historical INT captures |
+| src/backend/tests/real_auth_browser.py;qa03_performance.py | QA-03 native fixture detection;isolated HTTP/Redis measurement | Native synthetic test data and real effects |
+| .github/workflows/verification.yml | Add QA-03 browser and explicit benchmark steps | Verify whole Parent in frozen Linux CI |
+| docs/implementation/evidence/QA-03.01–03/;cards;workflow records;05-acceptance;coverage;registry | Actual logs/captures/measurements and review handoff | PO can assess task/Parent completion |
+
+**API/integration impact:** no new/modified HTTP method/path,DTO,permission rule,migration or schema revision. Existing auth/profile,ticket/plan/task,asset,assistant Workspace/run and approval endpoints are exercised with real server cookies/current facts.133 implemented operations and74 generated operations remain compatible;5 contract checks pass. The HTTP load benchmark seeds20 native sessions using an isolated test fixture;login hashing/TLS/Next.js/WAN are excluded from its timing. No provider key/configuration change or live AI call. Original login/eye design and approved Mac/Teal system are preserved.
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| QA-03 criterion1 / .01 | Responsive,zoom,keyboard/focus/reduced motion;board/DAG alternative retains tasks |18 native cases;71 axe audits0 violations;native ticket creation+two-step dependency-plan activation and work list at320px;29 sampled text contrast checks pass | pass for stated executed scope | [Browser log](../evidence/QA-03.01/browser-final.log),[audit summary](../evidence/QA-03.01/audit-summary.json),[contrast](../evidence/QA-03.01/contrast/measurements.json) |
+| QA-03 criterion2 / .02 | Safe form errors/drafts,session switch,active-tab polling and Workspace no-approval behavior |15 native browser cases pass in isolated schemas;17 lifecycle unit cases pass;direct zero-approval and exception Workspace assertions rerun and included in final CI | pass | [Native resilience](../evidence/QA-03.02/real-qa03-resilience.log),[Workspace exception](../evidence/QA-03.02/workspace-exception.log),[no-approval](../evidence/QA-03.02/workspace-no-approval.log),[trace](../evidence/QA-03.02/polling-trace.json) |
+| QA-03 criterion3 / .03 | Actual dataset/concurrency/p95/queue/SLA measurements;provisional targets distinguished | Both local and Linux100 reads/40 writes meet provisional2s/3s targets;12 queue samples,14 scans,two actual periodic deliveries;raw samples retained | pass measurement and stated provisional comparison | [Local measurements](../evidence/QA-03.03/performance.json),[Linux measurements](../evidence/QA-03.03/ci-performance.json) |
+| PO acceptance | Explicit joint review before DONE | Not yet given | not-run/pending | All three leaves review;Parent EPIC_IN_PROGRESS |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| GitHub Ubuntu24.04,frozenPython3.13.15/Node24.22.2/uv/pnpm | [workflow run48835210134](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48835210134) on48a4933 | Full current-source regression | **SUCCESS**;169 backend,0fail/error/skip;137 frontend;38 native browser (14 existing+24 QA-03);strict182 files;Ruff,package/build,contracts133/74+5 tests pass | pass |
+| src/backend | python tests/real_auth_browser.py e2e/real-qa03-accessibility.spec.ts;each .02 suite separately | Actual production frontend/session/API | Local18 accessibility;3 resilience+9auth+2ticket+1workflow pass.Extended exception1 and no-approval1 rerun pass;do not sum reruns as new distinct tests | pass |
+| src/frontend | pnpm exec vitest run src/lib/api/query-client.test.ts src/features/auth/real-session-store.test.ts;pnpm lint;explicit real-origin pnpm typecheck/build | Lifecycle and static/build correctness |17 lifecycle cases;all137 units in full suite;lint/types/build pass | pass |
+| Root | Supplemental manual-contrast.spec.ts native capture;python evidence/QA-03.01/contrast/measure.py;agent image inspection | Assess sampled axe-incomplete contrast | Capture1 pass;29 measured text samples pass,1 aria-hidden icon N/A;actual/background crops and calculation retained | pass bounded sample |
+| Root | python -B tools/design/verify_format.py;python -B tools/design/final/verify_baseline.py | Approved reference integrity | Initial format guard found missing approved-format.md pointer in current-context;restored pointer,rerun passes60 format hashes and69 source hashes with existing task/scope bindings | pass after correction |
+| src/backend Windows and GitHub Linux | python tests/qa03_performance.py with isolated PostgreSQL/Redis variables | Recorded real HTTP load and actual beat/worker | Local read/write p95=567.469/749.576ms;Linux=460.706/966.732ms.Both meet provisional2000/3000ms;all140 HTTP requests succeed | pass |
+| Physical device/screen-reader/production/live model | Independent certification/deployment/load/AI acceptance | Separate evidence needed | Not performed;outside this bounded verification;CSS layout zoom is not a browser-chrome/OS zoom test | not-run |
+
+Measured load:20 sessions (Admin1,Manager1,Technician2,Requester16),initial60 tickets/30 assets,final100 tickets after40 real creates,100 list reads,page_size20,nearest-rank percentiles,warm loopback HTTP/database,seed setup excluded. No production SLO is asserted.
+
+| Measurement | Windows local | Frozen Linux CI | Boundary |
+| --- | --- | --- | --- |
+| List read p95 / n100 |567.469ms |460.706ms | Role-scoped API reads;not browser paint or WAN |
+| Ticket write p95 / n40 |749.576ms |966.732ms | Native transaction/audit/outbox path;no live AI |
+| Redis queue p95 / n12 |15.983ms |15.715ms | Isolated test queue;post-load |
+| SLA scan p95 / n14 |21.216ms |24.9ms |100 tickets after load |
+| Periodic start interval / n1 |60.000139s |59.994304s | Two real deliveries,configured60s;not interval p95/outage guarantee |
+
+One controlled due ticket gave local5.205s crossing-to-detection (n1,not a statistical SLA claim). A deliberately65s stale scan state was detected and returned to fresh after actual worker scans. Exact environment/raw samples and commands: [QA-03.01](../evidence/QA-03.01/commands.json),[QA-03.02](../evidence/QA-03.02/commands.json),[QA-03.03](../evidence/QA-03.03/commands.json).
+
+#### 6. Review
+
+- Type / reviewer: agent source/requirements/evidence self-review and actual image inspection;GitHub executed frozen full regression;**PO has not accepted QA-03**.
+- Fixed two observed UI target-size defects;no other open product defect observed in these cases. No axe rule disabled.
+- Preserved initial failed browser runs,fixture-sharing/idempotency/fake-clock issues and guard failure;reruns are separately labeled. Real-time polling replaced unsafe fast-forward of pending HTTP.
+- Axe incomplete entries remain raw;sampled painted-background assessment supplements them without claiming all-page WCAG certification.
+- Supplementary scripts change text fill only during background screenshots;application CSS/DOM behavior was not altered for passing those measurements.
+
+#### 7. Remaining blockers and decisions
+
+- No known unaddressed technical defect or missing named QA-03 measurement after final source CI. Joint PO acceptance remains required before DONE/EPIC_DONE and Parent PR.
+- Accessibility evidence uses emulated Chromium viewports,keyboard/reduced-motion checks and representative contrast samples;no physical device/screen-reader/full WCAG certificate.200% uses CSS layout zoom alongside320px reflow,not native browser-chrome/OS automation.
+- p95 targets remain provisional and environment-specific;small warm samples and one periodic interval do not certify sustained production capacity or outage detection guarantees.
+- Synthetic accounts/data/provider boundaries remain explicit;no live AI/production traffic,backup restore or release certification.QA-04/QA-05 retain their own scope.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/QA-03.03.md#6-evidence-and-handoff);[CI48835210134](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48835210134);[saved CI metadata](../evidence/QA-03.03/github-ci.json);[backend JUnit](../evidence/QA-03.03/hosted-backend-junit.xml).
+- [CI backend](../evidence/QA-03.03/ci-backend.log),[static](../evidence/QA-03.03/ci-static.log),[frontend](../evidence/QA-03.03/ci-frontend.log),[contract](../evidence/QA-03.03/ci-contract.log),[native](../evidence/QA-03.03/ci-native.log),[QA browser](../evidence/QA-03.03/ci-qa03-browser.log),[measurement](../evidence/QA-03.03/ci-performance.log).
+- Actual views: [mobile assistant](../evidence/QA-03.01/REQUESTER-320-actual.png),[dependency list](../evidence/QA-03.01/dependency-list-320-actual.png),[work controls](../evidence/QA-03.01/work-list-keyboard-320-actual.png),[workspace exception](../evidence/QA-03.02/workspace-exception-mobile.png),[preserved profile](../evidence/QA-03.02/profile-network-draft.png).
+- Application link/accounts: no persistent new review server or permanent DEMO password.Local browser harness used localhost3101/API8101 and random-password *@integration.invalid accounts,then dropped its schema.Do not present the stopped localhost as live;use commands.json to reproduce.
+- PO review steps: inspect four-role/mobile/zoom captures and keyboard/native results;inspect preserved draft/no-approval/exception Workspace evidence;compare local/Linux p95 tables and disclosed limits;then give explicit joint verdict.
+- Git delivery: branch phase-d/qa-03-accessibility-performance;main baseline63ddeb5 after PR98 verified merged;child commits34bdddd,fb128a7,e8d6b9c;supplemental9db31ba and48a4933 pushed,remote SHA verified.Final source CI verifies48a4933;remaining handoff commit contains documentation/evidence only.No QA-03 PR or merge yet.
+
+#### 9. Execution record synchronization
+
+- All three cards review,linked to this final Parent report while retaining their own detailed attempt links;sections1–5 unchanged.
+- Board221 done/3 review/6 pending,Owner PO;QA-03 EPIC_IN_PROGRESS,QA-04/05 unstarted.
+- Registry,05-acceptance,coverage,current-context and append-only history synchronized.
+- Source child commits remain separate;current workspace stays on this Parent branch.No worktree/stash/direct main push or standalone PR/report Markdown file created.
+
+#### 10. Next step
+
+- PO jointly reviews QA-03.01/.02/.03 and Parent.After explicit acceptance,record DONE/EPIC_DONE and create one Parent PR with the required complete Vietnamese report/English typed title.
+- QA-04.01 is next only after QA-03 acceptance/verified merge,prerequisite checks and another assignment.No QA-04 implementation started.
+
+<a id="qa03-po-acceptance"></a>
+
+### QA-03 — PO acceptance — 2026-12-12T00:42:18+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-03/po-acceptance-01
+- Task: QA-03.01,QA-03.02,QA-03.03;Parent QA-03 / Phase D.
+- Executor: Codex records PO acceptance;Owner PO.
+- Started at: 2026-12-12T00:42:18+07:00 (acceptance/documentation session).
+- Ended at: 2026-12-12T00:42:18+07:00
+- State before / after: three leaves review / done;Parent EPIC_IN_PROGRESS / EPIC_DONE.
+- Previous attempt / correction: [Technical final report](#task-qa-03-03-attempt-02);earlier results unchanged.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: PO explicitly chốt done,tạo PR.
+- Delivered: all three children and Parent accepted;publish one scoped Parent PR into main.
+- Incomplete scope / deviations: none for accepted QA-03;documented certification/production boundaries retained.
+
+| Task / Parent | Delivered outcome | Actual status |
+| --- | --- | --- |
+| QA-03.01 | Responsive/keyboard/accessibility and corrected undersized targets | **DONE**,PO accepted |
+| QA-03.02 | Native errors,drafts,polling/session and Workspace interaction | **DONE**,PO accepted |
+| QA-03.03 | Actual environment-specific p95/queue/SLA scan measurements | **DONE**,PO accepted |
+| QA-03 | Whole Parent responsive/accessibility/performance verification | **EPIC_DONE**,merge separate |
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| docs/implementation/tasks/QA-03.01–03.md;README.md;05-acceptance.md;package-task-coverage.md | Accepted DONE/EPIC_DONE and report pointers | Record explicit PO verdict |
+| workflow/execution-board.md;current-context.md;task-history.md |224 done/6 pending,latest acceptance | Synchronize delivery |
+| Application source | None this session | Preserve tested source |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Parent1 / .01 | Role/viewport/keyboard/reflow/accessibility evidence |18 native cases,71 axe audits0 violations,29 sampled text checks pass;PO accepted | pass | [Technical report](#task-qa-03-03-attempt-02) |
+| Parent2 / .02 | Safe input/session/polling/Workspace behavior | Native15 and lifecycle17 pass;extended Workspace cases included in source CI;PO accepted | pass | [Workspace report](#task-qa-03-02-attempt-02) |
+| Parent3 / .03 | Recorded p95/queue/scan actual environment | Local/CI targets meet provisional2s/3s;real Redis/beat;PO accepted | pass | [Measurements](../evidence/QA-03.03/ci-performance.json) |
+| PO approval | Explicit acceptance before DONE | Current user instruction chốt done,tạo PR | pass | This acceptance record |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Root | git status,branch/log/diff;fetch origin main | Scoped clean branch,retain separate commits | Clean initial tree;main baseline63ddeb5;only QA-03 scope | pass |
+| GitHub API | Read CI48835210134,CI48838019608 and existing head PR | Actual checks,avoid duplicate PR | Source48a4933 SUCCESS;docs8d13581 CI in-progress when read;no existing PR;PR98 merged | pass for source;docs CI pending |
+| Docs | Compare cards/board/registry/coverage | Consistent accepted states |224 done/6 pending;QA-03 EPIC_DONE | pass |
+| Runtime | No new tests/build in documentation-only acceptance | Do not invent reruns | Prior verified source evidence reused | not-run |
+
+#### 6. Review
+
+- Agent verified technical scope/evidence;GitHub ran full source CI;PO explicitly accepted.
+- PR review/merge remains separate;no new production/WCAG certification claim.
+
+#### 7. Remaining blockers and decisions
+
+- No known QA-03 technical blocker;review/merge Parent PR after actual checks.
+- CSS layout zoom,emulated Chromium,representative contrast and warm synthetic load boundaries remain accepted/disclosed.
+- QA-04/QA-05 gates remain separate;no next Parent started.
+
+#### 8. Artifacts and evidence
+
+- [Technical final report](#task-qa-03-03-attempt-02),[source CI](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48835210134).
+- Branch phase-d/qa-03-accessibility-performance;main63ddeb5 after PR98 merged.
+- Child commits34bdddd/fb128a7/e8d6b9c;supplement9db31ba/48a4933;final technical report8d13581 pushed.Acceptance commit and real PR URL recorded after execution.
+- No persistent new DEMO server/accounts;native harness replay commands in technical report.
+
+#### 9. Execution record synchronization
+
+- Three cards DONE,Parent EPIC_DONE;board224 done/6 pending,Owner PO.
+- Registry,group,coverage,context and append-only history synchronized.
+- No standalone report/PR Markdown file.
+
+#### 10. Next step
+
+- Create one Parent PR with typed English Phase D title,complete Vietnamese eight-section report and highlighted DONE.
+- Verify published description/base/head/checks;remind PO review/merge.No QA-04 before verified merge/readiness and new assignment.
+
+**Git delivery verified:** Acceptance a5a9ecbb25747e16ef410bc0de6e7bcf6d4bc793 pushed.[Parent PR #99](https://github.com/congminh1705/IT-Operation-Hub/pull/99) created into main from phase-d/qa-03-accessibility-performance;open,not merged.Published body read back exact,eight headings rendered,DONE/EPIC_DONE highlighted,and linked files verified.No runtime/source changes in acceptance session.Latest PR checks remain separate from source48a4933 SUCCESS.Link-only handoff commit follows;PO review/merge before any assigned QA-04 work.

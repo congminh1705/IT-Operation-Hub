@@ -1,0 +1,1057 @@
+{
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.15",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "logical_cpus": 16,
+    "transport": "actual loopback HTTP/uvicorn -> PostgreSQL,20 native validated sessions;fixture login excluded;no AI",
+    "db": "existing disposable PostgreSQL55433",
+    "redis": "existing test Redis,isolated random global_keyprefix"
+  },
+  "workload": {
+    "users": 20,
+    "roles": [
+      "ADMIN",
+      "IT_MANAGER",
+      "TECHNICIAN",
+      "TECHNICIAN",
+      "REQUESTER",
+      "REQUESTER",
+      "REQUESTER",
+      "REQUESTER",
+      "REQUESTER",
+      "REQUESTER",
+      "REQUESTER",
+      "REQUESTER",
+      "REQUESTER",
+      "REQUESTER",
+      "REQUESTER",
+      "REQUESTER",
+      "REQUESTER",
+      "REQUESTER",
+      "REQUESTER",
+      "REQUESTER"
+    ],
+    "initial_tickets": 60,
+    "final_tickets": 100,
+    "assets": 30,
+    "concurrency": 20,
+    "read_samples": 100,
+    "write_samples": 40,
+    "duration_seconds": 2.2401682000008805,
+    "percentile": "nearest-rank",
+    "seed_excluded": true,
+    "cache": "API/database warm after seeding,no artificial network latency"
+  },
+  "samples": [
+    {
+      "user_index": 0,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 588.0013999994844
+    },
+    {
+      "user_index": 0,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 97.74970000034955
+    },
+    {
+      "user_index": 0,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 91.17199999946024
+    },
+    {
+      "user_index": 0,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 81.26100000026781
+    },
+    {
+      "user_index": 0,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 92.86260000044422
+    },
+    {
+      "user_index": 0,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 525.6550999993124
+    },
+    {
+      "user_index": 0,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 513.5054000002128
+    },
+    {
+      "user_index": 1,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 614.8470999996789
+    },
+    {
+      "user_index": 1,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 99.38419999980397
+    },
+    {
+      "user_index": 1,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 75.77749999927619
+    },
+    {
+      "user_index": 1,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 87.85850000003848
+    },
+    {
+      "user_index": 1,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 90.3784000001906
+    },
+    {
+      "user_index": 1,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 697.2984000003635
+    },
+    {
+      "user_index": 1,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 495.517800000016
+    },
+    {
+      "user_index": 2,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 539.9255000002086
+    },
+    {
+      "user_index": 2,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 87.94889999990119
+    },
+    {
+      "user_index": 2,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 93.82300000015675
+    },
+    {
+      "user_index": 2,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 86.08100000037666
+    },
+    {
+      "user_index": 2,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 82.61459999994258
+    },
+    {
+      "user_index": 2,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 250.62100000013743
+    },
+    {
+      "user_index": 2,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 648.1518999999025
+    },
+    {
+      "user_index": 3,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 554.6967000000222
+    },
+    {
+      "user_index": 3,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 106.1493999995946
+    },
+    {
+      "user_index": 3,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 82.02549999987241
+    },
+    {
+      "user_index": 3,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 86.09370000067429
+    },
+    {
+      "user_index": 3,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 91.54540000054112
+    },
+    {
+      "user_index": 3,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 353.97049999937735
+    },
+    {
+      "user_index": 3,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 566.0861000005752
+    },
+    {
+      "user_index": 4,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 613.322799999878
+    },
+    {
+      "user_index": 4,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 86.99080000042159
+    },
+    {
+      "user_index": 4,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 83.73570000003383
+    },
+    {
+      "user_index": 4,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 85.01219999925524
+    },
+    {
+      "user_index": 4,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 92.14820000033797
+    },
+    {
+      "user_index": 4,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 642.2768000002179
+    },
+    {
+      "user_index": 4,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 528.0114000006506
+    },
+    {
+      "user_index": 5,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 541.9488999996247
+    },
+    {
+      "user_index": 5,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 86.98179999919375
+    },
+    {
+      "user_index": 5,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 99.92810000039754
+    },
+    {
+      "user_index": 5,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 85.59829999921931
+    },
+    {
+      "user_index": 5,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 84.05730000049516
+    },
+    {
+      "user_index": 5,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 275.8130000001984
+    },
+    {
+      "user_index": 5,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 584.2496999994182
+    },
+    {
+      "user_index": 6,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 561.6982000001371
+    },
+    {
+      "user_index": 6,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 111.54380000061792
+    },
+    {
+      "user_index": 6,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 90.6102999997529
+    },
+    {
+      "user_index": 6,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 78.70030000049155
+    },
+    {
+      "user_index": 6,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 90.23750000051223
+    },
+    {
+      "user_index": 6,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 477.2456999999122
+    },
+    {
+      "user_index": 6,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 528.380599999764
+    },
+    {
+      "user_index": 7,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 555.9006000003137
+    },
+    {
+      "user_index": 7,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 108.41049999999086
+    },
+    {
+      "user_index": 7,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 86.62610000010318
+    },
+    {
+      "user_index": 7,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 86.43789999950968
+    },
+    {
+      "user_index": 7,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 89.29870000065421
+    },
+    {
+      "user_index": 7,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 645.7941999997274
+    },
+    {
+      "user_index": 7,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 662.8780000000916
+    },
+    {
+      "user_index": 8,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 549.6480000001611
+    },
+    {
+      "user_index": 8,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 102.13729999941279
+    },
+    {
+      "user_index": 8,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 82.06049999989773
+    },
+    {
+      "user_index": 8,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 84.70290000059322
+    },
+    {
+      "user_index": 8,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 85.41929999955755
+    },
+    {
+      "user_index": 8,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 337.14019999933953
+    },
+    {
+      "user_index": 8,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 776.5555000005406
+    },
+    {
+      "user_index": 9,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 549.3316000001869
+    },
+    {
+      "user_index": 9,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 102.57700000056502
+    },
+    {
+      "user_index": 9,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 88.402500000484
+    },
+    {
+      "user_index": 9,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 85.07450000070094
+    },
+    {
+      "user_index": 9,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 89.8219999999128
+    },
+    {
+      "user_index": 9,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 426.87540000042645
+    },
+    {
+      "user_index": 9,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 760.250499999529
+    },
+    {
+      "user_index": 10,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 562.5603000007686
+    },
+    {
+      "user_index": 10,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 97.04600000077335
+    },
+    {
+      "user_index": 10,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 86.71760000015638
+    },
+    {
+      "user_index": 10,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 87.57580000019516
+    },
+    {
+      "user_index": 10,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 93.2081000000835
+    },
+    {
+      "user_index": 10,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 674.2229999999836
+    },
+    {
+      "user_index": 10,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 575.8844000001773
+    },
+    {
+      "user_index": 11,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 557.9980000002251
+    },
+    {
+      "user_index": 11,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 110.65220000000409
+    },
+    {
+      "user_index": 11,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 88.47330000025977
+    },
+    {
+      "user_index": 11,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 81.7944999998872
+    },
+    {
+      "user_index": 11,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 88.32780000011553
+    },
+    {
+      "user_index": 11,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 615.8040999998775
+    },
+    {
+      "user_index": 11,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 530.4331000006641
+    },
+    {
+      "user_index": 12,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 520.9918000000471
+    },
+    {
+      "user_index": 12,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 99.08780000023398
+    },
+    {
+      "user_index": 12,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 94.67769999992015
+    },
+    {
+      "user_index": 12,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 83.46149999943009
+    },
+    {
+      "user_index": 12,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 83.82299999993847
+    },
+    {
+      "user_index": 12,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 224.52789999988454
+    },
+    {
+      "user_index": 12,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 709.5364000006157
+    },
+    {
+      "user_index": 13,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 557.3123000003761
+    },
+    {
+      "user_index": 13,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 104.37139999976353
+    },
+    {
+      "user_index": 13,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 82.83360000041284
+    },
+    {
+      "user_index": 13,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 87.42470000015601
+    },
+    {
+      "user_index": 13,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 88.93500000067434
+    },
+    {
+      "user_index": 13,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 388.51030000023457
+    },
+    {
+      "user_index": 13,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 579.0317999999388
+    },
+    {
+      "user_index": 14,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 542.819000000236
+    },
+    {
+      "user_index": 14,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 95.60729999975592
+    },
+    {
+      "user_index": 14,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 98.78049999952054
+    },
+    {
+      "user_index": 14,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 84.95070000026317
+    },
+    {
+      "user_index": 14,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 87.72419999968406
+    },
+    {
+      "user_index": 14,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 530.6939000001876
+    },
+    {
+      "user_index": 14,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 523.1463000000076
+    },
+    {
+      "user_index": 15,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 591.6696999993292
+    },
+    {
+      "user_index": 15,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 96.8059999995603
+    },
+    {
+      "user_index": 15,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 88.01590000075521
+    },
+    {
+      "user_index": 15,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 79.57700000042678
+    },
+    {
+      "user_index": 15,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 91.37680000003456
+    },
+    {
+      "user_index": 15,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 749.5757999995476
+    },
+    {
+      "user_index": 15,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 488.54949999986275
+    },
+    {
+      "user_index": 16,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 572.0031999999264
+    },
+    {
+      "user_index": 16,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 106.46249999990687
+    },
+    {
+      "user_index": 16,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 93.36569999959465
+    },
+    {
+      "user_index": 16,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 82.10580000013579
+    },
+    {
+      "user_index": 16,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 84.98920000056387
+    },
+    {
+      "user_index": 16,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 567.7339000003485
+    },
+    {
+      "user_index": 16,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 538.8436000002912
+    },
+    {
+      "user_index": 17,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 567.4687000000631
+    },
+    {
+      "user_index": 17,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 107.6958999992712
+    },
+    {
+      "user_index": 17,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 92.96040000026551
+    },
+    {
+      "user_index": 17,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 80.53119999931369
+    },
+    {
+      "user_index": 17,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 89.06290000049921
+    },
+    {
+      "user_index": 17,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 439.5512000000963
+    },
+    {
+      "user_index": 17,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 533.9055999993434
+    },
+    {
+      "user_index": 18,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 529.2107000004762
+    },
+    {
+      "user_index": 18,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 92.51229999972566
+    },
+    {
+      "user_index": 18,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 92.30229999957373
+    },
+    {
+      "user_index": 18,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 81.05560000058176
+    },
+    {
+      "user_index": 18,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 82.40269999987504
+    },
+    {
+      "user_index": 18,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 194.74580000041897
+    },
+    {
+      "user_index": 18,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 655.7635999997729
+    },
+    {
+      "user_index": 19,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 544.0327999995134
+    },
+    {
+      "user_index": 19,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 92.04929999941669
+    },
+    {
+      "user_index": 19,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 91.89890000016021
+    },
+    {
+      "user_index": 19,
+      "operation": "assets",
+      "status": 200,
+      "elapsed_ms": 80.9532000002946
+    },
+    {
+      "user_index": 19,
+      "operation": "tickets",
+      "status": 200,
+      "elapsed_ms": 84.06379999996716
+    },
+    {
+      "user_index": 19,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 315.7879000000321
+    },
+    {
+      "user_index": 19,
+      "operation": "write",
+      "status": 201,
+      "elapsed_ms": 655.4583999995884
+    }
+  ],
+  "read": {
+    "n": 100,
+    "min_ms": 75.777,
+    "p50_ms": 91.172,
+    "p95_ms": 567.469,
+    "max_ms": 614.847
+  },
+  "write": {
+    "n": 40,
+    "min_ms": 194.746,
+    "p50_ms": 530.694,
+    "p95_ms": 749.576,
+    "max_ms": 776.556
+  },
+  "by_endpoint": {
+    "tickets": {
+      "n": 60,
+      "min_ms": 75.777,
+      "p50_ms": 91.899,
+      "p95_ms": 588.001,
+      "max_ms": 614.847
+    },
+    "assets": {
+      "n": 40,
+      "min_ms": 78.7,
+      "p50_ms": 87.425,
+      "p95_ms": 108.41,
+      "max_ms": 111.544
+    },
+    "write": {
+      "n": 40,
+      "min_ms": 194.746,
+      "p50_ms": 530.694,
+      "p95_ms": 749.576,
+      "max_ms": 776.556
+    }
+  },
+  "provisional_targets": {
+    "read_p95_ms": 2000,
+    "write_p95_ms": 3000,
+    "production_SLO": false
+  },
+  "stale_before": {
+    "sla_last_completed_at": "2026-12-11T17:00:17.547162+00:00",
+    "sla_scan_age_seconds": 65,
+    "sla_scan_delayed": true
+  },
+  "queue_samples": [
+    {
+      "enqueued_at": "2026-12-11T17:01:22.731461+00:00",
+      "started_at": "2026-12-11T17:01:22.747444+00:00",
+      "scan_ms": 21.216199999798846,
+      "queue_ms": 15.983
+    },
+    {
+      "enqueued_at": "2026-12-11T17:01:22.769100+00:00",
+      "started_at": "2026-12-11T17:01:22.771709+00:00",
+      "scan_ms": 15.794900000400958,
+      "queue_ms": 2.609
+    },
+    {
+      "enqueued_at": "2026-12-11T17:01:22.787750+00:00",
+      "started_at": "2026-12-11T17:01:22.789878+00:00",
+      "scan_ms": 16.7089999995369,
+      "queue_ms": 2.128
+    },
+    {
+      "enqueued_at": "2026-12-11T17:01:22.806803+00:00",
+      "started_at": "2026-12-11T17:01:22.809465+00:00",
+      "scan_ms": 16.337000000021362,
+      "queue_ms": 2.662
+    },
+    {
+      "enqueued_at": "2026-12-11T17:01:22.826019+00:00",
+      "started_at": "2026-12-11T17:01:22.828713+00:00",
+      "scan_ms": 18.890399999691,
+      "queue_ms": 2.6940000000000004
+    },
+    {
+      "enqueued_at": "2026-12-11T17:01:22.847791+00:00",
+      "started_at": "2026-12-11T17:01:22.850116+00:00",
+      "scan_ms": 16.397299999880488,
+      "queue_ms": 2.3249999999999997
+    },
+    {
+      "enqueued_at": "2026-12-11T17:01:22.866728+00:00",
+      "started_at": "2026-12-11T17:01:22.869208+00:00",
+      "scan_ms": 15.35779999994702,
+      "queue_ms": 2.48
+    },
+    {
+      "enqueued_at": "2026-12-11T17:01:22.884756+00:00",
+      "started_at": "2026-12-11T17:01:22.887043+00:00",
+      "scan_ms": 14.994799999840325,
+      "queue_ms": 2.287
+    },
+    {
+      "enqueued_at": "2026-12-11T17:01:22.902229+00:00",
+      "started_at": "2026-12-11T17:01:22.904375+00:00",
+      "scan_ms": 14.906000000337372,
+      "queue_ms": 2.146
+    },
+    {
+      "enqueued_at": "2026-12-11T17:01:22.919465+00:00",
+      "started_at": "2026-12-11T17:01:22.921367+00:00",
+      "scan_ms": 14.490499999737949,
+      "queue_ms": 1.9020000000000001
+    },
+    {
+      "enqueued_at": "2026-12-11T17:01:22.936088+00:00",
+      "started_at": "2026-12-11T17:01:22.938590+00:00",
+      "scan_ms": 15.000599999439146,
+      "queue_ms": 2.502
+    },
+    {
+      "enqueued_at": "2026-12-11T17:01:22.953781+00:00",
+      "started_at": "2026-12-11T17:01:22.955922+00:00",
+      "scan_ms": 14.997999999650347,
+      "queue_ms": 2.141
+    },
+    {
+      "enqueued_at": null,
+      "started_at": "2026-12-11T17:02:23.034465+00:00",
+      "scan_ms": 15.695499999310414,
+      "queue_ms": null
+    },
+    {
+      "enqueued_at": null,
+      "started_at": "2026-12-11T17:03:23.034604+00:00",
+      "scan_ms": 15.758900000037102,
+      "queue_ms": null
+    }
+  ],
+  "queue": {
+    "n": 12,
+    "min_ms": 1.902,
+    "p50_ms": 2.325,
+    "p95_ms": 15.983,
+    "max_ms": 15.983
+  },
+  "scan": {
+    "n": 14,
+    "min_ms": 14.49,
+    "p50_ms": 15.695,
+    "p95_ms": 21.216,
+    "max_ms": 21.216
+  },
+  "sla_detection_lag": {
+    "n": 1,
+    "min_ms": 5204.968,
+    "p50_ms": 5204.968,
+    "p95_ms": 5204.968,
+    "max_ms": 5204.968
+  },
+  "periodic": {
+    "configured_interval_seconds": 60,
+    "actual_starts": [
+      "2026-12-11T17:02:23.034465+00:00",
+      "2026-12-11T17:03:23.034604+00:00"
+    ],
+    "observed_interval_seconds": 60.000139,
+    "note": "two actual Redis/beat deliveries,one interval;not an interval p95 or outage guarantee"
+  },
+  "fresh_after": {
+    "sla_last_completed_at": "2026-12-11T17:03:23.039024+00:00",
+    "sla_scan_age_seconds": 4,
+    "sla_scan_delayed": false
+  },
+  "targets_met": true
+}

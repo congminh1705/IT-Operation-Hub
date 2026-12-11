@@ -87,6 +87,18 @@ jobs:
           uv run --frozen python tests/real_auth_browser.py e2e/real-auth.spec.ts
           uv run --frozen python tests/real_auth_browser.py e2e/real-admin.spec.ts
           uv run --frozen python tests/real_auth_browser.py e2e/real-reports.spec.ts e2e/real-monitoring.spec.ts
+      - name: QA-03 native accessibility and resilient interaction
+        working-directory: src/backend
+        run: |
+          ITOH_QA03_EVIDENCE="$GITHUB_WORKSPACE/test-artifacts/qa03/01" uv run --frozen python tests/real_auth_browser.py e2e/real-qa03-accessibility.spec.ts
+          ITOH_QA03_EVIDENCE="$GITHUB_WORKSPACE/test-artifacts/qa03/02" uv run --frozen python tests/real_auth_browser.py e2e/real-qa03-resilience.spec.ts
+          ITOH_AUTOMATION_EVIDENCE="$GITHUB_WORKSPACE/test-artifacts/qa03/02" uv run --frozen python tests/real_auth_browser.py e2e/real-automation.spec.ts
+          uv run --frozen python tests/real_auth_browser.py e2e/real-ticket.spec.ts
+      - name: QA-03 documented local-environment load and actual Redis scan cadence
+        working-directory: src/backend
+        env:
+          ITOH_QA03_PERFORMANCE_OUTPUT: ${{ github.workspace }}/test-artifacts/qa03/performance.json
+        run: uv run --frozen python tests/qa03_performance.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

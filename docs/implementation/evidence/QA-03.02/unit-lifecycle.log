@@ -1,0 +1,9 @@
+
+ RUN  v5.0.5 D:/IT-Operation-Hub/src/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  17 passed (17)
+   Start at  23:56:45
+   Duration  184ms (import 36%, tests 32%, transform 22%, worker 10%)
+

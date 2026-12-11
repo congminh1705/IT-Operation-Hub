@@ -1,0 +1,135 @@
+
+python.exe : [WebServer] (node:22628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:9 char:1
++ & src/backend/.venv-qa01/Scripts/python.exe src/backend/tests/real_au ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 15 tests using 1 worker
+
+(node:22948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/15] e2e\real-auth.spec.ts:41:3 › real REQUESTER cookie survives reload and renders scoped navigation
+[2/15] e2e\real-auth.spec.ts:41:3 › real TECHNICIAN cookie survives reload and renders scoped navigation
+[3/15] e2e\real-auth.spec.ts:41:3 › real IT_MANAGER cookie survives reload and renders scoped navigation
+[4/15] e2e\real-auth.spec.ts:41:3 › real ADMIN cookie survives reload and renders scoped navigation
+[5/15] e2e\real-auth.spec.ts:81:1 › revocation and expiry clear the real browser shell
+e2e\real-auth.spec.ts:81:1 › revocation and expiry clear the real browser shell
+
+
+[6/15] e2e\real-auth.spec.ts:136:1 › wrong Origin, missing cookie and demo credentials fail closed
+[7/15] e2e\real-auth.spec.ts:171:1 › a delayed directory response cannot reappear after logout and account switch
+[8/15] e2e\real-auth.spec.ts:259:1 › restored profile stays hidden while an earlier save is settling
+[9/15] e2e\real-auth.spec.ts:323:1 › logout from the account menu revokes the cookie after a pending save
+[10/15] e2e\real-automation.spec.ts:39:1 › native workflow, policy, separate approval outcome and retry stay scoped
+  1) e2e\real-automation.spec.ts:39:1 › native workflow, policy, separate approval outcome and retry stay scoped
+
+    TypeError: Cannot read properties of undefined (reading 'id')
+
+      195 |   await post(
+      196 |     page,
+    > 197 |     `/workforce/${technician.id}`,
+          |                              ^
+      198 |     {
+      199 |       expectedVersion: technician.version,
+      200 |       reason: "Synthetic approved work schedule",
+        at D:\IT-Operation-Hub\src\frontend\e2e\real-automation.spec.ts:197:30
+
+    Error Context: test-results\real-automation-native-wor-96550-tcome-and-retry-stay-scoped\error-context.md
+
+
+(node:24732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[11/15] e2e\real-qa03-resilience.spec.ts:20:1 › slow and failed login never duplicates a request or reports success
+[12/15] e2e\real-qa03-resilience.spec.ts:53:1 › native stale profile and network failure preserve draft and focus
+  2) e2e\real-qa03-resilience.spec.ts:53:1 › native stale profile and network failure preserve draft and focus
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 422
+
+      69 |     },
+      70 |   });
+    > 71 |   expect(response.status()).toBe(200);
+         |                             ^
+      72 |   await page.getByRole("button", { name: "Lưu thay đổi", exact: true }).click();
+      73 |   const conflict = page
+      74 |     .getByRole("alert")
+        at D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-resilience.spec.ts:71:29
+
+    Error Context: test-results\real-qa03-resilience-nativ-82fb7-re-preserve-draft-and-focus\error-context.md
+
+
+(node:11444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[13/15] e2e\real-qa03-resilience.spec.ts:107:1 › native polling pauses in inactive page and resumes; no-approval workspace keeps draft
+  3) e2e\real-qa03-resilience.spec.ts:107:1 › native polling pauses in inactive page and resumes; no-approval workspace keeps draft
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 2
+    Received:   2
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      146 |     window.dispatchEvent(new Event("focus"));
+      147 |   });
+    > 148 |   await expect.poll(() => reads).toBeGreaterThan(inactive);
+          |                                  ^
+      149 |   await page.goto("/assistant");
+      150 |   await page.setViewportSize({ width: 390, height: 1000 });
+      151 |   await page.getByRole("button", { name: "Mở hội thoại", exact: true }).click();
+        at D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-resilience.spec.ts:148:34
+
+    Error Context: test-results\real-qa03-resilience-nativ-ac806-roval-workspace-keeps-draft\error-context.md
+
+
+
+(node:10392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[14/15] e2e\real-ticket.spec.ts:37:1 › requester creates and searches real ticket; technician sees own internal reply only
+  4) e2e\real-ticket.spec.ts:37:1 › requester creates and searches real ticket; technician sees own internal reply only
+
+    Error: expect(page).not.toHaveURL(expected) failed
+
+    Expected pattern: not /\/login(?:\?|$)/
+    Received string: "http://127.0.0.1:3101/login"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "not toHaveURL" with timeout 5000ms
+        14 × locator resolved to <html lang="vi" data-input-modality="pointer">…</html>
+           - unexpected value "http://127.0.0.1:3101/login"
+
+
+      10 |   await page.locator("#login-password").fill(password!);
+      11 |   await page.locator("#access-submit").click();
+    > 12 |   await expect(page).not.toHaveURL(/\/login(?:\?|$)/);
+         |                          ^
+      13 | }
+      14 |
+      15 | async function captureRealLayout(page: Page, info: TestInfo, name: string) {
+        at login (D:\IT-Operation-Hub\src\frontend\e2e\real-ticket.spec.ts:12:26)
+        at D:\IT-Operation-Hub\src\frontend\e2e\real-ticket.spec.ts:68:5
+
+    Error Context: test-results\real-ticket-requester-crea-e2c35-ees-own-internal-reply-only\error-context.md
+
+
+(node:17956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[15/15] e2e\real-ticket.spec.ts:239:1 › lost create response and rejected intake file recover on the same ticket
+  4 failed
+    e2e\real-automation.spec.ts:39:1 › native workflow, policy, separate approval outcome and retry stay scoped
+    e2e\real-qa03-resilience.spec.ts:53:1 › native stale profile and network failure preserve draft and focus
+    e2e\real-qa03-resilience.spec.ts:107:1 › native polling pauses in inactive page and resumes; no-approval workspace keeps draft
+    e2e\real-ticket.spec.ts:37:1 › requester creates and searches real ticket; technician sees own internal reply only
+  11 passed (38.1s)

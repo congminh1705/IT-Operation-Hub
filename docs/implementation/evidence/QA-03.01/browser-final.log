@@ -1,0 +1,34 @@
+
+python.exe : [WebServer] (node:4684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:6 char:1
++ & src/backend/.venv-qa01/Scripts/python.exe src/backend/tests/real_au ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 18 tests using 1 worker
+
+(node:8256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/18] e2e\real-qa03-accessibility.spec.ts:61:5 › REQUESTER 320px native main journeys, keyboard and accessible names
+[2/18] e2e\real-qa03-accessibility.spec.ts:61:5 › REQUESTER 390px native main journeys, keyboard and accessible names
+[3/18] e2e\real-qa03-accessibility.spec.ts:61:5 › REQUESTER 768px native main journeys, keyboard and accessible names
+[4/18] e2e\real-qa03-accessibility.spec.ts:61:5 › REQUESTER 1440px native main journeys, keyboard and accessible names
+[5/18] e2e\real-qa03-accessibility.spec.ts:61:5 › TECHNICIAN 320px native main journeys, keyboard and accessible names
+[6/18] e2e\real-qa03-accessibility.spec.ts:61:5 › TECHNICIAN 390px native main journeys, keyboard and accessible names
+[7/18] e2e\real-qa03-accessibility.spec.ts:61:5 › TECHNICIAN 768px native main journeys, keyboard and accessible names
+[8/18] e2e\real-qa03-accessibility.spec.ts:61:5 › TECHNICIAN 1440px native main journeys, keyboard and accessible names
+[9/18] e2e\real-qa03-accessibility.spec.ts:61:5 › IT_MANAGER 320px native main journeys, keyboard and accessible names
+[10/18] e2e\real-qa03-accessibility.spec.ts:61:5 › IT_MANAGER 390px native main journeys, keyboard and accessible names
+[11/18] e2e\real-qa03-accessibility.spec.ts:61:5 › IT_MANAGER 768px native main journeys, keyboard and accessible names
+[12/18] e2e\real-qa03-accessibility.spec.ts:61:5 › IT_MANAGER 1440px native main journeys, keyboard and accessible names
+[13/18] e2e\real-qa03-accessibility.spec.ts:61:5 › ADMIN 320px native main journeys, keyboard and accessible names
+[14/18] e2e\real-qa03-accessibility.spec.ts:61:5 › ADMIN 390px native main journeys, keyboard and accessible names
+[15/18] e2e\real-qa03-accessibility.spec.ts:61:5 › ADMIN 768px native main journeys, keyboard and accessible names
+[16/18] e2e\real-qa03-accessibility.spec.ts:61:5 › ADMIN 1440px native main journeys, keyboard and accessible names
+[17/18] e2e\real-qa03-accessibility.spec.ts:107:1 › populated ticket and dependency list remain keyboard operable at 320px
+[18/18] e2e\real-qa03-accessibility.spec.ts:211:1 › login keyboard, eye selection, reduced motion and 200 percent layout zoom
+  18 passed (50.4s)

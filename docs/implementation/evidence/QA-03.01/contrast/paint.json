@@ -1,0 +1,986 @@
+[
+  {
+    "name": "login-0",
+    "state": "login",
+    "selector": "a > span:nth-child(2)",
+    "paint": {
+      "color": "rgb(247, 249, 255)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 153.1875,
+          "height": 26
+        }
+      ],
+      "ariaHidden": false,
+      "text": "IT Operations HubINTERNAL WORKSPACE",
+      "width": 153.1875,
+      "height": 53.53125
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "14.3pt (19px)",
+          "fontWeight": "normal",
+          "messageKey": "bgGradient",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-1",
+    "state": "login",
+    "selector": "span:nth-child(2) > small",
+    "paint": {
+      "color": "rgb(198, 213, 232)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 137.65625,
+          "height": 15
+        }
+      ],
+      "ariaHidden": false,
+      "text": "INTERNAL WORKSPACE",
+      "width": 153.1875,
+      "height": 20.140625
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "bgGradient",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-2",
+    "state": "login",
+    "selector": ".access-top-note",
+    "paint": {
+      "color": "rgb(225, 233, 245)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 16,
+          "y": 2,
+          "width": 130.015625,
+          "height": 15
+        }
+      ],
+      "ariaHidden": false,
+      "text": "KHÔNG GIAN NỘI BỘ",
+      "width": 146.015625,
+      "height": 20.140625
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "bgGradient",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-3",
+    "state": "login",
+    "selector": "h1",
+    "paint": {
+      "color": "rgb(255, 255, 255)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 110.578125,
+          "y": -2,
+          "width": 148.828125,
+          "height": 40
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Đăng nhập",
+      "width": 370,
+      "height": 36
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "fontSize": "22.5pt (30px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "3:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-4",
+    "state": "login",
+    "selector": "label[for=\"login-email\"]",
+    "paint": {
+      "color": "rgb(244, 247, 255)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 105.328125,
+          "height": 20
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Email công việc",
+      "width": 370,
+      "height": 25.5
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-5",
+    "state": "login",
+    "selector": "#login-email",
+    "paint": {
+      "color": "rgb(212, 220, 241)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 15,
+          "y": 13,
+          "width": 340,
+          "height": 16.8
+        }
+      ],
+      "ariaHidden": false,
+      "text": "",
+      "width": 370,
+      "height": 50
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "fontSize": "10.5pt (14px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-6",
+    "state": "login",
+    "selector": "label[for=\"login-password\"]",
+    "paint": {
+      "color": "rgb(244, 247, 255)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 64.4375,
+          "height": 20
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Mật khẩu",
+      "width": 370,
+      "height": 25.5
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-7",
+    "state": "login",
+    "selector": "#login-password",
+    "paint": {
+      "color": "rgb(212, 220, 241)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 15,
+          "y": 13,
+          "width": 298,
+          "height": 16.8
+        }
+      ],
+      "ariaHidden": false,
+      "text": "",
+      "width": 370,
+      "height": 50
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "fontSize": "10.5pt (14px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-8",
+    "state": "login",
+    "selector": "#access-submit > span",
+    "paint": {
+      "color": "rgb(40, 33, 51)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1,
+          "width": 71.96875,
+          "height": 19
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Đăng nhập",
+      "width": 71.96875,
+      "height": 22.390625
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "fontSize": "10.5pt (14px)",
+          "fontWeight": "bold",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-9",
+    "state": "login",
+    "selector": ".access-help",
+    "paint": {
+      "color": "rgb(192, 202, 215)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 52.90625,
+          "y": 10.75,
+          "width": 163.109375,
+          "height": 20
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Không đăng nhập được?Nhận trợ giúp",
+      "width": 370,
+      "height": 44
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-10",
+    "state": "login",
+    "selector": "button[data-access-help=\"\"]",
+    "paint": {
+      "color": "rgb(255, 255, 255)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 2,
+          "y": 10.75,
+          "width": 93.078125,
+          "height": 20
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Nhận trợ giúp",
+      "width": 97.078125,
+      "height": 44
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "fontSize": "11.3pt (15px)",
+          "fontWeight": "normal",
+          "messageKey": "pseudoContent",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-11",
+    "state": "login",
+    "selector": ".login-scene-hint",
+    "paint": {
+      "color": "rgb(240, 244, 255)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 146.65625,
+          "height": 15
+        }
+      ],
+      "ariaHidden": false,
+      "text": "KHÔNG GIAN KẾT NỐI Chạm vào một khu vực để khám phá",
+      "width": 210.578125,
+      "height": 41.59375
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "bgOverlap",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-12",
+    "state": "login",
+    "selector": ".login-scene-hint > span",
+    "paint": {
+      "color": "rgb(199, 213, 235)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1,
+          "width": 210.578125,
+          "height": 17
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Chạm vào một khu vực để khám phá",
+      "width": 210.578125,
+      "height": 20.796875
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "bgOverlap",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-13",
+    "state": "login",
+    "selector": "button[data-zone=\"support\"] > span",
+    "paint": {
+      "color": "rgb(232, 243, 255)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 86.125,
+          "height": 17
+        }
+      ],
+      "ariaHidden": false,
+      "text": "01 / IT Support",
+      "width": 86.125,
+      "height": 17
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "bgGradient",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-14",
+    "state": "login",
+    "selector": "button[data-zone=\"meeting\"] > span",
+    "paint": {
+      "color": "rgb(232, 243, 255)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 89.65625,
+          "height": 17
+        }
+      ],
+      "ariaHidden": false,
+      "text": "02 / Phòng họp",
+      "width": 89.65625,
+      "height": 17
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "bgGradient",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-15",
+    "state": "login",
+    "selector": "button[data-zone=\"server\"] > span",
+    "paint": {
+      "color": "rgb(232, 243, 255)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 85.484375,
+          "height": 17
+        }
+      ],
+      "ariaHidden": false,
+      "text": "03 / Hạ tầng IT",
+      "width": 85.484375,
+      "height": 17
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "bgGradient",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-16",
+    "state": "login",
+    "selector": ".login-scene-caption",
+    "paint": {
+      "color": "rgb(214, 228, 247)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1,
+          "width": 232.484375,
+          "height": 17
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Một không gian, kết nối mọi phòng ban.",
+      "width": 232.484375,
+      "height": 22
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "bgOverlap",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-17",
+    "state": "login",
+    "selector": "footer > span",
+    "paint": {
+      "color": "rgb(216, 227, 244)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 244.71875,
+          "height": 15
+        }
+      ],
+      "ariaHidden": false,
+      "text": "ITOH / MỘT KHÔNG GIAN CHO ĐỘI IT",
+      "width": 244.71875,
+      "height": 20.140625
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "bgOverlap",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "login-18",
+    "state": "login",
+    "selector": "footer > small",
+    "paint": {
+      "color": "rgb(216, 227, 244)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 152.953125,
+          "height": 15
+        }
+      ],
+      "ariaHidden": false,
+      "text": "NỘI BỘ · ACCESS / 01",
+      "width": 152.953125,
+      "height": 20.140625
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "9.8pt (13px)",
+          "fontWeight": "normal",
+          "messageKey": "bgOverlap",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "admin-19",
+    "state": "admin",
+    "selector": "aside > .shell-navigation[aria-label=\"Điều hướng chính\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(2) > a[href$=\"departments\"] > span",
+    "paint": {
+      "color": "rgb(82, 103, 93)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 71.265625,
+          "height": 17
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Phòng ban",
+      "width": 71.265625,
+      "height": 21
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "10.5pt (14px)",
+          "fontWeight": "normal",
+          "messageKey": "elmPartiallyObscured",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "admin-20",
+    "state": "admin",
+    "selector": "aside > .shell-navigation[aria-label=\"Điều hướng chính\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(3) > a[href$=\"teams\"] > span",
+    "paint": {
+      "color": "rgb(82, 103, 93)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 56.21875,
+          "height": 17
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Nhóm IT",
+      "width": 56.21875,
+      "height": 21
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "10.5pt (14px)",
+          "fontWeight": "normal",
+          "messageKey": "elmPartiallyObscured",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "admin-21",
+    "state": "admin",
+    "selector": "aside > .shell-navigation[aria-label=\"Điều hướng chính\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(4) > a[href$=\"categories\"] > span",
+    "paint": {
+      "color": "rgb(82, 103, 93)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 67,
+          "height": 17
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Danh mục",
+      "width": 67,
+      "height": 21
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "10.5pt (14px)",
+          "fontWeight": "normal",
+          "messageKey": "elmPartiallyObscured",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "admin-22",
+    "state": "admin",
+    "selector": "aside > .shell-navigation[aria-label=\"Điều hướng chính\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(5) > a[href$=\"sla\"] > span",
+    "paint": {
+      "color": "rgb(82, 103, 93)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 104.40625,
+          "height": 17
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Chính sách SLA",
+      "width": 104.40625,
+      "height": 21
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "10.5pt (14px)",
+          "fontWeight": "normal",
+          "messageKey": "elmPartiallyObscured",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "admin-23",
+    "state": "admin",
+    "selector": "aside > .shell-navigation[aria-label=\"Điều hướng chính\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(6) > a[href$=\"assistant\"] > span",
+    "paint": {
+      "color": "rgb(82, 103, 93)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 75.890625,
+          "height": 17
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Cấu hình AI",
+      "width": 75.890625,
+      "height": 21
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "10.5pt (14px)",
+          "fontWeight": "normal",
+          "messageKey": "elmPartiallyObscured",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "empty-work-24",
+    "state": "empty-work",
+    "selector": "aside > .shell-navigation[aria-label=\"Điều hướng chính\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(2) > a[href$=\"departments\"] > span",
+    "paint": {
+      "color": "rgb(82, 103, 93)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 71.265625,
+          "height": 17
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Phòng ban",
+      "width": 71.265625,
+      "height": 21
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "10.5pt (14px)",
+          "fontWeight": "normal",
+          "messageKey": "elmPartiallyObscured",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "empty-work-25",
+    "state": "empty-work",
+    "selector": "aside > .shell-navigation[aria-label=\"Điều hướng chính\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(3) > a[href$=\"teams\"] > span",
+    "paint": {
+      "color": "rgb(82, 103, 93)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 56.21875,
+          "height": 17
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Nhóm IT",
+      "width": 56.21875,
+      "height": 21
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "10.5pt (14px)",
+          "fontWeight": "normal",
+          "messageKey": "elmPartiallyObscured",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "empty-work-26",
+    "state": "empty-work",
+    "selector": "aside > .shell-navigation[aria-label=\"Điều hướng chính\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(4) > a[href$=\"categories\"] > span",
+    "paint": {
+      "color": "rgb(82, 103, 93)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 67,
+          "height": 17
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Danh mục",
+      "width": 67,
+      "height": 21
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "10.5pt (14px)",
+          "fontWeight": "normal",
+          "messageKey": "elmPartiallyObscured",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "empty-work-27",
+    "state": "empty-work",
+    "selector": "aside > .shell-navigation[aria-label=\"Điều hướng chính\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(5) > a[href$=\"sla\"] > span",
+    "paint": {
+      "color": "rgb(82, 103, 93)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 104.40625,
+          "height": 17
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Chính sách SLA",
+      "width": 104.40625,
+      "height": 21
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "10.5pt (14px)",
+          "fontWeight": "normal",
+          "messageKey": "elmPartiallyObscured",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "empty-work-28",
+    "state": "empty-work",
+    "selector": "aside > .shell-navigation[aria-label=\"Điều hướng chính\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(6) > a[href$=\"assistant\"] > span",
+    "paint": {
+      "color": "rgb(82, 103, 93)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2,
+          "width": 75.890625,
+          "height": 17
+        }
+      ],
+      "ariaHidden": false,
+      "text": "Cấu hình AI",
+      "width": 75.890625,
+      "height": 21
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "contrastRatio": 0,
+          "fontSize": "10.5pt (14px)",
+          "fontWeight": "normal",
+          "messageKey": "elmPartiallyObscured",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  },
+  {
+    "name": "empty-work-29",
+    "state": "empty-work",
+    "selector": ".ui-feedback-mark",
+    "paint": {
+      "color": "rgb(8, 127, 120)",
+      "alpha": 1,
+      "boxes": [
+        {
+          "x": 11.09375,
+          "y": 4.5,
+          "width": 3.796875,
+          "height": 17
+        }
+      ],
+      "ariaHidden": true,
+      "text": "i",
+      "width": 26,
+      "height": 26
+    },
+    "checks": [
+      {
+        "id": "color-contrast",
+        "data": {
+          "fgColor": "#087f78",
+          "bgColor": "#e6f3ef",
+          "contrastRatio": 4.26,
+          "fontSize": "10.5pt (14px)",
+          "fontWeight": "bold",
+          "messageKey": "shortTextContent",
+          "expectedContrastRatio": "4.5:1"
+        }
+      }
+    ]
+  }
+]

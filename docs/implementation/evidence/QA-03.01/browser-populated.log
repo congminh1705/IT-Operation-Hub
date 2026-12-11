@@ -1,0 +1,60 @@
+python.exe : [WebServer] (node:18668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:6 char:1
++ & .venv-qa01/Scripts/python.exe tests/real_auth_browser.py e2e/real-q ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 1 test using 1 worker
+
+(node:3652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/1] e2e\real-qa03-accessibility.spec.ts:107:1 › populated ticket and dependency list remain keyboard operable at 320px
+  1) e2e\real-qa03-accessibility.spec.ts:107:1 › populated ticket and dependency list remain keyboard operable at 320px
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 20
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "target-size",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Array [
+    +         ".work-card:nth-child(1) > details:nth-child(5) > summary",
+    +       ],
+    +       Array [
+    +         ".work-card:nth-child(1) > details:nth-child(6) > summary",
+    +       ],
+    +       Array [
+    +         ".work-card:nth-child(2) > details:nth-child(5) > summary",
+    +       ],
+    +       Array [
+    +         ".work-card:nth-child(2) > details:nth-child(6) > summary",
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      49 |       nodes: v.nodes.map((n) => n.target),
+      50 |     })),
+    > 51 |   ).toEqual([]);
+         |     ^
+      52 |   expect(
+      53 |     await page.evaluate(
+      54 |       () => document.documentElement.scrollWidth <= innerWidth + 1,
+        at audit (D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:51:5)
+        at D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:198:3
+
+    Error Context: test-results\real-qa03-accessibility-po-833c0--keyboard-operable-at-320px\error-context.md
+
+
+  1 failed
+    e2e\real-qa03-accessibility.spec.ts:107:1 › populated ticket and dependency list remain keyboard operable at 320px

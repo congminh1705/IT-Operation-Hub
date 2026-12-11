@@ -1,0 +1,15 @@
+Font checks passed: 6 variable faces; 186 Latin/Vietnamese codepoints each; weights 400-700; six embedded AI compositions.
+python : Traceback (most recent call last):
+At line:2 char:1
++ python -B tools/design/verify_format.py *> docs/implementation/eviden ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  File "D:\IT-Operation-Hub\tools\design\verify_format.py", line 74, in <module>
+    run()
+    ~~~^^
+  File "D:\IT-Operation-Hub\tools\design\verify_format.py", line 25, in run
+    assert 'approved-format.md' in (REPO / 'docs/implementation/workflow' / name).read_text(encoding='utf-8'), name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: current-context.md

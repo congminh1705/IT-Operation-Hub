@@ -1,0 +1,354 @@
+
+python.exe : [WebServer] (node:17080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:8 char:1
++ & .venv-qa01/Scripts/python.exe tests/real_auth_browser.py e2e/real-q ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 17 tests using 1 worker
+
+
+(node:3264) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/17] e2e\real-qa03-accessibility.spec.ts:50:5 › REQUESTER 320px native main journeys, keyboard and accessible names
+[2/17] e2e\real-qa03-accessibility.spec.ts:50:5 › REQUESTER 390px native main journeys, keyboard and accessible names
+[3/17] e2e\real-qa03-accessibility.spec.ts:50:5 › REQUESTER 768px native main journeys, keyboard and accessible names
+[4/17] e2e\real-qa03-accessibility.spec.ts:50:5 › REQUESTER 1440px native main journeys, keyboard and accessible names
+[5/17] e2e\real-qa03-accessibility.spec.ts:50:5 › TECHNICIAN 320px native main journeys, keyboard and accessible names
+[6/17] e2e\real-qa03-accessibility.spec.ts:50:5 › TECHNICIAN 390px native main journeys, keyboard and accessible names
+[7/17] e2e\real-qa03-accessibility.spec.ts:50:5 › TECHNICIAN 768px native main journeys, keyboard and accessible names
+[8/17] e2e\real-qa03-accessibility.spec.ts:50:5 › TECHNICIAN 1440px native main journeys, keyboard and accessible names
+[9/17] e2e\real-qa03-accessibility.spec.ts:50:5 › IT_MANAGER 320px native main journeys, keyboard and accessible names
+  1) e2e\real-qa03-accessibility.spec.ts:50:5 › IT_MANAGER 320px native main journeys, keyboard and accessible names
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 14
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "target-size",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Array [
+    +         ".automation-panel:nth-child(1) > a[href$=\"assistant\"]",
+    +       ],
+    +       Array [
+    +         ".automation-actions > a:nth-child(1)",
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      38 |       nodes: v.nodes.map((n) => n.target),
+      39 |     })),
+    > 40 |   ).toEqual([]);
+         |     ^
+      41 |   expect(
+      42 |     await page.evaluate(
+      43 |       () => document.documentElement.scrollWidth <= innerWidth + 1,
+        at audit (D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:40:5)
+        at D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:58:7
+
+    Error Context: test-results\real-qa03-accessibility-IT-c5ae7-yboard-and-accessible-names\error-context.md
+
+
+
+(node:22360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[10/17] e2e\real-qa03-accessibility.spec.ts:50:5 › IT_MANAGER 390px native main journeys, keyboard and accessible names
+  2) e2e\real-qa03-accessibility.spec.ts:50:5 › IT_MANAGER 390px native main journeys, keyboard and accessible names
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 14
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "target-size",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Array [
+    +         ".automation-panel:nth-child(1) > a[href$=\"assistant\"]",
+    +       ],
+    +       Array [
+    +         ".automation-actions > a:nth-child(1)",
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      38 |       nodes: v.nodes.map((n) => n.target),
+      39 |     })),
+    > 40 |   ).toEqual([]);
+         |     ^
+      41 |   expect(
+      42 |     await page.evaluate(
+      43 |       () => document.documentElement.scrollWidth <= innerWidth + 1,
+        at audit (D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:40:5)
+        at D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:58:7
+
+    Error Context: test-results\real-qa03-accessibility-IT-d658e-yboard-and-accessible-names\error-context.md
+
+
+(node:18128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[11/17] e2e\real-qa03-accessibility.spec.ts:50:5 › IT_MANAGER 768px native main journeys, keyboard and accessible names
+  3) e2e\real-qa03-accessibility.spec.ts:50:5 › IT_MANAGER 768px native main journeys, keyboard and accessible names
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 14
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "target-size",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Array [
+    +         ".automation-panel:nth-child(1) > a[href$=\"assistant\"]",
+    +       ],
+    +       Array [
+    +         ".automation-actions > a:nth-child(1)",
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      38 |       nodes: v.nodes.map((n) => n.target),
+      39 |     })),
+    > 40 |   ).toEqual([]);
+         |     ^
+      41 |   expect(
+      42 |     await page.evaluate(
+      43 |       () => document.documentElement.scrollWidth <= innerWidth + 1,
+        at audit (D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:40:5)
+        at D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:58:7
+
+    Error Context: test-results\real-qa03-accessibility-IT-4983a-yboard-and-accessible-names\error-context.md
+
+
+(node:17548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[12/17] e2e\real-qa03-accessibility.spec.ts:50:5 › IT_MANAGER 1440px native main journeys, keyboard and accessible names
+  4) e2e\real-qa03-accessibility.spec.ts:50:5 › IT_MANAGER 1440px native main journeys, keyboard and accessible names
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 14
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "target-size",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Array [
+    +         ".automation-panel:nth-child(1) > a[href$=\"assistant\"]",
+    +       ],
+    +       Array [
+    +         ".automation-actions > a:nth-child(1)",
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      38 |       nodes: v.nodes.map((n) => n.target),
+      39 |     })),
+    > 40 |   ).toEqual([]);
+         |     ^
+      41 |   expect(
+      42 |     await page.evaluate(
+      43 |       () => document.documentElement.scrollWidth <= innerWidth + 1,
+        at audit (D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:40:5)
+        at D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:58:7
+
+    Error Context: test-results\real-qa03-accessibility-IT-48fd2-yboard-and-accessible-names\error-context.md
+
+
+
+(node:20836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[13/17] e2e\real-qa03-accessibility.spec.ts:50:5 › ADMIN 320px native main journeys, keyboard and accessible names
+  5) e2e\real-qa03-accessibility.spec.ts:50:5 › ADMIN 320px native main journeys, keyboard and accessible names
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 14
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "target-size",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Array [
+    +         ".automation-panel:nth-child(1) > a[href$=\"assistant\"]",
+    +       ],
+    +       Array [
+    +         ".automation-actions > a:nth-child(1)",
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      38 |       nodes: v.nodes.map((n) => n.target),
+      39 |     })),
+    > 40 |   ).toEqual([]);
+         |     ^
+      41 |   expect(
+      42 |     await page.evaluate(
+      43 |       () => document.documentElement.scrollWidth <= innerWidth + 1,
+        at audit (D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:40:5)
+        at D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:58:7
+
+    Error Context: test-results\real-qa03-accessibility-AD-79432-yboard-and-accessible-names\error-context.md
+
+
+(node:12228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[14/17] e2e\real-qa03-accessibility.spec.ts:50:5 › ADMIN 390px native main journeys, keyboard and accessible names
+  6) e2e\real-qa03-accessibility.spec.ts:50:5 › ADMIN 390px native main journeys, keyboard and accessible names
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 14
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "target-size",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Array [
+    +         ".automation-panel:nth-child(1) > a[href$=\"assistant\"]",
+    +       ],
+    +       Array [
+    +         ".automation-actions > a:nth-child(1)",
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      38 |       nodes: v.nodes.map((n) => n.target),
+      39 |     })),
+    > 40 |   ).toEqual([]);
+         |     ^
+      41 |   expect(
+      42 |     await page.evaluate(
+      43 |       () => document.documentElement.scrollWidth <= innerWidth + 1,
+        at audit (D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:40:5)
+        at D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:58:7
+
+    Error Context: test-results\real-qa03-accessibility-AD-cab6c-yboard-and-accessible-names\error-context.md
+
+
+
+(node:4864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[15/17] e2e\real-qa03-accessibility.spec.ts:50:5 › ADMIN 768px native main journeys, keyboard and accessible names
+  7) e2e\real-qa03-accessibility.spec.ts:50:5 › ADMIN 768px native main journeys, keyboard and accessible names
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 14
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "target-size",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Array [
+    +         ".automation-panel:nth-child(1) > a[href$=\"assistant\"]",
+    +       ],
+    +       Array [
+    +         ".automation-actions > a:nth-child(1)",
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      38 |       nodes: v.nodes.map((n) => n.target),
+      39 |     })),
+    > 40 |   ).toEqual([]);
+         |     ^
+      41 |   expect(
+      42 |     await page.evaluate(
+      43 |       () => document.documentElement.scrollWidth <= innerWidth + 1,
+        at audit (D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:40:5)
+        at D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:58:7
+
+    Error Context: test-results\real-qa03-accessibility-AD-64221-yboard-and-accessible-names\error-context.md
+
+
+
+(node:22896) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[16/17] e2e\real-qa03-accessibility.spec.ts:50:5 › ADMIN 1440px native main journeys, keyboard and accessible names
+  8) e2e\real-qa03-accessibility.spec.ts:50:5 › ADMIN 1440px native main journeys, keyboard and accessible names
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 14
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "target-size",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Array [
+    +         ".automation-panel:nth-child(1) > a[href$=\"assistant\"]",
+    +       ],
+    +       Array [
+    +         ".automation-actions > a:nth-child(1)",
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      38 |       nodes: v.nodes.map((n) => n.target),
+      39 |     })),
+    > 40 |   ).toEqual([]);
+         |     ^
+      41 |   expect(
+      42 |     await page.evaluate(
+      43 |       () => document.documentElement.scrollWidth <= innerWidth + 1,
+        at audit (D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:40:5)
+        at D:\IT-Operation-Hub\src\frontend\e2e\real-qa03-accessibility.spec.ts:58:7
+
+    Error Context: test-results\real-qa03-accessibility-AD-95682-yboard-and-accessible-names\error-context.md
+
+
+(node:24988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[17/17] e2e\real-qa03-accessibility.spec.ts:96:1 › login keyboard, eye selection, reduced motion and 200 percent layout zoom
+  8 failed
+    e2e\real-qa03-accessibility.spec.ts:50:5 › IT_MANAGER 320px native main journeys, keyboard and accessible names
+    e2e\real-qa03-accessibility.spec.ts:50:5 › IT_MANAGER 390px native main journeys, keyboard and accessible names
+    e2e\real-qa03-accessibility.spec.ts:50:5 › IT_MANAGER 768px native main journeys, keyboard and accessible names
+    e2e\real-qa03-accessibility.spec.ts:50:5 › IT_MANAGER 1440px native main journeys, keyboard and accessible names
+    e2e\real-qa03-accessibility.spec.ts:50:5 › ADMIN 320px native main journeys, keyboard and accessible names
+    e2e\real-qa03-accessibility.spec.ts:50:5 › ADMIN 390px native main journeys, keyboard and accessible names
+    e2e\real-qa03-accessibility.spec.ts:50:5 › ADMIN 768px native main journeys, keyboard and accessible names
+    e2e\real-qa03-accessibility.spec.ts:50:5 › ADMIN 1440px native main journeys, keyboard and accessible names
+  9 passed (57.1s)

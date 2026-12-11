@@ -1,0 +1,16 @@
+{
+  "cwd": "src/backend",
+  "command": "ITOH_TEST_DATABASE_URL=<PG55433> ITOH_TEST_REDIS_URL=<test Redis> PLAYWRIGHT_USE_BUILD=1 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=<Chrome> ITOH_AUTOMATION_EVIDENCE=<repo>/docs/implementation/evidence/QA-03.02 .venv-qa01/Scripts/python.exe tests/real_auth_browser.py e2e/<spec>.spec.ts --reporter=line",
+  "specs_separate_schemas": [
+    "real-qa03-resilience",
+    "real-auth",
+    "real-ticket",
+    "real-automation"
+  ],
+  "checks": [
+    "pnpm typecheck (explicit real backend origin)",
+    "eslint two changed specs",
+    "vitest query-client.test.ts real-session-store.test.ts"
+  ],
+  "polling": "31s real active /31s hidden+unfocused /31s restored;trace includes only paths/status,not cookies"
+}

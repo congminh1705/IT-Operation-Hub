@@ -1,0 +1,238 @@
+[
+  {
+    "name": "login-0",
+    "selector": "a > span:nth-child(2)",
+    "minimum_ratio": 15.806,
+    "expected": 4.5,
+    "pixels": 3978,
+    "result": "pass"
+  },
+  {
+    "name": "login-1",
+    "selector": "span:nth-child(2) > small",
+    "minimum_ratio": 11.314,
+    "expected": 4.5,
+    "pixels": 2055,
+    "result": "pass"
+  },
+  {
+    "name": "login-2",
+    "selector": ".access-top-note",
+    "minimum_ratio": 7.215,
+    "expected": 4.5,
+    "pixels": 1950,
+    "result": "pass"
+  },
+  {
+    "name": "login-3",
+    "selector": "h1",
+    "minimum_ratio": 12.624,
+    "expected": 3.0,
+    "pixels": 5476,
+    "result": "pass"
+  },
+  {
+    "name": "login-4",
+    "selector": "label[for=\"login-email\"]",
+    "minimum_ratio": 11.952,
+    "expected": 4.5,
+    "pixels": 2100,
+    "result": "pass"
+  },
+  {
+    "name": "login-5",
+    "selector": "#login-email",
+    "minimum_ratio": 11.544,
+    "expected": 4.5,
+    "pixels": 5440,
+    "result": "pass"
+  },
+  {
+    "name": "login-6",
+    "selector": "label[for=\"login-password\"]",
+    "minimum_ratio": 11.806,
+    "expected": 4.5,
+    "pixels": 1280,
+    "result": "pass"
+  },
+  {
+    "name": "login-7",
+    "selector": "#login-password",
+    "minimum_ratio": 11.544,
+    "expected": 4.5,
+    "pixels": 4768,
+    "result": "pass"
+  },
+  {
+    "name": "login-8",
+    "selector": "#access-submit > span",
+    "minimum_ratio": 10.556,
+    "expected": 4.5,
+    "pixels": 1349,
+    "result": "pass"
+  },
+  {
+    "name": "login-9",
+    "selector": ".access-help",
+    "minimum_ratio": 7.617,
+    "expected": 4.5,
+    "pixels": 3097,
+    "result": "pass"
+  },
+  {
+    "name": "login-10",
+    "selector": "button[data-access-help=\"\"]",
+    "minimum_ratio": 12.469,
+    "expected": 4.5,
+    "pixels": 1767,
+    "result": "pass"
+  },
+  {
+    "name": "login-11",
+    "selector": ".login-scene-hint",
+    "minimum_ratio": 14.981,
+    "expected": 4.5,
+    "pixels": 2190,
+    "result": "pass"
+  },
+  {
+    "name": "login-12",
+    "selector": ".login-scene-hint > span",
+    "minimum_ratio": 4.758,
+    "expected": 4.5,
+    "pixels": 3570,
+    "result": "pass"
+  },
+  {
+    "name": "login-13",
+    "selector": "button[data-zone=\"support\"] > span",
+    "minimum_ratio": 11.73,
+    "expected": 4.5,
+    "pixels": 1462,
+    "result": "pass"
+  },
+  {
+    "name": "login-14",
+    "selector": "button[data-zone=\"meeting\"] > span",
+    "minimum_ratio": 11.238,
+    "expected": 4.5,
+    "pixels": 1513,
+    "result": "pass"
+  },
+  {
+    "name": "login-15",
+    "selector": "button[data-zone=\"server\"] > span",
+    "minimum_ratio": 13.685,
+    "expected": 4.5,
+    "pixels": 1445,
+    "result": "pass"
+  },
+  {
+    "name": "login-16",
+    "selector": ".login-scene-caption",
+    "minimum_ratio": 7.498,
+    "expected": 4.5,
+    "pixels": 3944,
+    "result": "pass"
+  },
+  {
+    "name": "login-17",
+    "selector": "footer > span",
+    "minimum_ratio": 7.369,
+    "expected": 4.5,
+    "pixels": 3660,
+    "result": "pass"
+  },
+  {
+    "name": "login-18",
+    "selector": "footer > small",
+    "minimum_ratio": 12.739,
+    "expected": 4.5,
+    "pixels": 2280,
+    "result": "pass"
+  },
+  {
+    "name": "admin-19",
+    "selector": "aside > .shell-navigation[aria-label=\"\u0110i\u1ec1u h\u01b0\u1edbng ch\u00ednh\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(2) > a[href$=\"departments\"] > span",
+    "minimum_ratio": 5.427,
+    "expected": 4.5,
+    "pixels": 1207,
+    "result": "pass"
+  },
+  {
+    "name": "admin-20",
+    "selector": "aside > .shell-navigation[aria-label=\"\u0110i\u1ec1u h\u01b0\u1edbng ch\u00ednh\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(3) > a[href$=\"teams\"] > span",
+    "minimum_ratio": 5.427,
+    "expected": 4.5,
+    "pixels": 952,
+    "result": "pass"
+  },
+  {
+    "name": "admin-21",
+    "selector": "aside > .shell-navigation[aria-label=\"\u0110i\u1ec1u h\u01b0\u1edbng ch\u00ednh\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(4) > a[href$=\"categories\"] > span",
+    "minimum_ratio": 5.427,
+    "expected": 4.5,
+    "pixels": 1139,
+    "result": "pass"
+  },
+  {
+    "name": "admin-22",
+    "selector": "aside > .shell-navigation[aria-label=\"\u0110i\u1ec1u h\u01b0\u1edbng ch\u00ednh\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(5) > a[href$=\"sla\"] > span",
+    "minimum_ratio": 5.427,
+    "expected": 4.5,
+    "pixels": 1768,
+    "result": "pass"
+  },
+  {
+    "name": "admin-23",
+    "selector": "aside > .shell-navigation[aria-label=\"\u0110i\u1ec1u h\u01b0\u1edbng ch\u00ednh\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(6) > a[href$=\"assistant\"] > span",
+    "minimum_ratio": 5.427,
+    "expected": 4.5,
+    "pixels": 1275,
+    "result": "pass"
+  },
+  {
+    "name": "empty-work-24",
+    "selector": "aside > .shell-navigation[aria-label=\"\u0110i\u1ec1u h\u01b0\u1edbng ch\u00ednh\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(2) > a[href$=\"departments\"] > span",
+    "minimum_ratio": 5.427,
+    "expected": 4.5,
+    "pixels": 1207,
+    "result": "pass"
+  },
+  {
+    "name": "empty-work-25",
+    "selector": "aside > .shell-navigation[aria-label=\"\u0110i\u1ec1u h\u01b0\u1edbng ch\u00ednh\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(3) > a[href$=\"teams\"] > span",
+    "minimum_ratio": 5.427,
+    "expected": 4.5,
+    "pixels": 952,
+    "result": "pass"
+  },
+  {
+    "name": "empty-work-26",
+    "selector": "aside > .shell-navigation[aria-label=\"\u0110i\u1ec1u h\u01b0\u1edbng ch\u00ednh\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(4) > a[href$=\"categories\"] > span",
+    "minimum_ratio": 5.427,
+    "expected": 4.5,
+    "pixels": 1139,
+    "result": "pass"
+  },
+  {
+    "name": "empty-work-27",
+    "selector": "aside > .shell-navigation[aria-label=\"\u0110i\u1ec1u h\u01b0\u1edbng ch\u00ednh\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(5) > a[href$=\"sla\"] > span",
+    "minimum_ratio": 5.427,
+    "expected": 4.5,
+    "pixels": 1768,
+    "result": "pass"
+  },
+  {
+    "name": "empty-work-28",
+    "selector": "aside > .shell-navigation[aria-label=\"\u0110i\u1ec1u h\u01b0\u1edbng ch\u00ednh\"] > .shell-nav-group:nth-child(3) > ul > li:nth-child(6) > a[href$=\"assistant\"] > span",
+    "minimum_ratio": 5.427,
+    "expected": 4.5,
+    "pixels": 1275,
+    "result": "pass"
+  },
+  {
+    "name": "empty-work-29",
+    "result": "decorative aria-hidden; text contrast not applicable"
+  }
+]
