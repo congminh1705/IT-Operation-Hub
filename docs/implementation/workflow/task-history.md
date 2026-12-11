@@ -24445,3 +24445,78 @@ Exact reproduction commands and environment boundaries: [QA-02.01](../evidence/Q
 
 - QA-03.02 under authorized sequential Parent flow after .01 checks pass;joint PO review after all children.
 - No DONE or Parent PR before PO acceptance; no QA-04 implementation.
+
+<a id="task-qa-03-02-attempt-01"></a>
+
+### QA-03.02 — Attempt 01 — 2026-12-11T23:59:32+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-03.02/attempt-01
+- Task: [task specification](../tasks/QA-03.02.md)
+- Parent / phase: QA-03 / D
+- Executor: Codex
+- Started at / ended at: 2026-12-11T23:59:32+07:00; session handoff timestamp, underlying command times in logs.
+- State before / after: pending / review
+- Previous attempt / correction: none; first attempt; failed initial checks retained.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: whole Parent QA-03, sequential child verification.
+- Delivered this attempt: Native login under held/failed network does not duplicate or falsely succeed;stale409 and failed profile save preserve human input/focus;real30s polling stops/resumes across controlled visibility/focus with wall-clock waits;mobile workspace preserves unsent draft across activity/no-approval state.9 real-auth cases verify revocation,expiry,late body/account switch,BFCache/pending save/logout.2 native ticket recovery and1 native workflow/exception approval/retry case pass.17 query/session unit cases pass;lint/types pass.
+- Incomplete scope / deviations: No known remaining QA-03.02 application defect. Visibility/focus are controlled browser events on actual adapters;poll interval uses wall-clock,unit clocks provide deterministic cleanup coverage. No live provider/production access. PO joint review pending.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/frontend/e2e/real-qa03-resilience.spec.ts | New native browser error/conflict/polling/workspace cases | AC-X02/03/06,NFR16 |
+| src/frontend/e2e/real-automation.spec.ts | Optional ITOH_AUTOMATION_EVIDENCE path | Preserve historical INT-03 evidence during QA rerun |
+| docs/implementation/evidence/QA-03.02/ | Trace,logs,newcaptures | Auditable actual results |
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Owned Parent criterion | Task scope exercised on actual application/environment | Native login under held/failed network does not duplicate or falsely succeed;stale409 and failed profile save preserve human input/focus;real30s polling stops/resumes across controlled visibility/focus with wall-clock waits;mobile workspace preserves unsent draft across activity/no-approval state.9 real-auth cases verify revocation,expiry,late body/account switch,BFCache/pending save/logout.2 native ticket recovery and1 native workflow/exception approval/retry case pass.17 query/session unit cases pass;lint/types pass. | pass for executed scope; limits below | [Evidence](../evidence/QA-03.02/) |
+| Phase/design boundary | Preserve approved UI; no production certification | Scoped changes and synthetic data only | pass | Source diff and evidence |
+| PO acceptance | Explicit PO verdict before DONE | Not yet given | not-run/pending | Board review |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | python tests/real_auth_browser.py e2e/real-qa03-resilience.spec.ts --reporter=line | Native errors,drafts,polling/workspace |3 passed1.7min;wall-clock polling;trace preserved | pass |
+| src/backend | same harness once per e2e/real-auth.spec.ts,e2e/real-ticket.spec.ts,e2e/real-automation.spec.ts | Independent schemas,no fixture pollution |9 passed13.2s;2 passed11.9s;1 passed9.3s | pass |
+| src/frontend | pnpm exec vitest run src/lib/api/query-client.test.ts src/features/auth/real-session-store.test.ts | Deterministic identity/polling negatives |17 passed | pass |
+| src/frontend | pnpm exec eslint e2e/real-qa03-resilience.spec.ts e2e/real-automation.spec.ts;explicit real-origin pnpm typecheck | Static checks | pass | pass |
+
+#### 6. Review
+
+- Type / reviewer: agent self-review and browser evidence inspection; not independent certification or PO acceptance.
+- Findings / resolution: 15 native browser cases pass in four independent schemas:3 new resilience,9 auth,2 ticket,1 workflow/policy/exception. Initial combined schema caused revoked technician to affect later suites;isolated invocations fix test orchestration. Profile fixture initially omitted idempotency header (422),fixed. Fake-clock fast-forward timed out pending HTTP,not an application finding;replaced polling phase with actual31s active/31s inactive/31s resumed waits and native200 traces. No product change required.
+
+#### 7. Remaining blockers and decisions
+
+- No known remaining QA-03.02 application defect. Visibility/focus are controlled browser events on actual adapters;poll interval uses wall-clock,unit clocks provide deterministic cleanup coverage. No live provider/production access. PO joint review pending.
+- QA-04/QA-05 and production gates are not accepted by this task.
+
+#### 8. Artifacts and evidence
+
+- Detailed task handoff: [Evidence and handoff](../tasks/QA-03.02.md#6-evidence-and-handoff)
+- Logs/screenshots/measurements: [evidence directory](../evidence/QA-03.02/).
+- Git: branch phase-d/qa-03-accessibility-performance, baseline63ddeb5 after PR98 verified merged; separate child commit follows this report, remote SHA verified after push.
+- No persistent new DEMO server/accounts; native browser uses localhost3101/API8101 and random-password synthetic accounts, isolated schemas dropped after run.
+
+#### 9. Execution record synchronization
+
+- Task Evidence and handoff: updated with this report.
+- Execution-board: QA-03.02 review, Owner PO; Parent EPIC_IN_PROGRESS.
+- Current-context: latest result and this anchor updated.
+- Historical records unchanged; no separate report Markdown.
+
+#### 10. Next step
+
+- QA-03.03 performance/scan-lag measurement now eligible after .02 checks pass.
+- No DONE or Parent PR before PO acceptance; no QA-04 implementation.

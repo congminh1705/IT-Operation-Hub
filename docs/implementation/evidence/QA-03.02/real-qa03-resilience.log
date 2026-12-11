@@ -1,0 +1,19 @@
+
+python.exe : [WebServer] (node:23704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:12 char:2
++  & src/backend/.venv-qa01/Scripts/python.exe src/backend/tests/real_a ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:23152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/3] e2e\real-qa03-resilience.spec.ts:20:1 › slow and failed login never duplicates a request or reports success
+[2/3] e2e\real-qa03-resilience.spec.ts:53:1 › native stale profile and network failure preserve draft and focus
+[3/3] e2e\real-qa03-resilience.spec.ts:108:1 › native polling pauses in inactive page and resumes; no-approval workspace keeps draft
+  3 passed (1.7m)

@@ -4,6 +4,9 @@ import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+const evidence =
+  process.env.ITOH_AUTOMATION_EVIDENCE ??
+  "../../docs/implementation/evidence/INT-03.02";
 const password = process.env.ITOH_REAL_E2E_PASSWORD;
 test.skip(!password || process.env.ITOH_AUTH_MODE !== "real");
 async function login(page: Page, email: string) {
@@ -46,9 +49,7 @@ test("native workflow, policy, separate approval outcome and retry stay scoped",
     pathToFileURL(resolve("../../docs/design/final/05-ai.html")).href,
   );
   await reference.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-03.02/ai-reference.png",
-    ),
+    path: resolve(evidence + "/ai-reference.png"),
     fullPage: true,
     animations: "disabled",
   });
@@ -156,9 +157,7 @@ test("native workflow, policy, separate approval outcome and retry stay scoped",
   ).toContainText("Đang có hiệu lực");
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-03.02/policies-actual.png",
-    ),
+    path: resolve(evidence + "/policies-actual.png"),
     fullPage: true,
     animations: "disabled",
   });
@@ -171,9 +170,7 @@ test("native workflow, policy, separate approval outcome and retry stay scoped",
     )
     .toBe(true);
   await page.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-03.02/policies-mobile.png",
-    ),
+    path: resolve(evidence + "/policies-mobile.png"),
     fullPage: true,
     animations: "disabled",
   });
@@ -261,9 +258,7 @@ test("native workflow, policy, separate approval outcome and retry stay scoped",
   ).json();
   expect(task.assignee_id).toBeNull();
   await page.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-03.02/approved-pending-actual.png",
-    ),
+    path: resolve(evidence + "/approved-pending-actual.png"),
     fullPage: true,
     animations: "disabled",
   });
@@ -296,9 +291,7 @@ test("native workflow, policy, separate approval outcome and retry stay scoped",
   expect(replay.status()).toBe(202);
   expect((await replay.json()).run_id).toBe(fixture.run_id);
   await page.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-03.02/run-queued-actual.png",
-    ),
+    path: resolve(evidence + "/run-queued-actual.png"),
     fullPage: true,
     animations: "disabled",
   });

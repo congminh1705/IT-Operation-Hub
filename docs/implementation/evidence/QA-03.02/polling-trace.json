@@ -1,0 +1,56 @@
+{
+  "trace": [
+    {
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/tickets",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/tickets",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/tickets",
+      "status": 200
+    }
+  ],
+  "initial": 1,
+  "inactive": 2,
+  "reads": 3,
+  "page": {
+    "visible": "visible",
+    "focus": true,
+    "heading": "Tất cả ticket"
+  }
+}

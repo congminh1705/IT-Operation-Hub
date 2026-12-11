@@ -1,0 +1,28 @@
+python.exe : [WebServer] (node:13120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:12 char:2
++  & src/backend/.venv-qa01/Scripts/python.exe src/backend/tests/real_a ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 9 tests using 1 worker
+
+
+(node:16580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/9] e2e\real-auth.spec.ts:41:3 › real REQUESTER cookie survives reload and renders scoped navigation
+[2/9] e2e\real-auth.spec.ts:41:3 › real TECHNICIAN cookie survives reload and renders scoped navigation
+[3/9] e2e\real-auth.spec.ts:41:3 › real IT_MANAGER cookie survives reload and renders scoped navigation
+[4/9] e2e\real-auth.spec.ts:41:3 › real ADMIN cookie survives reload and renders scoped navigation
+[5/9] e2e\real-auth.spec.ts:81:1 › revocation and expiry clear the real browser shell
+e2e\real-auth.spec.ts:81:1 › revocation and expiry clear the real browser shell
+
+
+[6/9] e2e\real-auth.spec.ts:136:1 › wrong Origin, missing cookie and demo credentials fail closed
+[7/9] e2e\real-auth.spec.ts:171:1 › a delayed directory response cannot reappear after logout and account switch
+[8/9] e2e\real-auth.spec.ts:259:1 › restored profile stays hidden while an earlier save is settling
+[9/9] e2e\real-auth.spec.ts:323:1 › logout from the account menu revokes the cookie after a pending save
+  9 passed (13.2s)

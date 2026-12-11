@@ -1,0 +1,9 @@
+pnpm.cmd : $ next typegen && tsc --noEmit
+At line:7 char:1
++ pnpm.cmd typecheck *> ../../docs/implementation/evidence/QA-03.02/typ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ next typegen && tsc --noEmit:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Generating route types...
+✓ Types generated successfully
