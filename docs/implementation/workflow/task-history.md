@@ -25557,3 +25557,10 @@ Card, execution-board, current-context, history và tracker QA-05 đồng bộ. 
 #### 10. Next step
 
 Chờ PO nghiệm thu cả QA-05 trước khi chốt DONE và mở PR.
+
+<a id="qa05-po-acceptance"></a>
+### QA-05 — PO nghiệm thu ngày 12/12/2026
+
+PO đã duyệt [khởi động](#task-qa-05-01-attempt-01), [phục hồi](#task-qa-05-02-attempt-01) và [bàn giao A13](#task-qa-05-03-attempt-01). QA-05.01, QA-05.02, QA-05.03 chuyển từ review sang **DONE**. QA-05 **EPIC_DONE**. Board 230/230 done.
+
+Codex dùng lại bằng chứng trên dacc362, 17 ca đạt và 1 ca wheel ngoài lựa chọn. PO duyệt diễn tập cô lập. Triển khai production cần phê duyệt riêng. Phase D chờ merge QA-05.

@@ -16,7 +16,7 @@ purpose: "Maintain the single status and owner registry for every refined execut
 
 # Executable task board
 
-**QA-05 • EPIC_IN_PROGRESS** — 3/3 review. A13 đạt trong diễn tập cô lập. Chạy lại 17 kiểm thử đạt, 1 ca wheel ngoài lựa chọn. RPO 1,010 giây và RTO 37,298 giây, dưới mục tiêu pilot 24 giờ và 4 giờ. [QA-05.03](task-history.md#task-qa-05-03-attempt-01). Chờ PO nghiệm thu cả QA-05 trước khi chốt DONE và mở PR.
+**QA-05 • EPIC_DONE** — PO đã nghiệm thu 3/3 task **DONE** ngày 12/12/2026. A13 đạt trong diễn tập cô lập. [Nghiệm thu](task-history.md#qa05-po-acceptance). Phase D chờ merge QA-05.
 
 
 
@@ -33,7 +33,7 @@ QA-01.01 and QA-01.02 are **DONE**, Parent **EPIC_DONE** after PO acceptance2026
 
 
 
-All **88 work packages are decomposed into 230 executable tasks**: **63 frontend (A), 137 decisions/services (B), 16 real integration (C), and 14 acceptance/recovery (D)**. Execution states are **227 done**, **3 review**, **0 pending**. [PRE-02, PRE-03, PRE-04 and FND-02 are EPIC_DONE in the package registry](../README.md#4-task-tracker). Owner is **PO** for every task. AI Agent support is documented in the workflow; the board has no Executor column.
+All **88 work packages are decomposed into 230 executable tasks**: **63 frontend (A), 137 decisions/services (B), 16 real integration (C), and 14 acceptance/recovery (D)**. Execution states are **230 done**, **0 review**, **0 pending**. [PRE-02, PRE-03, PRE-04 and FND-02 are EPIC_DONE in the package registry](../README.md#4-task-tracker). Owner is **PO** for every task. AI Agent support is documented in the workflow; the board has no Executor column.
 
 The [package registry](../README.md#4-task-tracker) holds epic state; this board alone holds task state and PO ownership. Use the [task workflow](task-workflow.md). [Parent coverage and closure](../package-task-coverage.md) maps every parent criterion to outputs and names any external integration evidence. Package readiness means defined scope; dependencies, affected decisions and future coding authorization still gate execution.
 
@@ -287,9 +287,9 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [QA-04.01](../tasks/QA-04.01.md) | [QA-04](../05-acceptance.md#qa-04) | Execute full native business acceptance journeys | [QA-02.03](../tasks/QA-02.03.md), [QA-03.03](../tasks/QA-03.03.md) | PO | done |
 | [QA-04.02](../tasks/QA-04.02.md) | [QA-04](../05-acceptance.md#qa-04) | Complete real-model RAG and assistant scenario evidence | [QA-04.01](../tasks/QA-04.01.md) | PO | done |
 | [QA-04.03](../tasks/QA-04.03.md) | [QA-04](../05-acceptance.md#qa-04) | Reconcile every acceptance gate and outstanding defect | [QA-04.02](../tasks/QA-04.02.md) | PO | done |
-| [QA-05.01](../tasks/QA-05.01.md) | [QA-05](../05-acceptance.md#qa-05) | Rehearse clean setup and controlled release startup | [QA-04.03](../tasks/QA-04.03.md), [PRE-04.02](../tasks/PRE-04.02.md) | PO | review |
-| [QA-05.02](../tasks/QA-05.02.md) | [QA-05](../05-acceptance.md#qa-05) | Rehearse isolated database and private-file restore | [QA-05.01](../tasks/QA-05.01.md) | PO | review |
-| [QA-05.03](../tasks/QA-05.03.md) | [QA-05](../05-acceptance.md#qa-05) | Finalize operations evidence and owner handover | [QA-05.02](../tasks/QA-05.02.md) | PO | review |
+| [QA-05.01](../tasks/QA-05.01.md) | [QA-05](../05-acceptance.md#qa-05) | Rehearse clean setup and controlled release startup | [QA-04.03](../tasks/QA-04.03.md), [PRE-04.02](../tasks/PRE-04.02.md) | PO | done |
+| [QA-05.02](../tasks/QA-05.02.md) | [QA-05](../05-acceptance.md#qa-05) | Rehearse isolated database and private-file restore | [QA-05.01](../tasks/QA-05.01.md) | PO | done |
+| [QA-05.03](../tasks/QA-05.03.md) | [QA-05](../05-acceptance.md#qa-05) | Finalize operations evidence and owner handover | [QA-05.02](../tasks/QA-05.02.md) | PO | done |
 
 ## 3. Start and phase exit
 

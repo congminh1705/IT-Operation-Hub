@@ -16,7 +16,7 @@ purpose: "Map every package criterion and external acceptance closure to executa
 
 # Package acceptance, task ownership and closure
 
-**QA-05 • EPIC_IN_PROGRESS** — 3/3 review. A13 đạt trong diễn tập cô lập. Chạy lại 17 kiểm thử đạt, 1 ca wheel ngoài lựa chọn. RPO 1,010 giây và RTO 37,298 giây, dưới mục tiêu pilot 24 giờ và 4 giờ. [QA-05.03](workflow/task-history.md#task-qa-05-03-attempt-01). Chờ PO nghiệm thu cả QA-05 trước khi chốt DONE và mở PR.
+**QA-05 • EPIC_DONE** — PO đã nghiệm thu 3/3 task **DONE** ngày 12/12/2026. A13 đạt trong diễn tập cô lập. [Nghiệm thu](workflow/task-history.md#qa05-po-acceptance). Phase D chờ merge QA-05.
 
 
 

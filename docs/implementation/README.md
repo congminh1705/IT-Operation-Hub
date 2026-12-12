@@ -16,7 +16,7 @@ purpose: "Provide one task tracker and a bounded-context workflow for implementi
 
 # Implementation backlog and task workflow
 
-**QA-05 • EPIC_IN_PROGRESS** — 3/3 review. A13 đạt trong diễn tập cô lập. Chạy lại 17 kiểm thử đạt, 1 ca wheel ngoài lựa chọn. RPO 1,010 giây và RTO 37,298 giây, dưới mục tiêu pilot 24 giờ và 4 giờ. [QA-05.03](workflow/task-history.md#task-qa-05-03-attempt-01). Chờ PO nghiệm thu cả QA-05 trước khi chốt DONE và mở PR.
+**QA-05 • EPIC_DONE** — PO đã nghiệm thu 3/3 task **DONE** ngày 12/12/2026. A13 đạt trong diễn tập cô lập. [Nghiệm thu](workflow/task-history.md#qa05-po-acceptance). Phase D chờ merge QA-05.
 
 
 
@@ -180,7 +180,7 @@ This **work-package/epic registry** retains all 88 stable scope IDs. The registr
 | [QA-02](05-acceptance.md#qa-02) | Verify integrated authorization and failure recovery | [QA-01](05-acceptance.md#qa-01) | EPIC_DONE |
 | [QA-03](05-acceptance.md#qa-03) | Verify responsive accessibility and measured performance | [QA-01](05-acceptance.md#qa-01) | EPIC_DONE |
 | [QA-04](05-acceptance.md#qa-04) | Run complete MVP journeys and real-model acceptance | [QA-02](05-acceptance.md#qa-02), [QA-03](05-acceptance.md#qa-03), [AI-08](03-ai-automation.md#ai-08), [OPS-19](04-operations-assistant.md#ops-19) | EPIC_DONE |
-| [QA-05](05-acceptance.md#qa-05) | Rehearse release, backup/restore and finish handover | [QA-04](05-acceptance.md#qa-04), [PRE-04](00-decisions.md#pre-04) | EPIC_IN_PROGRESS |
+| [QA-05](05-acceptance.md#qa-05) | Rehearse release, backup/restore and finish handover | [QA-04](05-acceptance.md#qa-04), [PRE-04](00-decisions.md#pre-04) | EPIC_DONE |
 
 ## 5. Traceability and evidence
 
