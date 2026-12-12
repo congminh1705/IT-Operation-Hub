@@ -1,0 +1,83 @@
+name: itoh-local
+x-runtime: &runtime
+  image: itoh-local-runtime
+  build:
+    context: .
+    dockerfile: Dockerfile.local
+  environment: &common
+    ITOH_DATABASE_DSN: postgresql://itoh:${ITOH_LOCAL_DB_PASSWORD:?run local setup}@db:5432/itoh_local
+    ITOH_REDIS_URL: redis://redis:6379/0
+    ITOH_PRIVATE_ATTACHMENT_ROOT: /private
+    ITOH_PASSWORD_BLOCKLIST: /service/local_runtime/blocked.txt
+    ITOH_AUTH_ORIGINS: ${ITOH_AUTH_ORIGINS:?missing frontend origin}
+    ITOH_AUTH_INSECURE_DEV: "1"
+    ITOH_LOCAL_AI: ${ITOH_LOCAL_AI:-off}
+  volumes:
+    - files:/private
+  init: true
+services:
+  db:
+    image: pgvector/pgvector:0.8.3-pg18-trixie@sha256:6232c5ea178707f278d060b51747c30f310164595674e95d5f9d100f4a48b56c
+    environment:
+      POSTGRES_DB: itoh_local
+      POSTGRES_USER: itoh
+      POSTGRES_PASSWORD: ${ITOH_LOCAL_DB_PASSWORD:?missing DB password}
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "itoh", "-d", "itoh_local"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - queue:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  setup:
+    <<: *runtime
+    environment:
+      <<: *common
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      ITOH_LOCAL_PASSWORD: ${ITOH_LOCAL_PASSWORD:?missing initial password}
+      ITOH_ARTIFACT: ${ITOH_ARTIFACT:-}
+    command: ["python", "-m", "local_runtime.seed"]
+    depends_on:
+      db: {condition: service_healthy}
+  api:
+    <<: *runtime
+    environment:
+      <<: *common
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    command: ["python", "-m", "uvicorn", "local_runtime.api:application", "--host", "0.0.0.0", "--port", "8000"]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      setup: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/ready',timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  worker:
+    <<: *runtime
+    command: ["celery", "-A", "app.workers.runtime", "worker", "-Q", "ai,sla,index", "-c", "2", "--loglevel=WARNING"]
+    depends_on: &ready
+      api: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  beat:
+    <<: *runtime
+    depends_on: *ready
+    command: ["flock", "-n", "/state/beat.lock", "celery", "-A", "app.workers.runtime", "beat", "--pidfile=", "--schedule=/state/beat", "--loglevel=WARNING"]
+    volumes:
+      - scheduler:/state
+      - files:/private
+volumes:
+  postgres:
+  queue:
+  files:
+  scheduler:
