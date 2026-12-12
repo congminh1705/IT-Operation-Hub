@@ -1,6 +1,5 @@
 "use client";
 
-import { Distribution } from "@/components/layout/distribution";
 import { DepartmentOverview } from "./department-overview";
 import Link from "next/link";
 import { useOptionalRealSession } from "@/features/auth/real-session";
@@ -507,12 +506,6 @@ function Users() {
         );
         return (
           <section className="directory-panel">
-            <Distribution
-              title="Tài khoản hiển thị"
-              icon="users"
-              by="Vai trò"
-              values={visible.map((row) => roleLabels[row.role])}
-            />
             <header className="directory-head">
               <h2>Người dùng</h2>
               <Link
@@ -903,17 +896,6 @@ function Catalog({
         const row = items.find((item) => item.id === selected);
         return (
           <>
-            {!department && (
-              <Distribution
-                title={label}
-                complete
-                icon={resource === "teams" ? "toolbox" : "folder"}
-                by="Trạng thái"
-                values={items.map((item) =>
-                  item.active ? "Hoạt động" : "Đã ngừng",
-                )}
-              />
-            )}
             {department && (
               <DepartmentOverview
                 departments={items}

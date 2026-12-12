@@ -149,6 +149,33 @@
   gap: 8px;
   margin-top: 16px;
 }
+.assistant-shortcuts a {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: linear-gradient(110deg, var(--surface), #eef8f5);
+  color: var(--primary-hover);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 600;
+}
+.assistant-shortcuts a::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.assistant-shortcuts a:is(:hover, :focus-visible) {
+  background: #eaf7f4;
+  border-color: #85c5b9;
+}
 @media (max-width: 700px) {
   .assistant-composition .assistant-chat {
     grid-row: 1;

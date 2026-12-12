@@ -1,6 +1,5 @@
 "use client";
 
-import { Distribution } from "@/components/layout/distribution";
 import Link from "next/link";
 import {
   RealRecordChoices,
@@ -94,14 +93,6 @@ function KnowledgeList({ user }: { user: UserView }) {
         {(result.state.status === "success" ||
           result.state.status === "empty") && (
           <>
-            <Distribution
-              title="Bài viết"
-              icon="folder"
-              by="Trạng thái chỉ mục"
-              values={result.state.data.items.map(
-                (a) => states[a.index_state]?.[0] ?? a.index_state,
-              )}
-            />
             <ul className="knowledge-list">
               {result.state.data.items.map((a) => (
                 <li key={a.id}>
@@ -481,17 +472,17 @@ function KnowledgeCommand({
   );
 }
 
-const states: Record<string, [string, string]> = {
-  Draft: ["Bản nháp", "disabled"],
-  Published: ["Đã công bố", "done"],
-  Retired: ["Ngừng sử dụng", "disabled"],
-  NotIndexed: ["Chưa lập chỉ mục", "disabled"],
-  Pending: ["Chờ lập chỉ mục", "waiting"],
-  Ready: ["Sẵn sàng", "done"],
-  Failed: ["Lập chỉ mục thất bại", "blocked"],
-  Revoked: ["Đã thu hồi", "disabled"],
-};
 function KnowledgeStatus({ value }: { value: string }) {
+  const states: Record<string, [string, string]> = {
+    Draft: ["Bản nháp", "disabled"],
+    Published: ["Đã công bố", "done"],
+    Retired: ["Ngừng sử dụng", "disabled"],
+    NotIndexed: ["Chưa lập chỉ mục", "disabled"],
+    Pending: ["Chờ lập chỉ mục", "waiting"],
+    Ready: ["Sẵn sàng", "done"],
+    Failed: ["Lập chỉ mục thất bại", "blocked"],
+    Revoked: ["Đã thu hồi", "disabled"],
+  };
   const [label, tone] = states[value] ?? [value, "disabled"];
   return (
     <span className="automation-status" data-tone={tone}>

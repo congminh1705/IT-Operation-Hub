@@ -1,6 +1,5 @@
 "use client";
 
-import { Distribution } from "@/components/layout/distribution";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -142,14 +141,6 @@ function NativeAssetList({ user, own }: { user: UserView; own: boolean }) {
         <AutomationReadFeedback status={state.status} refresh={refresh} />
         {(state.status === "success" || state.status === "empty") && (
           <>
-            <Distribution
-              title="Tài sản"
-              icon="laptop"
-              by="Tình trạng thiết bị"
-              values={state.data.items.map(
-                (a) => assetLabels[a.state] ?? a.state,
-              )}
-            />
             <p>{state.data.total} tài sản trong phạm vi hiện tại</p>
             {!state.data.items.length ? (
               <Feedback kind="empty" />

@@ -27,7 +27,7 @@
 }
 .report-kpi[data-metric="MET01"],
 .report-kpi[data-metric="MET02"] {
-  border-color: #d6b66a;
+  --kpi-accent: #bc8a29;
   background: #fffaf0;
 }
 .report-kpi[data-metric="MET01"] strong,
@@ -35,14 +35,14 @@
   color: #805600;
 }
 .report-kpi[data-metric="MET03"] {
-  border-color: #8cb8ef;
+  --kpi-accent: #4567bc;
   background: #f1f6fd;
 }
 .report-kpi[data-metric="MET03"] strong {
   color: #245ca0;
 }
 .report-kpi[data-metric="MET04"] {
-  border-color: #dc9aaa;
+  --kpi-accent: #b03954;
   background: #fff2f5;
 }
 .report-kpi[data-metric="MET04"] strong {
@@ -59,8 +59,10 @@
   padding: 14px;
   color: #25332f;
   background: #fff;
-  border: 1px solid #a9d7cb;
-  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--kpi-accent, var(--primary));
+  border-radius: var(--radius-panel);
+  box-shadow: var(--workspace-shadow);
   min-width: 0;
 }
 .report-kpi > a {
@@ -292,8 +294,12 @@
   margin-top: 16px;
 }
 .reports-view[data-dashboard="true"] .report-kpi {
-  background: white;
-  border-top-width: 3px;
+  background: linear-gradient(
+    120deg,
+    var(--surface) 55%,
+    color-mix(in srgb, var(--kpi-accent, var(--primary)) 8%, white)
+  );
+  padding: 16px;
 }
 .reports-view[data-dashboard="true"] .report-kpi > a {
   color: inherit;
@@ -303,7 +309,7 @@
   text-decoration: underline;
 }
 .report-kpi[data-metric="MET02"] {
-  border-color: #ed9a60;
+  --kpi-accent: #b75426;
 }
 .report-kpi[data-metric="MET02"] strong {
   color: #ac470d;
