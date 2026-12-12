@@ -1,4 +1,5 @@
 "use client";
+import { Distribution } from "@/components/layout/distribution";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { WorkspaceSearch } from "@/components/layout/workspace-page";
@@ -93,6 +94,12 @@ export function RealAudit({
       />
       {data && (
         <>
+          <Distribution
+            title="Sự kiện"
+            icon="history"
+            by="Loại tác nhân"
+            values={data.items.map((a) => a.actor_type)}
+          />
           <p>Tổng {data.total} sự kiện được phép</p>
           <div className="audit-table-wrap">
             <table className="audit-table">

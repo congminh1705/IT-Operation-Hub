@@ -1,5 +1,6 @@
 "use client";
 
+import { Distribution } from "@/components/layout/distribution";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import type {
@@ -136,6 +137,12 @@ export function RealApprovals({
           <p>Không có đề xuất trong phạm vi của bạn.</p>
         </section>
       )}
+      <Distribution
+        title="Đề xuất"
+        icon="check-circle"
+        by="Quyết định"
+        values={items.map((a) => a.decision_status)}
+      />
       {items.map((approval) => (
         <section
           key={approval.id}

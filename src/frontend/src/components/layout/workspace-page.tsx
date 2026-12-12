@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { WorkspaceIdentity } from "@/lib/workspace-identity";
 import {
+  getNavigation,
   activeNavigation,
   canOpenDestination,
   effectiveScope,
@@ -10,6 +11,9 @@ import {
   isTicketDetail,
 } from "@/lib/navigation";
 import { Feedback } from "../feedback/feedback";
+import { Motif } from "./motif";
+import { Icon } from "./icon";
+import "./overview.css";
 import { WorkspaceShell } from "./workspace-shell";
 
 export type WorkspaceSearch = Record<string, string | string[] | undefined>;
@@ -41,6 +45,37 @@ const descriptions: Record<string, string> = {
   "/admin/users/new": "Xác minh thông tin trước khi cấp quyền truy cập.",
   "/profile": "Thông tin cá nhân và bảo mật tài khoản.",
 };
+const related: Record<string, string[]> = {
+  "/dashboard": ["it-tickets", "work", "workforce", "reports"],
+  "/tickets": ["work", "knowledge", "assets", "assistant"],
+  "/work": ["it-tickets", "workforce", "approvals", "team-work"],
+  "/workforce": ["work", "team-work", "it-tickets", "reports"],
+  "/assets": ["my-requests", "support-assets", "knowledge", "it-tickets"],
+  "/knowledge": ["assistant", "my-requests", "assets", "it-tickets"],
+  "/reports": ["overview", "it-tickets", "workforce", "audit"],
+  "/notifications": ["my-requests", "work", "approvals", "assistant"],
+  "/audit": ["approvals", "policies", "admin-users", "reports"],
+  "/approvals": ["policies", "audit", "work", "it-tickets"],
+  "/automation/policies": ["approvals", "audit", "admin-assistant", "work"],
+  "/automation/activity": ["approvals", "policies", "audit", "work"],
+  "/admin/assistant": ["assistant", "policies", "approvals", "audit"],
+};
+const directory = [
+  "admin-users",
+  "admin-departments",
+  "admin-teams",
+  "admin-categories",
+  "admin-sla",
+];
+const personal = [
+  "my-requests",
+  "knowledge",
+  "assets",
+  "assistant",
+  "notifications",
+  "overview",
+];
+
 export function WorkspacePage({
   persona,
   pathname,
@@ -72,6 +107,43 @@ export function WorkspacePage({
     "Không có quyền truy cập";
   const query = (first(search.q) ?? "").trim().slice(0, 180);
   const allowed = canOpenDestination(persona, pathname);
+  const form =
+    pathname.endsWith("/new") ||
+    isTicketDetail(pathname) ||
+    pathname.startsWith("/profile") ||
+    !!search.id;
+  const navigation = getNavigation(persona);
+  const preferred =
+    related[pathname] ??
+    (pathname.startsWith("/admin/") ? directory : personal);
+  const destinations = Array.from(new Set([...preferred, ...personal]))
+    .flatMap((id) => {
+      const target = navigation.find((entry) => entry.id === id);
+      return target && target.href.split("?")[0] !== pathname ? [target] : [];
+    })
+    .slice(0, 4);
+  const shortcuts =
+    allowed &&
+    content &&
+    pathname !== "/admin/departments" &&
+    pathname !== "/assistant" &&
+    destinations.length > 0 ? (
+      <nav className="hub-links" aria-label="Tài nguyên liên quan">
+        {destinations.map(({ id, href, label, icon }, index) => (
+          <Link
+            key={id}
+            href={prefix + href}
+            prefetch={false}
+            aria-label={`Mở nhanh · ${label}`}
+          >
+            <Motif index={index} />
+            <Icon name={icon} />
+            <strong>{label}</strong>
+            <Icon name="arrow-right" />
+          </Link>
+        ))}
+      </nav>
+    ) : null;
   return (
     <WorkspaceShell
       persona={persona}
@@ -83,10 +155,14 @@ export function WorkspacePage({
       <p className="workspace-breadcrumb">
         Không gian làm việc <span aria-hidden="true">/</span> {label}
       </p>
-      <div className="workspace-heading">
+      <div
+        className="workspace-heading"
+        data-hub={allowed && !!content && pathname !== "/admin/departments"}
+      >
         <h1>{content && pathname === "/profile" ? "Hồ sơ cá nhân" : label}</h1>
         {allowed && descriptions[pathname] && <p>{descriptions[pathname]}</p>}
       </div>
+      {!form && shortcuts}
       {allowed ? (
         (content ?? (
           <div className="shell-pending" data-effective-scope={scope}>
@@ -118,6 +194,7 @@ export function WorkspacePage({
           </Link>
         </div>
       )}
+      {form && shortcuts}
     </WorkspaceShell>
   );
 }

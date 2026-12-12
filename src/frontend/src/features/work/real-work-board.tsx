@@ -1,5 +1,6 @@
 "use client";
 
+import { Distribution } from "@/components/layout/distribution";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useQueryClient, useQueryState } from "@/app/providers";
@@ -271,6 +272,14 @@ export function RealWorkBoard({
   return (
     <div className="work-board">
       <section className="work-panel" aria-label="Danh sách công việc">
+        {data && (
+          <Distribution
+            title="Công việc"
+            icon="toolbox"
+            by="Tiến độ"
+            values={data.items.map((t) => taskLabels[t.status])}
+          />
+        )}
         <nav className="work-controls" aria-label="Phạm vi công việc">
           <Link
             href="/work?scope=mine"

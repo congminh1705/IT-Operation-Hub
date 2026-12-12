@@ -219,10 +219,23 @@ export function RealWorkforceCalendar({ user }: { user: UserView }) {
                 "Ngày chưa có lịch",
                 state.data.days.filter((d) => d.status === "unknown").length,
               ],
-            ].map(([label, value]) => (
+            ].map(([label, value], index) => (
               <div key={label}>
                 <dt>{label}</dt>
-                <dd>{value}</dd>
+                <dd>
+                  {value}
+                  {index !== 1 &&
+                    typeof value === "number" &&
+                    state.data.days.length > 0 && (
+                      <div className="calendar-share" aria-hidden="true">
+                        <i
+                          style={{
+                            width: (100 * value) / state.data.days.length + "%",
+                          }}
+                        />
+                      </div>
+                    )}
+                </dd>
               </div>
             ))}
           </dl>

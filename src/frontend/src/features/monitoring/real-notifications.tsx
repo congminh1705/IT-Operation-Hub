@@ -1,5 +1,6 @@
 "use client";
 
+import { Distribution } from "@/components/layout/distribution";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient, useQueryState } from "@/app/providers";
@@ -111,6 +112,12 @@ export function RealNotifications({ user }: { user: UserView }) {
       className="automation automation-panel monitoring"
       aria-label="Thông báo"
     >
+      <Distribution
+        title="Thông báo"
+        icon="bell"
+        by="Trạng thái đọc"
+        values={items.map((n) => (n.read_at ? "Đã đọc" : "Chưa đọc"))}
+      />
       <h2>Thông báo của bạn</h2>
       <div className="automation-actions" aria-label="Lọc thông báo">
         {[false, true].map((onlyUnread) => (

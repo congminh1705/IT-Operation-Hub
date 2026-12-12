@@ -1,5 +1,6 @@
 "use client";
 
+import { Distribution } from "@/components/layout/distribution";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, type FormEvent } from "react";
@@ -104,6 +105,14 @@ export function RealTicketList({
       : undefined;
   return (
     <section className="ticket-list-panel">
+      {data && (
+        <Distribution
+          title="Yêu cầu"
+          icon="ticket"
+          by="Trạng thái"
+          values={data.items.map((item) => item.status)}
+        />
+      )}
       <header className="ticket-list-header">
         <div>
           <h2>Danh sách yêu cầu</h2>

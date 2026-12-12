@@ -1,5 +1,6 @@
 "use client";
 
+import { Distribution } from "@/components/layout/distribution";
 import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import type {
@@ -395,6 +396,14 @@ export function RealAutomationPolicies({ user }: { user: UserView }) {
             {!workflows.state.data.items.length && (
               <p>Chưa có phiên bản quy trình.</p>
             )}
+            <Distribution
+              title="Phiên bản"
+              icon="folder"
+              by="Công bố"
+              values={workflows.state.data.items.map((item) =>
+                item.published_at ? "Đã công bố" : "Bản nháp",
+              )}
+            />
             {workflows.state.data.items.map((version) => (
               <details key={version.id}>
                 <summary>
@@ -461,6 +470,14 @@ export function RealAutomationPolicies({ user }: { user: UserView }) {
             {!policies.state.data.items.length && (
               <p>Chưa có chính sách trong phạm vi của bạn.</p>
             )}
+            <Distribution
+              title="Chính sách"
+              icon="settings"
+              by="Hiệu lực"
+              values={policies.state.data.items.map((item) =>
+                item.available ? "Đang có hiệu lực" : "Chưa khả dụng",
+              )}
+            />
             {policies.state.data.items.map((policy) => (
               <details key={policy.id}>
                 <summary>
