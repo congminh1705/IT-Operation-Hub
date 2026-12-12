@@ -492,7 +492,7 @@ function Users() {
                 Tạo người dùng
               </Link>
             </header>
-            <div className="directory-table">
+            <div className="directory-table user-directory">
               <table>
                 <thead>
                   <tr>
@@ -505,13 +505,19 @@ function Users() {
                 <tbody>
                   {items.map((row) => (
                     <tr key={row.id}>
-                      <td>
+                      <th scope="row">
                         {row.display_name}
-                        <br />
-                        {row.email}
+                        <small>{row.email}</small>
+                      </th>
+                      <td data-label="Vai trò">{roleLabels[row.role]}</td>
+                      <td data-label="Trạng thái">
+                        <span
+                          className="directory-status"
+                          data-active={row.active}
+                        >
+                          {row.active ? "Hoạt động" : "Đã khóa"}
+                        </span>
                       </td>
-                      <td>{roleLabels[row.role]}</td>
-                      <td>{row.active ? "Hoạt động" : "Đã khóa"}</td>
                       <td>
                         <Button
                           type="button"

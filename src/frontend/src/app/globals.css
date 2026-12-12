@@ -25,6 +25,7 @@
   --ease-ui-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-ui-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --duration-press: 160ms;
+  --duration-response: 120ms;
   --duration-popover: 150ms;
   --duration-dialog: 220ms;
   --kpi-amber: #a16b08;
@@ -164,9 +165,6 @@
   gap: 20px;
 }
 @media (max-width: 720px) {
-  main {
-    padding: 16px;
-  }
   .primitive-fields {
     grid-template-columns: 1fr;
   }
@@ -206,6 +204,11 @@ body {
 
 main {
   padding: 2rem;
+}
+@media (max-width: 720px) {
+  main {
+    padding: 16px;
+  }
 }
 
 h1 {
@@ -472,5 +475,148 @@ h1 {
   .ui-dialog::backdrop {
     backdrop-filter: none;
     background: #192621bb;
+  }
+}
+
+/* Shared workspace feedback. Keep keyboard navigation immediate. */
+.workspace-main
+  :where(a, button, input, select, textarea, summary, [tabindex]) {
+  scroll-margin-block-start: 88px;
+}
+.workspace-shell :where(button:enabled, summary, select:enabled) {
+  cursor: pointer;
+}
+.workspace-shell :where(input, select, textarea) {
+  accent-color: var(--primary);
+}
+@media (max-width: 720px) {
+  .workspace-shell .workspace-main :is(input, select, textarea),
+  .ui-dialog :is(input, select, textarea) {
+    font-size: 16px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .workspace-main
+    :where(input, textarea, select):enabled:not(
+      [aria-invalid="true"],
+      :focus
+    ):hover {
+    border-color: #77a9a0;
+  }
+  .workspace-main
+    :is(.directory-table, .ticket-list-table, .report-table, .audit-table)
+    tbody
+    tr:hover {
+    background-color: #f2f8f6;
+  }
+  .workspace-main
+    :is(.report-list, .assistant-history, .knowledge)
+    a:not(.ui-button):hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .workspace-main
+    :is(.automation-actions, .ticket-list-actions)
+    > a:not(.ui-button, [aria-current]):hover {
+    background-color: #e6f3ef;
+  }
+  .workspace-main a.report-kpi:hover {
+    box-shadow: 0 3px 10px #1c484515;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-shell
+    :where(
+      .shell-icon-button,
+      .shell-avatar-button,
+      .shell-profile-link,
+      .shell-account-popover a,
+      .shell-nav-group a,
+      .ticket-list-actions a,
+      .ticket-list-chips a,
+      .automation-actions a:not(.ui-button),
+      summary,
+      button:not(.ui-button),
+      a.report-kpi
+    ) {
+    transition:
+      background-color var(--duration-press) ease-out,
+      color var(--duration-response) ease-out,
+      box-shadow var(--duration-press) ease-out,
+      scale var(--duration-press) var(--ease-ui-out),
+      translate var(--duration-press) var(--ease-ui-out);
+  }
+  .workspace-main :where(input, textarea, select, tbody tr) {
+    transition:
+      border-color var(--duration-press) ease-out,
+      background-color var(--duration-response) ease-out;
+  }
+  [data-input-modality="pointer"]
+    .workspace-shell
+    :is(
+      .shell-icon-button,
+      .shell-avatar-button,
+      .shell-profile-link,
+      .shell-nav-group a,
+      .shell-account-popover a,
+      .ticket-list-actions a,
+      .ticket-list-chips a,
+      .automation-actions a:not(.ui-button),
+      a.report-kpi
+    ):active:not(:disabled, [aria-disabled="true"]) {
+    scale: 0.98;
+    transition-duration: 75ms;
+  }
+  .workspace-shell .shell-search-submit .shell-icon {
+    transition:
+      opacity var(--duration-response) ease-out,
+      translate var(--duration-press) var(--ease-ui-out);
+  }
+  .shell-ticket-search:not(:focus-within) .shell-search-submit .shell-icon {
+    opacity: 0;
+    translate: -4px 0;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .workspace-main a.report-kpi:hover {
+      translate: 0 -2px;
+    }
+    .shell-nav-group a .shell-icon {
+      transition: translate var(--duration-press) var(--ease-ui-out);
+    }
+    .shell-nav-group a:not([aria-current]):hover .shell-icon {
+      translate: 2px 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-input-modality="pointer"]
+    .workspace-main
+    details[open]
+    > :not(summary) {
+    transition: opacity var(--duration-popover) ease-out;
+  }
+  @starting-style {
+    [data-input-modality="pointer"]
+      .workspace-main
+      details[open]
+      > :not(summary) {
+      opacity: 0.55;
+    }
+  }
+  .workspace-main :is(.asset-cards, .asset-table) li,
+  .workspace-main .work-card {
+    transition:
+      border-color var(--duration-press) ease-out,
+      background-color var(--duration-press) ease-out;
+  }
+}
+.workspace-main :is(.asset-cards li, .asset-table li, .work-card):focus-within {
+  border-color: var(--primary);
+}
+@media (hover: hover) and (pointer: fine) {
+  .workspace-main
+    :is(.asset-cards li, .work-card):has(a:hover, button:enabled:hover) {
+    border-color: #77a9a0;
   }
 }

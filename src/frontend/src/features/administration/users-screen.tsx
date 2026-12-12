@@ -82,7 +82,7 @@ function Directory({
       </div>
       {filtered.length ? (
         <div
-          className="directory-table"
+          className="directory-table user-directory"
           tabIndex={0}
           role="region"
           aria-label="Danh sách người dùng"
@@ -104,9 +104,9 @@ function Directory({
                     {row.name}
                     <small>{row.email}</small>
                   </th>
-                  <td>{row.department}</td>
-                  <td>{roleLabels[row.role]}</td>
-                  <td>
+                  <td data-label="Phòng ban">{row.department}</td>
+                  <td data-label="Vai trò">{roleLabels[row.role]}</td>
+                  <td data-label="Trạng thái">
                     <span className="directory-status" data-active={row.active}>
                       {row.active ? "Đang hoạt động" : "Đã khóa"}
                     </span>

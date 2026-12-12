@@ -67,6 +67,7 @@ export function OrganizationReports({
       {items.map((id) => (
         <Link
           className="report-kpi"
+          data-metric={id}
           href={metricTicketHref(id, filters)}
           key={id}
         >

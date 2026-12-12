@@ -96,6 +96,8 @@ for (const role of roles) {
       ).toBe(true);
       await page.screenshot({
         path: path.join(evidence, `actual-${role}-${width}.png`),
+        // This capture can precede hydration. Avoid injecting inline styles into inputs.
+        caret: "initial",
         fullPage: false,
       });
       if (width <= 390) {
