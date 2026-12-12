@@ -1,4 +1,5 @@
 ﻿"use client";
+import { PriorityBadge } from "@/components/ui/priority-badge";
 import { useState } from "react";
 import { useSession } from "@/features/auth/session";
 import {
@@ -79,9 +80,10 @@ export function AutomationPolicyPanel({ versions }: { versions: number[] }) {
         </p>
       )}
       <p>
-        IT Support · Workflow v{policy.draft.workflow} · {policy.draft.priority}{" "}
-        · {policyActions[policy.draft.action as keyof typeof policyActions]} ·
-        Tối đa {policy.draft.limit} công việc/lượt
+        IT Support · Workflow v{policy.draft.workflow} ·{" "}
+        <PriorityBadge value={policy.draft.priority} /> ·{" "}
+        {policyActions[policy.draft.action as keyof typeof policyActions]} · Tối
+        đa {policy.draft.limit} công việc/lượt
       </p>
       {error && <p role="alert">{error}</p>}
       {message && <p role="status">{message}</p>}
@@ -104,8 +106,9 @@ export function AutomationPolicyPanel({ versions }: { versions: number[] }) {
             {draft.data.enabled ? "Bật" : "Tắt"}
           </p>
           <p>
-            IT Support · Workflow v{draft.data.workflow} · {draft.data.priority}{" "}
-            · {policyActions[draft.data.action as keyof typeof policyActions]} ·
+            IT Support · Workflow v{draft.data.workflow} ·{" "}
+            <PriorityBadge value={draft.data.priority} /> ·{" "}
+            {policyActions[draft.data.action as keyof typeof policyActions]} ·
             Tối đa {draft.data.limit} công việc/lượt
           </p>
           {policy.grant && <p>Người cấp: {policy.grant.grantor}</p>}
@@ -201,7 +204,9 @@ export function AutomationPolicyPanel({ versions }: { versions: number[] }) {
               onChange={(event) => patch({ priority: event.target.value })}
             >
               {["P2", "P3", "P4"].map((id) => (
-                <option key={id}>{id}</option>
+                <option key={id} data-priority={id}>
+                  {id}
+                </option>
               ))}
             </select>
           </label>

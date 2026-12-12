@@ -198,6 +198,9 @@
   margin-block-start: 6px;
 }
 .ticket-detail-badges[data-status] {
+  align-items: center;
+}
+.ticket-detail-badges > span[data-status] {
   width: fit-content;
   padding: 4px 10px;
   border-radius: 6px;
@@ -206,15 +209,17 @@
   font-weight: 600;
   font-size: 13px;
 }
-.ticket-detail-badges:is([data-status="Open"], [data-status="In Progress"]) {
+.ticket-detail-badges
+  > span:is([data-status="Open"], [data-status="In Progress"]) {
   background: #e9f1ff;
   color: #174f8b;
 }
-.ticket-detail-badges[data-status="Pending"] {
+.ticket-detail-badges > span[data-status="Pending"] {
   background: #fff4db;
   color: #82540b;
 }
-.ticket-detail-badges:is([data-status="Resolved"], [data-status="Closed"]) {
+.ticket-detail-badges
+  > span:is([data-status="Resolved"], [data-status="Closed"]) {
   background: #e6f4ec;
   color: #166534;
 }

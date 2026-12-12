@@ -1,4 +1,5 @@
 "use client";
+import { PriorityBadge } from "@/components/ui/priority-badge";
 import type { WorkspaceSearch } from "@/components/layout/workspace-page";
 import { submitFixtures, type SubmitFixture } from "@/lib/demo/ticket-intake";
 
@@ -220,7 +221,11 @@ export function TicketForm({ search }: { search: WorkspaceSearch }) {
           <p>
             Ưu tiên dự kiến:{" "}
             <output data-testid="ticket-priority">
-              {priority ?? "Chọn mức ảnh hưởng và khẩn cấp"}
+              {priority ? (
+                <PriorityBadge value={priority} />
+              ) : (
+                "Chọn mức ảnh hưởng và khẩn cấp"
+              )}
             </output>
             . IT sẽ xác minh.
           </p>
@@ -329,7 +334,7 @@ export function TicketForm({ search }: { search: WorkspaceSearch }) {
               Xem trước yêu cầu
             </h2>
             <p>
-              {draft.title} · {draft.priority}
+              {draft.title} · <PriorityBadge value={draft.priority} />
             </p>
             <p>{draft.category}</p>
             <p>

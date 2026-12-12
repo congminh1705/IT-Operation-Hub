@@ -1,4 +1,5 @@
 "use client";
+import { PrioritySummary } from "@/components/ui/priority-badge";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { WorkspaceSearch } from "@/components/layout/workspace-page";
@@ -116,7 +117,9 @@ export function RealAudit({
                     <td>
                       {item.actor_type} · {item.actor_id.slice(0, 8)}
                     </td>
-                    <td>{item.safe_summary}</td>
+                    <td>
+                      <PrioritySummary text={item.safe_summary} />
+                    </td>
                     <td>{item.resource_reference}</td>
                     <td>
                       <Link href={"/audit?" + query + "&entry=" + item.id}>

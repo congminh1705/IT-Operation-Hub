@@ -208,9 +208,9 @@ test("requester creates and searches real ticket; technician sees own internal r
       );
       await target.getByRole("button", { name: "Cập nhật trạng thái" }).click();
       expect((await result).status()).toBe(200);
-      await expect(
-        target.getByText(new RegExp(`^${status} · P[1-4]$`)),
-      ).toBeVisible();
+      await expect(target.locator(".ticket-detail-badges")).toHaveText(
+        new RegExp(`^${status} · P[1-4]$`),
+      );
     };
     await staff.goto(detail);
     await transition(staff, "Open");
@@ -227,7 +227,9 @@ test("requester creates and searches real ticket; technician sees own internal r
       .fill("The issue still occurs");
     await page.getByRole("button", { name: "Xem trước phản hồi" }).click();
     await page.getByRole("button", { name: "Xác nhận gửi" }).click();
-    await expect(page.getByText(/^In Progress · P[1-4]$/)).toBeVisible();
+    await expect(page.locator(".ticket-detail-badges")).toHaveText(
+      /^In Progress · P[1-4]$/,
+    );
     await staff.goto(detail);
     await transition(
       staff,

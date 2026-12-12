@@ -1,4 +1,5 @@
 "use client";
+import { PriorityBadge } from "@/components/ui/priority-badge";
 import { personalTicketMetric } from "@/lib/demo/dashboard-metrics";
 import {
   canReadOrganizationMetrics,
@@ -345,7 +346,12 @@ export function TicketList({ search }: { search: WorkspaceSearch }) {
             >
               <option value="">Tất cả</option>
               {options[field].map((value) => (
-                <option key={value}>{value}</option>
+                <option
+                  key={value}
+                  data-priority={field === "priority" ? value : undefined}
+                >
+                  {value}
+                </option>
               ))}
             </select>
           </label>
@@ -407,7 +413,12 @@ export function TicketList({ search }: { search: WorkspaceSearch }) {
                   key={field}
                   aria-label={`Bỏ ${params.get(field)}`}
                 >
-                  {params.get(field)} ×
+                  {field === "priority" ? (
+                    <PriorityBadge value={params.get(field)} />
+                  ) : (
+                    params.get(field)
+                  )}{" "}
+                  ×
                 </Link>
               );
             })}
@@ -460,7 +471,9 @@ export function TicketList({ search }: { search: WorkspaceSearch }) {
                     {row.state}
                   </span>
                 </td>
-                <td data-label="Ưu tiên">{row.priority}</td>
+                <td data-label="Ưu tiên">
+                  <PriorityBadge value={row.priority} />
+                </td>
                 <td data-label="Phụ trách">
                   {row.assignee}
                   <small>{row.team}</small>

@@ -1,5 +1,6 @@
 "use client";
 
+import { PriorityBadge, PrioritySummary } from "@/components/ui/priority-badge";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useQueryClient, useQueryState } from "@/app/providers";
 import { Feedback } from "@/components/feedback/feedback";
@@ -241,7 +242,8 @@ export function RealTicketDetail({
             {row.code} · {row.title}
           </h2>
           <p className="ticket-detail-badges" data-status={row.status}>
-            {row.status} · {row.priority}
+            <span data-status={row.status}>{row.status}</span> ·{" "}
+            <PriorityBadge value={row.priority} />
           </p>
           <p className="ticket-draft-description">{row.description}</p>
           {internal && <p>{row.internal_context}</p>}
@@ -301,7 +303,7 @@ export function RealTicketDetail({
                       <time dateTime={item.occurred_at}>
                         {new Date(item.occurred_at).toLocaleString("vi-VN")}
                       </time>{" "}
-                      {item.safe_summary}
+                      <PrioritySummary text={item.safe_summary} />
                     </li>
                   ))}
               </ol>
@@ -510,7 +512,9 @@ export function RealTicketDetail({
                 Ưu tiên
                 <select name="priority" defaultValue={row.priority}>
                   {["P1", "P2", "P3", "P4"].map((value) => (
-                    <option key={value}>{value}</option>
+                    <option key={value} data-priority={value}>
+                      {value}
+                    </option>
                   ))}
                 </select>
               </label>

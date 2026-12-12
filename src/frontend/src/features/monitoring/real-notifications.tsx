@@ -1,5 +1,6 @@
 "use client";
 
+import { PrioritySummary } from "@/components/ui/priority-badge";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient, useQueryState } from "@/app/providers";
@@ -143,7 +144,9 @@ export function RealNotifications({ user }: { user: UserView }) {
         <ul className="monitoring-list">
           {items.map((notice) => (
             <li key={notice.id} data-unread={!notice.read_at}>
-              <p>{notice.safe_summary}</p>
+              <p>
+                <PrioritySummary text={notice.safe_summary} />
+              </p>
               <div className="automation-actions">
                 {notice.resource_reference &&
                   isTicketDetail(notice.resource_reference) && (

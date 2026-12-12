@@ -1,4 +1,5 @@
 "use client";
+import { PriorityBadge } from "@/components/ui/priority-badge";
 import { MetricArt } from "@/components/layout/metric-art";
 import Link from "next/link";
 import { useSession } from "@/features/auth/session";
@@ -162,7 +163,7 @@ export function PersonalDashboard() {
                 {row.id} · {row.title}
               </Link>{" "}
               <span>
-                · {row.state} · {row.priority}
+                · {row.state} · <PriorityBadge value={row.priority} />
               </span>
             </li>
           ))}

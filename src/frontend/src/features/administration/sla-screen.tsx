@@ -1,4 +1,5 @@
 "use client";
+import { PriorityBadge } from "@/components/ui/priority-badge";
 import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/features/auth/session";
@@ -50,7 +51,9 @@ function BudgetTable({
         <tbody>
           {priorities.map((priority) => (
             <tr key={priority}>
-              <th scope="row">{priority}</th>
+              <th scope="row">
+                <PriorityBadge value={priority} />
+              </th>
               {(["response", "resolution"] as const).map((field) => (
                 <td key={field}>
                   {previous ? `${previous[priority][field]} → ` : ""}
@@ -145,7 +148,9 @@ function SlaEditor({ policy, initial }: { policy: Policy; initial: Snapshot }) {
                   }}
                 >
                   {priorities.map((item) => (
-                    <option key={item}>{item}</option>
+                    <option key={item} data-priority={item}>
+                      {item}
+                    </option>
                   ))}
                 </select>
               </label>
@@ -241,13 +246,15 @@ function SlaEditor({ policy, initial }: { policy: Policy; initial: Snapshot }) {
         </div>
         <h2>Đối chiếu ticket DEMO</h2>
         <p data-testid="sla-old-ticket">
-          {data.existingTicket.id} · {data.existingTicket.priority} · v
+          {data.existingTicket.id} ·{" "}
+          <PriorityBadge value={data.existingTicket.priority} /> · v
           {data.existingTicket.version} · {data.existingTicket.response}/
           {data.existingTicket.resolution} phút
         </p>
         <p data-testid="sla-new-ticket">
-          Ticket mới · {data.newTicket.priority} · v{data.newTicket.version} ·{" "}
-          {data.newTicket.response}/{data.newTicket.resolution} phút
+          Ticket mới · <PriorityBadge value={data.newTicket.priority} /> · v
+          {data.newTicket.version} · {data.newTicket.response}/
+          {data.newTicket.resolution} phút
         </p>
         <h2>Lịch sử cấu hình</h2>
         <ul className="sla-history">

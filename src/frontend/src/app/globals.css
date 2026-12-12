@@ -654,3 +654,59 @@ h1 {
     border-color: #77a9a0;
   }
 }
+
+[data-priority="P1"],
+select:not([multiple]):has(option[data-priority="P1"]:checked) {
+  --priority-fg: #a01228;
+  --priority-bg: #ffe9ed;
+  --priority-line: #f5a6b4;
+}
+
+[data-priority="P2"],
+select:not([multiple]):has(option[data-priority="P2"]:checked) {
+  --priority-fg: #904000;
+  --priority-bg: #fff0da;
+  --priority-line: #efba77;
+}
+
+[data-priority="P3"],
+select:not([multiple]):has(option[data-priority="P3"]:checked) {
+  --priority-fg: #174e9a;
+  --priority-bg: #e6f1ff;
+  --priority-line: #a4c8f6;
+}
+
+[data-priority="P4"],
+select:not([multiple]):has(option[data-priority="P4"]:checked) {
+  --priority-fg: #425269;
+  --priority-bg: #edf1f6;
+  --priority-line: #c6cfdb;
+}
+
+span.priority-badge[data-priority],
+option[data-priority],
+:is(.workspace-main, .ui-dialog, body)
+  select:not([multiple]):has(option[data-priority]:checked) {
+  color: var(--priority-fg);
+  background-color: var(--priority-bg);
+  border-color: var(--priority-line);
+  font-weight: 650;
+}
+span.priority-badge[data-priority] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 13px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border: 1px solid var(--priority-line);
+  border-radius: 6px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+select:has(option[data-priority]) option:not([data-priority]) {
+  color: var(--ink);
+  background: var(--surface);
+}

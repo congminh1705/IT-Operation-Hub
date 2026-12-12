@@ -1,5 +1,6 @@
 "use client";
 
+import { PriorityBadge } from "@/components/ui/priority-badge";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, type FormEvent } from "react";
@@ -152,7 +153,9 @@ export function RealTicketList({
           <select name="priority" defaultValue={filters.get("priority") ?? ""}>
             <option value="">Tất cả</option>
             {priorities.map((value) => (
-              <option key={value}>{value}</option>
+              <option key={value} data-priority={value}>
+                {value}
+              </option>
             ))}
           </select>
         </label>
@@ -207,7 +210,7 @@ export function RealTicketList({
                     </span>
                   </td>
                   <td data-label="Ưu tiên">
-                    <span className="queue-priority">{ticket.priority}</span>
+                    <PriorityBadge value={ticket.priority} />
                   </td>
                   <td
                     data-label="SLA"

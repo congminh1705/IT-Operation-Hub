@@ -1,4 +1,5 @@
 "use client";
+import { PriorityBadge } from "@/components/ui/priority-badge";
 import { useRef, useState } from "react";
 import { Dialog } from "@/components/ui/dialog";
 import { useSession } from "@/features/auth/session";
@@ -127,7 +128,12 @@ export function TicketRouting({
       <Dialog
         open={!!action}
         title={action ? labels[action] : "Cập nhật yêu cầu"}
-        description={`${row.id} · ${row.team} / ${row.assignee} · ${row.priority}`}
+        description={
+          <>
+            {row.id} · {row.team} / {row.assignee} ·{" "}
+            <PriorityBadge value={row.priority} />
+          </>
+        }
         onRequestClose={() => {
           if (!lock.current) setAction(null);
         }}
@@ -167,8 +173,9 @@ export function TicketRouting({
               )}
               {preview.kind === "priority" && (
                 <p>
-                  {row.priority} → {preview.priority}. SLA giữ thời gian đã dùng
-                  và lịch sử.
+                  <PriorityBadge value={row.priority} /> →{" "}
+                  <PriorityBadge value={preview.priority} />. SLA giữ thời gian
+                  đã dùng và lịch sử.
                 </p>
               )}
               {preview.kind === "assign" && (
@@ -235,7 +242,9 @@ export function TicketRouting({
                     }
                   >
                     {priorities.map((item) => (
-                      <option key={item}>{item}</option>
+                      <option key={item} data-priority={item}>
+                        {item}
+                      </option>
                     ))}
                   </select>
                 </label>

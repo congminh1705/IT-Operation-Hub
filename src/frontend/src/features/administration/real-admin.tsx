@@ -1,5 +1,6 @@
 "use client";
 
+import { PriorityBadge } from "@/components/ui/priority-badge";
 import { useAdminRead as useRead } from "./use-admin-read";
 import { DepartmentOverview } from "./department-overview";
 import Link from "next/link";
@@ -1067,7 +1068,9 @@ function Sla() {
             <p>Phiên bản {policy.version}</p>
             {priorities.map((priority) => (
               <fieldset key={priority} className="admin-pair">
-                <legend>{priority}</legend>
+                <legend>
+                  <PriorityBadge value={priority} />
+                </legend>
                 <label>
                   Phản hồi (giây){" "}
                   <input
@@ -1113,7 +1116,9 @@ function Sla() {
               <tbody>
                 {priorities.map((priority) => (
                   <tr key={priority}>
-                    <th scope="row">{priority}</th>
+                    <th scope="row">
+                      <PriorityBadge value={priority} />
+                    </th>
                     <td>
                       {policy.priority_budgets[priority].response_seconds}
                     </td>

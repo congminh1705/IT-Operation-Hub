@@ -1,4 +1,5 @@
 "use client";
+import { PriorityBadge, PrioritySummary } from "@/components/ui/priority-badge";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -133,7 +134,7 @@ export function TicketDetail({
           <p className="ticket-detail-code">{row.id}</p>
           <p className="ticket-detail-badges">
             <span data-state={row.state}>{row.state}</span>
-            <span>{row.priority}</span>
+            <PriorityBadge value={row.priority} />
           </p>
           {draft && (
             <p style={{ whiteSpace: "pre-wrap" }}>{draft.description}</p>
@@ -203,7 +204,13 @@ export function TicketDetail({
                     {formatBusinessTime(new Date(event.at).toISOString())}
                   </time>
                   {event.audience === "internal" && <span> · Nội bộ</span>}
-                  <p>{event.text}</p>
+                  <p>
+                    {event.kind === "history" ? (
+                      <PrioritySummary text={event.text} />
+                    ) : (
+                      event.text
+                    )}
+                  </p>
                   <TicketAttachmentDownloads
                     ticketId={id}
                     files={attachments.filter(
