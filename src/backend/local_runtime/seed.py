@@ -1,6 +1,7 @@
 """First-run synthetic fixtures for the private local Compose database only."""
 
 import os
+import re
 from datetime import timedelta
 from uuid import uuid4
 
@@ -31,6 +32,17 @@ from local_runtime.pilot import (
 )
 
 
+def initial_emails() -> dict[str, str]:
+    emails: dict[str, str] = {
+        role: os.environ[f"ITOH_LOCAL_{role}_EMAIL"].strip().lower() for role in ROLES
+    }
+    if len(set(emails.values())) != len(ROLES) or any(
+        not re.fullmatch(r"[a-z0-9_+-]{1,64}@demo", email) for email in emails.values()
+    ):
+        raise ValueError("Use distinct local accounts under @demo")
+    return emails
+
+
 def prepare(database: Database) -> None:
     now = utc_now()
     with database.transaction() as db:
@@ -38,6 +50,7 @@ def prepare(database: Database) -> None:
             return
         if db.scalar(select(Account.id).limit(1)) is not None:
             raise RuntimeError("Refusing to seed an existing account database")
+        emails = initial_emails()
         password = os.environ["ITOH_LOCAL_PASSWORD"]
         if len(password) < 16:
             raise ValueError("Generate a local password of at least 16 characters")
@@ -76,7 +89,7 @@ def prepare(database: Database) -> None:
             db.add(
                 Account(
                     id=local_id(role),
-                    email=role.lower() + "@demo.invalid",
+                    email=emails[role],
                     display_name="Local " + role,
                     role=role,
                     active=True,

@@ -8,7 +8,7 @@ Cần Git, Python 3, Node.js 24, pnpm 12.16.1 và Docker Engine kèm Compose tro
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/local.ps1 up
 ```
 
-Mở [đăng nhập](http://127.0.0.1:3000/login). Dùng một trong bốn email `requester@demo.invalid`, `technician@demo.invalid`, `it_manager@demo.invalid`, `admin@demo.invalid` và mật khẩu khởi tạo chung `ITOH_LOCAL_PASSWORD` trong `src/backend/.env`. Đây là tài khoản thử nghiệm đăng nhập qua API thật. Chỉ dùng dữ liệu giả lập trên máy cá nhân. HTTP local, mật khẩu chung và danh sách mật khẩu bị chặn rút gọn đều chỉ dành cho thử nghiệm.
+Mở [đăng nhập](http://127.0.0.1:3000/login). Dùng một trong bốn email `requester@demo`, `technician@demo`, `it_manager@demo`, `admin@demo` và mật khẩu khởi tạo chung `ITOH_LOCAL_PASSWORD` trong `src/backend/.env`. Đây là tài khoản thử nghiệm đăng nhập qua API thật. Chỉ dùng dữ liệu giả lập trên máy cá nhân. HTTP local, mật khẩu chung và danh sách mật khẩu bị chặn rút gọn đều chỉ dành cho thử nghiệm.
 
 Lệnh trên bổ sung biến còn thiếu vào `src/backend/.env` và `src/frontend/.env.local`. Để script tạo mật khẩu ngẫu nhiên trong lần chạy đầu. Nếu đã sao chép mẫu thủ công, điền hai mật khẩu riêng dạng hex. Giữ lại các tệp này và không commit chúng. PostgreSQL, Redis và tệp đính kèm dùng Docker volumes. Khởi động lại không đặt lại mật khẩu hay dữ liệu. Nếu cấu hình frontend đã tồn tại, kiểm tra `ITOH_AUTH_MODE=real` và `ITOH_BACKEND_ORIGIN=http://127.0.0.1:8000`.
 

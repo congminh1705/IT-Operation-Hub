@@ -1,5 +1,8 @@
 import asyncio
-from unittest.mock import patch
+import os
+from pathlib import Path
+from unittest import TestCase
+from unittest.mock import Mock, patch
 from uuid import uuid4
 
 from app.modules.automation.gemini_demo import MODEL_ID
@@ -9,9 +12,31 @@ from local_runtime.pilot import (
     GUIDE,
     PREFIX,
     QUESTIONS,
+    ROLES,
     payload,
+    profile,
     transport,
 )
+from local_runtime.seed import initial_emails
+
+
+def test_local_env_defaults() -> None:
+    template = Path(__file__).resolve().parents[1] / ".env.example"
+    settings = dict(
+        line.split("=", 1)
+        for line in template.read_text().splitlines()
+        if line and not line.startswith("#")
+    )
+    assert settings["GEMINI_MODEL"] == MODEL_ID
+    assert settings["GEMINI_EMBEDDING_MODEL"] == EMBED
+    with patch.dict(os.environ, settings):
+        assert initial_emails() == {role: role.lower() + "@demo" for role in ROLES}
+        os.environ["ITOH_LOCAL_REQUESTER_EMAIL"] = "admin@demo"
+        with TestCase().assertRaises(ValueError):
+            initial_emails()
+        os.environ.update(ITOH_LOCAL_AI="gemini", GEMINI_MODEL="unapproved")
+        with TestCase().assertRaises(ValueError):
+            profile(Mock())
 
 
 def test_synthetic_payloads_only() -> None:

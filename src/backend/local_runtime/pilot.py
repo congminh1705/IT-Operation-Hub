@@ -157,6 +157,11 @@ def profile(database: Database) -> AssistantProfile | None:
     if os.getenv("ITOH_LOCAL_AI") != "gemini":
         return None
     if (
+        os.getenv("GEMINI_MODEL", MODEL_ID) != MODEL_ID
+        or os.getenv("GEMINI_EMBEDDING_MODEL", EMBED) != EMBED
+    ):
+        raise ValueError("Unsupported local Gemini model pair. See .env.example")
+    if (
         not os.getenv("GEMINI_API_KEY", "").strip()
         or database.engine.url.database != "itoh_local"
     ):

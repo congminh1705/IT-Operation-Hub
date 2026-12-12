@@ -12,6 +12,8 @@ x-runtime: &runtime
     ITOH_AUTH_ORIGINS: ${ITOH_AUTH_ORIGINS:?missing frontend origin}
     ITOH_AUTH_INSECURE_DEV: "1"
     ITOH_LOCAL_AI: ${ITOH_LOCAL_AI:-off}
+    GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+    GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
   volumes:
     - files:/private
   init: true
@@ -45,6 +47,10 @@ services:
       <<: *common
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       ITOH_LOCAL_PASSWORD: ${ITOH_LOCAL_PASSWORD:?missing initial password}
+      ITOH_LOCAL_ADMIN_EMAIL: ${ITOH_LOCAL_ADMIN_EMAIL:-admin@demo}
+      ITOH_LOCAL_IT_MANAGER_EMAIL: ${ITOH_LOCAL_IT_MANAGER_EMAIL:-it_manager@demo}
+      ITOH_LOCAL_TECHNICIAN_EMAIL: ${ITOH_LOCAL_TECHNICIAN_EMAIL:-technician@demo}
+      ITOH_LOCAL_REQUESTER_EMAIL: ${ITOH_LOCAL_REQUESTER_EMAIL:-requester@demo}
       ITOH_ARTIFACT: ${ITOH_ARTIFACT:-}
     command: ["python", "-m", "local_runtime.seed"]
     depends_on:
