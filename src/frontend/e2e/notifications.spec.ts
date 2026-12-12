@@ -6,11 +6,20 @@ test("notification badge, unread filter, revoked target and own ticket", async (
   context,
 }) => {
   await loginMonitoring(page, "requester", "/dashboard");
-  const bell = page.locator("a.notice-bell");
+  const bell = page.getByRole("button", { name: "Thông báo", exact: true });
   await expect(bell).toContainText("2");
   await bell.focus();
   await expect(bell).toBeFocused();
   await bell.press("Enter");
+  const popup = page.getByRole("region", { name: "Thông báo gần đây" });
+  await expect(popup.getByRole("listitem")).toHaveCount(3);
+  await expect(popup).not.toContainText(/TKT-999999|nội bộ/);
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await page.keyboard.press("Escape");
+  await expect(popup).toBeHidden();
+  await expect(bell).toBeFocused();
+  await bell.click();
+  await popup.getByRole("link", { name: "Xem tất cả thông báo" }).click();
   const list = page.getByRole("region", { name: "Thông báo của bạn" });
   await expect(list.getByRole("listitem")).toHaveCount(3);
   await expect(list).not.toContainText(/TKT-999999|nội bộ/);
