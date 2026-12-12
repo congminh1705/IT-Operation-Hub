@@ -1,0 +1,15 @@
+QA04_INDEX_RECEIPTS [('succeeded', 'unknown', 'gemini-embedding-001')]
+F
+================================== FAILURES ===================================
+__________________ test_live_index_retrieve_cite_and_revoke ___________________
+tests\qa04_live_acceptance.py:351: in test_live_index_retrieve_cite_and_revoke
+    assert live_answer.status_code == 200 and live_answer.json()["outcome"] == "ANSWER", live_answer.text
+E   AssertionError: {"message_id":"d4bea5a0-bca3-41a9-82c9-167993eb992b","conversation_id":"94626456-4d9e-4ca7-9f54-d748d5d21687","content":"Insufficient evidence.","question":"What should a user do for LANTERN-42?","citations":[],"outcome":"NEEDS_INFORMATION"}
+E   assert (200 == 200 and 'NEEDS_INFORMATION' == 'ANSWER'
+E    +  where 200 = <Response [200 OK]>.status_code
+E
+E     - ANSWER
+E     + NEEDS_INFORMATION)
+=========================== short test summary info ===========================
+FAILED tests/qa04_live_acceptance.py::test_live_index_retrieve_cite_and_revoke
+1 failed in 5.73s

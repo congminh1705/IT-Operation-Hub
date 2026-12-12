@@ -1,0 +1,12 @@
+QA04_INDEX_RECEIPTS [('succeeded', 'unknown', 'gemini-embedding-001')]
+F
+================================== FAILURES ===================================
+__________________ test_live_index_retrieve_cite_and_revoke ___________________
+tests\qa04_live_acceptance.py:351: in test_live_index_retrieve_cite_and_revoke
+    assert enabled.status_code == 200 and enabled.json()["available"] is True, enabled.text
+E   AssertionError: {"code":"ASSISTANT_UNAVAILABLE","message":"D? li?u xung ??t. Vui l?ng ki?m tra l?i.","request_id":"82c6daa1-603e-407e-a33c-c39782c99c79"}
+E   assert (409 == 200)
+E    +  where 409 = <Response [409 Conflict]>.status_code
+=========================== short test summary info ===========================
+FAILED tests/qa04_live_acceptance.py::test_live_index_retrieve_cite_and_revoke
+1 failed in 5.27s

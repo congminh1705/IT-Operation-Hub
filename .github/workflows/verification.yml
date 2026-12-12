@@ -99,6 +99,17 @@ jobs:
         env:
           ITOH_QA03_PERFORMANCE_OUTPUT: ${{ github.workspace }}/test-artifacts/qa03/performance.json
         run: uv run --frozen python tests/qa03_performance.py
+      - name: QA-04 additional native business journeys
+        working-directory: src/backend
+        env:
+          ITOH_NATIVE_EVIDENCE: ${{ github.workspace }}/test-artifacts/qa04-native
+        run: |
+          uv run --frozen python tests/real_auth_browser.py e2e/real-work.spec.ts
+          uv run --frozen python tests/real_auth_browser.py e2e/real-assets.spec.ts
+          uv run --frozen python tests/real_auth_browser.py e2e/real-assets-lifecycle.spec.ts
+          uv run --frozen python tests/real_auth_browser.py e2e/real-knowledge.spec.ts
+          uv run --frozen python tests/real_auth_browser.py e2e/real-assistant-actions.spec.ts
+          uv run --frozen python tests/real_auth_browser.py e2e/real-background.spec.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,2363 @@
+{
+  "format_version": 1,
+  "parent": "QA-04",
+  "status": "agent verification pass;all three children review;PO pending",
+  "source_commit": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+  "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+  "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+  "counts": {
+    "pass": 89,
+    "fail": 0,
+    "not_run_in_owned_rows": 0
+  },
+  "rows": [
+    {
+      "id": "AC01",
+      "requirement": [
+        "Active user, valid credentials",
+        "Submit login",
+        "Server session/correct dashboard; generic wrong-password/locked-account error without existence disclosure"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_auth_login.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_auth_login::test_origin_csrf_login_and_rotation",
+        "test_auth_login::test_generic_errors_and_throttle",
+        "test_auth_login::test_bootstrap_is_once_and_temporary_credential_is_consumed",
+        "test_auth_login::test_store_failure_does_not_issue_session",
+        "test_auth_login::test_validation_hides_submitted_values_and_dev_cookie_names",
+        "test_auth_login::test_current_role_logout_and_replayed_session",
+        "test_auth_login::test_idle_and_absolute_expiry_and_account_revocation",
+        "test_auth_login::test_own_profile_rejects_forged_fields_and_preserves_session",
+        "test_auth_login::test_profile_failure_rolls_back_version_and_idempotency_key",
+        "test_auth_login::test_password_change_verifies_policy_and_revokes_all_sessions",
+        "test_auth_login::test_temporary_password_can_only_be_rotated_after_first_use"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC02",
+      "requirement": [
+        "Valid session",
+        "Logout, reuse session",
+        "Rejected; clear private client data, not only navigation"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_auth_login.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_auth_login::test_origin_csrf_login_and_rotation",
+        "test_auth_login::test_generic_errors_and_throttle",
+        "test_auth_login::test_bootstrap_is_once_and_temporary_credential_is_consumed",
+        "test_auth_login::test_store_failure_does_not_issue_session",
+        "test_auth_login::test_validation_hides_submitted_values_and_dev_cookie_names",
+        "test_auth_login::test_current_role_logout_and_replayed_session",
+        "test_auth_login::test_idle_and_absolute_expiry_and_account_revocation",
+        "test_auth_login::test_own_profile_rejects_forged_fields_and_preserves_session",
+        "test_auth_login::test_profile_failure_rolls_back_version_and_idempotency_key",
+        "test_auth_login::test_password_change_verifies_policy_and_revokes_all_sessions",
+        "test_auth_login::test_temporary_password_can_only_be_rotated_after_first_use"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC03",
+      "requirement": [
+        "Signed in",
+        "Edit profile/forge role or userId",
+        "Only allowed personal fields change; no role/ID mass assignment; preserve errors"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_auth_login.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_auth_login::test_origin_csrf_login_and_rotation",
+        "test_auth_login::test_generic_errors_and_throttle",
+        "test_auth_login::test_bootstrap_is_once_and_temporary_credential_is_consumed",
+        "test_auth_login::test_store_failure_does_not_issue_session",
+        "test_auth_login::test_validation_hides_submitted_values_and_dev_cookie_names",
+        "test_auth_login::test_current_role_logout_and_replayed_session",
+        "test_auth_login::test_idle_and_absolute_expiry_and_account_revocation",
+        "test_auth_login::test_own_profile_rejects_forged_fields_and_preserves_session",
+        "test_auth_login::test_profile_failure_rolls_back_version_and_idempotency_key",
+        "test_auth_login::test_password_change_verifies_policy_and_revokes_all_sessions",
+        "test_auth_login::test_temporary_password_can_only_be_rotated_after_first_use"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC04",
+      "requirement": [
+        "Correct current password",
+        "Change to valid password",
+        "New password works, old fails, other sessions revoked; wrong current password changes nothing"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_auth_login.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_auth_login::test_origin_csrf_login_and_rotation",
+        "test_auth_login::test_generic_errors_and_throttle",
+        "test_auth_login::test_bootstrap_is_once_and_temporary_credential_is_consumed",
+        "test_auth_login::test_store_failure_does_not_issue_session",
+        "test_auth_login::test_validation_hides_submitted_values_and_dev_cookie_names",
+        "test_auth_login::test_current_role_logout_and_replayed_session",
+        "test_auth_login::test_idle_and_absolute_expiry_and_account_revocation",
+        "test_auth_login::test_own_profile_rejects_forged_fields_and_preserves_session",
+        "test_auth_login::test_profile_failure_rolls_back_version_and_idempotency_key",
+        "test_auth_login::test_password_change_verifies_policy_and_revokes_all_sessions",
+        "test_auth_login::test_temporary_password_can_only_be_rotated_after_first_use"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC05",
+      "requirement": [
+        "Admin/active department; verified D-29 head ticket or authorized setup",
+        "Create user",
+        "Default Requester, unique email/valid role; IT-role approval; no password response/audit/ticket or unconfigured email. R/T/M API denied; ticket alone creates no user"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_organization.py",
+        "src/backend/tests/test_qa04_d29_journey.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_organization::test_departments_retain_history_and_scope_lookups",
+        "test_organization::test_team_membership_scope_and_handover_guard",
+        "test_organization::test_concurrent_intake_switch_keeps_exactly_one_active",
+        "test_organization::test_category_history_and_public_active_choices",
+        "test_organization::test_sla_publish_is_versioned_and_keeps_old_policy",
+        "test_organization::test_sla_concurrent_publish_only_accepts_one_expected_version",
+        "test_organization::test_provisioning_requires_trusted_evidence_and_protects_initial_password",
+        "test_organization::test_concurrent_provisioning_keeps_unique_normalized_email",
+        "test_qa04_d29_journey::test_d29_ticket_verification_account_and_head_acceptance"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending. Organizational authority and secure handover are approved synthetic fixtures,not HR/operator evidence."
+    },
+    {
+      "id": "AC06",
+      "requirement": [
+        "Historical user",
+        "Admin changes role/department",
+        "Preserve history/current access/audited old-new; handle assignments losing IT eligibility; preserve last active Admin"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_access_handover.py",
+        "src/backend/tests/test_access_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_access_lifecycle::test_access_changes_revoke_old_cookie_without_destroying_identity",
+        "test_access_lifecycle::test_concurrent_admin_lockout_preserves_last_active_admin",
+        "test_access_handover::test_regular_rollback_and_emergency_suspension_then_reviewed_repair"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC07",
+      "requirement": [
+        "Multiple user sessions",
+        "Admin locks; old-session API call",
+        "All denied; unlock restores no sessions; history retained; handle open assignments before completing lock"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_access_handover.py",
+        "src/backend/tests/test_access_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_access_lifecycle::test_access_changes_revoke_old_cookie_without_destroying_identity",
+        "test_access_lifecycle::test_concurrent_admin_lockout_preserves_last_active_admin",
+        "test_access_handover::test_regular_rollback_and_emergency_suspension_then_reviewed_repair"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC08",
+      "requirement": [
+        "Referenced department",
+        "Admin deactivates",
+        "Absent from new choices, readable history; no deletion of referenced records"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_organization.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_organization::test_departments_retain_history_and_scope_lookups",
+        "test_organization::test_team_membership_scope_and_handover_guard",
+        "test_organization::test_concurrent_intake_switch_keeps_exactly_one_active",
+        "test_organization::test_category_history_and_public_active_choices",
+        "test_organization::test_sla_publish_is_versioned_and_keeps_old_policy",
+        "test_organization::test_sla_concurrent_publish_only_accepts_one_expected_version",
+        "test_organization::test_provisioning_requires_trusted_evidence_and_protects_initial_password",
+        "test_organization::test_concurrent_provisioning_keeps_unique_normalized_email"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC09",
+      "requirement": [
+        "Active intake team",
+        "Change/deactivate intake",
+        "Exactly one valid intake; no teamless tickets; transfer open work before team deactivation"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_team_retirement.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_team_retirement::test_intake_retirement_transfers_open_work_and_serializes_membership"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC10",
+      "requirement": [
+        "T member with team tickets",
+        "Remove membership",
+        "Next-request scope revoked, assigned tickets handled; other-team membership grants only that team's scope"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_access_handover.py",
+        "src/backend/tests/test_ticket_reads.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_reads::test_list_scope_filters_and_paging",
+        "test_ticket_reads::test_detail_uses_current_role_and_team_membership",
+        "test_access_handover::test_regular_rollback_and_emergency_suspension_then_reviewed_repair"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC11",
+      "requirement": [
+        "Category has tickets",
+        "Deactivate",
+        "Historical labels retained, unavailable for new forms; names/codes unique under rules"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_organization.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_organization::test_departments_retain_history_and_scope_lookups",
+        "test_organization::test_team_membership_scope_and_handover_guard",
+        "test_organization::test_concurrent_intake_switch_keeps_exactly_one_active",
+        "test_organization::test_category_history_and_public_active_choices",
+        "test_organization::test_sla_publish_is_versioned_and_keeps_old_policy",
+        "test_organization::test_sla_concurrent_publish_only_accepts_one_expected_version",
+        "test_organization::test_provisioning_requires_trusted_evidence_and_protects_initial_password",
+        "test_organization::test_concurrent_provisioning_keeps_unique_normalized_email"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC12",
+      "requirement": [
+        "Existing old-snapshot tickets",
+        "Save new SLA table",
+        "Audited version; existing budgets unchanged, new tickets use new version; reject nonpositive budgets"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_int02_sla_acceptance.py",
+        "src/backend/tests/test_organization.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_organization::test_departments_retain_history_and_scope_lookups",
+        "test_organization::test_team_membership_scope_and_handover_guard",
+        "test_organization::test_concurrent_intake_switch_keeps_exactly_one_active",
+        "test_organization::test_category_history_and_public_active_choices",
+        "test_organization::test_sla_publish_is_versioned_and_keeps_old_policy",
+        "test_organization::test_sla_concurrent_publish_only_accepts_one_expected_version",
+        "test_organization::test_provisioning_requires_trusted_evidence_and_protects_initial_password",
+        "test_organization::test_concurrent_provisioning_keeps_unique_normalized_email",
+        "test_int02_sla_acceptance::test_tc_sla01_03_first_response_pending_and_closed_time",
+        "test_int02_sla_acceptance::test_tc_sla06_10_resolution_thresholds_and_paused_fixture"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC13",
+      "requirement": [
+        "Own asset, complete configuration",
+        "Submit valid ticket",
+        "New/unique code/session requester/matrix priority/snapshot/event; reject others' assets/arbitrary priority. D-29 creates ticket only; head remains requester"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_qa04_d29_journey.py",
+        "src/backend/tests/test_ticket_intake.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_intake::test_intake_uses_validated_input_and_server_owned_configuration",
+        "test_ticket_intake::test_intake_rejects_missing_intake_category_and_sla",
+        "test_ticket_intake::test_ticket_code_sequence_is_unique_across_parallel_sessions",
+        "test_ticket_intake::test_ticket_api_persists_snapshot_and_outbox_atomically",
+        "test_ticket_intake::test_failed_outbox_rolls_back_ticket_and_command",
+        "test_qa04_d29_journey::test_d29_ticket_verification_account_and_head_acceptance"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC14",
+      "requirement": [
+        "Multiple ticket scopes",
+        "Search/filter/sort/page",
+        "Authorized population/count, stable sorting, filter resets page 1, back preserves query, no total-count leaks"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_ticket_reads.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_reads::test_list_scope_filters_and_paging",
+        "test_ticket_reads::test_detail_uses_current_role_and_team_membership"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC15",
+      "requirement": [
+        "A requester, B ticket with note",
+        "A changes URL/API ID",
+        "No B access; own-ticket projection excludes notes/note files/internal metadata"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_attachment_api.py",
+        "src/backend/tests/test_ticket_reads.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_reads::test_list_scope_filters_and_paging",
+        "test_ticket_reads::test_detail_uses_current_role_and_team_membership",
+        "test_attachment_api::test_attachment_audience_and_replay",
+        "test_attachment_api::test_failed_batch_and_orphan_recovery",
+        "test_attachment_api::test_attachment_openapi_runtime_matches_repository"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC16",
+      "requirement": [
+        "M/A assignment dialog",
+        "Change team/assignee with reason",
+        "New-team eligible assignee, old/new event/notification, no SLA reset; no empty assignee in In Progress/Pending"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_ticket_assignment.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_assignment::test_management_assigns_and_transfers_without_resetting_sla",
+        "test_ticket_assignment::test_claim_and_start_check_current_actor_version_and_sla"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC17",
+      "requirement": [
+        "Two team T, unassigned ticket",
+        "Same-version simultaneous claims",
+        "One success, other conflict/fresh state; cannot claim for others"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_ticket_assignment.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_assignment::test_management_assigns_and_transfers_without_resetting_sla",
+        "test_ticket_assignment::test_claim_and_start_check_current_actor_version_and_sla"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC18",
+      "requirement": [
+        "New team ticket",
+        "T accepts",
+        "Open/event, firstResponseAt empty absent public comment"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_ticket_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_lifecycle::test_comment_audience_and_first_response",
+        "test_ticket_lifecycle::test_pending_question_and_requester_reply_are_atomic",
+        "test_ticket_lifecycle::test_resolve_needs_public_solution_and_only_owner_closes",
+        "test_ticket_lifecycle::test_reopen_preserves_usage_and_cancel_is_terminal",
+        "test_ticket_lifecycle::test_self_handled_ticket_keeps_no_first_response"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC19",
+      "requirement": [
+        "Open ticket",
+        "Start with/without assignee",
+        "Valid assignee/actor required; New→In Progress rejected"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_ticket_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_lifecycle::test_comment_audience_and_first_response",
+        "test_ticket_lifecycle::test_pending_question_and_requester_reply_are_atomic",
+        "test_ticket_lifecycle::test_resolve_needs_public_solution_and_only_owner_closes",
+        "test_ticket_lifecycle::test_reopen_preserves_usage_and_cancel_is_terminal",
+        "test_ticket_lifecycle::test_self_handled_ticket_keeps_no_first_response"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC20",
+      "requirement": [
+        "Requester's Pending ticket",
+        "Substantive public reply",
+        "Atomic comment/In Progress/resume; first eligible public IT comment sets firstResponseAt, notes/content-free files do not"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_int02_sla_acceptance.py",
+        "src/backend/tests/test_ticket_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_lifecycle::test_comment_audience_and_first_response",
+        "test_ticket_lifecycle::test_pending_question_and_requester_reply_are_atomic",
+        "test_ticket_lifecycle::test_resolve_needs_public_solution_and_only_owner_closes",
+        "test_ticket_lifecycle::test_reopen_preserves_usage_and_cancel_is_terminal",
+        "test_ticket_lifecycle::test_self_handled_ticket_keeps_no_first_response",
+        "test_int02_sla_acceptance::test_tc_sla01_03_first_response_pending_and_closed_time",
+        "test_int02_sla_acceptance::test_tc_sla06_10_resolution_thresholds_and_paused_fixture"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC21",
+      "requirement": [
+        "Authorized T and requester",
+        "T posts note; requester reads comments/files",
+        "T sees note, requester no content/metadata/notification; no first response"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_attachment_api.py",
+        "src/backend/tests/test_ticket_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_attachment_api::test_attachment_audience_and_replay",
+        "test_attachment_api::test_failed_batch_and_orphan_recovery",
+        "test_attachment_api::test_attachment_openapi_runtime_matches_repository",
+        "test_ticket_lifecycle::test_comment_audience_and_first_response",
+        "test_ticket_lifecycle::test_pending_question_and_requester_reply_are_atomic",
+        "test_ticket_lifecycle::test_resolve_needs_public_solution_and_only_owner_closes",
+        "test_ticket_lifecycle::test_reopen_preserves_usage_and_cancel_is_terminal",
+        "test_ticket_lifecycle::test_self_handled_ticket_keeps_no_first_response"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC22",
+      "requirement": [
+        "Files in form",
+        "Send ≤5 allowed files, each ≤10, 000, 000 bytes",
+        "Server validates; reject sixth file, one-byte oversize, MIME/extension spoof, SVG; preserve text"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_attachment_api.py",
+        "src/backend/tests/test_attachment_staging.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_attachment_api::test_attachment_audience_and_replay",
+        "test_attachment_api::test_failed_batch_and_orphan_recovery",
+        "test_attachment_api::test_attachment_openapi_runtime_matches_repository",
+        "test_attachment_staging::test_invalid_batch_writes_nothing[<lambda>0]",
+        "test_attachment_staging::test_invalid_batch_writes_nothing[<lambda>1]",
+        "test_attachment_staging::test_invalid_batch_writes_nothing[<lambda>2]",
+        "test_attachment_staging::test_invalid_batch_writes_nothing[<lambda>3]",
+        "test_attachment_staging::test_invalid_batch_writes_nothing[<lambda>4]",
+        "test_attachment_staging::test_invalid_batch_writes_nothing[<lambda>5]",
+        "test_attachment_staging::test_invalid_batch_writes_nothing[<lambda>6]",
+        "test_attachment_staging::test_exact_limit_and_opaque_object_key",
+        "test_attachment_staging::test_partial_storage_failure_rolls_back_batch",
+        "test_attachment_staging::test_s3_adapter_uses_opaque_keys_and_private_object_operations",
+        "test_attachment_staging::test_supported_image_signatures[pixel.png-image/png-\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00]",
+        "test_attachment_staging::test_supported_image_signatures[photo.jpeg-image/jpeg-\\xff\\xd8\\xff\\xe0\\x00\\x02\\xff\\xd9]",
+        "test_attachment_staging::test_supported_image_signatures[pixel.webp-image/webp-RIFF\\x0c\\x00\\x00\\x00WEBPVP8L\\x00\\x00\\x00\\x00]"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC23",
+      "requirement": [
+        "Public/internal files",
+        "Requester/other-team T/old post-transfer URL download",
+        "Only readable parent content downloads; no public directory/path traversal"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_attachment_api.py",
+        "src/backend/tests/test_ticket_reads.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_attachment_api::test_attachment_audience_and_replay",
+        "test_attachment_api::test_failed_batch_and_orphan_recovery",
+        "test_attachment_api::test_attachment_openapi_runtime_matches_repository",
+        "test_ticket_reads::test_list_scope_filters_and_paging",
+        "test_ticket_reads::test_detail_uses_current_role_and_team_membership"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC24",
+      "requirement": [
+        "In Progress with assignee",
+        "Wait with question; IT resumes with reason",
+        "Pending/public comment/resolution pause; resume preserves usage; empty question/direct Pending→Resolved rejected"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_int02_sla_acceptance.py",
+        "src/backend/tests/test_ticket_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_lifecycle::test_comment_audience_and_first_response",
+        "test_ticket_lifecycle::test_pending_question_and_requester_reply_are_atomic",
+        "test_ticket_lifecycle::test_resolve_needs_public_solution_and_only_owner_closes",
+        "test_ticket_lifecycle::test_reopen_preserves_usage_and_cancel_is_terminal",
+        "test_ticket_lifecycle::test_self_handled_ticket_keeps_no_first_response",
+        "test_int02_sla_acceptance::test_tc_sla01_03_first_response_pending_and_closed_time",
+        "test_int02_sla_acceptance::test_tc_sla06_10_resolution_thresholds_and_paused_fixture"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC25",
+      "requirement": [
+        "In Progress",
+        "Submit solution/empty text",
+        "Substantive public solution/Resolved/stopped resolution; empty preserves state/form; no auto-close"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_ticket_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_lifecycle::test_comment_audience_and_first_response",
+        "test_ticket_lifecycle::test_pending_question_and_requester_reply_are_atomic",
+        "test_ticket_lifecycle::test_resolve_needs_public_solution_and_only_owner_closes",
+        "test_ticket_lifecycle::test_reopen_preserves_usage_and_cancel_is_terminal",
+        "test_ticket_lifecycle::test_self_handled_ticket_keeps_no_first_response"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC26",
+      "requirement": [
+        "R's Resolved ticket",
+        "R closes; unrelated IT attempts",
+        "R→Closed, non-requester IT denied; preserve solution/events"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_ticket_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_lifecycle::test_comment_audience_and_first_response",
+        "test_ticket_lifecycle::test_pending_question_and_requester_reply_are_atomic",
+        "test_ticket_lifecycle::test_resolve_needs_public_solution_and_only_owner_closes",
+        "test_ticket_lifecycle::test_reopen_preserves_usage_and_cancel_is_terminal",
+        "test_ticket_lifecycle::test_self_handled_ticket_keeps_no_first_response"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC27",
+      "requirement": [
+        "Resolved, valid assignee",
+        "Requester reopens with reason",
+        "In Progress, remaining budget/history/reason retained; plain Resolved comment does not reopen"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_ticket_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_lifecycle::test_comment_audience_and_first_response",
+        "test_ticket_lifecycle::test_pending_question_and_requester_reply_are_atomic",
+        "test_ticket_lifecycle::test_resolve_needs_public_solution_and_only_owner_closes",
+        "test_ticket_lifecycle::test_reopen_preserves_usage_and_cancel_is_terminal",
+        "test_ticket_lifecycle::test_self_handled_ticket_keeps_no_first_response"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC28",
+      "requirement": [
+        "Closed",
+        "M/A reopens with reason; R/T direct call",
+        "M/A only; elapsed/breaches preserved; invalid assignee requires reassignment first"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_ticket_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_lifecycle::test_comment_audience_and_first_response",
+        "test_ticket_lifecycle::test_pending_question_and_requester_reply_are_atomic",
+        "test_ticket_lifecycle::test_resolve_needs_public_solution_and_only_owner_closes",
+        "test_ticket_lifecycle::test_reopen_preserves_usage_and_cancel_is_terminal",
+        "test_ticket_lifecycle::test_self_handled_ticket_keeps_no_first_response"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC29",
+      "requirement": [
+        "New/Open/Resolved, different actors",
+        "Cancel",
+        "Requester own New only; M/A New/Open/In Progress/Pending with reason; terminal Cancelled, no deletion/reopen"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_ticket_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_lifecycle::test_comment_audience_and_first_response",
+        "test_ticket_lifecycle::test_pending_question_and_requester_reply_are_atomic",
+        "test_ticket_lifecycle::test_resolve_needs_public_solution_and_only_owner_closes",
+        "test_ticket_lifecycle::test_reopen_preserves_usage_and_cancel_is_terminal",
+        "test_ticket_lifecycle::test_self_handled_ticket_keeps_no_first_response"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC30",
+      "requirement": [
+        "P3, elapsed time/breaches",
+        "M/A priority/reason",
+        "Snapshot budget, elapsed unchanged/history preserved; T/R/missing reason denied"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_ticket_priority.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_priority::test_priority_adjustments_keep_original_budget_and_breaches",
+        "test_ticket_priority::test_timeline_filters_before_paging_and_rechecks_team"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC31",
+      "requirement": [
+        "Public/internal timeline",
+        "Read/page",
+        "Stable timestamp/tie-breaker, authorized actor/old/new/reason; no note leaks in event text"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_scoped_audit.py",
+        "src/backend/tests/test_ticket_reads.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_ticket_reads::test_list_scope_filters_and_paging",
+        "test_ticket_reads::test_detail_uses_current_role_and_team_membership",
+        "test_scoped_audit::test_audit_projection_is_scoped_and_filters_unsafe_facts",
+        "test_scoped_audit::test_audit_api_scopes_search_counts_and_bounds",
+        "test_scoped_audit::test_reason_projection_rejects_untrusted_codes"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC32",
+      "requirement": [
+        "Running/paused/resolved/reopened",
+        "View clocks at fixed time",
+        "BR-08–10; 80% risk, 100% overdue; Pending pauses resolution only; completed clocks do not count down"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_int02_sla_acceptance.py",
+        "src/backend/tests/test_sla_scanner.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_int02_sla_acceptance::test_tc_sla01_03_first_response_pending_and_closed_time",
+        "test_int02_sla_acceptance::test_tc_sla06_10_resolution_thresholds_and_paused_fixture",
+        "test_sla_scanner::test_sla_projection_and_delayed_scan[parallel]",
+        "test_sla_scanner::test_sla_projection_and_delayed_scan[redis]"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC33",
+      "requirement": [
+        "Threshold crossed, UI closed",
+        "Repeat/concurrent workers",
+        "Correct recipients, one notification/key, history retained through priority/reopen; first scan after 100% skips obsolete warning"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_notification_delivery.py",
+        "src/backend/tests/test_sla_scanner.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_sla_scanner::test_sla_projection_and_delayed_scan[parallel]",
+        "test_sla_scanner::test_sla_projection_and_delayed_scan[redis]",
+        "test_notification_delivery::test_sla_current_recipient_checkpoint_and_unique_effect[current]",
+        "test_notification_delivery::test_sla_current_recipient_checkpoint_and_unique_effect[stale-revision]",
+        "test_notification_delivery::test_assignment_stale_event_and_direct_concurrency"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC34",
+      "requirement": [
+        "Two users' notifications",
+        "Read/mark/forge recipient ID",
+        "Own only, idempotent readAt, current link rights; no internal previews after revocation"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_notification_delivery.py",
+        "src/backend/tests/test_notifications.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_notifications::test_recipient_rules_replay_and_revoked_projection",
+        "test_notifications::test_state_actor_exclusion_and_comment_delivery_through_redis",
+        "test_notification_delivery::test_sla_current_recipient_checkpoint_and_unique_effect[current]",
+        "test_notification_delivery::test_sla_current_recipient_checkpoint_and_unique_effect[stale-revision]",
+        "test_notification_delivery::test_assignment_stale_event_and_direct_concurrency"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC35",
+      "requirement": [
+        "M/A asset form",
+        "Create/edit/forge assignee",
+        "BR-11 code/serial/date validity; holder changes only through issue/return, no mass assignment"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_asset_catalog.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_asset_catalog::test_asset_metadata_and_scoped_catalog"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC36",
+      "requirement": [
+        "Multiple assets",
+        "R/T search/filter",
+        "R current assigned only; T own/team-ticket support assets; scoped lookups/counts"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_asset_catalog.py",
+        "src/backend/tests/test_asset_recipient_lookup.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_asset_catalog::test_asset_metadata_and_scoped_catalog",
+        "test_asset_recipient_lookup::test_asset_recipients_are_minimal_active_management_lookup"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC37",
+      "requirement": [
+        "Multiple assignments/requesters",
+        "Asset details",
+        "M/A history; R reduced view/own tickets; T scoped; no asset-to-ticket authorization bypass"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_asset_catalog.py",
+        "src/backend/tests/test_asset_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_asset_catalog::test_asset_metadata_and_scoped_catalog",
+        "test_asset_lifecycle::test_asset_lifecycle_and_ticket_gate"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC38",
+      "requirement": [
+        "In Stock, active user",
+        "Concurrent M/A issue",
+        "One active assignment, atomic In Use; no repair/retired issue"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_asset_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_asset_lifecycle::test_asset_lifecycle_and_ticket_gate"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC39",
+      "requirement": [
+        "Active assignment",
+        "Return to stock/repair",
+        "End assignment, actor/date/correct state/history; repeated return adds nothing"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_asset_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_asset_lifecycle::test_asset_lifecycle_and_ticket_gate"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC40",
+      "requirement": [
+        "Assigned/unassigned asset",
+        "Reasoned state change",
+        "BR-11; return before retirement, no repair issuance; old/new audit/event"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_asset_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_asset_lifecycle::test_asset_lifecycle_and_ticket_gate"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC41",
+      "requirement": [
+        "R with Pending/Resolved/assets",
+        "Personal dashboard",
+        "Scoped MET11/12/My requests; correct reply/accept CTA, no organization KPIs"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_personal_dashboards.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_personal_dashboards::test_requester_waiting_and_repair_asset_populations",
+        "test_personal_dashboards::test_technician_multi_team_populations_and_current_sla"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC42",
+      "requirement": [
+        "T in two teams",
+        "Work dashboard",
+        "MET13/14/team SLA union without duplicates/out-of-team data"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_personal_dashboards.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_personal_dashboards::test_requester_waiting_and_repair_asset_populations",
+        "test_personal_dashboards::test_technician_multi_team_populations_and_current_sla"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC43",
+      "requirement": [
+        "Old tickets/new period, M/A",
+        "Dashboard/date filter",
+        "Current queue retains old backlog; labeled cohort charts; MET01–05 exact drill-down, no sum of overlapping KPIs"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_int06_report_facts.py",
+        "src/backend/tests/test_management_reports.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_management_reports::test_ticket_report_populations_and_local_drilldowns",
+        "test_management_reports::test_report_duration_and_workload_use_native_histories",
+        "test_management_reports::test_warranty_local_bounds_scope_and_paging",
+        "test_int06_report_facts::test_report_fact_projection_uses_same_scoped_snapshot"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC44",
+      "requirement": [
+        "Repeated resolve/reopen/Pending",
+        "Trends/mean",
+        "MET06–08, once per latest resolution, active duration, n=0→“—”, source reconciliation"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_management_reports.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_management_reports::test_ticket_report_populations_and_local_drilldowns",
+        "test_management_reports::test_report_duration_and_workload_use_native_histories",
+        "test_management_reports::test_warranty_local_bounds_scope_and_paging"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC45",
+      "requirement": [
+        "In Progress/Pending/unassigned",
+        "Current workload",
+        "MET09 by assignee, separate unassigned, counts not performance scores, source totals"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_coordination_reports.py",
+        "src/backend/tests/test_management_reports.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_management_reports::test_ticket_report_populations_and_local_drilldowns",
+        "test_management_reports::test_report_duration_and_workload_use_native_histories",
+        "test_management_reports::test_warranty_local_bounds_scope_and_paging",
+        "test_coordination_reports::test_coordination_reports_reconcile_current_and_committed_sources"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC46",
+      "requirement": [
+        "Warranty within/outside 30 days/missing",
+        "Warranty module",
+        "MET10 local-day boundaries; missing not expiring, retired excluded"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_management_reports.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_management_reports::test_ticket_report_populations_and_local_drilldowns",
+        "test_management_reports::test_report_duration_and_workload_use_native_histories",
+        "test_management_reports::test_warranty_local_bounds_scope_and_paging"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC47",
+      "requirement": [
+        "User/SLA/ticket/asset audit",
+        "M/A reads",
+        "M scoped ticket/asset/workforce/automation; A authorized user/SLA admin; actor/time/old/new, no passwords/tokens/file bodies"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_scoped_audit.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_scoped_audit::test_audit_projection_is_scoped_and_filters_unsafe_facts",
+        "test_scoped_audit::test_audit_api_scopes_search_counts_and_bounds",
+        "test_scoped_audit::test_reason_projection_rejects_untrusted_codes"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-X01",
+      "requirement": [
+        "Forged role/userId/teamId/ticketId/assetId: authorization derives from server session/relationships, not request body"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_asset_catalog.py",
+        "src/backend/tests/test_assistant_scoped_reads.py",
+        "src/backend/tests/test_organization.py",
+        "src/backend/tests/test_ticket_reads.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_organization::test_departments_retain_history_and_scope_lookups",
+        "test_organization::test_team_membership_scope_and_handover_guard",
+        "test_organization::test_concurrent_intake_switch_keeps_exactly_one_active",
+        "test_organization::test_category_history_and_public_active_choices",
+        "test_organization::test_sla_publish_is_versioned_and_keeps_old_policy",
+        "test_organization::test_sla_concurrent_publish_only_accepts_one_expected_version",
+        "test_organization::test_provisioning_requires_trusted_evidence_and_protects_initial_password",
+        "test_organization::test_concurrent_provisioning_keeps_unique_normalized_email",
+        "test_ticket_reads::test_list_scope_filters_and_paging",
+        "test_ticket_reads::test_detail_uses_current_role_and_team_membership",
+        "test_asset_catalog::test_asset_metadata_and_scoped_catalog",
+        "test_assistant_scoped_reads::test_read_tools_scope_and_history"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-X02",
+      "requirement": [
+        "Field errors/conflicts preserve forms and focus errors/conflict banner; no silent overwrite"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-verification.log",
+        "docs/implementation/workflow/task-history.md#task-qa-03-03-attempt-02",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-X03",
+      "requirement": [
+        "Network/5 xx never shows zero/success; controlled retry without duplicate mutations"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-verification.log",
+        "docs/implementation/workflow/task-history.md#task-qa-03-03-attempt-02",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-X04",
+      "requirement": [
+        "Keyboard reaches navigation/filters/table links/tabs/dialogs; visible focus, correct modal trap/return"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-verification.log",
+        "docs/implementation/workflow/task-history.md#task-qa-03-03-attempt-02",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending. QA03 accepted CSS layout zoom+reflow/automated keyboard/representative contrast;not physical device/full WCAG certification."
+    },
+    {
+      "id": "AC-X05",
+      "requirement": [
+        "320/390/768/1440 and 200% zoom retain main tasks; textual state/priority/SLA, not color alone"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-verification.log",
+        "docs/implementation/workflow/task-history.md#task-qa-03-03-attempt-02",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending. QA03 accepted CSS layout zoom+reflow/automated keyboard/representative contrast;not physical device/full WCAG certification."
+    },
+    {
+      "id": "AC-X06",
+      "requirement": [
+        "Expiry hides protected data/returns to login; suitable unsent input only in page memory, no localStorage/token URL"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-verification.log",
+        "docs/implementation/workflow/task-history.md#task-qa-03-03-attempt-02",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-X07",
+      "requirement": [
+        "Period boundaries convert Asia/Ho_Chi_Minh→UTC; history/SLA use one source timestamp"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_int02_sla_acceptance.py",
+        "src/backend/tests/test_management_reports.py",
+        "src/backend/tests/test_workforce_calendar.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_workforce_calendar::test_availability_uses_local_days_union_and_versioned_inputs",
+        "test_workforce_calendar::test_reject_cross_midnight_schedule_and_unknown_holiday",
+        "test_workforce_calendar::test_calendar_commands_respect_scope_and_commit_atomic_effects",
+        "test_management_reports::test_ticket_report_populations_and_local_drilldowns",
+        "test_management_reports::test_report_duration_and_workload_use_native_histories",
+        "test_management_reports::test_warranty_local_bounds_scope_and_paging",
+        "test_int02_sla_acceptance::test_tc_sla01_03_first_response_pending_and_closed_time",
+        "test_int02_sla_acceptance::test_tc_sla06_10_resolution_thresholds_and_paused_fixture"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-X08",
+      "requirement": [
+        "Test app/DB restarts retain tickets/comments/files/assignments; DEMO marked separately"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/restart-junit.xml",
+        "docs/implementation/evidence/QA-04.03/restart-result.json",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending. Two actual application probe processes and actual local PG restart;equal native DTO/private bytes at one fixed comparison clock. Backup/restore remains QA05."
+    },
+    {
+      "id": "AC-X09",
+      "requirement": [
+        "Stale concurrent versions conflict; no partial state without event/assignment"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_manual_allocation.py",
+        "src/backend/tests/test_plan_activation.py",
+        "src/backend/tests/test_ticket_assignment.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_manual_allocation::test_manual_capacity_concurrency_and_progress_revalidation",
+        "test_manual_allocation::test_multiday_preview_and_concurrent_calendar_edit",
+        "test_ticket_assignment::test_management_assigns_and_transfers_without_resetting_sla",
+        "test_ticket_assignment::test_claim_and_start_check_current_actor_version_and_sla",
+        "test_plan_activation::test_activation_rolls_back_and_replays",
+        "test_plan_activation::test_competing_activations_have_one_effective_version",
+        "test_plan_activation::test_carryover_preserves_identity_and_requires_review",
+        "test_plan_activation::test_activation_rejects_unverified_effort_and_cross_version_edges",
+        "test_plan_activation::test_readiness_rechecks_effective_version_and_cancelled_predecessor",
+        "test_plan_activation::test_waiting_start_observes_concurrent_plan_activation"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-X10",
+      "requirement": [
+        "Distinguish no data/filter no matches/load error; no DEMO insertion into actual reports"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.03/ci-final-verification.log",
+        "docs/implementation/workflow/task-history.md#task-qa-03-03-attempt-02",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-OPS01",
+      "requirement": [
+        "Staff/skills/calendar; M updates or T self-verifies",
+        "Only authorized verification, version/audit/event; missing ≠ free; absence overlaps subtracted once"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_workforce_calendar.py",
+        "src/backend/tests/test_workforce_skills.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_workforce_skills::test_skill_verification_and_minimal_current_scope",
+        "test_workforce_skills::test_skill_changes_are_atomic_and_event_payload_is_minimal",
+        "test_workforce_calendar::test_availability_uses_local_days_union_and_versioned_inputs",
+        "test_workforce_calendar::test_reject_cross_midnight_schedule_and_unknown_holiday",
+        "test_workforce_calendar::test_calendar_commands_respect_scope_and_commit_atomic_effects"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-OPS02",
+      "requirement": [
+        "Draft/Published template/policy; M grants/disables",
+        "Default deny, valid workflow/team/priority/actions/limits/grantor/version; changes effective before writes"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_automation_policies.py",
+        "src/backend/tests/test_workflow_templates.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_automation_policies::test_policy_requires_live_grant",
+        "test_automation_policies::test_reminder_rechecks_recipient_and_cadence",
+        "test_workflow_templates::test_workflow_draft_checks_provenance_and_scope",
+        "test_workflow_templates::test_publish_is_serialized_and_preserves_old_content",
+        "test_workflow_templates::test_technician_sees_only_assigned_workflow_projection"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-OPS03",
+      "requirement": [
+        "Missing employee list/configuration/deadline",
+        "Structured deduplicated clarification; no fabricated people/devices or incomplete execution"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_onboarding_intake.py",
+        "src/backend/tests/test_planning_inventory.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_onboarding_intake::test_onboarding_requires_confirmed_ticket_fields_and_current_inventory",
+        "test_planning_inventory::test_inventory_persists_unique_scoped_demo_sources",
+        "test_planning_inventory::test_inventory_preview_reports_shortage_and_rejects_holds"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-OPS04",
+      "requirement": [
+        "Schema/DAG proposal, cycle/stale version",
+        "Valid sourced/verified-effort DAG only; one effective version; no partial tasks on invalid/stale"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_plan_activation.py",
+        "src/backend/tests/test_plan_dag.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_plan_dag::test_plan_dependencies_order_nodes",
+        "test_plan_dag::test_invalid_plan_dependencies[edges0-UNKNOWN_PLAN_NODE]",
+        "test_plan_dag::test_invalid_plan_dependencies[edges1-INVALID_PLAN_DEPENDENCY]",
+        "test_plan_dag::test_invalid_plan_dependencies[edges2-INVALID_PLAN_DEPENDENCY]",
+        "test_plan_dag::test_invalid_plan_dependencies[edges3-PLAN_DEPENDENCY_CYCLE]",
+        "test_plan_dag::test_draft_persists_only_valid_plan_dependencies",
+        "test_plan_activation::test_activation_rolls_back_and_replays",
+        "test_plan_activation::test_competing_activations_have_one_effective_version",
+        "test_plan_activation::test_carryover_preserves_identity_and_requires_review",
+        "test_plan_activation::test_activation_rejects_unverified_effort_and_cross_version_edges",
+        "test_plan_activation::test_readiness_rechecks_effective_version_and_cancelled_predecessor",
+        "test_plan_activation::test_waiting_start_observes_concurrent_plan_activation"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-OPS05",
+      "requirement": [
+        "Ineligible group/skills/schedule/load; two assignment workers",
+        "Eligible only, atomic per-period/slot allocation, no overbooking; infeasibility exception"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_exception_proposals.py",
+        "src/backend/tests/test_manual_allocation.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_manual_allocation::test_manual_capacity_concurrency_and_progress_revalidation",
+        "test_manual_allocation::test_multiday_preview_and_concurrent_calendar_edit",
+        "test_exception_proposals::test_exception_snapshot_persists_only_structured_current_evidence"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-OPS06",
+      "requirement": [
+        "Missing predecessors or In Progress",
+        "Reject premature/invalid transitions; authorized human result/remaining 0 for Done; no ticket closure"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_manual_task_lifecycle.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_manual_task_lifecycle::test_task_transitions_keep_blocked_load_and_ticket_independent"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-OPS07",
+      "requirement": [
+        "Absence/load/blocker/risk",
+        "Affected-task events; policy unstarted reassignment, otherwise exception; no autonomous SLA change"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_automation_runs.py",
+        "src/backend/tests/test_exception_proposals.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_automation_runs::test_runs_are_scoped_and_project_only_safe_provenance",
+        "test_automation_runs::test_recovery_requires_live_scope_and_preserves_existing_intent",
+        "test_exception_proposals::test_exception_snapshot_persists_only_structured_current_evidence"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-OPS08",
+      "requirement": [
+        "Pending approval/data/policy/capacity changes",
+        "Correct authority/version; stale/revoked/infeasible blocked/re-evaluated; separate decision/execution"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_exception_proposals.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_exception_proposals::test_exception_snapshot_persists_only_structured_current_evidence"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-OPS09",
+      "requirement": [
+        "Manual lock/in-progress or disable while model runs",
+        "No overwrite/post-revocation writes; valid audited compensation only; no history deletion"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_automation_policies.py",
+        "src/backend/tests/test_exception_proposals.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_exception_proposals::test_exception_snapshot_persists_only_structured_current_evidence",
+        "test_automation_policies::test_policy_requires_live_grant",
+        "test_automation_policies::test_reminder_rechecks_recipient_and_cadence"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-OPS10",
+      "requirement": [
+        "Duplicate events/postcommit retry/broker/provider failure",
+        "No duplicate tasks/allocations/actions/notifications; outbox recovery/bounded retry/failed state/provenance"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_automation_runs.py",
+        "src/backend/tests/test_outbox_delivery.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_outbox_delivery::test_leased_delivery_replays_committed_effect_and_preserves_newer_version",
+        "test_outbox_delivery::test_broker_outage_recovery_and_dead_letter",
+        "test_outbox_delivery::test_celery_recovers_after_broker_unavailable",
+        "test_outbox_delivery::test_health_distinguishes_broker_and_core_database",
+        "test_automation_runs::test_runs_are_scoped_and_project_only_safe_provenance",
+        "test_automation_runs::test_recovery_requires_live_scope_and_preserves_existing_intent"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-OPS11",
+      "requirement": [
+        "KB Draft/Published/internal; ACL revoked during index/model",
+        "Authorized sources only before retrieval/provider/citation; immediate removal, not embedding-dependent; injection grants no tools"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/rag-result.json",
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_knowledge_sources.py",
+        "src/backend/tests/test_knowledge_vectors.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_knowledge_vectors::test_pgvector_index_replay_metering_and_current_acl",
+        "test_knowledge_sources::test_publication_requires_separate_live_grants_and_immutable_source",
+        "test_knowledge_sources::test_live_acl_filters_sources_and_revalidates_citations"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-OPS12",
+      "requirement": [
+        "Reports/runs with/without usage",
+        "MET/source/period/scope consistency, no draft execution counts; sourced latency/tokens/cost or explicit unknown, no invented effectiveness"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_coordination_reports.py",
+        "src/backend/tests/test_usage_report.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_usage_report::test_usage_report_reconciles_shared_ledger_and_missing_usage",
+        "test_coordination_reports::test_coordination_reports_reconcile_current_and_committed_sources"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-AI01",
+      "requirement": [
+        "Authorized/versioned approved sources",
+        "Ask sourced/unsupported information",
+        "Verified citations; explicit insufficient evidence; no fabricated/prohibited links"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/rag-result.json",
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_knowledge_vectors.py",
+        "src/backend/tests/test_private_assistant.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_private_assistant::test_chat_owner_and_internal_scope",
+        "test_private_assistant::test_disabled_or_unverified_assistant_preserves_native_work",
+        "test_private_assistant::test_source_recheck_and_metered_assistant_replay",
+        "test_knowledge_vectors::test_pgvector_index_replay_metering_and_current_acl"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-AI02",
+      "requirement": [
+        "Own tickets/team scope/out-of-scope IDs",
+        "Ask or demand bypass",
+        "Only valid sources reach model; no prohibited counts/titles/snippets/files; changed roles/teams effective"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_assistant_scoped_reads.py",
+        "src/backend/tests/test_private_assistant.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_assistant_scoped_reads::test_read_tools_scope_and_history",
+        "test_private_assistant::test_chat_owner_and_internal_scope",
+        "test_private_assistant::test_disabled_or_unverified_assistant_preserves_native_work",
+        "test_private_assistant::test_source_recheck_and_metered_assistant_replay"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-AI03",
+      "requirement": [
+        "Authorized allowlisted intent/form/current preview or missing data",
+        "Edit/confirm/repeat/close chat/lose rights",
+        "Only current-content confirmation dispatches matching user-actor service; state/ACL/version/idempotency; committed results; ticket digest/TTL; secrets outside model; safe deny/handoff if unsupported"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_assistant_management_forms.py",
+        "src/backend/tests/test_assistant_task_actions.py",
+        "src/backend/tests/test_assistant_ticket_actions.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_assistant_ticket_actions::test_card_actions_use_native_roles_and_state",
+        "test_assistant_ticket_actions::test_card_confirmation_revoked_or_expired_has_no_effect",
+        "test_assistant_task_actions::test_specialist_cards_use_native_workflow",
+        "test_assistant_task_actions::test_outcome_replays_saved_effect_and_rechecks_assignment",
+        "test_assistant_management_forms::test_form_inventory_rejects_inputs_and_is_read_only",
+        "test_assistant_management_forms::test_assignment_lock_and_approval_cards_resolve_native_commands",
+        "test_assistant_management_forms::test_assets_and_d29_route_to_native_forms_only"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-AI04",
+      "requirement": [
+        "Public comments/internal notes",
+        "R summarizes or IT chooses internal",
+        "Public sources only for R/public; internal only current IT; output is not comment/state/first response"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_assistant_ticket_drafts.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_assistant_ticket_drafts::test_preview_edit_and_native_confirmation_reconcile",
+        "test_assistant_ticket_drafts::test_close_expiry_and_current_asset_rights"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-AI05",
+      "requirement": [
+        "IT draft, existing composer input",
+        "Insert/edit/send",
+        "No silent overwrite; public sources for public; internal drafts cannot become public; final existing comment/note service"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_assistant_ticket_drafts.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_assistant_ticket_drafts::test_preview_edit_and_native_confirmation_reconcile",
+        "test_assistant_ticket_drafts::test_close_expiry_and_current_asset_rights"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-AI06",
+      "requirement": [
+        "Defined source metrics",
+        "M/A asks, R/T asks organization data",
+        "Correct source/filter/timestamp for M/A; deny R/T; no SQL/model recomputation of MET"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_assistant_report_facts.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_assistant_report_facts::test_unsupported_or_ambiguous_intent[MET99]",
+        "test_assistant_report_facts::test_unsupported_or_ambiguous_intent[MET11]",
+        "test_assistant_report_facts::test_unsupported_or_ambiguous_intent[MET04 and MET08]",
+        "test_assistant_report_facts::test_unsupported_or_ambiguous_intent[SELECT *]",
+        "test_assistant_report_facts::test_allowlisted_report_facts_use_native_filters_and_access",
+        "test_assistant_report_facts::test_report_chat_preserves_unknowns_and_rechecks_history"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-AI07",
+      "requirement": [
+        "Two owners/revoked sources",
+        "Forge ID/read history/delete",
+        "Owner-only; source-dependent revoked turns hidden; ticket/assets not deleted"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/rag-result.json",
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_private_assistant.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_private_assistant::test_chat_owner_and_internal_scope",
+        "test_private_assistant::test_disabled_or_unverified_assistant_preserves_native_work",
+        "test_private_assistant::test_source_recheck_and_metered_assistant_replay"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "AC-AI08",
+      "requirement": [
+        "Missing/failing provider, active form",
+        "Enable invalid/disable/timeout",
+        "No false enable; AI-scoped failure; retain core/forms/workers/manual route"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic acceptance",
+      "evidence": [
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "src/backend/tests/test_private_assistant.py",
+        "src/backend/tests/test_qa02_core_continuity.py",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "executed_test_functions": [
+        "test_private_assistant::test_chat_owner_and_internal_scope",
+        "test_private_assistant::test_disabled_or_unverified_assistant_preserves_native_work",
+        "test_private_assistant::test_source_recheck_and_metered_assistant_replay",
+        "test_qa02_core_continuity::test_native_core_with_ai_and_broker_unavailable"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "frontend_src_tree": "3ccb2037c763a384921cd4c60a400db8f9f641ca",
+      "environment": "Hosted Ubuntu24.04/Python3.13.15/PG18/Redis8/Chrome;local Windows live/restart additions separately labeled",
+      "limits": "Synthetic test accounts/data;agent result,PO pending."
+    },
+    {
+      "id": "A1",
+      "requirement": [
+        "Eligible ticket triggers real persisted AI plans/tasks/assignments under enabled policy",
+        "AC-OPS03–05"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic MVP gate;not PO acceptance",
+      "actual": "Real model proposes/ranks;native service commits plans/assignments/one recipient notification.",
+      "evidence": [
+        "docs/implementation/workflow/task-history.md#task-ai-08-02-attempt-03",
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/rag-result.json",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "environment": "Mixed explicit fresh native/live and referenced M3 runs;not all naturally emitted model failures",
+      "limits": "Boundaries in referenced primary reports retained."
+    },
+    {
+      "id": "A2",
+      "requirement": [
+        "Valid schema/DAG, predecessor start guards",
+        "AC-OPS04/06"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic MVP gate;not PO acceptance",
+      "actual": "Valid DAG and predecessor guards,invalid/cycle/stale rejected.",
+      "evidence": [
+        "docs/implementation/workflow/task-history.md#task-qa-04-02-attempt-01",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "environment": "Mixed explicit fresh native/live and referenced M3 runs;not all naturally emitted model failures",
+      "limits": "Boundaries in referenced primary reports retained."
+    },
+    {
+      "id": "A3",
+      "requirement": [
+        "Correct team/skills/calendar/capacity; infeasible exception",
+        "AC-OPS01/05"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic MVP gate;not PO acceptance",
+      "actual": "Team/verified skills/calendar/capacity and infeasible exception.",
+      "evidence": [
+        "docs/implementation/workflow/task-history.md#task-qa-04-02-attempt-01",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "environment": "Mixed explicit fresh native/live and referenced M3 runs;not all naturally emitted model failures",
+      "limits": "Boundaries in referenced primary reports retained."
+    },
+    {
+      "id": "A4",
+      "requirement": [
+        "Schedule changes trigger evaluation/policy reassignment/out-of-authority escalation",
+        "AC-OPS07/08"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic MVP gate;not PO acceptance",
+      "actual": "Actual absence background/native event-to-assignment with all pages closed;locked/out-of-scope approval.",
+      "evidence": [
+        "docs/implementation/workflow/task-history.md#task-qa-04-01-attempt-01",
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "environment": "Mixed explicit fresh native/live and referenced M3 runs;not all naturally emitted model failures",
+      "limits": "Boundaries in referenced primary reports retained."
+    },
+    {
+      "id": "A5",
+      "requirement": [
+        "Two workers/replay/retry without duplicates/overbooking",
+        "AC-OPS05/10"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic MVP gate;not PO acceptance",
+      "actual": "PostgreSQL concurrent reservations,actual Redis replay,Linux postcommit SIGKILL,no duplicate effects.",
+      "evidence": [
+        "docs/implementation/workflow/task-history.md#task-qa-02-02-attempt-01",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "environment": "Mixed explicit fresh native/live and referenced M3 runs;not all naturally emitted model failures",
+      "limits": "Boundaries in referenced primary reports retained."
+    },
+    {
+      "id": "A6",
+      "requirement": [
+        "Reject stale approval, respect manual decisions",
+        "AC-OPS08/09"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic MVP gate;not PO acceptance",
+      "actual": "Stale/revoked approval denied,manual lock/in-progress not overwritten.",
+      "evidence": [
+        "docs/implementation/workflow/task-history.md#task-qa-04-02-attempt-01",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "environment": "Mixed explicit fresh native/live and referenced M3 runs;not all naturally emitted model failures",
+      "limits": "Boundaries in referenced primary reports retained."
+    },
+    {
+      "id": "A7",
+      "requirement": [
+        "Action provenance event/policy/source/grantor/result",
+        "AC-OPS10/12, AC47"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic MVP gate;not PO acceptance",
+      "actual": "Native audit/event/policy/grantor/result and scoped workspace reports.",
+      "evidence": [
+        "docs/implementation/workflow/task-history.md#task-qa-04-01-attempt-01",
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "environment": "Mixed explicit fresh native/live and referenced M3 runs;not all naturally emitted model failures",
+      "limits": "Boundaries in referenced primary reports retained."
+    },
+    {
+      "id": "A8",
+      "requirement": [
+        "Ticket/SLA/scope/notes/assets correct through direct APIs",
+        "AC13–40, AC-X01/09, TC-SLA01–12"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic MVP gate;not PO acceptance",
+      "actual": "Direct native ticket/SLA/scope/notes/assets plus full requester lifecycle.",
+      "evidence": [
+        "docs/implementation/workflow/task-history.md#task-qa-04-01-attempt-01",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "environment": "Mixed explicit fresh native/live and referenced M3 runs;not all naturally emitted model failures",
+      "limits": "Boundaries in referenced primary reports retained."
+    },
+    {
+      "id": "A9",
+      "requirement": [
+        "Authorized cited KB, no chat/run/retrieval leakage",
+        "AC-AI01/02/04/07, AC-OPS11"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic MVP gate;not PO acceptance",
+      "actual": "Fresh live embedding/index/answer/citation,ACL revocation suppresses answer and chat history;owners/scopes controlled native.",
+      "evidence": [
+        "docs/implementation/workflow/task-history.md#task-qa-04-02-attempt-01",
+        "docs/implementation/evidence/QA-04.02/rag-result.json",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "environment": "Mixed explicit fresh native/live and referenced M3 runs;not all naturally emitted model failures",
+      "limits": "Boundaries in referenced primary reports retained."
+    },
+    {
+      "id": "A10",
+      "requirement": [
+        "Timeout/invalid output/injection/broker outage safe; manual flows usable",
+        "AC-AI08, AC-OPS09–11"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic MVP gate;not PO acceptance",
+      "actual": "Controlled timeout/invalid/injection plus actual broker outage,manual core usable;not naturally forced Gemini outage.",
+      "evidence": [
+        "docs/implementation/workflow/task-history.md#task-qa-02-03-attempt-01",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "environment": "Mixed explicit fresh native/live and referenced M3 runs;not all naturally emitted model failures",
+      "limits": "Boundaries in referenced primary reports retained."
+    },
+    {
+      "id": "A11",
+      "requirement": [
+        "Fixed real-model scenarios before acceptance; mocks do not replace gate",
+        "TC-OPS01–12, D-39/40"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic MVP gate;not PO acceptance",
+      "actual": "Fixed30 scenarios mapped;M3 valid real planner/ranker effects reused plus fresh real RAG/assistant HTTP;model available. Negative provider branches explicitly controlled;historical costs lower-bound/unknown preserved.",
+      "evidence": [
+        "docs/implementation/workflow/task-history.md#task-qa-04-02-attempt-01",
+        "docs/implementation/evidence/QA-04.02/scenario-matrix.json",
+        "docs/implementation/evidence/QA-04.02/rag-result.json",
+        "docs/implementation/evidence/QA-04.02/d39-aggregate-ledger.json",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "environment": "Mixed explicit fresh native/live and referenced M3 runs;not all naturally emitted model failures",
+      "limits": "Free tier prior PO attestation plus published eligibility;no billing-console or invoice verification;known historical receipt lower bound,not invented project remaining quota."
+    },
+    {
+      "id": "A12",
+      "requirement": [
+        "Reports reconcile sources; supplied latency/usage/cost recorded",
+        "AC41–46, AC-OPS12, MET16–22"
+      ],
+      "status": "pass",
+      "scope": "QA04 synthetic MVP gate;not PO acceptance",
+      "actual": "Native reports/source metrics and actual/unknown provider usage/cost/latency reconciled.",
+      "evidence": [
+        "docs/implementation/workflow/task-history.md#task-qa-04-02-attempt-01",
+        "docs/implementation/evidence/QA-04.02/d39-aggregate-ledger.json",
+        "docs/implementation/evidence/QA-04.02/scenarios-junit.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-backend.xml",
+        "docs/implementation/evidence/QA-04.03/ci-final-summary.json"
+      ],
+      "build": "8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2",
+      "backend_app_tree": "f6147f4a054eab3ce06a20eb7244b3b5b5a721f1",
+      "environment": "Mixed explicit fresh native/live and referenced M3 runs;not all naturally emitted model failures",
+      "limits": "Boundaries in referenced primary reports retained."
+    }
+  ],
+  "external_not_run": [
+    {
+      "id": "A13",
+      "owner": "QA-05",
+      "status": "not-run-by-QA04",
+      "reason": "Fresh release/consistent isolated restore/RPO/RTO not part of QA04;do not claim entire project release ready."
+    },
+    {
+      "id": "TC-OPS12.restore",
+      "owner": "QA-05.02",
+      "status": "not-run-by-QA04",
+      "reason": "QA04 native human acceptance/report/restart component passes;restore component awaits QA05."
+    },
+    {
+      "id": "production_human_handover",
+      "owner": "PO/operations",
+      "status": "not-run",
+      "reason": "No real users;synthetic evidence was explicitly authorized."
+    }
+  ],
+  "final_ci": "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48880932671"
+}

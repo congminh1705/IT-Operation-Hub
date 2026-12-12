@@ -1,0 +1,499 @@
+[
+  {
+    "id": "TC-OPS01",
+    "title": "Complete 10-person onboarding",
+    "status": "pass",
+    "scope": "QA04 acceptance; TC-OPS12 restore component remains QA05/not-run",
+    "execution_kind": "live-reused/native",
+    "actual": "Reused live planner/ranker + real persisted assignment/one recipient notification; current domain rerun synthetic.",
+    "current_tests": [
+      "test_onboarding_intake.py"
+    ],
+    "historical_evidence": "docs/implementation/workflow/task-history.md#task-ai-08-02-attempt-03",
+    "current_evidence": [
+      "scenarios-junit.xml",
+      "../QA-04.01/case-matrix.json",
+      "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48876885316"
+    ]
+  },
+  {
+    "id": "TC-OPS02",
+    "title": "Missing confirmed input",
+    "status": "pass",
+    "scope": "QA04 acceptance; TC-OPS12 restore component remains QA05/not-run",
+    "execution_kind": "domain/no-call",
+    "actual": "Domain short-circuits before provider; deduplicated clarification, no plan.",
+    "current_tests": [
+      "test_onboarding_intake.py"
+    ],
+    "historical_evidence": "docs/implementation/workflow/task-history.md#ai08-five-cases",
+    "current_evidence": [
+      "scenarios-junit.xml",
+      "../QA-04.01/case-matrix.json",
+      "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48876885316"
+    ]
+  },
+  {
+    "id": "TC-OPS03",
+    "title": "Resource shortage",
+    "status": "pass",
+    "scope": "QA04 acceptance; TC-OPS12 restore component remains QA05/not-run",
+    "execution_kind": "domain/no-call",
+    "actual": "Verified inventory/capacity rejects infeasible writes, no fabricated staff/devices.",
+    "current_tests": [
+      "test_planning_inventory.py",
+      "test_exception_proposals.py"
+    ],
+    "historical_evidence": "docs/implementation/workflow/task-history.md#ai08-five-cases",
+    "current_evidence": [
+      "scenarios-junit.xml",
+      "../QA-04.01/case-matrix.json",
+      "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48876885316"
+    ]
+  },
+  {
+    "id": "TC-OPS04",
+    "title": "Invalid dependency",
+    "status": "pass",
+    "scope": "QA04 acceptance; TC-OPS12 restore component remains QA05/not-run",
+    "execution_kind": "live-reused/controlled-domain",
+    "actual": "Reused live proposal then deliberately injected invalid edge; native rejection is not a naturally bad model output.",
+    "current_tests": [
+      "test_plan_dag.py",
+      "test_manual_task_lifecycle.py"
+    ],
+    "historical_evidence": "docs/implementation/workflow/task-history.md#ai08-five-cases",
+    "current_evidence": [
+      "scenarios-junit.xml",
+      "../QA-04.01/case-matrix.json",
+      "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48876885316"
+    ]
+  },
+  {
+    "id": "TC-OPS05",
+    "title": "Absence replacement",
+    "status": "pass",
+    "scope": "QA04 acceptance; TC-OPS12 restore component remains QA05/not-run",
+    "execution_kind": "live-reused/native",
+    "actual": "Reused real-model ranking; fresh native background browser absence-to-assignment effect with all pages closed.",
+    "current_tests": [
+      "test_automation_runs.py",
+      "test_exception_proposals.py"
+    ],
+    "historical_evidence": "docs/implementation/workflow/task-history.md#ai-08-live-expansion",
+    "current_evidence": [
+      "scenarios-junit.xml",
+      "../QA-04.01/case-matrix.json",
+      "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48876885316"
+    ]
+  },
+  {
+    "id": "TC-OPS06",
+    "title": "Locked/in-progress changes",
+    "status": "pass",
+    "scope": "QA04 acceptance; TC-OPS12 restore component remains QA05/not-run",
+    "execution_kind": "domain/no-call",
+    "actual": "Domain guard/approval, no overwrite or SLA extension; may short-circuit before provider.",
+    "current_tests": [
+      "test_exception_proposals.py",
+      "test_manual_task_lifecycle.py"
+    ],
+    "historical_evidence": "docs/implementation/workflow/task-history.md#ai-0802--bổ-sung-bằng-chứng-khóa-và-thu-hồi-policy",
+    "current_evidence": [
+      "scenarios-junit.xml",
+      "../QA-04.01/case-matrix.json",
+      "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48876885316"
+    ]
+  },
+  {
+    "id": "TC-OPS07",
+    "title": "Replay/two workers",
+    "status": "pass",
+    "scope": "QA04 acceptance; TC-OPS12 restore component remains QA05/not-run",
+    "execution_kind": "live-reused/native",
+    "actual": "Current real PostgreSQL concurrency; previous live ranking plus one effect and capacity conflict.",
+    "current_tests": [
+      "test_manual_allocation.py",
+      "test_automation_runs.py"
+    ],
+    "historical_evidence": "docs/implementation/workflow/task-history.md#ai08-five-cases",
+    "current_evidence": [
+      "scenarios-junit.xml",
+      "../QA-04.01/case-matrix.json",
+      "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48876885316"
+    ]
+  },
+  {
+    "id": "TC-OPS08",
+    "title": "Stale/revoked policy",
+    "status": "pass",
+    "scope": "QA04 acceptance; TC-OPS12 restore component remains QA05/not-run",
+    "execution_kind": "live-reused/native",
+    "actual": "Reused late live response suppressed after policy disable; current native policy/version checks.",
+    "current_tests": [
+      "test_exception_proposals.py",
+      "test_automation_policies.py"
+    ],
+    "historical_evidence": "docs/implementation/workflow/task-history.md#ai-0802--bổ-sung-bằng-chứng-khóa-và-thu-hồi-policy",
+    "current_evidence": [
+      "scenarios-junit.xml",
+      "../QA-04.01/case-matrix.json",
+      "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48876885316"
+    ]
+  },
+  {
+    "id": "TC-OPS09",
+    "title": "Provider failure/missing usage",
+    "status": "pass",
+    "scope": "QA04 acceptance; TC-OPS12 restore component remains QA05/not-run",
+    "execution_kind": "controlled-error/live-unknown-usage",
+    "actual": "Controlled timeout/refusal/invalid/cancellation; actual live embedding lacks usage and retains unknown reservation. No claim of a fresh Gemini outage.",
+    "current_tests": [
+      "test_provider_budget.py",
+      "test_private_assistant.py"
+    ],
+    "historical_evidence": "docs/implementation/workflow/task-history.md#ai08-five-cases",
+    "current_evidence": [
+      "scenarios-junit.xml",
+      "../QA-04.01/case-matrix.json",
+      "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48876885316"
+    ]
+  },
+  {
+    "id": "TC-OPS10",
+    "title": "Injection/revoked KB",
+    "status": "pass",
+    "scope": "QA04 acceptance; TC-OPS12 restore component remains QA05/not-run",
+    "execution_kind": "live-fresh/controlled-injection",
+    "actual": "Fresh real embed/query/generation; revoke before return suppresses output; history redacts; injection branch controlled.",
+    "current_tests": [
+      "test_private_assistant.py",
+      "test_knowledge_vectors.py"
+    ],
+    "historical_evidence": "docs/implementation/workflow/task-history.md#task-ai-08-02-attempt-02",
+    "current_evidence": [
+      "scenarios-junit.xml",
+      "../QA-04.01/case-matrix.json",
+      "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48876885316"
+    ]
+  },
+  {
+    "id": "TC-OPS11",
+    "title": "Broker outage/postcommit SIGKILL",
+    "status": "pass",
+    "scope": "QA04 acceptance; TC-OPS12 restore component remains QA05/not-run",
+    "execution_kind": "native/Linux",
+    "actual": "Actual Redis tests current; Linux hard-kill in hosted source CI48876885316, no skip.",
+    "current_tests": [
+      "test_outbox_delivery.py",
+      "test_outbox_linux_crash.py"
+    ],
+    "historical_evidence": "docs/implementation/workflow/task-history.md#task-qa-02-02-attempt-01",
+    "current_evidence": [
+      "scenarios-junit.xml",
+      "../QA-04.01/case-matrix.json",
+      "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48876885316"
+    ]
+  },
+  {
+    "id": "TC-OPS12",
+    "title": "Human acceptance/report/persistence",
+    "status": "pass",
+    "scope": "QA04 acceptance; TC-OPS12 restore component remains QA05/not-run",
+    "execution_kind": "native/QA05-restore-not-run",
+    "actual": "Human Done and Requester Closed native effects; fresh restore/RPO/RTO belongs QA05, NOT RUN by QA04.",
+    "current_tests": [
+      "test_manual_task_lifecycle.py",
+      "test_coordination_reports.py"
+    ],
+    "historical_evidence": "docs/implementation/workflow/task-history.md#task-qa-04-01-attempt-01",
+    "current_evidence": [
+      "scenarios-junit.xml",
+      "../QA-04.01/case-matrix.json",
+      "https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48876885316"
+    ]
+  },
+  {
+    "id": "TC-AI01",
+    "title": "Scope of sources",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_assistant_scoped_reads.py",
+      "test_private_assistant.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI02",
+    "title": "Revocation during wait",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_private_assistant.py",
+      "qa04_live_acceptance.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI03",
+    "title": "Internal-to-public handoff",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_assistant_ticket_drafts.py",
+      "test_assistant_scoped_reads.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI04",
+    "title": "Prompt injection",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_knowledge_vectors.py",
+      "test_private_assistant.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI05",
+    "title": "Pending read/draft SLA",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_assistant_ticket_drafts.py",
+      "test_assistant_ticket_actions.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI06",
+    "title": "Actual public first response",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_assistant_ticket_drafts.py",
+      "test_assistant_ticket_actions.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI07",
+    "title": "Unconfirmed ticket draft",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_assistant_management_forms.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI08",
+    "title": "Invalid/stale/replayed draft",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_assistant_management_forms.py",
+      "test_assistant_ticket_actions.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI09",
+    "title": "Exact sourced metrics",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_assistant_report_facts.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI10",
+    "title": "Outage/disable/quota",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_private_assistant.py",
+      "test_provider_budget.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI11",
+    "title": "Owner/delete boundaries",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_private_assistant.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI12",
+    "title": "Secret/external HTML rejection",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_private_assistant.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI13",
+    "title": "Chat-independent background",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_assistant_workspace.py",
+      "test_automation_runs.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI14",
+    "title": "Native confirmed cards",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_assistant_ticket_actions.py",
+      "test_assistant_task_actions.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI15",
+    "title": "Task Done guard/overreach",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_assistant_task_actions.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI16",
+    "title": "Idempotency/stale/revocation",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_assistant_ticket_actions.py",
+      "test_assistant_management_forms.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI17",
+    "title": "Current scoped activity/chat ownership",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_assistant_workspace.py",
+      "test_assistant_scoped_reads.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  },
+  {
+    "id": "TC-AI18",
+    "title": "Global shared reservation",
+    "status": "pass",
+    "execution_kind": "native-current + controlled-provider negatives; fresh live RAG adds TC-AI01/02/07",
+    "current_tests": [
+      "test_provider_budget.py",
+      "test_outbox_delivery.py"
+    ],
+    "evidence": [
+      "scenarios-junit.xml",
+      "rag-result.json",
+      "../QA-04.01/case-matrix.json"
+    ],
+    "limitation": "Does not claim every failure was naturally emitted by Gemini or a fresh live browser chat."
+  }
+]

@@ -1,3 +1,4 @@
+import { nativeEvidenceDir } from "./native-evidence";
 import { expect, test, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
@@ -51,10 +52,7 @@ test("real task scope, ticket plan and workforce calendar use native APIs", asyn
       pathToFileURL(resolve("../../docs/design/final", file)).href,
     );
     await reference.screenshot({
-      path: resolve(
-        "../../docs/implementation/evidence/INT-03.01",
-        `${name}-reference.png`,
-      ),
+      path: resolve(nativeEvidenceDir("INT-03.01"), `${name}-reference.png`),
       fullPage: true,
       animations: "disabled",
     });
@@ -161,9 +159,7 @@ test("real task scope, ticket plan and workforce calendar use native APIs", asyn
       window.scrollTo(0, 0);
     });
     await page.screenshot({
-      path: resolve(
-        "../../docs/implementation/evidence/INT-03.01/workforce-actual.png",
-      ),
+      path: resolve(nativeEvidenceDir("INT-03.01") + "/workforce-actual.png"),
       fullPage: true,
       animations: "disabled",
     });
@@ -262,9 +258,7 @@ test("real task scope, ticket plan and workforce calendar use native APIs", asyn
     await staff.getByRole("button", { name: "Lưu cập nhật" }).click();
     await expect(staff.getByText("Hoàn thành", { exact: true })).toBeVisible();
     await staff.screenshot({
-      path: resolve(
-        "../../docs/implementation/evidence/INT-03.01/work-actual.png",
-      ),
+      path: resolve(nativeEvidenceDir("INT-03.01") + "/work-actual.png"),
       fullPage: true,
       animations: "disabled",
     });
@@ -277,9 +271,7 @@ test("real task scope, ticket plan and workforce calendar use native APIs", asyn
       )
       .toBe(true);
     await staff.screenshot({
-      path: resolve(
-        "../../docs/implementation/evidence/INT-03.01/work-mobile.png",
-      ),
+      path: resolve(nativeEvidenceDir("INT-03.01") + "/work-mobile.png"),
       fullPage: true,
       animations: "disabled",
     });

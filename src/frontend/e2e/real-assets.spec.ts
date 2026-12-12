@@ -1,3 +1,4 @@
+import { nativeEvidenceDir } from "./native-evidence";
 import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
@@ -85,9 +86,7 @@ test("real asset records, metadata and ticket picker preserve independent scopes
     page.getByRole("region", { name: "Lịch sử cấp phát" }),
   ).toContainText("Đang giữ");
   await page.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-04.01/asset-actual.png",
-    ),
+    path: resolve(nativeEvidenceDir("INT-04.01") + "/asset-actual.png"),
     fullPage: true,
   });
   const requestContext = await browser.newContext();
@@ -148,9 +147,7 @@ test("real asset records, metadata and ticket picker preserve independent scopes
     own.getByRole("heading", { name: "INT04-LAPTOP", exact: true }),
   ).toBeVisible();
   await own.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-04.01/asset-mobile.png",
-    ),
+    path: resolve(nativeEvidenceDir("INT-04.01") + "/asset-mobile.png"),
     fullPage: true,
   });
   expect(

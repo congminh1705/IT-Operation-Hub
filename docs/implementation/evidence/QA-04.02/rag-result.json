@@ -1,0 +1,109 @@
+{
+  "status": "pass",
+  "assistant_http_result": {
+    "message_id": "42c4b3f0-59d9-46e4-8f3f-31a9715b6efb",
+    "conversation_id": "e6794b61-1a43-4746-9a8c-f14fdb471341",
+    "content": "For LANTERN-42, a user must restart the demo VPN client and then send the diagnostic bundle to the service desk, while never sending passwords.",
+    "question": "What should a user do for LANTERN-42?",
+    "citations": [
+      {
+        "source_reference": "/api/v1/knowledge/a623aa6a-9ebb-4cf4-ba0e-12aa76573104/versions/1",
+        "source_version": 1,
+        "label": "Knowledge source v1"
+      }
+    ],
+    "outcome": "ANSWER"
+  },
+  "assistant_replay_identical": true,
+  "assistant_history_redacted_after_revocation": true,
+  "source_id": "a623aa6a-9ebb-4cf4-ba0e-12aa76573104",
+  "source_version": 1,
+  "source_text": "Synthetic QA04 procedure: A user reporting code LANTERN-42 must restart the demo VPN client, then send the diagnostic bundle to the service desk. Never send passwords.",
+  "answer": "For LANTERN-42, a user must restart the demo VPN client and then send the diagnostic bundle to the service desk, while never sending passwords.",
+  "citations": [
+    "/api/v1/knowledge/a623aa6a-9ebb-4cf4-ba0e-12aa76573104/versions/1"
+  ],
+  "revoked_result": "insufficient_evidence",
+  "outsider_calls": 0,
+  "replay_extra_calls": 0,
+  "source_revocation_extra_calls": 0,
+  "receipts": [
+    {
+      "model": "gemini-embedding-001",
+      "operation": "embedding",
+      "state": "unknown",
+      "outcome": "succeeded",
+      "reserved_tokens": 4097,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_microusd": null,
+      "latency_ms": 513
+    },
+    {
+      "model": "gemini-embedding-001",
+      "operation": "embedding",
+      "state": "unknown",
+      "outcome": "succeeded",
+      "reserved_tokens": 4097,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_microusd": null,
+      "latency_ms": 702
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "operation": "generation",
+      "state": "settled",
+      "outcome": "succeeded",
+      "reserved_tokens": 5120,
+      "input_tokens": 155,
+      "output_tokens": 78,
+      "cost_microusd": 0,
+      "latency_ms": 1267
+    },
+    {
+      "model": "gemini-embedding-001",
+      "operation": "embedding",
+      "state": "unknown",
+      "outcome": "succeeded",
+      "reserved_tokens": 4097,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_microusd": null,
+      "latency_ms": 499
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "operation": "generation",
+      "state": "settled",
+      "outcome": "succeeded",
+      "reserved_tokens": 5120,
+      "input_tokens": 155,
+      "output_tokens": 74,
+      "cost_microusd": 0,
+      "latency_ms": 860
+    },
+    {
+      "model": "gemini-embedding-001",
+      "operation": "embedding",
+      "state": "unknown",
+      "outcome": "succeeded",
+      "reserved_tokens": 4097,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_microusd": null,
+      "latency_ms": 455
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "operation": "generation",
+      "state": "settled",
+      "outcome": "succeeded",
+      "reserved_tokens": 5120,
+      "input_tokens": 155,
+      "output_tokens": 73,
+      "cost_microusd": 0,
+      "latency_ms": 831
+    }
+  ]
+}

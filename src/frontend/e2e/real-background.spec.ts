@@ -1,3 +1,4 @@
+import { nativeEvidenceDir } from "./native-evidence";
 import { expect, test, type APIRequestContext } from "@playwright/test";
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -329,7 +330,7 @@ test("production worker reassigns with all pages closed and polling cannot repla
     expect(replayed.action_count).toBe(1);
     await monitor.screenshot({
       path: resolve(
-        "../../docs/implementation/evidence/INT-03.03/independent-assignment-actual.png",
+        nativeEvidenceDir("INT-03.03") + "/independent-assignment-actual.png",
       ),
       fullPage: true,
       animations: "disabled",
@@ -386,7 +387,7 @@ test("production worker reassigns with all pages closed and polling cannot repla
     ).toBeVisible();
     await riskPage.screenshot({
       path: resolve(
-        "../../docs/implementation/evidence/INT-03.03/risk-monitoring-actual.png",
+        nativeEvidenceDir("INT-03.03") + "/risk-monitoring-actual.png",
       ),
       fullPage: true,
       animations: "disabled",
@@ -396,9 +397,7 @@ test("production worker reassigns with all pages closed and polling cannot repla
     ).json();
     expect(currentTicket.version).toBe(ticket.version + 1);
     writeFileSync(
-      resolve(
-        "../../docs/implementation/evidence/INT-03.03/worker-observations.json",
-      ),
+      resolve(nativeEvidenceDir("INT-03.03") + "/worker-observations.json"),
       JSON.stringify(
         {
           format_version: 1,

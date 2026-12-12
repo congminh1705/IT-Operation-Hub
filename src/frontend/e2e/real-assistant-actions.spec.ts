@@ -1,3 +1,4 @@
+import { nativeEvidenceDir } from "./native-evidence";
 import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
@@ -170,7 +171,7 @@ test("native reviewed cards edit digest, reconcile lost response, reject stale a
   expect(submissions).toHaveLength(2);
   await page.screenshot({
     path: resolve(
-      "../../docs/implementation/evidence/INT-05.02/ticket-receipt-actual.png",
+      nativeEvidenceDir("INT-05.02") + "/ticket-receipt-actual.png",
     ),
     fullPage: true,
   });
@@ -292,7 +293,7 @@ test("native reviewed cards edit digest, reconcile lost response, reject stale a
   ).toBeVisible();
   await admin.screenshot({
     path: resolve(
-      "../../docs/implementation/evidence/INT-05.02/independent-activity-actual.png",
+      nativeEvidenceDir("INT-05.02") + "/independent-activity-actual.png",
     ),
     fullPage: true,
   });

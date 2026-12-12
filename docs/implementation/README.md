@@ -174,7 +174,7 @@ This **work-package/epic registry** retains all 88 stable scope IDs. The registr
 | [QA-01](05-acceptance.md#qa-01) | Complete CI, contracts and reproducible release checks | [FND-18](01-foundation.md#fnd-18), [WF-10](02-workflows.md#wf-10), [AI-07](03-ai-automation.md#ai-07), [OPS-04](04-operations-assistant.md#ops-04), [OPS-05](04-operations-assistant.md#ops-05), [OPS-15](04-operations-assistant.md#ops-15), [OPS-16](04-operations-assistant.md#ops-16), [OPS-19](04-operations-assistant.md#ops-19), INT-01, INT-02, INT-03, INT-04, INT-05, INT-06 | EPIC_DONE |
 | [QA-02](05-acceptance.md#qa-02) | Verify integrated authorization and failure recovery | [QA-01](05-acceptance.md#qa-01) | EPIC_DONE |
 | [QA-03](05-acceptance.md#qa-03) | Verify responsive accessibility and measured performance | [QA-01](05-acceptance.md#qa-01) | EPIC_DONE |
-| [QA-04](05-acceptance.md#qa-04) | Run complete MVP journeys and real-model acceptance | [QA-02](05-acceptance.md#qa-02), [QA-03](05-acceptance.md#qa-03), [AI-08](03-ai-automation.md#ai-08), [OPS-19](04-operations-assistant.md#ops-19) | EPIC_READY |
+| [QA-04](05-acceptance.md#qa-04) | Run complete MVP journeys and real-model acceptance | [QA-02](05-acceptance.md#qa-02), [QA-03](05-acceptance.md#qa-03), [AI-08](03-ai-automation.md#ai-08), [OPS-19](04-operations-assistant.md#ops-19) | EPIC_DONE |
 | [QA-05](05-acceptance.md#qa-05) | Rehearse release, backup/restore and finish handover | [QA-04](05-acceptance.md#qa-04), [PRE-04](00-decisions.md#pre-04) | EPIC_READY |
 
 ## 5. Traceability and evidence

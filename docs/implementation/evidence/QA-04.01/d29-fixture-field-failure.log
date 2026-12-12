@@ -1,0 +1,94 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________ test_d29_ticket_verification_account_and_head_acceptance ___________
+
+database = <app.infrastructure.database.Database object at 0x0000011DFF6B78C0>
+
+    def test_d29_ticket_verification_account_and_head_acceptance(
+        database: Database,
+    ) -> None:
+        category, team = prepare_catalog(database)
+        settings = AuthSettings(
+            SETTINGS.origins, blocked_passwords=frozenset({"blocked synthetic phrase"})
+        )
+        app = create_app(AuthService(database), settings)
+        with (
+            TestClient(app, base_url=ORIGIN) as head,
+            TestClient(app, base_url=ORIGIN) as admin,
+            TestClient(app, base_url=ORIGIN) as technician,
+        ):
+            head_id, head_headers = actor(database, head, "REQUESTER")
+            admin_id, admin_headers = actor(database, admin, "ADMIN")
+            technician_id, tech_headers = actor(database, technician, "TECHNICIAN")
+            department_id, proof_id = uuid4(), uuid4()
+            email = "qa04-new-person@synthetic.invalid"
+            initial = "QA04 temporary synthetic credential"
+            with database.transaction() as db:
+                db.add(
+                    Department(
+                        id=department_id,
+                        code=department_id.hex,
+                        name="Synthetic department",
+                        name_key="synthetic department",
+                        active=True,
+                        version=1,
+                    )
+                )
+                db.add(
+                    TeamMember(team_id=UUID(team), account_id=technician_id, active=True)
+                )
+            created = command(
+                head,
+                "/api/v1/tickets",
+                head_headers,
+                {
+                    **ticket_payload(category),
+                    "type": "SERVICE_REQUEST",
+                    "title": "Synthetic D-29 new person account",
+                    "description": "Department-head request for qa04-new-person@synthetic.invalid;Requester role;no password in the ticket.",
+                },
+            )
+            assert created.status_code == 201, created.text
+            ticket = created.json()
+            path = "/api/v1/tickets/" + ticket["id"]
+            assert ticket["requester_id"] == str(head_id)
+            with database.session() as db:
+                assert db.scalar(select(Account.id).where(Account.email == email)) is None
+            # This is a labeled synthetic Admin verification, not proof of real HR authority.
+            # Crucially it points to the actual request, not an unrelated fixture UUID.
+            with database.transaction() as db:
+                db.add(
+                    ProvisioningVerification(
+                        id=proof_id,
+                        source_kind="D29_REQUEST",
+                        source_id=UUID(ticket["id"]),
+                        email=email,
+                        department_id=department_id,
+                        role="REQUESTER",
+                        verified_by=admin_id,
+                        active=True,
+                    )
+                )
+            payload = {
+                "email": email,
+                "display_name": "Synthetic new colleague",
+                "department_id": str(department_id),
+                "verification_id": str(proof_id),
+                "initial_password": initial,
+            }
+            assert command(head, "/api/v1/users", head_headers, payload).status_code == 403
+            account = command(admin, "/api/v1/users", admin_headers, payload)
+            assert account.status_code == 201, account.text
+            assert initial not in account.text and account.json()["role"] == "REQUESTER"
+            unchanged = head.get(path).json()
+            assert unchanged["status"] == "New" and unchanged["requester_id"] == str(
+                head_id
+            )
+>           assert unchanged["created_at"] == ticket["created_at"]
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'created_at'
+
+tests\test_qa04_d29_journey.py:101: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_qa04_d29_journey.py::test_d29_ticket_verification_account_and_head_acceptance
+1 failed in 2.37s

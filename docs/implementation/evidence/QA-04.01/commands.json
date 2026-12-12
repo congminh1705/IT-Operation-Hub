@@ -1,0 +1,30 @@
+{
+  "cwd": "src/backend",
+  "native_command": "ITOH_TEST_DATABASE_URL=<PG55433> ITOH_TEST_REDIS_URL=<isolatedRedis> PLAYWRIGHT_USE_BUILD=1 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=<Chrome> ITOH_NATIVE_EVIDENCE=<repo>/docs/implementation/evidence/QA-04.01/browser-captures ITOH_AUTOMATION_EVIDENCE=<same>/INT-03.02 python tests/real_auth_browser.py e2e/<spec>.spec.ts --reporter=line --output <repo>/docs/implementation/evidence/QA-04.01/playwright/<spec>",
+  "independent_schemas": true,
+  "specs": [
+    "e2e/real-admin.spec.ts",
+    "e2e/real-assets-lifecycle.spec.ts",
+    "e2e/real-assets.spec.ts",
+    "e2e/real-assistant-actions.spec.ts",
+    "e2e/real-automation.spec.ts",
+    "e2e/real-background.spec.ts",
+    "e2e/real-knowledge.spec.ts",
+    "e2e/real-monitoring.spec.ts",
+    "e2e/real-reports.spec.ts",
+    "e2e/real-ticket.spec.ts",
+    "e2e/real-work.spec.ts"
+  ],
+  "backend": [
+    "pytest tests/test_organization.py tests/test_ticket_lifecycle.py tests/test_asset_catalog.py tests/test_asset_lifecycle.py tests/test_workforce_skills.py tests/test_workforce_calendar.py tests/test_exception_proposals.py tests/test_knowledge_sources.py tests/test_assistant_ticket_drafts.py tests/test_assistant_ticket_actions.py tests/test_assistant_task_actions.py tests/test_assistant_workspace.py tests/test_int06_report_facts.py tests/test_management_reports.py -q --junitxml=../../docs/implementation/evidence/QA-04.01/native-junit.xml",
+    "pytest tests/test_qa04_d29_journey.py -q --junitxml=../../docs/implementation/evidence/QA-04.01/d29-junit.xml"
+  ],
+  "static": [
+    "ruff check app tests",
+    "mypy app tests",
+    "pnpm typecheck (real origin explicit)",
+    "eslint changed native specs/helper"
+  ],
+  "frontend_build": "existing production real build;application src unchanged from accepted QA03;new CI will perform frozen build",
+  "reference": "Chrome opened docs/design/final/index.html;reference-index.png is reference only,not app proof"
+}

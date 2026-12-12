@@ -1,3 +1,4 @@
+import { nativeEvidenceDir } from "./native-evidence";
 import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
@@ -40,8 +41,17 @@ test("native KB author/publisher/reader, revoked source and owner-only chat", as
   await page
     .getByLabel("Tiêu đề", { exact: true })
     .fill("INT05 synthetic knowledge article");
-  await Promise.all([page.waitForResponse(r=>r.url().includes("/api/v1/knowledge/editorial")&&r.request().method()==="GET"),page.evaluate(()=>window.dispatchEvent(new Event("focus")))]);
-  await expect(page.getByLabel("Tiêu đề",{exact:true})).toHaveValue("INT05 synthetic knowledge article");
+  await Promise.all([
+    page.waitForResponse(
+      (r) =>
+        r.url().includes("/api/v1/knowledge/editorial") &&
+        r.request().method() === "GET",
+    ),
+    page.evaluate(() => window.dispatchEvent(new Event("focus"))),
+  ]);
+  await expect(page.getByLabel("Tiêu đề", { exact: true })).toHaveValue(
+    "INT05 synthetic knowledge article",
+  );
   await page.getByRole("button", { name: "Tạo bài viết", exact: true }).click();
   await page.getByRole("button", { name: "Xác nhận thao tác" }).click();
   await expect(
@@ -119,9 +129,7 @@ test("native KB author/publisher/reader, revoked source and owner-only chat", as
     }),
   ).toBeVisible();
   await requester.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-05.01/article-actual.png",
-    ),
+    path: resolve(nativeEvidenceDir("INT-05.01") + "/article-actual.png"),
     fullPage: true,
   });
   article = (
@@ -134,7 +142,14 @@ test("native KB author/publisher/reader, revoked source and owner-only chat", as
     reader_roles: [],
     reason: "Synthetic source access revocation evidence",
   });
-  await Promise.all([requester.waitForResponse(r=>r.url().includes(`/api/v1/knowledge/${id}/versions/1`)&&r.status()===404),requester.evaluate(()=>window.dispatchEvent(new Event("focus")))]);
+  await Promise.all([
+    requester.waitForResponse(
+      (r) =>
+        r.url().includes(`/api/v1/knowledge/${id}/versions/1`) &&
+        r.status() === 404,
+    ),
+    requester.evaluate(() => window.dispatchEvent(new Event("focus"))),
+  ]);
   await expect(
     requester.getByText("Synthetic source content for current ACL evidence.", {
       exact: true,
@@ -170,9 +185,7 @@ test("native KB author/publisher/reader, revoked source and owner-only chat", as
   ).toBe(403);
   await requester.setViewportSize({ width: 390, height: 844 });
   await requester.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-05.01/chat-mobile.png",
-    ),
+    path: resolve(nativeEvidenceDir("INT-05.01") + "/chat-mobile.png"),
     fullPage: true,
   });
   expect(

@@ -1,0 +1,21 @@
+
+python.exe : [WebServer] (node:14224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:6 char:1
++ & src/backend/.venv-qa01/Scripts/python.exe src/backend/tests/real_au ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:5500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/1] e2e\real-monitoring.spec.ts:32:1 › native inbox badge/read retry, current-rights revocation, safe audit detail and route inventory
+
+
+e2e\real-monitoring.spec.ts:32:1 › native inbox badge/read retry, current-rights revocation, safe audit detail and
+route inventory
+  1 passed (19.5s)

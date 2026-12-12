@@ -1,0 +1,42 @@
+{
+  "open_product_defects": [],
+  "fixed_product_changes_in_QA04": [],
+  "harness_findings": [
+    {
+      "id": "Q4-H1",
+      "finding": "Windows open lock unlink and stale lock",
+      "state": "fixed",
+      "evidence": "../QA-04.02/live-lock-failure.log"
+    },
+    {
+      "id": "Q4-H2",
+      "finding": "Private audience in PUBLIC chat;ACL changes stale index",
+      "state": "fixture corrected;product correctly denied",
+      "evidence": "../QA-04.02/live-public-audience-failure.log"
+    },
+    {
+      "id": "Q4-H3",
+      "finding": "Sandbox Redis socket/temp access denied",
+      "state": "rerun57 pass with explicit network permission",
+      "evidence": "../QA-04.02/scenarios-initial-junit.xml"
+    },
+    {
+      "id": "Q4-H4",
+      "finding": "Real elapsed SLA changes across restart made whole DTO comparison unstable",
+      "state": "same injected comparison clock;restart1 pass;assertions preserved",
+      "evidence": "restart-clock-initial.log"
+    },
+    {
+      "id": "Q4-H5",
+      "finding": "Whitespace in retained failed JUnit output",
+      "state": "normalized trailing whitespace only,all failure text and results retained",
+      "evidence": "../QA-04.02/live-initial-junit.xml"
+    }
+  ],
+  "limits": [
+    "Historical total calls/cost not fully reconstructable;lower bound plus unknown retained.",
+    "Embedding actual usage not returned;reservation unknown,not zero.",
+    "No production deployment/billing invoice/full physical accessibility certificate.",
+    "QA05 A13/restore not run;PO acceptance pending."
+  ]
+}

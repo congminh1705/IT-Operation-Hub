@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "scope": "AC-X08 synthetic app-process and actual local PostgreSQL container restart; not backup/restore",
+  "container_image": "pgvector/pgvector:0.8.3-pg18-trixie",
+  "pg_ready": true,
+  "native_post_restart_equal": [
+    "ticket",
+    "comments",
+    "download",
+    "asset"
+  ],
+  "ticket_id": "867ff17f-0dad-4dc1-a09c-3537ed818225",
+  "comment_id": "c6057fa4-43b4-45ca-974b-af2ed3135d54",
+  "asset_id": "04273f48-a575-4701-8f45-0c16dd6a21d2",
+  "private_file_equal": true,
+  "session_persisted": true,
+  "schema_dropped_by_fixture": true
+}

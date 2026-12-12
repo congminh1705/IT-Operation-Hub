@@ -1,3 +1,4 @@
+import { nativeEvidenceDir } from "./native-evidence";
 import { test, expect, type Page } from "@playwright/test";
 import { resolve } from "node:path";
 test.skip(
@@ -77,9 +78,7 @@ test("native dashboard report populations, empty mean, shared ledger and report 
     admin.getByRole("link", { name: new RegExp(ticket.code) }).first(),
   ).toBeVisible();
   await admin.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-06.01/report-actual.png",
-    ),
+    path: resolve(nativeEvidenceDir("INT-06.01") + "/report-actual.png"),
     fullPage: true,
   });
   await admin.goto("/reports?metric=MET08");
@@ -108,9 +107,7 @@ test("native dashboard report populations, empty mean, shared ledger and report 
       .locator(".."),
   ).toContainText("1");
   await admin.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-06.01/usage-actual.png",
-    ),
+    path: resolve(nativeEvidenceDir("INT-06.01") + "/usage-actual.png"),
     fullPage: true,
   });
   await admin
@@ -153,9 +150,7 @@ test("native dashboard report populations, empty mean, shared ledger and report 
     ),
   ).toBe(false);
   await tech.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-06.01/dashboard-mobile.png",
-    ),
+    path: resolve(nativeEvidenceDir("INT-06.01") + "/dashboard-mobile.png"),
     fullPage: true,
   });
   await ac.close();

@@ -102,6 +102,8 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [QA-05](05-acceptance.md#qa-05) through the exact leaf dependencies. [Criterion owners and closure](package-task-coverage.md#qa-04).
 
+PO đã nghiệm thu QA-04 ngày 12/12/2026. QA-04.01, QA-04.02 và QA-04.03 **DONE**. Parent **EPIC_DONE**. Còn QA-05 chưa triển khai. [Nghiệm thu](workflow/task-history.md#qa04-po-acceptance). [PR #100](https://github.com/congminh1705/IT-Operation-Hub/pull/100) đang mở vào main. Commit nghiệm thu 0be485f đã push và xác minh trên GitHub.
+
 <a id="qa-05"></a>
 
 ## QA-05 — Rehearse release, backup/restore and finish handover

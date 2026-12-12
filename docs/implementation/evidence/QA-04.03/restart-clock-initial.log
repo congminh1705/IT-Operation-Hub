@@ -1,0 +1,14 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____________ test_app_and_postgres_restart_preserve_native_facts _____________
+tests\qa04_restart_acceptance.py:159: in test_app_and_postgres_restart_preserve_native_facts
+    assert after == before
+E   AssertionError: assert {'ticket': {'...ket_ids': []}} == {'ticket': {'...ket_ids': []}}
+E
+E     Omitting 3 identical items, use -vv to show
+E     Differing items:
+E     {'ticket': {'id': 'be1cffd2-af0a-487a-ba0f-38448ee23e1e', 'code': 'TKT-000001', 'title': 'Synthetic QA04 restart ticket', 'description': 'Synthetic network incident', ...}} != {'ticket': {'id': 'be1cffd2-af0a-487a-ba0f-38448ee23e1e', 'code': 'TKT-000001', 'title': 'Synthetic QA04 restart ticket', 'description': 'Synthetic network incident', ...}}
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/qa04_restart_acceptance.py::test_app_and_postgres_restart_preserve_native_facts
+1 failed in 8.86s

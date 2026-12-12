@@ -24938,3 +24938,448 @@ One controlled due ticket gave local5.205s crossing-to-detection (n1,not a stati
 - Verify published description/base/head/checks;remind PO review/merge.No QA-04 before verified merge/readiness and new assignment.
 
 **Git delivery verified:** Acceptance a5a9ecbb25747e16ef410bc0de6e7bcf6d4bc793 pushed.[Parent PR #99](https://github.com/congminh1705/IT-Operation-Hub/pull/99) created into main from phase-d/qa-03-accessibility-performance;open,not merged.Published body read back exact,eight headings rendered,DONE/EPIC_DONE highlighted,and linked files verified.No runtime/source changes in acceptance session.Latest PR checks remain separate from source48a4933 SUCCESS.Link-only handoff commit follows;PO review/merge before any assigned QA-04 work.
+
+<a id="task-qa-04-01-attempt-01"></a>
+
+### QA-04.01 ? Attempt 01 ? 2026-12-12T04:12:40+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-04.01/attempt-01
+- Task: [QA-04.01](../tasks/QA-04.01.md)
+- Parent / phase: QA-04 / D
+- Executor: Codex;Owner PO.
+- Started at: branch activation after verified PR99 merge;individual command results in linked logs (no earlier precise timestamp claimed).
+- Ended at: 2026-12-12T04:12:40+07:00
+- State before / after: pending / review.
+- Previous attempt / correction: none;first native acceptance run.
+
+#### 2. Scope and delivered result
+
+- Authorized objective: whole QA-04 in dependency order;this leaf owns native business journeys.
+- Delivered:14 native production-browser cases across11 independent schemas and36 native backend cases pass. Covers requester?IT?requester acceptance,D29 creation/forced password rotation,asset issue/return/conflict,workforce/absence/plan/approval,KB/action cards and scoped reporting.
+- New D29 API journey links Admin verification to the actual department-head request;ticket alone creates no account,Requester cannot create users,only Admin provisions,original requester/SLA facts remain,and Head accepts Closed after IT resolution.
+- Incomplete scope / deviations: actual real-model RAG/A11 and all-gate reconciliation remain .02/.03,not claimed by this native run.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/test_qa04_d29_journey.py | Real request?synthetic trusted verification?native user creation?Head closure | Cross-domain D29 effect proof |
+| src/frontend/e2e/native-evidence.ts;8 existing real-* specs | Optional ITOH_NATIVE_EVIDENCE;historical defaults preserved | Fresh QA evidence without overwriting INT captures |
+| .github/workflows/verification.yml | Six additional native suites;remaining8 cases already in baseline workflow | Fresh full source coverage without duplicate counting |
+| docs/implementation/evidence/QA-04.01/;workflow/task records | Actual matrices/commands/JUnit/logs/captures | Auditable state |
+| Application HTTP/DTO/migrations/UI | No change | Preserve native contracts and approved interface |
+
+API integration: existing auth/users/ticket/assignment/transitions/assets/workforce/KB/assistant/workspace/report operations only.New test corrected its route to the actual assignment API;no new claim endpoint or changed business rule.
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Native requester?IT?requester | Actual New/Open/In Progress/Pending/reply/Resolved/Closed effects | Real-ticket case1 exercises full path and native state/SLA assertions;case2 lost-response/upload recovery | pass | [Ticket log](../evidence/QA-04.01/real-ticket.log) |
+| D29 account | Verified Head request,Admin-only create,secure credential rules,acceptance | New correlated API case1 pass;real-admin3 pass incl forced initial-password rotation;organizational verifier and secure handover are synthetic fixtures | pass within approved synthetic boundary | [D29 JUnit](../evidence/QA-04.01/d29-junit.xml),[Admin](../evidence/QA-04.01/real-admin.log) |
+| Assets/workforce/absence/approval | Real native state/history/allocations/independent worker effects | Asset2,work1,automation1,background1 pass;native selected service tests pass;worker operates with0 pages and polling does not replay effects | pass | [Case matrix](../evidence/QA-04.01/case-matrix.json) |
+| KB/confirmed actions/reporting | Current sources/rights,confirmed effects and reconciled reports | Knowledge1,assistant-actions1,reports1,monitoring1 pass;source revocation and drafts/receipts checked | pass native;not live-model proof | [Native logs](../evidence/QA-04.01/) |
+| PO acceptance | Joint review after Parent checks | Not yet given | not-run/pending | All QA-04 ownership stays PO |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | Native harness once per11 real-* specs;full commands in commands.json | Native production API/browser,independent schemas |14 pass;monitoring path-only rerun1 pass19.5s;rerun not added as new test | pass |
+| src/backend | Selected14 pytest files in commands.json | Native service negatives/effects |35 pass66.55s | pass |
+| src/backend | pytest tests/test_qa04_d29_journey.py -q | Linked D29 full effect |1 pass2.02s after fixture corrections | pass |
+| src/backend / frontend | Ruff/mypy app tests;real-origin typecheck;ESLint changed specs/helper | Static correctness |Ruff pass,strict183 files pass,frontend checks pass | pass |
+| Chrome | Open approved final/index.html;inspect current independent-assignment capture | Reference versus application boundary | Reference captured;actual worker/committed action/role layout inspected;no new visual design claim | pass scoped inspection |
+| GitHub | Expanded source workflow | Fresh full frozen regression | Follows first child commit;not yet claimed pass | not-run/pending |
+| Live provider/enterprise humans | Real model or production handover | Outside this native leaf | Not run;separate .02 or production operator validation | not-run |
+
+#### 6. Review
+
+- Type / reviewer: agent self-review and actual image inspection;not PO acceptance.
+- Initial backend invocation used nonexistent test_reporting.py,so0 tests ran;corrected actual file set and35 pass.
+- New D29 fixture first failed closed without password policy,then referenced a non-DTO timestamp and nonexistent claim route.Fixed test setup/contracts;no application guard weakened.Successful final test reads persisted timestamp and calls native assignment.
+- One monitoring capture still used an old literal path;copied the fresh image into QA04 evidence,restored only our overwritten historical image byte-for-byte from clean starting HEAD,corrected destination and reran monitoring.All previous INT evidence preserved.
+- Captures may retain INT fixture labels;they are newly produced QA04 captures,not reused historical screenshots.
+
+#### 7. Remaining blockers and decisions
+
+- No known open QA-04.01 defect after reruns.
+- D29 organizational authority/handover are explicitly synthetic under PO's no-real-users direction;not real HR/channel acceptance.
+- Real-model/aggregate budget/A11 and release gates remain assigned to .02/.03/QA05.
+
+#### 8. Artifacts and evidence
+
+- [Task handoff](../tasks/QA-04.01.md#6-evidence-and-handoff).
+- [Case matrix](../evidence/QA-04.01/case-matrix.json),[commands](../evidence/QA-04.01/commands.json),[native JUnit](../evidence/QA-04.01/native-junit.xml),[D29 JUnit](../evidence/QA-04.01/d29-junit.xml).
+- [Independent worker observations](../evidence/QA-04.01/browser-captures/INT-03.03/worker-observations.json);new browser captures and per-spec Playwright outputs retained.
+- Branch phase-d/qa-04-native-live-model-acceptance;main baselinecce43aa after PR99 verified merged;separate child implementation commit follows.
+- No permanent server/new DEMO credentials: harness localhost3101/API8101 and random-password integration accounts;schemas/files dropped after run.
+
+#### 9. Execution record synchronization
+
+- QA-04.01 card/board review;.02 in-progress under whole-Parent sequence,.03 pending;Owner PO.
+- Parent EPIC_IN_PROGRESS;current-context links this report;prior history preserved.
+- Source commits remain per child;no PR or next Parent.
+
+#### 10. Next step
+
+- QA-04.02 now eligible after native checks pass;verify/reuse M3 real-model evidence and fill actual RAG/assistant gaps within D48 zero-paid boundary.
+- No A11 or Parent completion inferred from native or synthetic transport success.
+
+<a id="task-qa-04-02-attempt-01"></a>
+
+### QA-04.02 — Attempt 01 — 2026-12-12T04:28:00+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-04.02/attempt-01
+- Task: [QA-04.02](../tasks/QA-04.02.md)
+- Parent / phase: QA-04 / D; Owner PO; Executor Codex.
+- Started at: sau QA-04.01 đạt kiểm tra; các thời điểm gọi thật có trong live-ledger.json.
+- Ended at: 2026-12-12T04:28:00+07:00
+- State before / after: in-progress / review.
+- Previous attempt / correction: lần đầu; giữ log lỗi harness và cấu hình môi trường, không ghi đè kết quả cũ thành pass.
+
+#### 2. Scope and delivered result
+
+- Hoàn thiện ma trận30 tình huống TC-OPS01–12/TC-AI01–18,57 ca hồi quy native và1 ca RAG thật mở rộng qua API assistant.
+- KB giả lập được xuất bản/cấp đúng audience, lập chỉ mục pgvector bằng gemini-embedding-001/768 chiều; gemini-3.5-flash-lite trả lời đúng câu hỏi LANTERN-42 với citation phiên bản thật.
+- API hội thoại trả ANSWER/no-store; replay cùng khóa trả cùng kết quả không gọi model thêm. Thu hồi ACL sau phản hồi model nhưng trước trả domain làm suppress câu trả lời; lịch sử chat cũ cũng redacted.
+- Tái sử dụng đúng bằng chứng M3 planner/ranker/assignment/notification đã có; không gọi lại vô ích. Ca lỗi transport có kiểm soát được phân loại riêng.
+- Chưa chạy restore/RPO/RTO thuộc QA-05; không tuyên bố deployment hay xác minh hóa đơn/project billing bằng metadata.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/qa04_live_acceptance.py | Opt-in LiveTransport, ledger lock/cap, native KB/index/assistant HTTP/replay/revocation | Kiểm thử thật, không vào default CI collection và không gửi key lên GitHub |
+| docs/implementation/evidence/QA-04.02/ |30-scenario matrix,57-test index,live receipts,JUnits,failed logs,aggregate ledger | Phân biệt kết quả native/live/controlled/historical |
+| tasks/QA-04.02.md;workflow records | review và bước tiếp theo | Đồng bộ tiến độ |
+| Application API/DTO/migrations/UI | Không thay đổi | Tất cả thao tác dùng hợp đồng hiện có |
+
+API integration: POST knowledge/versions/access/publish;PATCH admin/assistant;POST assistant/conversations/messages;GET history/knowledge version. Dùng vai trò/quyền hiện có;201/200/404 và enable409 khi nguồn stale được kiểm tra. Không thêm endpoint/field hay thay điều kiện cấp quyền.
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+|30 fixed scenarios | Native facts,live where required,failures classified |30 rows explicit;M3 live planning/ranking reused;current57 native cases pass | pass trong phạm vi QA04 | [Matrix](../evidence/QA-04.02/scenario-matrix.json) |
+| Real RAG/assistant | Actual embeddings/source/citation/ownership/current ACL | Final live test1 pass8.38s;7 DB receipts;real API ANSWER,replay,history redaction | pass | [Result](../evidence/QA-04.02/rag-result.json),[JUnit](../evidence/QA-04.02/live-junit.xml) |
+| Shared D39 budget | Preserve paid0 boundary/reservations/unknown across attempts and M3 reuse |19 real calls across all attempts,85004 reserved units;1100 known input/583 known output;12 usage-unknown embedding calls retained;9 separately documented M3 receipts referenced once | pass conservative accounting;not full historic invoice | [Aggregate](../evidence/QA-04.02/d39-aggregate-ledger.json),[calls](../evidence/QA-04.02/live-ledger.json) |
+| Model versus domain failure | Do not call every mock branch live | Timeout/refusal/invalid/injection controlled;missing/shortage/locked are domain short-circuits;fresh embedding usage actually absent | pass honest classification | Matrix and failed logs |
+| A11 | Actual model evidence required | Live models available and successful;M3 real effects + fresh real RAG evidence ready for .03 reconciliation;PO pending | agent evidence ready,not PO DONE | No mock-only A11 claim |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | Explicit pytest tests/qa04_live_acceptance.py with ITOH_QA04_LIVE=1/key from ignored .env | Real provider/native PG |1 pass8.38s;final7 calls;19 overall calls within20 cap | pass |
+| src/backend |24-file pytest command in commands.json;real PostgreSQL and Redis | Current safety/actions/domain regression |57 pass75.65s,no skips/warnings | pass |
+| src/backend | Ruff check app tests;strict mypy app tests | Static checks | Ruff pass,184 files typed | pass |
+| GitHub source e88ab95 | Full frozen workflow48876885316 | Native browser/build/contracts/backend | SUCCESS incl six added native suites;full artifact reconciliation in .03 | pass hosted source |
+| Live browser/all Gemini outage variants | Separate from actual API/service live proof | Not required to disguise controlled negatives as naturally emitted errors | No fresh live browser provider session or naturally forced provider-wide outage;native browser14 passed .01 | not-run as distinct claims |
+| Restore/RPO/RTO | QA05 owner | Outside current Parent | Not run here | not-run,QA05 |
+
+Exact environment/commands: [commands.json](../evidence/QA-04.02/commands.json). Official Free availability and768-dimension support checked2026-12-12: [pricing](https://aistudio.google.com/docs/pricing#gemini-embedding),[model](https://aistudio.google.com/docs/models/gemini-embedding-001). Metadata access proves model access,not billing tier.
+
+#### 6. Review
+
+- Agent self-review;PO chưa nghiệm thu QA04.
+- Lần đầu lỗi unlink file đang mở trên Windows;embedding đã nhận vẫn giữ unknown reservation. Lần tiếp theo stale lock chặn trước network. Đóng handle trước unlink và xử lý đúng lock của chính lần chạy đã kết thúc.
+- Public chat từ chối nguồn private đúng thiết kế. Thử đổi ACL sau index làm index stale và enable409 đúng thiết kế. Fixture cuối cấp PUBLIC audience từ trước index;outsider Technician ngoài audience vẫn bị chặn. Không sửa guard sản phẩm.
+- Hồi quy đầu55 đạt/2 lỗi do sandbox chặn Redis socket,thêm lỗi cleanup temp;giữ initial XML/log và chạy lại đủ57 ngoài sandbox đạt.
+- Không phát hiện lỗi sản phẩm cần sửa trong phạm vi đã chạy. Không reset ledger để giấu các lần thử hoặc ép chi phí unknown thành0.
+
+#### 7. Remaining blockers and decisions
+
+- Không còn lỗi kỹ thuật đã biết chặn leaf .02;all-gate reconciliation thuộc .03.
+- Free project dựa trên xác nhận PO trước đây và eligibility công khai;không truy cập billing console/hóa đơn. Chỉ dữ liệu giả lập,không bật billing/fallback.
+- Lịch sử M3 còn những lượt không đủ receipt: tổng cũ là lower bound/unknown,không giả định hạn mức còn lại. Token/cost embedding thật không có usageMetadata nên unknown là kết quả đúng.
+- QA05 restore/release và PO acceptance chưa chạy;không nâng thành chứng nhận production.
+
+#### 8. Artifacts and evidence
+
+- [Task](../tasks/QA-04.02.md#6-evidence-and-handoff),[scenario matrix](../evidence/QA-04.02/scenario-matrix.json),[test index](../evidence/QA-04.02/scenario-test-index.json),[redacted model metadata](../evidence/QA-04.02/model-access.json).
+- [Live log](../evidence/QA-04.02/live-run.log),[native JUnit](../evidence/QA-04.02/scenarios-junit.xml),failed attempts preserved alongside them.
+- Source baseline e88ab955494d1af96448986cd8acf41090c5f482;application AI modules last changed f37d722;M3 reports retain their original commits,not claimed same-source reruns.
+- Branch phase-d/qa-04-native-live-model-acceptance;QA-04.01 e88ab95 pushed,remote verified;separate .02 implementation commit follows.
+- No persistent DEMO deployment/accounts:temporary schemas and random integration accounts deleted after run;no hardcoded login credentials published.
+
+#### 9. Execution record synchronization
+
+- .01/.02 review,.03 in-progress under authorized grouped Parent acceptance;Owner PO.
+- Parent EPIC_IN_PROGRESS;board224 done/2 review/1 in-progress/3 pending.
+- Card/history/context linked,previous history unchanged;no new standalone report or PR Markdown.
+
+#### 10. Next step
+
+- QA-04.03: reconcile all89 AC/gate rows with actual evidence/build/environment/defects and final hosted regression.
+- Joint PO review only after complete matrix;no QA-05 or Parent DONE/PR inferred.
+
+<a id="task-qa-04-03-attempt-01"></a>
+
+### QA-04.03 — Attempt 01 — 2026-12-12T04:36:01+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-04.03/attempt-01
+- Task: [QA-04.03](../tasks/QA-04.03.md)
+- Parent / phase: QA-04 / D;Owner PO;Executor Codex.
+- Started at: sau QA-04.02 kiểm tra đạt và push49c8e1e.
+- Ended at: 2026-12-12T04:36:01+07:00
+- State before / after: in-progress / in-progress.
+- Previous attempt / correction: chưa có;chờ CI của toàn bộ source cuối trước handoff review.
+
+#### 2. Scope and delivered result
+
+| Hạng mục | Chức năng/kết quả | Trạng thái thực tế/điều kiện |
+| --- | --- | --- |
+| QA-04.01 |14 native browser và36 backend,D29 gắn đúng ticket/Head/Admin | review,PO pending;commit e88ab95 pushed |
+| QA-04.02 |57 native safety/domain checks,live RAG/API/citations/replay/revocation,30 TC,shared ledger | review,PO pending;commit49c8e1e pushed |
+| QA-04.03 |89 AC/gate entries,primary evidence index/defect register,actual app+PG restart proof | in-progress,chờ full hosted source regression cuối |
+| Parent QA-04 |Nghiệm thu MVP native/AI thật có nguồn và kết quả persist | EPIC_IN_PROGRESS,chưa PO DONE/chưa PR |
+
+- Ma trận89 mục gồm47 core AC,10 AC-X,12 AC-OPS,8 AC-AI và12 gate A1–A12;đầy đủ ID/nguồn/expected/status/commit/environment/giới hạn.
+- Bổ sung AC-X08: hai tiến trình app độc lập,khởi động lại container PostgreSQL test thật;ticket/comment/session/asset assignment/file riêng giữ nguyên. Dùng cùng clock so sánh để elapsed SLA hợp lệ không gây false failure.
+- A13/restore/RPO/RTO ghi not-run theo owner QA-05;không suy ra sẵn sàng phát hành toàn dự án.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/qa04_restart_acceptance.py | Explicit opt-in/local URL+container guards;separate process probes;actual PG restart | Đóng bằng chứng restart AC-X08 |
+| docs/implementation/evidence/QA-04.03/acceptance-index.json |89 entries,primary references,source tree IDs | Không bỏ sót hay gộp pass chung không có nguồn |
+| docs/implementation/evidence/QA-04.03/defect-register.json | Findings/resolution/limits;no open observed product defect | Review rõ lỗi harness và giới hạn |
+| docs/implementation/evidence/QA-04.02/*initial*junit.xml | Chỉ bỏ trailing whitespace/newline,giữ nội dung lỗi | diff-check sạch,không giấu fail |
+| Task/group/coverage/context/board/history | Trạng thái và handoff thật | Không đổi PO hoặc tự DONE |
+
+API/contract: không đổi app API/DTO/migration/UI. Restart probe gọi GET ticket/comments/attachment download/asset bằng session hiện có;đối chiếu dữ liệu trước/sau,không có endpoint quản trị restart mới.
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| All AC/gates indexed | Every required ID exactly once,source/expected/evidence/status |89 unique rows;all refs/anchors exist;170 referenced hosted backend cases pass | pass index check | [Index](../evidence/QA-04.03/acceptance-index.json),[validation](../evidence/QA-04.03/evidence-validation.json) |
+| Native persistence | App/DB restart preserves business/private files | Actual local PG container restart;new app process,all4 native response/byte groups equal;1 pass8.55s | pass scoped | [Result](../evidence/QA-04.03/restart-result.json),[JUnit](../evidence/QA-04.03/restart-junit.xml) |
+| Defects/limits | Failed required gate blocks handoff | No open observed product defect;harness failures retained;full final-source CI still pending | in-progress | [Register](../evidence/QA-04.03/defect-register.json) |
+| D39/A11 | Reused real receipts plus fresh live evidence,unknown preserved | Fresh RAG/native API/M3 evidence and conservative ledger linked;no paid-fallback/invoice claim | pass evidence reconciliation;PO pending | [Aggregate](../evidence/QA-04.02/d39-aggregate-ledger.json) |
+| Parent technical review | All children checks pass | .01/.02 pass;final .03 hosted regression to verify after source commit | pending | Do not mark all3 review yet |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| src/backend | ITOH_QA04_RESTART=1;local test DB;.venv-qa01/Scripts/python.exe -m pytest tests/qa04_restart_acceptance.py -q --tb=short --junitxml=../../docs/implementation/evidence/QA-04.03/restart-junit.xml | Verified isolated local restart/native persistence |1 pass8.55s;no real provider calls | pass |
+| src/backend | Ruff check app tests;mypy app tests | Source static checks | Ruff pass,strict185 files pass | pass |
+| root | Validate acceptance IDs/evidence refs against primary documents and hosted JUnit | No missing/duplicate/dead local links/failed claimed case |89 IDs/170 backend references checked | pass |
+| GitHub source e88ab95 | Frozen workflow48876885316 | Full Linux build/contracts/tests |170 backend/0skip,137 frontend,44 native browser,strict183;133runtime/74generated/5contract | pass baseline |
+| GitHub final source | Full regression after .03 source | New opt-in helper typed,frozen builds and suites | Pending after this commit | not-run/pending |
+| QA05 release/restore | Separate Parent | Not assigned | Not run;A13 owner retained | not-run |
+
+#### 6. Review
+
+- Agent self-review;không phải PO nghiệm thu.
+- Restart lần đầu so sánh hai DTO ở thời điểm thật khác nhau,elapsed SLA thay đổi hợp lệ. Inject cùng clock để giữ toàn bộ assertion trước/sau;không sửa đồng hồ sản phẩm hay coi reset SLA là pass.
+- Trước .02 commit,diff check báo whitespace trong failed JUnit nhưng shell vẫn tiếp tục commit. Đã xử lý trailing whitespace ở lượt này,giữ toàn bộ trạng thái lỗi và log;kiểm tra diff cuối phải đạt.
+- Current-context newline normalization được khôi phục theo bytes của bản trước .02,giữ tóm tắt .02/.03 và lịch sử;không xóa nội dung cũ.
+- No visual change:ảnh app/ref .01 và QA03 còn nguyên;không tự thay đổi thiết kế.
+
+#### 7. Remaining blockers and decisions
+
+- Còn full hosted regression trên source cuối;chưa bàn giao Parent review trước khi có kết quả.
+- Các giới hạn không phải lỗi sản phẩm:synthetic HR/handover,embedding usage/cost unknown,historical receipts lower-bound,Free attestation chưa phải invoice;QA03 CSS zoom/representative contrast không là chứng nhận full WCAG.
+- A13/restore/RPO/RTO và production deployment thuộc QA05/PO operations;chưa chạy trong QA04.
+
+#### 8. Artifacts and evidence
+
+- [Acceptance index](../evidence/QA-04.03/acceptance-index.json),[defects](../evidence/QA-04.03/defect-register.json),[baseline hosted JUnit](../evidence/QA-04.03/ci-e88-backend.xml),[log](../evidence/QA-04.03/ci-e88-verification.log).
+- Branch phase-d/qa-04-native-live-model-acceptance;baseline cce43aa after PR99 merged;child e88ab955494d1af96448986cd8acf41090c5f482 and49c8e1e4911cfb1b2171e464765a633ef42556d8 pushed/remote verified.
+- Separate .03 commit and final CI follow;no PR/DONE/QA05.
+- App/demo:localhost3101/API8101 only during native harness runs;no currently guaranteed permanent review server or fixed DEMO password. *@integration.invalid accounts/random passwords/schemas are temporary and deleted by harness.
+- PO reproduction:run commands.json from .01 for requester lifecycle/assets/workforce/background;explicit live runner .02 is capped and must not reset its ledger to rerun. Current captures/receipts can be inspected without more calls.
+
+#### 9. Execution record synchronization
+
+- .01/.02 review,.03 in-progress,Owner PO;Parent EPIC_IN_PROGRESS.
+- Card/history/current-context/execution-board plus Parent group/coverage updated;aggregate224 done/2 review/1 in-progress/3 pending.
+- No standalone report/PR Markdown,no worktree/stash,history append-only.
+
+#### 10. Next step
+
+- Push .03,verify final full CI and source artifact/counts;append final report and set .03 review only when checks pass.
+- Then hand off whole QA04 for PO;do not start QA05 or auto-create accepted Parent PR.
+
+<a id="task-qa-04-03-attempt-02"></a>
+
+### QA-04.03 — Attempt 02 — 2026-12-12T04:52:19+07:00
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-04.03/attempt-02 — FINAL REPORT toàn Parent
+- Task: [QA-04.03](../tasks/QA-04.03.md);cùng kết quả .01/.02 đã liên kết.
+- Parent / phase: QA-04 — Run complete MVP journeys and real-model acceptance / Phase D.
+- Owner: PO;Executor: Codex.
+- Started at: tiếp tục sau [attempt01](#task-qa-04-03-attempt-01);thời điểm CI theo run được lưu.
+- Ended at: 2026-12-12T04:52:19+07:00
+- State before / after: QA-04.03 in-progress / review;cả3 task review;Parent EPIC_IN_PROGRESS.
+- Previous attempt / correction: chốt CI source cuối,không thay đổi kết quả lịch sử hay giả định PO đã duyệt.
+
+#### 2. Scope and delivered result
+
+Parent này kiểm chứng các luồng MVP có dữ liệu thật trong hệ thống test và AI thật có nguồn;PO cần nghiệm thu bằng chứng,không phải phê duyệt phát hành production.
+
+| Hạng mục | Chức năng/kết quả bàn giao | Trạng thái/điều kiện còn lại |
+| --- | --- | --- |
+| QA-04.01 |Requester→IT→Requester;D29 đúng Head/Admin;assets/workforce/absence/approval/KB/confirmed actions/report;14 native browser và36 selected backend đạt | **review**;scope kỹ thuật đủ,PO chưa nghiệm thu |
+| QA-04.02 |30 TC-OPS/AI có phân loại;57 native checks;real embedding→pgvector→assistant API/citation/replay/revocation;M3 planner/ranker effects tái sử dụng đúng | **review**;scope kỹ thuật đủ,PO chưa nghiệm thu |
+| QA-04.03 |89 AC/gate rows có source/expected/commit/env/evidence;defects/limits rõ;actual app-process+PG restart;full CI cuối đạt | **review**;scope kỹ thuật đủ,PO chưa nghiệm thu |
+| Parent QA-04 |Đủ bằng chứng kỹ thuật cho3 tiêu chí Parent;không có gate QA04 bắt buộc còn fail/not-run | **EPIC_IN_PROGRESS**,chờ PO chốt;chưa DONE/chưa PR |
+
+Không thêm API/UI/DTO/migration hay thay quyền nghiệp vụ. Nhánh đang mở ngay trong workspace hiện tại;không tạo worktree/stash. QA05 chưa triển khai.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/tests/test_qa04_d29_journey.py |Ticket yêu cầu→verification đúng ticket→Admin provision→IT resolve→Head accept | Không coi ticket hoặc role Requester là bằng chứng thẩm quyền |
+| src/backend/tests/qa04_live_acceptance.py |Opt-in real Gemini embedding/generation,shared conservative ledger,native assistant HTTP/history | Chứng minh AI thật và current ACL,không thay bằng mock |
+| src/backend/tests/qa04_restart_acceptance.py |Guard test-only local PG container;separate app processes;private bytes/native DTO comparison | Chứng minh restart persistence,không giả là restore |
+| src/frontend/e2e/native-evidence.ts;8 real-* specs |Tùy chọn vị trí evidence;default INT cũ giữ nguyên | Chụp ảnh QA mới mà không ghi đè bằng chứng trước |
+| .github/workflows/verification.yml |Thêm6 native business suites vào pipeline hiện có |44 native browser tổng cộng;không cộng lại các subset |
+| docs/implementation/evidence/QA-04.01–03/ |Logs/JUnit/captures/receipts/89-entry index/defects/CI artifacts | PO đối chiếu được từng kết luận |
+| Task/group/coverage/README/workflow;acceptance catalogs |Review state,report links,execution pointers | Tách nhãn planned cũ khỏi kết quả thật |
+
+API và hợp đồng tích hợp: kiểm tra các API hiện có về auth/users/tickets/assignment/transitions/assets/workforce/knowledge/assistant/report. Live case dùng POST knowledge/versions/access/publish, PATCH admin/assistant, POST assistant/conversations/messages, GET history/version;403/404/409 và role/ACL vẫn có hiệu lực. Không đổi request/response/schema hay migration.133 runtime operations/74 generated operations và5 contract checks đạt;frontend native integration được chạy thật.
+
+#### 4. Acceptance results
+
+| Task criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| Parent1/native journeys |Native persisted effects,đúng actor/state/SLA/audience |14 browser thuộc QA04.01,36 service cases đạt;D29 correlation có test riêng | pass | [.01 report](#task-qa-04-01-attempt-01),[case matrix](../evidence/QA-04.01/case-matrix.json) |
+| Parent2/model scenarios |30 fixed cases,real RAG+M3 effects,failure types separated |57 native checks vàlive1 pass;actual citation,replay no extra call,ACL/history suppression | pass | [.02 report](#task-qa-04-02-attempt-01),[scenario matrix](../evidence/QA-04.02/scenario-matrix.json),[RAG result](../evidence/QA-04.02/rag-result.json) |
+| Parent3/reconciliation |All required AC/gates indexed,current source/env,defects/budget honest |89 unique owned rows pass;primary references valid;no open observed product defect;external not-run rows separately owned | pass | [Index](../evidence/QA-04.03/acceptance-index.json),[defects](../evidence/QA-04.03/defect-register.json) |
+| AC-X08 restart |App/DB restart keeps ticket/comment/file/assignment |Actual local PG restart,new app process,all4 DTO/byte groups equal at fixed comparison clock;session/active asset assignment retained | pass | [Restart](../evidence/QA-04.03/restart-result.json) |
+| A11/accounting |Real available model,shared reservations,unknown retained |Fresh Gemini3.5FlashLite/embedding001;19 actual calls across attempts,12 embedding usage unknown;M3 known receipts reused once,not a fresh rerun | pass scoped;not invoice verification | [D39 aggregate](../evidence/QA-04.02/d39-aggregate-ledger.json) |
+| PO acceptance/release |Separate human decision and QA05 gate |Not yet given/not run | pending/not-run | No Parent DONE or production-release claim |
+
+89 rows =47 AC +10 AC-X +12 AC-OPS +8 AC-AI +12 gates A1–A12. A13/TC-OPS12.restore remains QA05/not-run;native human acceptance/report/restart component passes. Metadata/model access does not independently prove billing tier;prior PO Free-project attestation and public eligibility are explicitly recorded.
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| GitHub Linux source8bfc0f6 |Frozen workflow [48880932671](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48880932671) with PG18/Redis8 |Full backend incl migrations/concurrency/SIGKILL |**170 pass,0 fail,0 skip** | pass |
+| Same CI |Frontend lint/typecheck/unit tests/production build;backend package/Ruff/mypy |Frozen reproducible source verification |**137 frontend unit,44 native browser,strict185 files**;both builds/lint/types pass | pass |
+| Same CI |generate_frontend_contract --check;check_runtime_contract --prove-drift;5 contract unittests |No API drift;negative control detects drift |133 runtime/74 generated operations match;5 pass | pass |
+| src/backend local |commands.json in .01/.02;selected native services and11 native browser suites |Cross-domain workflows |36 backend +14 browser in .01;57 native cases in .02;these overlap full CI,not added as distinct total | pass |
+| src/backend local |Explicit qa04_live_acceptance.py with ignored .env key,opt-in,disposable PG |Real Gemini/cited KB/assistant HTTP/ACL |1 pass8.38s,7 final DB receipts;19 real calls overall incl earlier harness failures | pass |
+| src/backend local |Explicit qa04_restart_acceptance.py with guarded local container |Actual restart/native equality |1 pass8.55s;not included in170 default CI tests | pass |
+| root |89-ID/evidence-path/anchor/native-test-reference validation;append-only/history/key/diff integrity |Traceability/no leaked key/no older evidence damage |Checks pass;no business source/design/migration changed | pass |
+| Source49c8e1e CI48879581488 |Superseded by newer source push |Do not count cancelled run as pass |Cancelled by workflow concurrency;final8bfc0f6 full run succeeded | cancelled,not pass |
+| Production restore/billing console/real HR handover |Separate environment/owner |Not part of approved synthetic acceptance |Not run;QA05/PO operations owns relevant prerequisites | not-run |
+
+Fresh final CI artifacts: [summary](../evidence/QA-04.03/ci-final-summary.json),[JUnit](../evidence/QA-04.03/ci-final-backend.xml),[log](../evidence/QA-04.03/ci-final-verification.log),[runtime OpenAPI](../evidence/QA-04.03/ci-final-runtime-openapi.json). CI does not receive Gemini key;live evidence is local and separately recorded. Final update after tested source is documentation/evidence only.
+
+#### 6. Review
+
+- Reviewer/type: agent self-review plus real native browser/image inspection;**PO chưa nghiệm thu QA04**.
+- Không phát hiện lỗi sản phẩm còn mở trong các luồng đã chạy. Các lỗi fixture/harness về password policy/DTO/route,capture path,Windows lock,public-source audience,Redis sandbox và elapsed-clock comparison đều lưu log trước/sau và đã sửa đúng lớp.
+- Public chat từ chối nguồn private,ACL mutation làm stale index và revoked answers/history bị che là guard đúng;không nới quyền để pass.
+- Ảnh full-page có thể ghi fixed bars tại vị trí scroll khi chụp;không coi đó là luồng AI live. Native action screenshot chạy khi provider disabled chứng minh form thủ công vẫn dùng được;real-model proof nằm trong riêng API/receipt case.
+- Report validation:10 subsections/tables present,all3 children plus Parent status explicit,evidence/build/limits/git/next step linked. Sections1–5 của task cards giữ nguyên.
+
+#### 7. Remaining blockers and decisions
+
+- **Trong scope QA04:** không còn technical blocker đã biết sau full CI;chờ PO nghiệm thu.
+- **Giới hạn dữ liệu:** organization verification/secure handover là giả lập theo quyết định PO vì chưa có người dùng thật;chưa phải xác nhận HR/thẩm quyền/kênh bàn giao thật.
+- **Usage/cost:**12 embedding calls không có usageMetadata nên giữ unknown/conservative reservation;1100 input/583 output đo được ở7 generation calls. M3 historic total là lower bound/unknown,không giả hạn mức còn lại hay chứng minh hóa đơn USD0 bằng metadata.
+- **Ngoài Parent:** fresh consistent backup/restore,RPO/RTO,release startup/handover A13 thuộc QA05. Chưa deploy production;không có chứng nhận WCAG đầy đủ/thiết bị vật lý mới thay cho các giới hạn QA03 đã được chấp nhận.
+
+#### 8. Artifacts and evidence
+
+- [QA04.01 commands](../evidence/QA-04.01/commands.json),[QA04.02 commands](../evidence/QA-04.02/commands.json),[89-entry index](../evidence/QA-04.03/acceptance-index.json),[integrity](../evidence/QA-04.03/integrity.json).
+- Link xem ứng dụng: [ảnh native thực tế](../evidence/QA-04.01/browser-captures/),đặc biệt [confirmed ticket receipt](../evidence/QA-04.01/browser-captures/INT-05.02/ticket-receipt-actual.png),[asset mobile](../evidence/QA-04.01/browser-captures/INT-04.01/asset-mobile.png),[worker assignment](../evidence/QA-04.01/browser-captures/INT-03.03/independent-assignment-actual.png).
+- DEMO/runtime:localhost3101/API8101 chỉ hoạt động trong lượt harness;không có server review cố định mới hay mật khẩu DEMO dùng lại. requester/technician/it_manager/admin@integration.invalid cùng mật khẩu ngẫu nhiên/schema/tệp tạm đã được harness dọn. Không trình bày URL đã dừng là đang chạy.
+- PO kiểm tra:(1) requester→IT→Pending/reply→Resolved→requester Closed;(2) D29 đúng Head/requester/Admin,không tự tạo account hoặc lộ password;(3) issue/return/retire và quyền asset;(4) absence/approval/replay với chat đóng;(5) RAG đúng citation,thu hồi chặn cả output/history. Xem ảnh/receipts vàreproduce native bằng commands đã lưu;live runner có cap chung19/20 còn hiệu lực,không reset ledger để chạy lại.
+- Git:nhánh **phase-d/qa-04-native-live-model-acceptance**,base maincce43aa sau PR99 merged. Child commits **e88ab955494d1af96448986cd8acf41090c5f482**,**49c8e1e4911cfb1b2171e464765a633ef42556d8**,**8bfc0f69987ab6454dadeebfa7f83f10b9cd9fd2** đều push/remote verified. Source cuối8bfc0f6 có full CI SUCCESS.
+- Handoff này chỉ thêm hồ sơ/bằng chứng,commit/push riêng sau ghi nhận. **Chưa tạo PR QA04**,chờ PO chốt DONE theo quy trình;các thay đổi chưa merge main.
+
+#### 9. Execution record synchronization
+
+- QA-04.01/.02/.03 **review**,Owner PO;Parent **EPIC_IN_PROGRESS**;board **224 done/3 review/3 pending**.
+- Ba task cards link report cuối;task-history append-only;current-context đầu file và Latest task report cùng tóm tắt mới nhất;execution-board/group/coverage/README đồng bộ.
+- Hai acceptance catalogs có execution pointer để tách nhãn planned lịch sử khỏi evidence;không đổi tiêu chí.
+- Không file report/PR Markdown riêng,không worktree/stash;giữ nhánh hiện tại để PO theo dõi.
+
+#### 10. Next step
+
+- PO nghiệm thu toàn Parent QA04 qua summary/ma trận/ảnh/receipts.
+- Sau PO chốt:đổi3 task DONE/Parent EPIC_DONE và tạo1 PR với typed English title,Vietnamese eight-section report,API/test/evidence/limits đầy đủ;không tự merge.
+- QA05 là Parent tiếp theo,chỉ bắt đầu sau QA04 accepted+PR merge được xác minh và có yêu cầu riêng. Chưa triển khai QA05 trong phiên này.
+
+<a id="qa04-po-acceptance"></a>
+
+### QA-04 — PO acceptance — 2026-12-12
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-04/po-acceptance
+- Phase D, Owner PO, Executor Codex. Review → DONE theo yêu cầu PO ngày 12/12/2026.
+- [Báo cáo trước nghiệm thu](#task-qa-04-03-attempt-02)
+
+#### 2. Scope and delivered result
+
+PO đã nghiệm thu QA-04 ngày 12/12/2026. QA-04.01, QA-04.02 và QA-04.03 **DONE**. Parent **EPIC_DONE**. Còn QA-05 chưa triển khai.
+
+#### 3. Changed files and key symbols
+
+| Path | Change | Purpose |
+| --- | --- | --- |
+| tasks/QA-04.0[1-3].md, workflow, README.md, 05-acceptance.md, package-task-coverage.md | Đồng bộ DONE | Ghi quyết định PO |
+| Hai danh mục tiêu chí | Cập nhật liên kết trạng thái | Giữ nguyên tiêu chí |
+
+#### 4. Acceptance results
+
+| Task | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| QA-04.01 | Luồng nghiệp vụ | 14 browser, 36 backend | DONE | [Native](#task-qa-04-01-attempt-01) |
+| QA-04.02 | RAG thật và phân quyền | 30 tình huống, 57 ca hồi quy và kiểm tra API thật | DONE | [AI](#task-qa-04-02-attempt-01) |
+| QA-04.03 | Đối chiếu và restart | 89 mục, restart đạt | DONE | [Index](../evidence/QA-04.03/acceptance-index.json) |
+| QA-04 | Ba tiêu chí | PO nghiệm thu | EPIC_DONE | Quyết định trong phiên này |
+
+#### 5. Verification results
+
+| Directory | Command | Expected | Actual | Outcome |
+| --- | --- | --- | --- | --- |
+| GitHub | GET actions/runs/48880932671 | CI đạt | SUCCESS trên 8bfc0f6 | pass |
+| Repo | Đếm trạng thái board | 230 task | 227 done, 3 pending | pass |
+| Runtime | Chạy lại ở phiên chốt | Chỉ đổi tài liệu | Dùng bằng chứng đã kiểm tra | not-run |
+
+#### 6. Review
+
+PO chốt cả Parent. Agent xác nhận CI và đối chiếu hồ sơ.
+
+#### 7. Remaining blockers and decisions
+
+D-29 dùng dữ liệu giả lập. Usage của 12 lượt embedding chưa xác định. A13 và restore thuộc QA-05.
+
+#### 8. Artifacts and evidence
+
+Nhánh phase-d/qa-04-native-live-model-acceptance. Các commit e88ab95, 49c8e1e, 8bfc0f6 và ea94880 đã push. [CI](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48880932671).
+
+#### 9. Execution record synchronization
+
+Board, context, task cards và danh mục Parent đã đồng bộ. Giữ nguyên bằng chứng tại thời điểm chạy.
+
+#### 10. Next step
+
+Mở một PR vào main. QA-05 chờ xác minh merge và phân công riêng.
+
+[PR #100](https://github.com/congminh1705/IT-Operation-Hub/pull/100) đang mở vào main. Commit nghiệm thu 0be485f đã push và xác minh trên GitHub. Đã kiểm tra tiêu đề, tám mục, nhánh và liên kết bằng chứng.

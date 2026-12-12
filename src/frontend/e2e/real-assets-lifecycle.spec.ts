@@ -1,3 +1,4 @@
+import { nativeEvidenceDir } from "./native-evidence";
 import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
@@ -84,9 +85,7 @@ test("real lifecycle dialogs preserve atomic conflicts, holder history and lost-
     dialog.getByRole("combobox", { name: "Người nhận", exact: true }),
   ).toHaveValue(holder.id);
   await page.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-04.02/atomic-conflict.png",
-    ),
+    path: resolve(nativeEvidenceDir("INT-04.02") + "/atomic-conflict.png"),
     fullPage: true,
   });
   await dialog.getByRole("button", { name: "Đóng và xem hồ sơ" }).click();
@@ -189,9 +188,7 @@ test("real lifecycle dialogs preserve atomic conflicts, holder history and lost-
     page.getByRole("button", { name: "Cấp phát / thu hồi", exact: true }),
   ).toHaveCount(0);
   await page.screenshot({
-    path: resolve(
-      "../../docs/implementation/evidence/INT-04.02/retired-actual.png",
-    ),
+    path: resolve(nativeEvidenceDir("INT-04.02") + "/retired-actual.png"),
     fullPage: true,
   });
   await managerContext.close();
