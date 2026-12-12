@@ -18,7 +18,7 @@ purpose: "Maintain the single status and owner registry for every refined execut
 
 ## 1. Scope and authority
 
-PO đã nghiệm thu QA-04 ngày 12/12/2026. QA-04.01, QA-04.02 và QA-04.03 **DONE**. Parent **EPIC_DONE**. Còn QA-05 chưa triển khai. [Nghiệm thu](task-history.md#qa04-po-acceptance).
+PO đã nghiệm thu QA-04 ngày 12/12/2026. QA-04.01, QA-04.02 và QA-04.03 **DONE**. Parent **EPIC_DONE**. Còn QA-05 chưa triển khai. [Nghiệm thu](task-history.md#qa04-po-acceptance). [PR #100](https://github.com/congminh1705/IT-Operation-Hub/pull/100) đang mở vào main. Commit nghiệm thu 0be485f đã push và xác minh trên GitHub.
 
 QA-01 PR97 test-clock correction verified by full push+pull_request CI oncaad2d1;both success. [Corrective handoff](task-history.md#task-qa-01-01-attempt-05). Existing PO DONE states retained;PR97 merged before QA-02.
 
