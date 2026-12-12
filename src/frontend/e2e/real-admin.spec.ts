@@ -150,6 +150,15 @@ test("catalog changes, team membership and role conflicts preserve drafts", asyn
     ["teams", "Browser Team"],
   ]) {
     await page.goto(`/admin/${path}`);
+    if (path === "departments") {
+      const overview = page.locator(".dept-overview");
+      await expect(overview.locator(".dept-stats article")).toHaveCount(4);
+      await expect(overview.locator(".dept-roles > div")).toHaveCount(4);
+      await expect(overview.getByRole("link")).toHaveCount(4);
+      await expect(overview.locator(".dept-total strong")).toHaveText(
+        String(await page.locator(".department-directory tbody tr").count()),
+      );
+    }
     const create = page.locator("main form").first();
     await create.locator("[name=name]").fill(label);
     await create.locator("button[type=submit]").click();

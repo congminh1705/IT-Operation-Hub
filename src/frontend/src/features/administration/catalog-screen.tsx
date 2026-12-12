@@ -1,4 +1,5 @@
 "use client";
+import { DepartmentOverview } from "./department-overview";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
@@ -65,6 +66,12 @@ export function CatalogScreen({ kind }: { kind: CatalogKind }) {
   const pending = rows.find((row) => row.id === confirm);
   return (
     <>
+      {department && (
+        <DepartmentOverview
+          departments={rows}
+          accounts={store.directory.list()}
+        />
+      )}
       <nav className="catalog-nav" aria-label="Cấu hình tổ chức">
         <Link
           href="/admin/departments"
