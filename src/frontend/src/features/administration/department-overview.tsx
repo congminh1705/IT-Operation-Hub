@@ -1,3 +1,4 @@
+import { MetricArt, Motif } from "@/components/layout/metric-art";
 import Link from "next/link";
 import { Icon } from "@/components/layout/icon";
 import { roleLabels } from "@/lib/navigation";
@@ -11,60 +12,6 @@ const resources = [
   ["sla", "clock", "Chính sách SLA", "Thời hạn hỗ trợ"],
 ] as const;
 const roles: Role[] = ["REQUESTER", "TECHNICIAN", "IT_MANAGER", "ADMIN"];
-
-function Motif({ index }: { index: number }) {
-  return (
-    <svg
-      className="dept-motif"
-      viewBox="0 0 140 112"
-      fill="none"
-      aria-hidden="true"
-    >
-      {index === 0 &&
-        [0, 1, 2, 3].map((i) => (
-          <path
-            key={i}
-            transform={`translate(${i * 25} ${-i * 14})`}
-            fill="currentColor"
-            opacity=".18"
-            d="M0 112 60 54 120 112V190H0Z"
-          />
-        ))}
-      {index === 1 &&
-        [62, 48, 34, 20].map((r) => (
-          <circle
-            key={r}
-            cx="109"
-            cy="88"
-            r={r}
-            stroke="currentColor"
-            strokeWidth="8"
-            opacity=".23"
-          />
-        ))}
-      {index === 2 &&
-        [0, 1, 2, 3].map((i) => (
-          <path
-            key={i}
-            transform={`translate(0 ${i * 21})`}
-            d="M30 58 90 25 150 58 90 91Z"
-            fill="currentColor"
-            opacity=".18"
-          />
-        ))}
-      {index === 3 &&
-        Array.from({ length: 12 }, (_, i) => (
-          <path
-            key={i}
-            d={`M${16 + i * 9} 120 Q${34 + i * 7} ${44 + i * 6} 150 ${20 + i * 7}`}
-            stroke="currentColor"
-            strokeWidth="3"
-            opacity=".27"
-          />
-        ))}
-    </svg>
-  );
-}
 
 export function DepartmentOverview({
   departments,
@@ -85,7 +32,8 @@ export function DepartmentOverview({
   return (
     <div className="dept-overview">
       <section aria-label="Thống kê tổ chức" className="dept-grid dept-stats">
-        <article>
+        <article className="metric-tile">
+          <MetricArt index={0} icon="building" />
           <h2>Phòng ban</h2>
           <div className="dept-total">
             <strong>{total}</strong>
@@ -125,7 +73,8 @@ export function DepartmentOverview({
             {active} hoạt động · {total - active} đã ngừng
           </small>
         </article>
-        <article>
+        <article className="metric-tile">
+          <MetricArt index={1} icon="check-circle" />
           <h2>Tỷ lệ hoạt động</h2>
           <div className="dept-ratio">
             <div
@@ -144,7 +93,8 @@ export function DepartmentOverview({
             </span>
           </div>
         </article>
-        <article>
+        <article className="metric-tile">
+          <MetricArt index={2} icon="users" />
           <h2>Tài khoản</h2>
           {accounts ? (
             <>
@@ -167,7 +117,8 @@ export function DepartmentOverview({
             <p role="status">{missing}</p>
           )}
         </article>
-        <article>
+        <article className="metric-tile">
+          <MetricArt index={3} icon="user" />
           <h2>Cơ cấu vai trò</h2>
           {accounts ? (
             <div className="dept-roles">
@@ -211,7 +162,7 @@ export function DepartmentOverview({
         <h2 id="dept-resources">Tài nguyên quản lý</h2>
         <nav aria-label="Tài nguyên quản lý" className="dept-grid dept-links">
           {resources.map(([path, icon, label, detail], index) => (
-            <Link key={path} href={`/admin/${path}`}>
+            <Link className="metric-tile" key={path} href={`/admin/${path}`}>
               <Motif index={index} />
               <Icon name={icon} />
               <strong>{label}</strong>

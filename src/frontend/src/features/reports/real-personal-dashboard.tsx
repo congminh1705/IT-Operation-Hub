@@ -1,4 +1,5 @@
 "use client";
+import { MetricArt } from "@/components/layout/metric-art";
 import Link from "next/link";
 import { useState } from "react";
 import type { UserView } from "@/lib/api/types";
@@ -106,9 +107,9 @@ export function RealPersonalDashboard({ user }: { user: UserView }) {
         <>
           <SourceTime at={data.as_of} />
           <div className="report-kpis">
-            {sections.map((section) => (
+            {sections.map((section, index) => (
               <a
-                className="report-kpi"
+                className="report-kpi metric-tile"
                 data-metric={
                   section.key === "risk"
                     ? "MET03"
@@ -119,6 +120,21 @@ export function RealPersonalDashboard({ user }: { user: UserView }) {
                 key={section.key}
                 href={`#dashboard-${section.key}`}
               >
+                <MetricArt
+                  linked
+                  index={index}
+                  icon={
+                    section.kind === "asset"
+                      ? "laptop"
+                      : section.kind === "task"
+                        ? "toolbox"
+                        : section.key === "risk"
+                          ? "clock"
+                          : section.key === "breached"
+                            ? "history"
+                            : "ticket"
+                  }
+                />
                 <span>{section.title}</span>
                 <strong>{section.total}</strong>
                 <small>Xem chi tiết</small>

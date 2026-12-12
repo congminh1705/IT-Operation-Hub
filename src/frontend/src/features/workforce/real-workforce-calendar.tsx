@@ -1,5 +1,6 @@
 "use client";
 
+import { MetricArt } from "@/components/layout/metric-art";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useQueryClient, useQueryState } from "@/app/providers";
 import { Feedback } from "@/components/feedback/feedback";
@@ -219,9 +220,15 @@ export function RealWorkforceCalendar({ user }: { user: UserView }) {
                 "Ngày chưa có lịch",
                 state.data.days.filter((d) => d.status === "unknown").length,
               ],
-            ].map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
+            ].map(([label, value], index) => (
+              <div className="metric-tile" key={label}>
+                <dt>
+                  <MetricArt
+                    index={index}
+                    icon={index === 1 ? "clock" : "calendar"}
+                  />
+                  {label}
+                </dt>
                 <dd>{value}</dd>
               </div>
             ))}

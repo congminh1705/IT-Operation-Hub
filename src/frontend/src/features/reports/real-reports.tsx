@@ -1,4 +1,5 @@
 "use client";
+import { MetricArt } from "@/components/layout/metric-art";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -247,8 +248,23 @@ function RealMetricCard({
       ? result.state.data
       : null;
   return (
-    <section className="report-kpi" data-metric={metric}>
-      <Link href={uiHref(search, metric)}>{metricLabels[metric]}</Link>
+    <section className="report-kpi metric-tile" data-metric={metric}>
+      <Link href={uiHref(search, metric)}>
+        <MetricArt
+          linked
+          index={Number(metric.slice(3)) - 1}
+          icon={
+            metric === "MET01"
+              ? "ticket"
+              : metric === "MET02"
+                ? "users"
+                : metric === "MET03"
+                  ? "clock"
+                  : "history"
+          }
+        />
+        {metricLabels[metric]}
+      </Link>
       <AutomationReadFeedback
         status={result.state.status}
         refresh={result.refresh}
