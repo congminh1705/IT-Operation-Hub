@@ -1,16 +1,8 @@
-import { MetricArt, Motif } from "@/components/layout/metric-art";
-import Link from "next/link";
-import { Icon } from "@/components/layout/icon";
+import { MetricArt } from "@/components/layout/metric-art";
 import { roleLabels } from "@/lib/navigation";
 import type { Role } from "@/lib/api/types";
 import "./department-overview.css";
 
-const resources = [
-  ["users", "users", "Người dùng", "Tài khoản và quyền truy cập"],
-  ["teams", "toolbox", "Nhóm IT", "Thành viên và tiếp nhận"],
-  ["categories", "folder", "Danh mục", "Phân loại yêu cầu"],
-  ["sla", "clock", "Chính sách SLA", "Thời hạn hỗ trợ"],
-] as const;
 const roles: Role[] = ["REQUESTER", "TECHNICIAN", "IT_MANAGER", "ADMIN"];
 
 export function DepartmentOverview({
@@ -157,20 +149,6 @@ export function DepartmentOverview({
             <p>{missing}</p>
           )}
         </article>
-      </section>
-      <section aria-labelledby="dept-resources">
-        <h2 id="dept-resources">Tài nguyên quản lý</h2>
-        <nav aria-label="Tài nguyên quản lý" className="dept-grid dept-links">
-          {resources.map(([path, icon, label, detail], index) => (
-            <Link className="metric-tile" key={path} href={`/admin/${path}`}>
-              <Motif index={index} />
-              <Icon name={icon} />
-              <strong>{label}</strong>
-              <small>{detail}</small>
-              <Icon name="arrow-right" />
-            </Link>
-          ))}
-        </nav>
       </section>
     </div>
   );

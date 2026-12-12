@@ -18,7 +18,7 @@ export function MetricArt({
     </span>
   );
 }
-export function Motif({ index }: { index: number }) {
+function Motif({ index }: { index: number }) {
   return (
     <svg
       className="metric-motif"
