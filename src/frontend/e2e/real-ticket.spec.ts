@@ -152,7 +152,10 @@ test("requester creates and searches real ticket; technician sees own internal r
       "deliver-notifications",
     ]);
     await page.goto("/notifications");
-    await expect(page.getByText("1 thông báo chưa đọc")).toBeVisible();
+    const inbox = page.getByRole("region", { name: "Thông báo", exact: true });
+    await expect(
+      inbox.getByText("1 thông báo chưa đọc", { exact: true }),
+    ).toBeVisible();
     await expect(page.locator("[data-unread-count]")).toHaveAttribute(
       "data-unread-count",
       "1",
@@ -160,7 +163,9 @@ test("requester creates and searches real ticket; technician sees own internal r
     await captureRealLayout(page, info, "notifications");
     await page.getByRole("button", { name: "Chưa đọc", exact: true }).click();
     await page.getByRole("button", { name: "Đánh dấu đã đọc" }).click();
-    await expect(page.getByText("0 thông báo chưa đọc")).toBeVisible();
+    await expect(
+      inbox.getByText("0 thông báo chưa đọc", { exact: true }),
+    ).toBeVisible();
     await expect(page.locator("[data-unread-count]")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Mở yêu cầu" })).toHaveCount(0);
     await page.getByRole("button", { name: "Tất cả", exact: true }).click();
