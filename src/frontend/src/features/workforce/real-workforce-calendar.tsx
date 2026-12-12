@@ -8,6 +8,7 @@ import { createHttpAccountGateway } from "@/lib/api/http-account";
 import { queryKey } from "@/lib/api/query-keys";
 import type { UserView } from "@/lib/api/types";
 import "./workforce-screen.css";
+
 import { RealWorkforceEditor } from "./real-workforce-editor";
 
 type Availability = {
@@ -126,7 +127,7 @@ export function RealWorkforceCalendar({ user }: { user: UserView }) {
           </select>
         </label>
       )}
-      {management && (
+      {management && (total > 100 || peoplePage > 1) && (
         <nav className="work-controls" aria-label="Phân trang nhân sự">
           <Button
             disabled={peoplePage === 1}
@@ -192,27 +193,61 @@ export function RealWorkforceCalendar({ user }: { user: UserView }) {
         />
       )}
       {state.status === "success" && (
-        <ul>
-          {state.data.days.map((day) => (
-            <li key={day.local_date}>
-              <time dateTime={day.local_date}>{day.local_date}</time> ·{" "}
-              {labels[day.status]}
-              {day.capacity_minutes !== null && (
-                <p>{day.capacity_minutes} phút khả dụng</p>
-              )}
-              {day.slots.length > 0 && (
-                <ul>
-                  {day.slots.map((slot) => (
-                    <li key={slot.starts_at}>
-                      {clock.format(new Date(slot.starts_at))} –{" "}
-                      {clock.format(new Date(slot.ends_at))}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
+        <>
+          <dl className="workforce-metrics" aria-label="Tổng quan lịch đã chọn">
+            {[
+              [
+                "Ngày có lịch",
+                state.data.days.filter((d) => d.status === "available").length,
+              ],
+              [
+                "Phút khả dụng đã biết",
+                state.data.days.some((d) => d.capacity_minutes !== null)
+                  ? state.data.days.reduce(
+                      (sum, d) => sum + (d.capacity_minutes ?? 0),
+                      0,
+                    )
+                  : "Chưa biết",
+              ],
+              [
+                "Ngày nghỉ hoặc vắng",
+                state.data.days.filter(
+                  (d) => d.status === "off" || d.status === "absent",
+                ).length,
+              ],
+              [
+                "Ngày chưa có lịch",
+                state.data.days.filter((d) => d.status === "unknown").length,
+              ],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="calendar-days">
+            {state.data.days.map((day) => (
+              <li key={day.local_date}>
+                <time dateTime={day.local_date}>{day.local_date}</time> ·{" "}
+                {labels[day.status]}
+                {day.capacity_minutes !== null && (
+                  <p>{day.capacity_minutes} phút khả dụng</p>
+                )}
+                {day.slots.length > 0 && (
+                  <ul>
+                    {day.slots.map((slot) => (
+                      <li key={slot.starts_at}>
+                        {clock.format(new Date(slot.starts_at))} –{" "}
+                        {clock.format(new Date(slot.ends_at))}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </section>
   );

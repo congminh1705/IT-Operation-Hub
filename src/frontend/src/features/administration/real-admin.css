@@ -33,3 +33,69 @@
 .real-admin-form button {
   justify-self: start;
 }
+
+.admin-pair,
+.real-admin-form fieldset.admin-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.real-admin-form fieldset.admin-pair {
+  border-radius: 10px;
+  background: #f7faf8;
+}
+.admin-pair legend {
+  font-weight: 650;
+  color: #086860;
+}
+.admin-guide {
+  align-self: start;
+}
+.directory-search {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  margin-block: 18px;
+  flex-wrap: wrap;
+}
+.directory-search label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.directory-search label:first-child {
+  flex: 1 1 16rem;
+}
+.directory-search :is(input, select) {
+  color: inherit;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  border-radius: 8px;
+  min-height: 44px;
+  border: 1px solid #bfcec7;
+  padding: 8px 12px;
+  background: white;
+}
+@media (max-width: 720px) {
+  .directory-search label {
+    width: 100%;
+  }
+  .admin-pair,
+  .real-admin-form fieldset.admin-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-guide table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+.admin-guide :is(th, td) {
+  padding: 10px 5px;
+  border-bottom: 1px solid #dde5e1;
+  font-variant-numeric: tabular-nums;
+}

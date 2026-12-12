@@ -192,3 +192,34 @@
 .audit-detail dd {
   margin-inline-start: 0;
 }
+
+.monitoring-list li[data-unread="true"] {
+  background: #eefaf7;
+  box-shadow: inset 3px 0 #087f78;
+}
+.monitoring-list li[data-unread] {
+  padding-inline: 16px;
+}
+.monitoring-list li[data-unread="true"] > p {
+  font-weight: 600;
+}
+
+.audit-filters label:first-child {
+  flex: 1 1 14rem;
+}
+.audit-filters input {
+  width: 100%;
+}
+.audit-filters a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+}
+.audit-table td {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .audit-filters label {
+    width: 100%;
+  }
+}

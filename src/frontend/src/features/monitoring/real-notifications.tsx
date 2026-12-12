@@ -142,7 +142,7 @@ export function RealNotifications({ user }: { user: UserView }) {
       {items.length ? (
         <ul className="monitoring-list">
           {items.map((notice) => (
-            <li key={notice.id}>
+            <li key={notice.id} data-unread={!notice.read_at}>
               <p>{notice.safe_summary}</p>
               <div className="automation-actions">
                 {notice.resource_reference &&

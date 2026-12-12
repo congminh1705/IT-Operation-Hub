@@ -27,6 +27,12 @@ const taskLabels = {
   Done: "Hoàn thành",
   Cancelled: "Đã hủy",
 };
+const lanes: { title: string; states: TaskStatus[] }[] = [
+  { title: "Sẵn sàng", states: ["To Do", "Ready"] },
+  { title: "Đang làm", states: ["In Progress"] },
+  { title: "Bị chặn", states: ["Blocked"] },
+  { title: "Đã kết thúc", states: ["Done", "Cancelled"] },
+];
 const dateTime = new Intl.DateTimeFormat("vi-VN", {
   dateStyle: "short",
   timeStyle: "short",
@@ -296,55 +302,73 @@ export function RealWorkBoard({
         )}
         {data &&
           (data.items.length ? (
-            <ul className="work-columns">
-              {data.items.map((task) => (
-                <li key={task.id} className="work-card">
-                  <h3>{task.title}</h3>
-                  <p
-                    className="work-state"
-                    data-state={
-                      task.status === "In Progress"
-                        ? "active"
-                        : task.status === "Blocked"
-                          ? "blocked"
-                          : task.status === "Ready" || task.status === "Done"
-                            ? "ready"
-                            : "locked"
-                    }
-                  >
-                    {taskLabels[task.status]}
-                  </p>
-                  <p>Còn {task.remaining_minutes} phút</p>
-                  <p>
-                    Hạn{" "}
-                    <time dateTime={task.ends_at}>
-                      {dateTime.format(new Date(task.ends_at))}
-                    </time>
-                  </p>
-                  {task.assignment_locked && <p>Đã khóa phân công</p>}
-                  {task.result && <p>{task.result}</p>}
-                  {(user.role === "ADMIN" || user.role === "IT_MANAGER") && (
-                    <RealTaskAssignment
-                      task={task}
-                      refresh={() =>
-                        client.refresh(key, (signal) =>
-                          gateway.readTicket<TaskPage>(path, signal),
-                        )
-                      }
-                    />
-                  )}
-                  <TaskCommands
-                    task={task}
-                    user={user}
-                    refresh={() =>
-                      client.refresh(key, (signal) =>
-                        gateway.readTicket<TaskPage>(path, signal),
-                      )
-                    }
-                  />
-                </li>
-              ))}
-            </ul>
+            <div className="work-columns work-lanes">
+              {lanes.map((lane) => {
+                const tasks = data.items.filter((task) =>
+                  lane.states.includes(task.status),
+                );
+                if (!tasks.length && lane.states.includes("Done")) return null;
+                return (
+                  <section key={lane.title}>
+                    <h2>
+                      {lane.title} · {tasks.length}
+                    </h2>
+                    {!tasks.length && <p>Không có việc trên trang này.</p>}
+                    <ul>
+                      {tasks.map((task) => (
+                        <li key={task.id} className="work-card">
+                          <h3>{task.title}</h3>
+                          <p
+                            className="work-state"
+                            data-state={
+                              task.status === "In Progress"
+                                ? "active"
+                                : task.status === "Blocked"
+                                  ? "blocked"
+                                  : task.status === "Ready" ||
+                                      task.status === "Done"
+                                    ? "ready"
+                                    : "locked"
+                            }
+                          >
+                            {taskLabels[task.status]}
+                          </p>
+                          <p>Còn {task.remaining_minutes} phút</p>
+                          <p>
+                            Hạn{" "}
+                            <time dateTime={task.ends_at}>
+                              {dateTime.format(new Date(task.ends_at))}
+                            </time>
+                          </p>
+                          {task.assignment_locked && <p>Đã khóa phân công</p>}
+                          {task.result && <p>{task.result}</p>}
+                          {(user.role === "ADMIN" ||
+                            user.role === "IT_MANAGER") && (
+                            <RealTaskAssignment
+                              task={task}
+                              refresh={() =>
+                                client.refresh(key, (signal) =>
+                                  gateway.readTicket<TaskPage>(path, signal),
+                                )
+                              }
+                            />
+                          )}
+                          <TaskCommands
+                            task={task}
+                            user={user}
+                            refresh={() =>
+                              client.refresh(key, (signal) =>
+                                gateway.readTicket<TaskPage>(path, signal),
+                              )
+                            }
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                );
+              })}
+            </div>
           ) : (
             <Feedback kind="empty" />
           ))}

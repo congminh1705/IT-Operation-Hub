@@ -133,6 +133,7 @@ export function RealTicketList({
           Tìm kiếm
           <input
             name="q"
+            placeholder="Tìm theo mã hoặc tên…"
             maxLength={180}
             defaultValue={filters.get("q") ?? ""}
           />
@@ -201,15 +202,28 @@ export function RealTicketList({
                     <span>{ticket.title}</span>
                   </th>
                   <td data-label="Trạng thái">
-                    <span
-                      className="ticket-state"
-                      data-state={statuses.indexOf(ticket.status)}
-                    >
+                    <span className="ticket-state" data-status={ticket.status}>
                       {ticket.status}
                     </span>
                   </td>
-                  <td data-label="Ưu tiên">{ticket.priority}</td>
-                  <td data-label="SLA">
+                  <td data-label="Ưu tiên">
+                    <span className="queue-priority">{ticket.priority}</span>
+                  </td>
+                  <td
+                    data-label="SLA"
+                    className="queue-sla"
+                    data-risk={
+                      [ticket.sla.response, ticket.sla.resolution].some(
+                        (c) => c.label === "breached",
+                      )
+                        ? "late"
+                        : [ticket.sla.response, ticket.sla.resolution].some(
+                              (c) => c.label === "at_risk",
+                            )
+                          ? "risk"
+                          : undefined
+                    }
+                  >
                     {[ticket.sla.response, ticket.sla.resolution].some(
                       (clock) => clock.label === "breached",
                     )

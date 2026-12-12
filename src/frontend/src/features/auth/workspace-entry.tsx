@@ -1,4 +1,5 @@
 "use client";
+import { MissingWorkspace } from "@/components/layout/missing-workspace";
 import { NotificationsScreen } from "@/features/monitoring/notifications-screen";
 import { AuditScreen } from "@/features/monitoring/audit-screen";
 import { PersonalDashboard } from "@/features/reports/personal-dashboard";
@@ -27,7 +28,6 @@ import { PasswordForm } from "./password-form";
 import { ProfileForm } from "./profile-form";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Feedback } from "@/components/feedback/feedback";
 import { isKnownDestination, isTicketDetail } from "@/lib/navigation";
 import {
   WorkspacePage,
@@ -70,17 +70,7 @@ function DemoWorkspaceEntry({
       router.replace(`/login?returnTo=${encodeURIComponent(target)}`);
   }, [persona, router, target]);
   if (persona && !isKnownDestination(pathname))
-    return (
-      <Feedback
-        kind="empty"
-        title="Không tìm thấy nội dung"
-        description="Nội dung không tồn tại hoặc bạn không có quyền xem."
-        action={{
-          label: "Về tổng quan",
-          onClick: () => router.replace("/dashboard"),
-        }}
-      />
-    );
+    return <MissingWorkspace persona={persona} pathname={pathname} />;
   return persona && pathname !== "/logout" ? (
     <WorkspacePage
       key={

@@ -186,6 +186,7 @@ export function AutomationPaging({
   size: number;
   onChange: (page: number) => void;
 }) {
+  if (page === 1 && total <= size) return null;
   return (
     <nav className="automation-actions" aria-label="Phân trang">
       <Button disabled={page <= 1} onClick={() => onChange(page - 1)}>

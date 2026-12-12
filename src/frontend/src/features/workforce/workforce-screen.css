@@ -151,3 +151,21 @@
 .workforce-editor button {
   justify-self: start;
 }
+
+.calendar-days {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.calendar-days > li {
+  padding: 14px 4px;
+  border-top: 1px solid #dde5e1;
+}
+.calendar-days time {
+  font-weight: 650;
+}
+.workforce-panel > label {
+  display: grid;
+  gap: 6px;
+  max-width: 360px;
+}

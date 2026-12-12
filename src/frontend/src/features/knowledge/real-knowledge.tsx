@@ -65,25 +65,27 @@ function KnowledgeList({ user }: { user: UserView }) {
   );
   return (
     <>
-      <section className="automation-panel">
+      <section className="automation-panel knowledge-catalog">
         <h2>Kho kiến thức</h2>
         <p>Chỉ hiển thị phiên bản đã công bố và còn quyền truy cập.</p>
-        <label>
-          Tìm bài viết
-          <input
-            value={query}
-            maxLength={200}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setPage(1);
-            }}
-          />
-        </label>
-        {(user.role === "ADMIN" || user.role === "IT_MANAGER") && (
-          <Button onClick={() => setManage(!manage)}>
-            Bài viết được cấp quyền biên tập
-          </Button>
-        )}
+        <div className="knowledge-search">
+          <label>
+            Tìm bài viết
+            <input
+              value={query}
+              maxLength={200}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setPage(1);
+              }}
+            />
+          </label>
+          {(user.role === "ADMIN" || user.role === "IT_MANAGER") && (
+            <Button onClick={() => setManage(!manage)}>
+              Bài viết được cấp quyền biên tập
+            </Button>
+          )}
+        </div>
         <AutomationReadFeedback
           status={result.state.status}
           refresh={result.refresh}

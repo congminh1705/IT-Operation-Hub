@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { WorkspaceSearch } from "@/components/layout/workspace-page";
@@ -89,17 +90,68 @@ export function RealReports({
   const requested = text(search, "metric");
   const metric = Object.hasOwn(metricLabels, requested) ? requested : "MET01";
   return (
-    <div className="automation reports-view">
+    <div className="automation reports-view" data-dashboard={dashboard}>
       <section className="report-hero">
         <h2>{dashboard ? "Nhịp vận hành hôm nay" : "Báo cáo vận hành"}</h2>
         <Link className="ui-button" href="/tickets?scope=work">
           Xem hàng đợi
         </Link>
       </section>
+      {dashboard && (
+        <div className="report-kpis">
+          {["MET01", "MET02", "MET03", "MET04"].map((id) => (
+            <RealMetricCard key={id} user={user} search={search} metric={id} />
+          ))}
+        </div>
+      )}
+      {dashboard && <Coordination user={user} search={search} />}
       <section className="automation-panel" aria-label="Bộ lọc báo cáo">
+        {!dashboard && (
+          <nav className="report-categories" aria-label="Nhóm báo cáo">
+            {[
+              {
+                name: "Ticket",
+                ids: [
+                  "MET01",
+                  "MET02",
+                  "MET05",
+                  "MET06",
+                  "MET07",
+                  "MET08",
+                  "MET09",
+                ],
+              },
+              { name: "SLA", ids: ["MET03", "MET04", "MET15"] },
+              {
+                name: "Khối lượng công việc",
+                ids: ["MET17", "MET16", "MET18", "MET19", "MET20", "MET21"],
+              },
+              { name: "Bảo hành", ids: ["MET10"] },
+              ...(user.role === "ADMIN"
+                ? [{ name: "Sử dụng AI", ids: ["MET22"] }]
+                : []),
+            ].map(({ name, ids }) => (
+              <Link
+                key={name}
+                aria-current={ids.includes(metric) ? "page" : undefined}
+                href={uiHref(
+                  {
+                    from_date: search.from_date,
+                    to_date: search.to_date,
+                    team_id: search.team_id,
+                  },
+                  ids[0],
+                )}
+              >
+                {name}
+              </Link>
+            ))}
+          </nav>
+        )}
         <form
           className="report-filters"
           key={[
+            metric,
             text(search, "from_date"),
             text(search, "to_date"),
             text(search, "team_id"),
@@ -161,18 +213,11 @@ export function RealReports({
         </p>
         {metric === "MET22" && (
           <p>
-            Ledger dùng chung chỉ dành Admin; không có lọc nhóm vì không đủ bằng
-            chứng phân quyền theo nhóm.
+            Số liệu sử dụng AI dành cho quản trị viên và không hỗ trợ lọc theo
+            nhóm.
           </p>
         )}
       </section>
-      {dashboard && (
-        <div className="report-kpis">
-          {["MET01", "MET02", "MET03", "MET04"].map((id) => (
-            <RealMetricCard key={id} user={user} search={search} metric={id} />
-          ))}
-        </div>
-      )}
       <NativeMetric
         key={new URLSearchParams(
           params(search, metric, Number(text(search, "page")) || 1),
@@ -181,31 +226,6 @@ export function RealReports({
         search={search}
         metric={metric}
       />
-      {dashboard && (
-        <div className="report-columns">
-          <section className="automation-panel">
-            <h2>Không gian điều phối</h2>
-            <p>Đọc công việc và kết quả thực thi theo quyền hiện tại.</p>
-            <Link href="/assistant">Mở hoạt động điều phối</Link>
-            <nav className="automation-actions">
-              {["MET16", "MET18", "MET19", "MET20"].map((id) => (
-                <Link key={id} href={uiHref(search, id)}>
-                  {metricLabels[id]}
-                </Link>
-              ))}
-            </nav>
-          </section>
-          <section className="automation-panel">
-            <h2>Khả năng tiếp nhận</h2>
-            <Link href={uiHref(search, "MET17")}>
-              Đối chiếu công suất và tải native
-            </Link>
-            <p>
-              Ngày thiếu lịch được giữ là chưa biết, không nhận là còn trống.
-            </p>
-          </section>
-        </div>
-      )}
     </div>
   );
 }
@@ -642,5 +662,174 @@ export function RealReportExplanation({
         </>
       )}
     </section>
+  );
+}
+
+const layers = { MET01: "Yêu cầu", MET16: "Nhiệm vụ", MET03: "SLA có nguy cơ" };
+
+function Coordination({
+  user,
+  search,
+}: {
+  user: UserView;
+  search: WorkspaceSearch;
+}) {
+  const [layer, setLayer] = useState<keyof typeof layers>("MET01");
+  const [page, setPage] = useState(1);
+  const teams = usePrivateRead<{
+    items: { id: string; name: string }[];
+    total: number;
+  }>(user, `/api/v1/lookups?kind=automation_teams&page=${page}&page_size=4`);
+  const groups =
+    teams.state.status === "success" || teams.state.status === "empty"
+      ? teams.state.data
+      : null;
+  const result = usePrivateRead<CoordinationReport>(
+    user,
+    `/api/v1/reports/coordination?${params(search, "MET17")}`,
+  );
+  const report =
+    result.state.status === "success" || result.state.status === "empty"
+      ? result.state.data
+      : null;
+  const capacity = report?.capacity;
+  const destinations = groups?.items.length
+    ? groups.items
+    : [{ id: "", name: "Phạm vi hiện tại" }];
+  return (
+    <div className="report-columns">
+      <section aria-label="Không gian điều phối">
+        <div className="report-hero">
+          <h2>Không gian điều phối</h2>
+          <Link href="/assistant">Mở hoạt động điều phối</Link>
+        </div>
+        <div className="ops-city">
+          <div className="ops-layers" aria-label="Lớp dữ liệu">
+            {(Object.keys(layers) as (keyof typeof layers)[]).map((id) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={id === layer}
+                onClick={() => setLayer(id)}
+              >
+                {layers[id]}
+              </button>
+            ))}
+          </div>
+          <AutomationReadFeedback
+            status={teams.state.status}
+            refresh={teams.refresh}
+          />
+          {groups && !groups.items.length && (
+            <p>Chưa có nhóm hỗ trợ trong phạm vi của bạn.</p>
+          )}
+          {groups && (
+            <div className="ops-map">
+              {destinations.map((group, index) => (
+                <Link
+                  key={group.id}
+                  href={uiHref(
+                    group.id ? { ...search, team_id: group.id } : search,
+                    layer,
+                  )}
+                  aria-label={layers[layer] + " · " + group.name}
+                >
+                  <svg viewBox="0 0 180 160" aria-hidden="true">
+                    <path
+                      fill="#182e49"
+                      stroke="currentColor"
+                      strokeOpacity=".45"
+                      d="M5 113 90 70 175 113 90 156Z"
+                    />
+                    <path fill="#26435d" d="M55 34 90 16 125 34 90 52Z" />
+                    <path fill="#1e3650" d="M55 34 90 52V132L55 114Z" />
+                    <path fill="#10243b" d="M90 52 125 34V114L90 132Z" />
+                    {[0, 1, 2, 3, 4].map((row) => (
+                      <g key={row} transform={`translate(0 ${row * 13})`}>
+                        {[0, 1, 2, 3].map((col) => (
+                          <g
+                            key={col}
+                            fill="currentColor"
+                            opacity={(row + col + index) % 3 === 0 ? 1 : 0.24}
+                          >
+                            <rect
+                              x={60 + col * 7}
+                              y={46 + col * 3.5}
+                              width="3"
+                              height="5"
+                            />
+                            <rect
+                              x={96 + col * 7}
+                              y={57 - col * 3.5}
+                              width="3"
+                              height="5"
+                            />
+                          </g>
+                        ))}
+                      </g>
+                    ))}
+                  </svg>
+                  <span>{group.name}</span>
+                </Link>
+              ))}
+            </div>
+          )}
+          {groups && groups.total > 4 && (
+            <div className="ops-layers">
+              <button disabled={page === 1} onClick={() => setPage(page - 1)}>
+                Nhóm trước
+              </button>
+              <button
+                disabled={page * 4 >= groups.total}
+                onClick={() => setPage(page + 1)}
+              >
+                Nhóm sau
+              </button>
+            </div>
+          )}
+          {groups && (
+            <p>
+              {groups.items.length ? "Chọn nhóm" : "Chọn phạm vi hiện tại"} để
+              xem {layers[layer].toLowerCase()}.
+            </p>
+          )}
+        </div>
+      </section>
+      <aside className="automation-panel ops-capacity">
+        <h2>Khả năng tiếp nhận</h2>
+        <AutomationReadFeedback
+          status={result.state.status}
+          refresh={result.refresh}
+        />
+        {capacity ? (
+          <dl>
+            {[
+              ["Công suất đã biết", capacity.known_capacity_minutes],
+              ["Đã phân bổ", capacity.allocated_minutes],
+              ["Còn trống", capacity.free_minutes],
+            ].map(([label, minutes]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{minutes === null ? "Chưa biết" : minutes + " phút"}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          report && <p>Chưa có dữ liệu công suất.</p>
+        )}
+        {capacity && capacity.unknown_days > 0 && (
+          <p>{capacity.unknown_days} ngày chưa rõ lịch.</p>
+        )}
+        <Link href={uiHref(search, "MET17")}>Xem tải và công suất</Link>
+        <h2>Hàng đợi điều phối</h2>
+        <nav>
+          {["MET16", "MET18", "MET19", "MET20"].map((id) => (
+            <Link key={id} href={uiHref(search, id)}>
+              {metricLabels[id]}
+            </Link>
+          ))}
+        </nav>
+      </aside>
+    </div>
   );
 }

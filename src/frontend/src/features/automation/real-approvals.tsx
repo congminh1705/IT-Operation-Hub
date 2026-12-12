@@ -130,7 +130,12 @@ export function RealApprovals({
         status={query.state.status}
         refresh={query.refresh}
       />
-      {data && !items.length && <p>Không có đề xuất trong phạm vi của bạn.</p>}
+      {data && !items.length && (
+        <section className="automation-panel">
+          <h2>Hàng đợi phê duyệt</h2>
+          <p>Không có đề xuất trong phạm vi của bạn.</p>
+        </section>
+      )}
       {items.map((approval) => (
         <section
           key={approval.id}

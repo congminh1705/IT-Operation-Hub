@@ -109,16 +109,23 @@ export function RealPersonalDashboard({ user }: { user: UserView }) {
             {sections.map((section) => (
               <a
                 className="report-kpi"
+                data-metric={
+                  section.key === "risk"
+                    ? "MET03"
+                    : section.key === "breached"
+                      ? "MET04"
+                      : undefined
+                }
                 key={section.key}
                 href={`#dashboard-${section.key}`}
               >
                 <span>{section.title}</span>
                 <strong>{section.total}</strong>
-                <small>{section.key} · Đúng phạm vi hiện tại</small>
+                <small>Xem chi tiết</small>
               </a>
             ))}
           </div>
-          <div className="report-group-grid">
+          <div className="report-group-grid personal-sections">
             {sections.map((section) => (
               <section
                 key={section.key}

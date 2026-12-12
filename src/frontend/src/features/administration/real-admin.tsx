@@ -269,45 +269,57 @@ function UserCreate() {
   return (
     <Loaded {...read}>
       {({ items }) => (
-        <Form
-          title="Tạo người dùng"
-          path={users}
-          method="POST"
-          onSaved={() => undefined}
-          body={(data) => ({
-            email: value(data, "email"),
-            display_name: value(data, "display_name"),
-            department_id: value(data, "department_id"),
-            role: value(data, "role"),
-            verification_id: value(data, "verification_id"),
-            initial_password: data.get("initial_password"),
-          })}
-        >
-          <label>
-            Họ và tên <input name="display_name" required maxLength={120} />
-          </label>
-          <label>
-            Email công việc{" "}
-            <input name="email" type="email" required maxLength={254} />
-          </label>
-          <DepartmentSelect rows={items} />
-          <RoleSelect />
-          <label>
-            Mã xác minh D-29 <input name="verification_id" required />
-          </label>
-          <label>
-            Mật khẩu tạm thời{" "}
-            <input
-              name="initial_password"
-              type="password"
-              autoComplete="new-password"
-              required
-              minLength={15}
-              maxLength={128}
-            />
-          </label>
-          <Link href="/admin/users">Về danh sách người dùng</Link>
-        </Form>
+        <div className="directory-grid">
+          <Form
+            title="Tạo người dùng"
+            path={users}
+            method="POST"
+            onSaved={() => undefined}
+            body={(data) => ({
+              email: value(data, "email"),
+              display_name: value(data, "display_name"),
+              department_id: value(data, "department_id"),
+              role: value(data, "role"),
+              verification_id: value(data, "verification_id"),
+              initial_password: data.get("initial_password"),
+            })}
+          >
+            <label>
+              Họ và tên <input name="display_name" required maxLength={120} />
+            </label>
+            <label>
+              Email công việc{" "}
+              <input name="email" type="email" required maxLength={254} />
+            </label>
+            <div className="admin-pair">
+              <DepartmentSelect rows={items} />
+              <RoleSelect />
+            </div>
+            <label>
+              Mã xác minh D-29 <input name="verification_id" required />
+            </label>
+            <label>
+              Mật khẩu tạm thời{" "}
+              <input
+                name="initial_password"
+                type="password"
+                autoComplete="new-password"
+                required
+                minLength={15}
+                maxLength={128}
+              />
+            </label>
+            <Link href="/admin/users">Về danh sách người dùng</Link>
+          </Form>
+          <aside className="directory-panel admin-guide">
+            <h2>Nguyên tắc bàn giao</h2>
+            <p>
+              Kiểm tra email, phòng ban và vai trò theo yêu cầu đã được xác
+              minh.
+            </p>
+            <p>Bàn giao mật khẩu tạm thời qua kênh riêng đã được duyệt.</p>
+          </aside>
+        </div>
       )}
     </Loaded>
   );
@@ -471,6 +483,8 @@ function UserChange({
 }
 
 function Users() {
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState("all");
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState("");
   const read = useRead<Page<Account>>(`${users}?page=${page}&page_size=100`);
@@ -480,6 +494,15 @@ function Users() {
     <Loaded {...read}>
       {({ items, total, page_size }) => {
         const account = items.find((row) => row.id === selected);
+        const visible = items.filter(
+          (row) =>
+            (active === "all" || String(row.active) === active) &&
+            [row.email, row.display_name, roleLabels[row.role]].some((value) =>
+              value
+                .toLocaleLowerCase("vi")
+                .includes(query.trim().toLocaleLowerCase("vi")),
+            ),
+        );
         return (
           <section className="directory-panel">
             <header className="directory-head">
@@ -492,6 +515,31 @@ function Users() {
                 Tạo người dùng
               </Link>
             </header>
+            <div className="directory-search">
+              <label>
+                Tìm người dùng{total > page_size ? " trên trang này" : ""}
+                <input
+                  type="search"
+                  value={query}
+                  placeholder="Tên, email hoặc vai trò…"
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+              </label>
+              <label>
+                Trạng thái
+                <select
+                  value={active}
+                  onChange={(e) => setActive(e.target.value)}
+                >
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="true">Hoạt động</option>
+                  <option value="false">Đã khóa</option>
+                </select>
+              </label>
+            </div>
+            {!visible.length && (
+              <p role="status">Không tìm thấy người dùng trên trang này.</p>
+            )}
             <div className="directory-table user-directory">
               <table>
                 <thead>
@@ -503,7 +551,7 @@ function Users() {
                   </tr>
                 </thead>
                 <tbody>
-                  {items.map((row) => (
+                  {visible.map((row) => (
                     <tr key={row.id}>
                       <th scope="row">
                         {row.display_name}
@@ -968,62 +1016,91 @@ function Sla() {
   return (
     <Loaded {...read}>
       {(policy) => (
-        <Form
-          title="Chính sách SLA"
-          path={path}
-          method="PATCH"
-          onSaved={read.reload}
-          body={(data) => ({
-            expectedVersion: policy.version,
-            reason: value(data, "reason"),
-            priority_budgets: Object.fromEntries(
-              priorities.map((priority) => [
-                priority,
-                {
-                  response_seconds: Number(data.get(`${priority}-response`)),
-                  resolution_seconds: Number(
-                    data.get(`${priority}-resolution`),
-                  ),
-                },
-              ]),
-            ),
-          })}
-        >
-          <p>Phiên bản {policy.version}</p>
-          {priorities.map((priority) => (
-            <fieldset key={priority}>
-              <legend>{priority}</legend>
-              <label>
-                Phản hồi (giây){" "}
-                <input
-                  name={`${priority}-response`}
-                  type="number"
-                  min={1}
-                  required
-                  defaultValue={
-                    policy.priority_budgets[priority].response_seconds
-                  }
-                />
-              </label>
-              <label>
-                Xử lý (giây){" "}
-                <input
-                  name={`${priority}-resolution`}
-                  type="number"
-                  min={1}
-                  required
-                  defaultValue={
-                    policy.priority_budgets[priority].resolution_seconds
-                  }
-                />
-              </label>
-            </fieldset>
-          ))}
-          <Reason />
-          <Button type="button" variant="secondary" onClick={read.reload}>
-            Tải phiên bản mới nhất
-          </Button>
-        </Form>
+        <div className="directory-grid">
+          <Form
+            title="Chính sách SLA"
+            path={path}
+            method="PATCH"
+            onSaved={read.reload}
+            body={(data) => ({
+              expectedVersion: policy.version,
+              reason: value(data, "reason"),
+              priority_budgets: Object.fromEntries(
+                priorities.map((priority) => [
+                  priority,
+                  {
+                    response_seconds: Number(data.get(`${priority}-response`)),
+                    resolution_seconds: Number(
+                      data.get(`${priority}-resolution`),
+                    ),
+                  },
+                ]),
+              ),
+            })}
+          >
+            <p>Phiên bản {policy.version}</p>
+            {priorities.map((priority) => (
+              <fieldset key={priority} className="admin-pair">
+                <legend>{priority}</legend>
+                <label>
+                  Phản hồi (giây){" "}
+                  <input
+                    name={`${priority}-response`}
+                    type="number"
+                    min={1}
+                    required
+                    defaultValue={
+                      policy.priority_budgets[priority].response_seconds
+                    }
+                  />
+                </label>
+                <label>
+                  Xử lý (giây){" "}
+                  <input
+                    name={`${priority}-resolution`}
+                    type="number"
+                    min={1}
+                    required
+                    defaultValue={
+                      policy.priority_budgets[priority].resolution_seconds
+                    }
+                  />
+                </label>
+              </fieldset>
+            ))}
+            <Reason />
+            <Button type="button" variant="secondary" onClick={read.reload}>
+              Tải phiên bản mới nhất
+            </Button>
+          </Form>
+          <aside className="directory-panel admin-guide">
+            <h2>Ngưỡng SLA hiện tại</h2>
+            <p>Phiên bản {policy.version} · Đơn vị giây</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Ưu tiên</th>
+                  <th>Phản hồi</th>
+                  <th>Xử lý</th>
+                </tr>
+              </thead>
+              <tbody>
+                {priorities.map((priority) => (
+                  <tr key={priority}>
+                    <th scope="row">{priority}</th>
+                    <td>
+                      {policy.priority_budgets[priority].response_seconds}
+                    </td>
+                    <td>
+                      {policy.priority_budgets[priority].resolution_seconds}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p>Đối chiếu các ngưỡng trước khi lưu và ghi rõ lý do thay đổi.</p>
+          </aside>
+        </div>
       )}
     </Loaded>
   );

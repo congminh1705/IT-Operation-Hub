@@ -130,3 +130,100 @@
     }
   }
 }
+
+.assistant-welcome {
+  padding: clamp(24px, 5vh, 64px) 0;
+  text-align: center;
+}
+.assistant-welcome svg {
+  display: block;
+  margin-inline: auto;
+  background: #e6f9f5;
+  color: #087f78;
+  border-radius: 12px;
+  padding: 7px;
+}
+.assistant-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+.assistant-shortcuts a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 600;
+}
+.assistant-shortcuts a:is(:hover, :focus-visible) {
+  background: #eaf7f4;
+  border-color: #85c5b9;
+}
+@media (max-width: 700px) {
+  .assistant-composition .assistant-chat {
+    grid-row: 1;
+  }
+}
+.assistant-welcome h3 {
+  margin: 14px 0 0;
+  font-size: clamp(18px, 2vw, 24px);
+  letter-spacing: -0.025em;
+}
+.assistant-start > fieldset {
+  border: 1px solid #dde5e1;
+  border-radius: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+.assistant-start select {
+  margin-top: 6px;
+  width: 100%;
+}
+.assistant-start > button {
+  width: 100%;
+}
+.assistant-history li {
+  overflow-wrap: anywhere;
+}
+.assistant-context a {
+  display: block;
+}
+
+.assistant-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.assistant-settings button {
+  margin-top: 12px;
+}
+@media (max-width: 800px) {
+  .assistant-settings {
+    grid-template-columns: 1fr;
+  }
+}
+
+.assistant-activity-pane .automation-panel > ul {
+  padding: 0;
+  list-style: none;
+}
+.assistant-activity-pane .automation-panel > ul > li {
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+}
+.assistant-activity-pane .automation-panel > p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.assistant-activity-pane .automation-panel:has(> ul:not(:empty)) {
+  border-top: 3px solid var(--primary);
+}

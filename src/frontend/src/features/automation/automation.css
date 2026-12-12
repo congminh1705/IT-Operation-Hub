@@ -211,3 +211,24 @@
 .automation-lock {
   color: #ffe0a6;
 }
+
+@media (min-width: 1200px) {
+  .policy-overview:not(:has(details[open])) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .policy-overview > .automation-notice {
+    grid-column: 1/-1;
+  }
+}
+.policy-overview summary {
+  cursor: pointer;
+  padding-block: 12px;
+  border-top: 1px solid #dde5e1;
+}
+.approval-diff > section {
+  background: #f6f8f7;
+  border: 1px solid #dde5e1;
+  border-radius: 12px;
+  padding: 16px;
+}

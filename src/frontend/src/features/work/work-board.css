@@ -169,3 +169,43 @@
   padding-block: 10px;
   cursor: pointer;
 }
+
+.work-lanes {
+  margin-top: 16px;
+  align-items: start;
+}
+.work-lanes > section {
+  background: #eff3f1;
+  border: 1px solid #e0e9e5;
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+}
+.work-lanes ul,
+.calendar-days {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.work-lanes h2 {
+  font-size: 16px;
+  font-weight: 650;
+}
+.work-lanes h3 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+.work-lanes :is(input, select, textarea, fieldset) {
+  min-width: 0;
+  max-width: 100%;
+}
+.work-controls a {
+  padding: 9px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.work-controls a[aria-current="page"] {
+  background: #e2f3ef;
+  color: #08645e;
+  font-weight: 650;
+}

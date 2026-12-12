@@ -74,6 +74,9 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
             <>
               <section className="automation-panel">
                 <h3>Công việc được phép</h3>
+                {result.state.data.tasks.items.length === 0 && (
+                  <p>Chưa có công việc trên trang này.</p>
+                )}
                 <ul>
                   {result.state.data.tasks.items.map((t) => (
                     <li key={t.id}>
@@ -94,6 +97,9 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
                 <>
                   <section className="automation-panel">
                     <h3>Lượt chạy nền</h3>
+                    {result.state.data.runs.items.length === 0 && (
+                      <p>Chưa có lượt chạy trên trang này.</p>
+                    )}
                     <ul>
                       {result.state.data.runs.items.map((r) => (
                         <li key={r.id}>
@@ -113,8 +119,8 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
                       ))}
                     </ul>
                     <p>
-                      Processed là đã xử lý sự kiện; chỉ effect đã commit mới
-                      được nhận là thay đổi nghiệp vụ.
+                      Trạng thái Processed cho biết hệ thống đã xử lý sự kiện.
+                      Mở chi tiết để kiểm tra thay đổi đã được lưu hay chưa.
                     </p>
                     <AutomationPaging
                       page={page}
@@ -125,11 +131,14 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
                   </section>
                   <section className="automation-panel">
                     <h3>Ngoại lệ cần đối chiếu</h3>
+                    {result.state.data.approvals.items.length === 0 && (
+                      <p>Chưa có ngoại lệ trên trang này.</p>
+                    )}
                     <ul>
                       {result.state.data.approvals.items.map((a) => (
                         <li key={a.id}>
                           <Link href={`/approvals?id=${a.id}`}>
-                            {a.decision_status} ? {a.execution_status} ·{" "}
+                            {a.decision_status} · {a.execution_status} ·{" "}
                             {a.id.slice(0, 8)}
                           </Link>
                         </li>
@@ -206,9 +215,7 @@ function RunDetail({ user, id }: { user: UserView; id: string }) {
                     }[step.state]
                   }
                 </p>
-                {index < steps.length - 1 && (
-                  <span aria-hidden="true">→</span>
-                )}
+                {index < steps.length - 1 && <span aria-hidden="true">→</span>}
               </li>
             ))}
           </ol>

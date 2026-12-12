@@ -211,6 +211,27 @@ export function RealTicketDetail({
   const transitions = transitionOptions(row, user);
   return (
     <div className="ticket-detail-grid">
+      {isOwner && (row.status === "Pending" || row.status === "Resolved") && (
+        <section className="ticket-next-action">
+          <h2>
+            {row.status === "Pending"
+              ? "Yêu cầu đang chờ phản hồi"
+              : "Kiểm tra kết quả xử lý"}
+          </h2>
+          {row.status === "Pending" ? (
+            <p>
+              Xem trao đổi mới nhất và bổ sung thông tin trong{" "}
+              <a href="#ticket-reply">phần trao đổi</a>.
+            </p>
+          ) : (
+            <p>
+              Nếu vấn đề đã được giải quyết, chọn Closed. Nếu cần hỗ trợ thêm,
+              chọn In Progress trong <a href="#ticket-actions">phần thao tác</a>
+              .
+            </p>
+          )}
+        </section>
+      )}
       <div className="ticket-detail-stack">
         <section
           className="directory-panel directory-card"
@@ -219,7 +240,7 @@ export function RealTicketDetail({
           <h2>
             {row.code} · {row.title}
           </h2>
-          <p className="ticket-detail-badges">
+          <p className="ticket-detail-badges" data-status={row.status}>
             {row.status} · {row.priority}
           </p>
           <p className="ticket-draft-description">{row.description}</p>
@@ -230,7 +251,10 @@ export function RealTicketDetail({
             canUpload={isOwner || internal}
           />
         </section>
-        <section className="directory-panel directory-card ticket-reply">
+        <section
+          id="ticket-reply"
+          className="directory-panel directory-card ticket-reply"
+        >
           <h3>Trao đổi</h3>
           <div
             className="ticket-history-controls"
@@ -451,6 +475,7 @@ export function RealTicketDetail({
         <section
           className="directory-panel directory-card"
           aria-label="Thao tác"
+          id="ticket-actions"
         >
           <h3>Thao tác</h3>
           {internal &&

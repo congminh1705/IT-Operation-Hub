@@ -61,7 +61,24 @@ export function RealAssistant({ user, id }: { user: UserView; id?: string }) {
               {id ? (
                 <ChatThread key={id} user={user} id={id} />
               ) : (
-                <NewConversation user={user} />
+                <>
+                  <nav
+                    className="assistant-shortcuts"
+                    aria-label="Lối tắt công việc"
+                  >
+                    <Link href="/tickets?scope=mine">Xem yêu cầu của tôi</Link>
+                    <Link href="/tickets/new">Tạo yêu cầu</Link>
+                    <Link href="/knowledge">Tìm hướng dẫn</Link>
+                    {user.role === "REQUESTER" ? (
+                      <Link href="/assets?scope=mine">Thiết bị của tôi</Link>
+                    ) : user.role === "TECHNICIAN" ? (
+                      <Link href="/work?scope=mine">Việc được giao</Link>
+                    ) : (
+                      <Link href="/reports">Xem báo cáo</Link>
+                    )}
+                  </nav>
+                  <NewConversation user={user} />
+                </>
               )}
             </section>
             <aside className="automation-panel assistant-context">
@@ -167,7 +184,21 @@ function NewConversation({ user }: { user: UserView }) {
     }
   }
   return (
-    <form onSubmit={submit}>
+    <form className="assistant-start" onSubmit={submit}>
+      <div className="assistant-welcome">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+        >
+          <path d="M14 5Q15 17 26 18Q15 19 14 30Q13 19 2 18Q13 17 14 5ZM25 2V12M20 7H30" />
+        </svg>
+        <h3>Tôi có thể giúp gì cho bạn?</h3>
+      </div>
       <fieldset disabled={busy || locked}>
         <label>
           Phạm vi
@@ -504,30 +535,40 @@ export function RealAssistantSettings({ user }: { user: UserView }) {
       />
       {(result.state.status === "success" ||
         result.state.status === "empty") && (
-        <section className="automation-panel">
-          <h2>Cấu hình trợ lý</h2>
-          <p>
-            {result.state.data.enabled ? "Đã bật" : "Đã tắt"} ·{" "}
-            {result.state.data.available ? "Khả dụng" : "Chưa khả dụng"}
-          </p>
-          <p>
-            {result.state.data.provider_configured
-              ? "Nhà cung cấp đã được xác minh"
-              : "Chưa xác minh nhà cung cấp; không thể nhận là trợ lý đang hoạt động."}
-          </p>
-          <Button
-            onClick={() =>
-              setSnapshot(
-                result.state.status === "success" ||
-                  result.state.status === "empty"
-                  ? result.state.data
-                  : null,
-              )
-            }
-          >
-            Thay đổi cấu hình
-          </Button>
-        </section>
+        <div className="assistant-settings">
+          <section className="automation-panel">
+            <h2>Cấu hình trợ lý</h2>
+            <p>
+              {result.state.data.enabled ? "Đã bật" : "Đã tắt"} ·{" "}
+              {result.state.data.available ? "Khả dụng" : "Chưa khả dụng"}
+            </p>
+            <p>
+              {result.state.data.provider_configured
+                ? "Nhà cung cấp đã được xác minh"
+                : "Chưa xác minh nhà cung cấp; không thể nhận là trợ lý đang hoạt động."}
+            </p>
+            <Button
+              onClick={() =>
+                setSnapshot(
+                  result.state.status === "success" ||
+                    result.state.status === "empty"
+                    ? result.state.data
+                    : null,
+                )
+              }
+            >
+              Thay đổi cấu hình
+            </Button>
+          </section>
+          <aside className="automation-panel">
+            <h2>Phạm vi truy xuất</h2>
+            <p>Trợ lý chỉ sử dụng nguồn mà người hỏi có quyền đọc.</p>
+            <p>
+              Bật trợ lý không thay đổi quyền truy cập ticket hoặc quyền phê
+              duyệt.
+            </p>
+          </aside>
+        </div>
       )}
       {snapshot && (
         <SettingsCommand

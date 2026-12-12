@@ -552,3 +552,54 @@
     min-height: 44px;
   }
 }
+
+.workspace-shell .workspace-main {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.workspace-main :where(h2) {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.workspace-main :where(h3) {
+  font-size: 15px;
+  font-weight: 650;
+}
+.workspace-main :where(th) {
+  color: #475b53;
+  background: #f6f8f7;
+  font-size: 13px;
+}
+.workspace-main :where(tbody tr:hover) {
+  background: #f4faf8;
+}
+.workspace-main :where(.automation-actions) {
+  align-items: center;
+}
+.workspace-main
+  :where(
+    .automation-panel,
+    .work-panel,
+    .workforce-panel,
+    .directory-panel,
+    .ticket-list-panel
+  ) {
+  box-shadow: 0 1px 3px #1c433908;
+}
+@media (min-width: 721px) {
+  .workspace-main
+    .automation
+    :is(input:not([type="radio"], [type="checkbox"]), select, textarea) {
+    font-size: 14px;
+  }
+  .workspace-main .automation-panel {
+    padding: 22px;
+  }
+}
+@media (prefers-reduced-transparency: no-preference) {
+  .workspace-topbar {
+    background: rgb(255 255 255 / 94%);
+    backdrop-filter: blur(16px);
+  }
+}
