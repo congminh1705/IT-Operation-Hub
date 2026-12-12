@@ -1,4 +1,5 @@
 "use client";
+import { MetricArt } from "@/components/layout/metric-art";
 import { useState } from "react";
 import { Feedback } from "@/components/feedback/feedback";
 import type { DemoPersona } from "@/lib/demo/fixtures";
@@ -62,9 +63,15 @@ export function WorkforceScreen({
         </p>
       </section>
       <dl className="workforce-metrics">
-        {metrics.map(([label, value, detail]) => (
-          <div key={label}>
-            <dt>{label}</dt>
+        {metrics.map(([label, value, detail], index) => (
+          <div className="metric-tile" key={label}>
+            <dt>
+              <MetricArt
+                index={index}
+                icon={index === 1 ? "clock" : "calendar"}
+              />
+              {label}
+            </dt>
             <dd>
               {value}
               <span>{detail}</span>

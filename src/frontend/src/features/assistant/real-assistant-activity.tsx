@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "@/components/layout/icon";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ import {
 } from "@/features/automation/real-automation-shared";
 
 export function RealAssistantActivity({ user }: { user: UserView }) {
+  const manager = user.role === "ADMIN" || user.role === "IT_MANAGER";
   const [page, setPage] = useState(1);
   const [run, setRun] = useState("");
   const [ticket, setTicket] = useState("");
@@ -30,11 +32,39 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
       id="assistant-activity-pane"
       aria-label="Hoạt động điều phối độc lập"
     >
-      <h2>Hoạt động điều phối</h2>
-      <p>
-        Đọc trạng thái nghiệp vụ theo quyền hiện tại; đóng hoặc xóa chat không
-        dừng automation.
-      </p>
+      <header className="automation-panel ai-status">
+        <h2>
+          <Icon name="clock" />
+          {user.role === "ADMIN" || user.role === "IT_MANAGER"
+            ? "Điều phối tự động"
+            : "Cập nhật tự động"}
+        </h2>
+        <p>
+          {manager
+            ? "Theo sự kiện và chính sách đã bật."
+            : "Theo dõi tiến độ trong phạm vi bạn được phép xem."}
+        </p>
+        {manager && (
+          <span className="automation-status">Tự động · theo chính sách</span>
+        )}
+        {(result.state.status === "success" ||
+          result.state.status === "empty") &&
+          ("approvals" in result.state.data ? (
+            <Link
+              href="/approvals"
+              className="automation-status ai-exception-count"
+              data-tone={result.state.data.approvals.total ? "waiting" : "done"}
+            >
+              {result.state.data.approvals.total
+                ? result.state.data.approvals.total + " ngoại lệ trong phạm vi"
+                : "Không có ngoại lệ trong phạm vi"}
+            </Link>
+          ) : (
+            <span className="automation-status">
+              Chỉ hiển thị việc đúng quyền
+            </span>
+          ))}
+      </header>
       <AutomationReadFeedback
         status={result.state.status}
         refresh={result.refresh}
@@ -72,8 +102,17 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
             </section>
           ) : (
             <>
-              <section className="automation-panel">
+              <section
+                hidden={
+                  "runs" in result.state.data &&
+                  result.state.data.tasks.total === 0
+                }
+                className="automation-panel ai-task-list"
+              >
                 <h3>Công việc được phép</h3>
+                {result.state.data.tasks.items.length === 0 && (
+                  <p>Chưa có công việc trên trang này.</p>
+                )}
                 <ul>
                   {result.state.data.tasks.items.map((t) => (
                     <li key={t.id}>
@@ -92,14 +131,18 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
               </section>
               {"runs" in result.state.data && (
                 <>
-                  <section className="automation-panel">
+                  <section className="automation-panel ai-run-list">
                     <h3>Lượt chạy nền</h3>
+                    {result.state.data.runs.items.length === 0 && (
+                      <p>Chưa có lượt chạy trên trang này.</p>
+                    )}
                     <ul>
                       {result.state.data.runs.items.map((r) => (
                         <li key={r.id}>
                           <Button
                             variant="secondary"
-                            onClick={() => setRun(r.id)}
+                            aria-expanded={run === r.id}
+                            onClick={() => setRun(run === r.id ? "" : r.id)}
                           >
                             Xem lượt chạy {r.id.slice(0, 8)}
                           </Button>
@@ -109,12 +152,13 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
                           >
                             {r.status}
                           </span>
+                          {run === r.id && <RunDetail user={user} id={run} />}
                         </li>
                       ))}
                     </ul>
                     <p>
-                      Processed là đã xử lý sự kiện; chỉ effect đã commit mới
-                      được nhận là thay đổi nghiệp vụ.
+                      Trạng thái Processed cho biết hệ thống đã xử lý sự kiện.
+                      Mở chi tiết để kiểm tra thay đổi đã được lưu hay chưa.
                     </p>
                     <AutomationPaging
                       page={page}
@@ -123,13 +167,21 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
                       onChange={setPage}
                     />
                   </section>
-                  <section className="automation-panel">
+                  <section
+                    hidden={result.state.data.approvals.total === 0}
+                    className="automation-panel ai-exceptions"
+                  >
                     <h3>Ngoại lệ cần đối chiếu</h3>
+                    {result.state.data.approvals.items.length === 0 && (
+                      <p>Chưa có ngoại lệ trên trang này.</p>
+                    )}
                     <ul>
                       {result.state.data.approvals.items.map((a) => (
                         <li key={a.id}>
+                          <strong>{a.impact}</strong>
+                          <p>{a.reason}</p>
                           <Link href={`/approvals?id=${a.id}`}>
-                            {a.decision_status} ? {a.execution_status} ·{" "}
+                            {a.decision_status} · {a.execution_status} ·{" "}
                             {a.id.slice(0, 8)}
                           </Link>
                         </li>
@@ -148,7 +200,12 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
           )}
         </div>
       )}
-      {run && <RunDetail key={run} user={user} id={run} />}
+      {manager && (
+        <Link className="ui-button" href="/automation/activity">
+          <Icon name="history" />
+          Xem lịch sử hoạt động
+        </Link>
+      )}
     </section>
   );
 }
@@ -159,7 +216,7 @@ function RunDetail({ user, id }: { user: UserView; id: string }) {
   );
   return (
     <section className="automation-panel">
-      <h3>Chi tiết thực thi</h3>
+      <h3>Chi tiết thực thi · {id.slice(0, 8)}</h3>
       <AutomationReadFeedback
         status={result.state.status}
         refresh={result.refresh}
@@ -168,7 +225,7 @@ function RunDetail({ user, id }: { user: UserView; id: string }) {
         result.state.status === "empty") && (
         <>
           <ol className="automation-stepper" aria-label="Các bước điều phối">
-            {result.state.data.steps.map((step, index, steps) => (
+            {result.state.data.steps.map((step) => (
               <li
                 key={step.key}
                 data-stage={
@@ -206,9 +263,6 @@ function RunDetail({ user, id }: { user: UserView; id: string }) {
                     }[step.state]
                   }
                 </p>
-                {index < steps.length - 1 && (
-                  <span aria-hidden="true">→</span>
-                )}
               </li>
             ))}
           </ol>

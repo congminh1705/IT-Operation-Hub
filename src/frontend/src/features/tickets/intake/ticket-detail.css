@@ -190,3 +190,84 @@
 .ticket-sla-breach {
   color: #992c43;
 }
+
+.ticket-reply form > label:has(.ticket-reply-input) {
+  width: 100%;
+}
+.ticket-reply-input {
+  margin-block-start: 6px;
+}
+.ticket-detail-badges[data-status] {
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #edf1f5;
+  color: #34445c;
+  font-weight: 600;
+  font-size: 13px;
+}
+.ticket-detail-badges:is([data-status="Open"], [data-status="In Progress"]) {
+  background: #e9f1ff;
+  color: #174f8b;
+}
+.ticket-detail-badges[data-status="Pending"] {
+  background: #fff4db;
+  color: #82540b;
+}
+.ticket-detail-badges:is([data-status="Resolved"], [data-status="Closed"]) {
+  background: #e6f4ec;
+  color: #166534;
+}
+
+.ticket-detail-grid aside.ticket-detail-stack .directory-card > form {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.ticket-detail-grid aside.ticket-detail-stack .directory-card > form + form {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #dde5e1;
+}
+.ticket-detail-grid aside.ticket-detail-stack form label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.ticket-detail-grid
+  aside.ticket-detail-stack
+  form
+  :is(input:not([type="checkbox"], [type="radio"], [type="file"]), select) {
+  min-width: 0;
+  width: 100%;
+  padding: 8px 12px;
+  min-height: 44px;
+  border: 1px solid #baccc5;
+  border-radius: 8px;
+  background: white;
+}
+
+#ticket-actions,
+#ticket-reply {
+  scroll-margin-top: 88px;
+}
+.plan-dependencies {
+  list-style: decimal;
+  padding-inline-start: 24px;
+}
+.plan-dependencies li {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-block: 12px;
+  background: #f7faf8;
+}
+.plan-dependencies li::marker {
+  color: var(--primary-hover);
+  font-weight: 650;
+}
+.plan-dependencies p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}

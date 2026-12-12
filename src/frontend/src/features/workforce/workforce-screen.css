@@ -4,8 +4,7 @@
   min-width: 0;
 }
 .workforce-notice,
-.workforce-panel,
-.workforce-metrics > div {
+.workforce-panel {
   padding: 16px;
   border: 1px solid #d4e2dc;
   border-radius: 12px;
@@ -28,40 +27,22 @@
   margin: 0;
 }
 .workforce-metrics > div {
-  --metric-ink: #805508;
-  --metric-border: #dfb758;
-  --metric-tint: #fff9e9;
-  border-color: var(--metric-border);
-  border-top-width: 3px;
-  background: linear-gradient(var(--metric-tint), white);
-}
-.workforce-metrics > div:nth-child(2) {
-  --metric-ink: #9a430e;
-  --metric-border: #e5a773;
-  --metric-tint: #fff5ed;
-}
-.workforce-metrics > div:nth-child(3) {
-  --metric-ink: #184a85;
-  --metric-border: #8bb8f0;
-  --metric-tint: #edf5ff;
-}
-.workforce-metrics > div:nth-child(4) {
-  --metric-ink: #90304e;
-  --metric-border: #eaa0bc;
-  --metric-tint: #fff1f6;
+  padding: 16px 18px;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 .workforce-metrics dt {
-  font-weight: 650;
+  font-weight: 600;
 }
 .workforce-metrics dd {
-  margin: 8px 0;
-  color: var(--metric-ink);
+  margin: auto 0 0;
   font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
   font-weight: 650;
-}
-.workforce-metrics p {
-  margin: 0;
-  color: #52645d;
+  font-variant-numeric: tabular-nums;
 }
 .workforce-table {
   overflow: auto;
@@ -97,8 +78,9 @@
   display: block;
   margin-top: 8px;
   font-size: 0.875rem;
-  font-weight: 400;
-  color: #52645d;
+  font-weight: 450;
+  letter-spacing: normal;
+  color: inherit;
 }
 
 .workforce-panel h2 {
@@ -150,4 +132,22 @@
 }
 .workforce-editor button {
   justify-self: start;
+}
+
+.calendar-days {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.calendar-days > li {
+  padding: 14px 4px;
+  border-top: 1px solid #dde5e1;
+}
+.calendar-days time {
+  font-weight: 650;
+}
+.workforce-panel > label {
+  display: grid;
+  gap: 6px;
+  max-width: 360px;
 }

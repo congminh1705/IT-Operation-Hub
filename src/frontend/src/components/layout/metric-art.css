@@ -1,0 +1,57 @@
+.metric-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  color: white;
+  min-width: 0;
+  background: linear-gradient(112deg, #07594f, #088574);
+}
+.metric-tile:nth-child(4n + 2) {
+  background: linear-gradient(110deg, #293e81, #4567bc);
+}
+.metric-tile:nth-child(4n + 3) {
+  background: linear-gradient(110deg, #493387, #8253b7);
+}
+.metric-tile:nth-child(4n) {
+  background: linear-gradient(110deg, #883a25, #bd5527);
+}
+.metric-motif {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, black 98%);
+}
+
+.metric-art {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  color: white;
+  pointer-events: none;
+}
+.metric-art .shell-icon {
+  width: 22px;
+  height: 22px;
+  flex-basis: 22px;
+}
+.metric-art .metric-motif {
+  opacity: 0.7;
+  max-height: 132px;
+}
+.metric-tile:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .report-kpi .metric-art .shell-icon:last-child {
+    transition: transform 180ms var(--ease-ui-out);
+  }
+  .report-kpi:is(:hover, :focus-within) .metric-art .shell-icon:last-child {
+    transform: translateX(4px);
+  }
+}

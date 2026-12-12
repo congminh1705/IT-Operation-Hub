@@ -87,53 +87,57 @@ function NativeAssetList({ user, own }: { user: UserView; own: boolean }) {
   return (
     <div className="automation assets">
       <section className="automation-panel">
-        <h2>
-          {own
-            ? "Thiết bị đang được cấp cho bạn"
-            : manager
-              ? "Danh mục tài sản"
-              : "Thiết bị hỗ trợ"}
-        </h2>
-        <div className="automation-actions">
-          <Link
-            className="ui-button"
-            href={`/assets?scope=${own ? "work" : "mine"}`}
-          >
-            {own ? "Danh mục được phép xem" : "Thiết bị của tôi"}
-          </Link>
-          {manager && (
-            <Button onClick={() => setCreate(!create)}>Thêm tài sản</Button>
-          )}
+        <header className="asset-toolbar">
+          <h2>
+            {own
+              ? "Thiết bị đang được cấp cho bạn"
+              : manager
+                ? "Danh mục tài sản"
+                : "Thiết bị hỗ trợ"}
+          </h2>
+          <div className="automation-actions">
+            <Link
+              className="ui-button"
+              href={`/assets?scope=${own ? "work" : "mine"}`}
+            >
+              {own ? "Danh mục được phép xem" : "Thiết bị của tôi"}
+            </Link>
+            {manager && (
+              <Button onClick={() => setCreate(!create)}>Thêm tài sản</Button>
+            )}
+          </div>
+        </header>
+        <div className="asset-filters asset-search">
+          <label>
+            Tìm tài sản
+            <input
+              value={query}
+              maxLength={100}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setPage(1);
+              }}
+              placeholder="Mã, loại hoặc serial trong phạm vi được phép"
+            />
+          </label>
+          <label>
+            Trạng thái tài sản
+            <select
+              value={assetState}
+              onChange={(e) => {
+                setAssetState(e.target.value);
+                setPage(1);
+              }}
+            >
+              <option value="">Tất cả trạng thái</option>
+              {Object.entries(assetLabels).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
-        <label className="asset-filters">
-          Tìm tài sản
-          <input
-            value={query}
-            maxLength={100}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setPage(1);
-            }}
-            placeholder="Mã, loại hoặc serial trong phạm vi được phép"
-          />
-        </label>
-        <label>
-          Trạng thái tài sản
-          <select
-            value={assetState}
-            onChange={(e) => {
-              setAssetState(e.target.value);
-              setPage(1);
-            }}
-          >
-            <option value="">Tất cả trạng thái</option>
-            {Object.entries(assetLabels).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
         <AutomationReadFeedback status={state.status} refresh={refresh} />
         {(state.status === "success" || state.status === "empty") && (
           <>

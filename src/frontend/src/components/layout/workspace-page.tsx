@@ -16,7 +16,31 @@ export type WorkspaceSearch = Record<string, string | string[] | undefined>;
 const first = (value: string | string[] | undefined) =>
   Array.isArray(value) ? value[0] : value;
 
-/** Honest route stubs: no domain reads/writes, auth redirect or role-query elevation. */
+const descriptions: Record<string, string> = {
+  "/dashboard": "Theo dõi công việc và những yêu cầu cần chú ý.",
+  "/tickets": "Theo dõi trạng thái, ưu tiên và thời hạn xử lý.",
+  "/tickets/new": "Mô tả vấn đề và bổ sung thông tin để IT hỗ trợ.",
+  "/work": "Theo dõi tiến độ, phụ thuộc và kết quả công việc.",
+  "/workforce": "Kiểm tra lịch làm việc và khả năng tiếp nhận.",
+  "/assistant": "Trợ lý hỗ trợ công việc và tra cứu kiến thức.",
+  "/approvals": "Xem xét các đề xuất cần quyết định.",
+  "/automation/policies": "Quản lý quy trình và phạm vi tự động hóa.",
+  "/knowledge": "Tra cứu hướng dẫn và các bài viết đã công bố.",
+  "/assets": "Theo dõi thiết bị và lịch sử sử dụng.",
+  "/reports": "Phân tích khối lượng công việc và thời hạn xử lý.",
+  "/notifications": "Theo dõi các cập nhật liên quan đến bạn.",
+  "/audit": "Tra cứu hoạt động theo thời gian và đối tượng.",
+  "/admin/users": "Quản lý tài khoản và quyền truy cập.",
+  "/admin/departments": "Quản lý các phòng ban trong tổ chức.",
+  "/admin/teams": "Quản lý nhóm hỗ trợ và thành viên.",
+  "/admin/categories": "Phân loại yêu cầu hỗ trợ.",
+  "/admin/sla": "Thiết lập thời hạn phản hồi và giải quyết theo ưu tiên.",
+  "/admin/assistant": "Kiểm soát phạm vi hoạt động của trợ lý AI.",
+  "/profile/security": "Cập nhật mật khẩu bảo vệ tài khoản.",
+  "/automation/activity": "Theo dõi đề xuất và kết quả thực thi.",
+  "/admin/users/new": "Xác minh thông tin trước khi cấp quyền truy cập.",
+  "/profile": "Thông tin cá nhân và bảo mật tài khoản.",
+};
 export function WorkspacePage({
   persona,
   pathname,
@@ -48,6 +72,7 @@ export function WorkspacePage({
     "Không có quyền truy cập";
   const query = (first(search.q) ?? "").trim().slice(0, 180);
   const allowed = canOpenDestination(persona, pathname);
+  const ai = allowed && !!content && pathname === "/assistant" && !prefix;
   return (
     <WorkspaceShell
       persona={persona}
@@ -56,12 +81,28 @@ export function WorkspacePage({
       query={query}
       prefix={prefix}
     >
-      <p className="workspace-breadcrumb">
-        Không gian làm việc <span aria-hidden="true">/</span> {label}
-      </p>
-      <div className="workspace-heading">
-        <h1>{content && pathname === "/profile" ? "Hồ sơ cá nhân" : label}</h1>
-        <p>Bố cục làm việc theo quyền của bạn.</p>
+      {!ai && (
+        <p className="workspace-breadcrumb">
+          Không gian làm việc <span aria-hidden="true">/</span> {label}
+        </p>
+      )}
+      <div className={ai ? "ai-page-title" : "workspace-heading"}>
+        <h1>
+          {ai
+            ? "Không gian AI"
+            : content && pathname === "/profile"
+              ? "Hồ sơ cá nhân"
+              : label}
+        </h1>
+        {ai ? (
+          <p>
+            {persona.user.role === "ADMIN" || persona.user.role === "IT_MANAGER"
+              ? "Trợ lý hỗ trợ công việc · điều phối chạy nền theo chính sách"
+              : "Nhờ trợ lý thực hiện việc của bạn · theo dõi tiến độ bên cạnh"}
+          </p>
+        ) : (
+          allowed && descriptions[pathname] && <p>{descriptions[pathname]}</p>
+        )}
       </div>
       {allowed ? (
         (content ?? (
@@ -87,8 +128,11 @@ export function WorkspacePage({
           </div>
         ))
       ) : (
-        <div className="shell-pending">
+        <div className="shell-pending workspace-recovery">
           <Feedback kind="forbidden" />
+          <Link className="ui-button" href={`${prefix}/dashboard`}>
+            Về tổng quan
+          </Link>
         </div>
       )}
     </WorkspaceShell>

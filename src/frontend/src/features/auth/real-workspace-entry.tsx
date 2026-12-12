@@ -1,5 +1,6 @@
 "use client";
 
+import { MissingWorkspace } from "@/components/layout/missing-workspace";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { RealAdmin } from "@/features/administration/real-admin";
@@ -102,13 +103,9 @@ export function RealWorkspaceEntry({
     return <p role="status">Đang kiểm tra phiên đăng nhập…</p>;
   if (!isKnownDestination(pathname))
     return (
-      <Feedback
-        kind="empty"
-        title="Không tìm thấy nội dung"
-        action={{
-          label: "Về tổng quan",
-          onClick: () => router.replace("/dashboard"),
-        }}
+      <MissingWorkspace
+        persona={workspaceIdentity(state.user)}
+        pathname={pathname}
       />
     );
 
@@ -340,6 +337,12 @@ export function RealWorkspaceEntry({
             "/admin/sla",
           ].includes(pathname) && canOpenDestination(persona, pathname) ? (
           <RealAdmin
+            departmentId={
+              pathname === "/admin/departments" &&
+              typeof search.department_id === "string"
+                ? search.department_id
+                : undefined
+            }
             key={JSON.stringify([
               state.user.id,
               state.user.role,

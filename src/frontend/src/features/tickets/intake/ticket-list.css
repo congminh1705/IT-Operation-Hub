@@ -196,3 +196,37 @@
     align-self: end;
   }
 }
+
+.ticket-list-table .ticket-state[data-status] {
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ticket-state:is([data-status="Open"], [data-status="In Progress"]) {
+  background: #e9f1ff;
+  color: #174f8b;
+}
+.ticket-state[data-status="Pending"] {
+  background: #fff4db;
+  color: #82540b;
+}
+.ticket-state:is([data-status="Resolved"], [data-status="Closed"]) {
+  background: #e6f4ec;
+  color: #166534;
+}
+.queue-priority {
+  background: #edf1f5;
+  color: #34445c;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+.queue-sla[data-risk="late"] {
+  color: #a32643;
+  font-weight: 600;
+}
+.queue-sla[data-risk="risk"] {
+  color: #8c4809;
+  font-weight: 600;
+}

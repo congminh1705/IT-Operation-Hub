@@ -310,6 +310,8 @@
   min-width: 0;
   flex: 1;
   padding: 28px 32px;
+  --workspace-shadow: 0 3px 8px #16392f06;
+  background: linear-gradient(155deg, #e8f5f0 0, transparent 360px) no-repeat;
 }
 @media (prefers-reduced-motion: no-preference) {
   .shell-account-popover[data-pointer-open]:not([hidden]) {
@@ -336,7 +338,18 @@
 .workspace-heading {
   margin-bottom: 20px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #dde5e1;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.workspace-heading::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--primary), #4ebda4);
 }
 .workspace-heading h1 {
   margin: 0 0 8px;
@@ -550,5 +563,113 @@
   }
   .shell-profile-link {
     min-height: 44px;
+  }
+}
+
+.workspace-shell .workspace-main {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.workspace-main :where(h2) {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.workspace-main :where(h3) {
+  font-size: 15px;
+  font-weight: 650;
+}
+.workspace-main :where(th) {
+  color: #475b53;
+  background: #f6f8f7;
+  font-size: 13px;
+}
+.workspace-main :where(tbody tr:hover) {
+  background: #f4faf8;
+}
+.workspace-main :where(.automation-actions) {
+  align-items: center;
+}
+.workspace-main
+  :where(
+    .automation-panel,
+    .work-panel,
+    .workforce-panel,
+    .directory-panel,
+    .ticket-list-panel,
+    .directory-card,
+    .profile-panel,
+    .work-card,
+    .report-kpi,
+    .workforce-metrics > div
+  ) {
+  box-shadow: var(--workspace-shadow);
+  border-radius: var(--radius-panel);
+}
+.workspace-main
+  :is(
+    .directory-table,
+    .ticket-list-table,
+    .asset-table,
+    .audit-table,
+    .report-table,
+    .work-table
+  ) {
+  font-variant-numeric: tabular-nums;
+}
+.workspace-main
+  :is(
+    .directory-table,
+    .ticket-list-table,
+    .asset-table,
+    .audit-table,
+    .report-table,
+    .work-table
+  )
+  thead
+  th {
+  background: #eff6f3;
+  color: #39594e;
+  font-weight: 600;
+}
+.workspace-main
+  :is(
+    .directory-panel,
+    .ticket-list-panel,
+    .automation-panel,
+    .work-panel,
+    .profile-panel,
+    .workforce-panel
+  ) {
+  border-color: var(--line);
+  border-radius: var(--radius-panel);
+}
+.workspace-main
+  :is(
+    .directory-head,
+    .ticket-list-header,
+    .automation-panel,
+    .work-panel,
+    .workforce-panel,
+    .profile-panel
+  )
+  h2 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@media (min-width: 721px) {
+  .workspace-main
+    .automation
+    :is(input:not([type="radio"], [type="checkbox"]), select, textarea) {
+    font-size: 14px;
+  }
+  .workspace-main .automation-panel {
+    padding: 22px;
+  }
+}
+@media (prefers-reduced-transparency: no-preference) {
+  .workspace-topbar {
+    background: rgb(255 255 255 / 94%);
+    backdrop-filter: blur(16px);
   }
 }

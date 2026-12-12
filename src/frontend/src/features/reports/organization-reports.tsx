@@ -1,4 +1,5 @@
 "use client";
+import { MetricArt } from "@/components/layout/metric-art";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -64,13 +65,18 @@ export function OrganizationReports({
   }
   const kpis = (items: readonly OrganizationTicketMetric[]) => (
     <div className="report-kpis">
-      {items.map((id) => (
+      {items.map((id, index) => (
         <Link
-          className="report-kpi"
+          className="report-kpi metric-tile"
           data-metric={id}
           href={metricTicketHref(id, filters)}
           key={id}
         >
+          <MetricArt
+            linked
+            index={index}
+            icon={id === "MET08" ? "clock" : "chart"}
+          />
           <span>{labels[id]}</span>
           <strong>
             {id === "MET08"

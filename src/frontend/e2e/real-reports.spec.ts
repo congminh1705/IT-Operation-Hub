@@ -63,6 +63,17 @@ test("native dashboard report populations, empty mean, shared ledger and report 
   await expect(
     admin.getByRole("heading", { name: "Nhịp vận hành hôm nay", exact: true }),
   ).toBeVisible();
+  const city = admin.getByRole("region", { name: "Không gian điều phối" });
+  await expect(city).toBeVisible();
+  await city.getByRole("button", { name: "Nhiệm vụ" }).click();
+  await expect(city.locator(".ops-map a").first()).toHaveAttribute(
+    "href",
+    /metric=MET16/,
+  );
+  await expect(admin.locator(".ops-capacity")).toContainText(
+    "Khả năng tiếp nhận",
+  );
+  await expect(admin).toHaveURL(/\/dashboard$/);
   const native = await (
     await admin.request.get("/api/v1/reports?metric_id=MET01")
   ).json();

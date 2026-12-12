@@ -375,7 +375,7 @@ export function RealAutomationPolicies({ user }: { user: UserView }) {
     return () => controller.abort();
   }, [user.id, user.role, user.version]);
   return (
-    <div className="automation">
+    <div className="automation policy-overview">
       <section className="automation-notice">
         <strong>Quyền tự động hóa theo chính sách đã cấp</strong>
         <p>
@@ -493,8 +493,8 @@ export function RealAutomationPolicies({ user }: { user: UserView }) {
           <summary>Tạo chính sách tự động hóa</summary>
           <p>
             Danh sách quy trình chọn bên dưới thuộc trang phiên bản đang xem ở
-            phía trên. Chính sách mới mặc định tắt; cần bật bằng một thao tác
-            xác nhận riêng.
+            trong mục Quy trình và phiên bản. Chính sách mới mặc định tắt; cần
+            bật bằng một thao tác xác nhận riêng.
           </p>
           <PolicyForm
             teams={teams}

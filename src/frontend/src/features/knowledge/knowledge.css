@@ -65,3 +65,72 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.knowledge-search {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 20px;
+}
+.knowledge-search label {
+  display: grid;
+  gap: 5px;
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+.knowledge-search input {
+  width: 100%;
+}
+.knowledge-catalog .knowledge-list li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 18px 8px;
+}
+.knowledge-catalog .knowledge-list li:hover {
+  background: #f6faf8;
+}
+.knowledge-catalog .knowledge-list a {
+  flex: 1 1 15rem;
+  color: #25332f;
+  font-weight: 650;
+  text-decoration: none;
+}
+.knowledge-catalog .knowledge-list a:hover {
+  color: #087f78;
+  text-decoration: underline;
+}
+.knowledge-catalog .knowledge-list p {
+  font-size: 13px;
+  color: #5b6b65;
+  margin: 0;
+}
+
+.knowledge form > fieldset {
+  display: grid;
+  gap: 16px;
+  border: 0;
+  margin: 16px 0;
+  padding: 0;
+  min-width: 0;
+}
+.knowledge form > fieldset > label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.knowledge form textarea[name="content"] {
+  min-height: 14rem;
+  line-height: 1.65;
+}
+.knowledge > a.ui-button {
+  justify-self: start;
+}
+.knowledge nav[aria-label="Phiên bản bài viết"] {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}

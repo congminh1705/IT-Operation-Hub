@@ -1,5 +1,7 @@
 "use client";
 
+import { useAdminRead as useRead } from "./use-admin-read";
+import { DepartmentOverview } from "./department-overview";
 import Link from "next/link";
 import { useOptionalRealSession } from "@/features/auth/real-session";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -55,27 +57,6 @@ function outcomeText(result: AdminOutcome<unknown>) {
   if (result.kind === "forbidden")
     return "Bạn không có quyền thực hiện thao tác này.";
   return "Chưa xác nhận được kết quả. Kiểm tra trạng thái trên máy chủ trước khi gửi lại.";
-}
-
-function useRead<T>(path?: AdminPath) {
-  const admin = useOptionalRealSession()!.admin;
-  const [result, setResult] = useState<{
-    path: AdminPath;
-    outcome: AdminOutcome<T>;
-  }>();
-  const [revision, setRevision] = useState(0);
-  useEffect(() => {
-    if (!path) return;
-    const controller = new AbortController();
-    void admin<T>(path, { signal: controller.signal }).then((result) => {
-      if (!controller.signal.aborted) setResult({ path, outcome: result });
-    });
-    return () => controller.abort();
-  }, [admin, path, revision]);
-  return {
-    state: result && result.path === path ? result.outcome : undefined,
-    reload: () => setRevision((previous) => previous + 1),
-  };
 }
 
 function useCollection<T>(resource?: AdminPath) {
@@ -269,45 +250,57 @@ function UserCreate() {
   return (
     <Loaded {...read}>
       {({ items }) => (
-        <Form
-          title="Tạo người dùng"
-          path={users}
-          method="POST"
-          onSaved={() => undefined}
-          body={(data) => ({
-            email: value(data, "email"),
-            display_name: value(data, "display_name"),
-            department_id: value(data, "department_id"),
-            role: value(data, "role"),
-            verification_id: value(data, "verification_id"),
-            initial_password: data.get("initial_password"),
-          })}
-        >
-          <label>
-            Họ và tên <input name="display_name" required maxLength={120} />
-          </label>
-          <label>
-            Email công việc{" "}
-            <input name="email" type="email" required maxLength={254} />
-          </label>
-          <DepartmentSelect rows={items} />
-          <RoleSelect />
-          <label>
-            Mã xác minh D-29 <input name="verification_id" required />
-          </label>
-          <label>
-            Mật khẩu tạm thời{" "}
-            <input
-              name="initial_password"
-              type="password"
-              autoComplete="new-password"
-              required
-              minLength={15}
-              maxLength={128}
-            />
-          </label>
-          <Link href="/admin/users">Về danh sách người dùng</Link>
-        </Form>
+        <div className="directory-grid">
+          <Form
+            title="Tạo người dùng"
+            path={users}
+            method="POST"
+            onSaved={() => undefined}
+            body={(data) => ({
+              email: value(data, "email"),
+              display_name: value(data, "display_name"),
+              department_id: value(data, "department_id"),
+              role: value(data, "role"),
+              verification_id: value(data, "verification_id"),
+              initial_password: data.get("initial_password"),
+            })}
+          >
+            <label>
+              Họ và tên <input name="display_name" required maxLength={120} />
+            </label>
+            <label>
+              Email công việc{" "}
+              <input name="email" type="email" required maxLength={254} />
+            </label>
+            <div className="admin-pair">
+              <DepartmentSelect rows={items} />
+              <RoleSelect />
+            </div>
+            <label>
+              Mã xác minh D-29 <input name="verification_id" required />
+            </label>
+            <label>
+              Mật khẩu tạm thời{" "}
+              <input
+                name="initial_password"
+                type="password"
+                autoComplete="new-password"
+                required
+                minLength={15}
+                maxLength={128}
+              />
+            </label>
+            <Link href="/admin/users">Về danh sách người dùng</Link>
+          </Form>
+          <aside className="directory-panel admin-guide">
+            <h2>Nguyên tắc bàn giao</h2>
+            <p>
+              Kiểm tra email, phòng ban và vai trò theo yêu cầu đã được xác
+              minh.
+            </p>
+            <p>Bàn giao mật khẩu tạm thời qua kênh riêng đã được duyệt.</p>
+          </aside>
+        </div>
       )}
     </Loaded>
   );
@@ -471,6 +464,8 @@ function UserChange({
 }
 
 function Users() {
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState("all");
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState("");
   const read = useRead<Page<Account>>(`${users}?page=${page}&page_size=100`);
@@ -480,6 +475,15 @@ function Users() {
     <Loaded {...read}>
       {({ items, total, page_size }) => {
         const account = items.find((row) => row.id === selected);
+        const visible = items.filter(
+          (row) =>
+            (active === "all" || String(row.active) === active) &&
+            [row.email, row.display_name, roleLabels[row.role]].some((value) =>
+              value
+                .toLocaleLowerCase("vi")
+                .includes(query.trim().toLocaleLowerCase("vi")),
+            ),
+        );
         return (
           <section className="directory-panel">
             <header className="directory-head">
@@ -492,6 +496,31 @@ function Users() {
                 Tạo người dùng
               </Link>
             </header>
+            <div className="directory-search">
+              <label>
+                Tìm người dùng{total > page_size ? " trên trang này" : ""}
+                <input
+                  type="search"
+                  value={query}
+                  placeholder="Tên, email hoặc vai trò…"
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+              </label>
+              <label>
+                Trạng thái
+                <select
+                  value={active}
+                  onChange={(e) => setActive(e.target.value)}
+                >
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="true">Hoạt động</option>
+                  <option value="false">Đã khóa</option>
+                </select>
+              </label>
+            </div>
+            {!visible.length && (
+              <p role="status">Không tìm thấy người dùng trên trang này.</p>
+            )}
             <div className="directory-table user-directory">
               <table>
                 <thead>
@@ -503,7 +532,7 @@ function Users() {
                   </tr>
                 </thead>
                 <tbody>
-                  {items.map((row) => (
+                  {visible.map((row) => (
                     <tr key={row.id}>
                       <th scope="row">
                         {row.display_name}
@@ -820,142 +849,187 @@ function Membership({
 }
 
 function Catalog({
+  initialId = "",
   resource,
   label,
 }: {
+  initialId?: string;
   resource: "departments" | "categories" | "teams";
   label: string;
 }) {
   const path = `/api/v1/${resource}` as const;
   const read = useCollection<NamedRecord>(path);
-  const [selected, setSelected] = useState("");
+  const department = resource === "departments";
+  const people = useCollection<Account>(department ? users : undefined);
+  const accounts =
+    people.state?.kind === "success" ? people.state.data.items : undefined;
+  const counts = new Map<string, number>();
+  for (const person of accounts ?? []) {
+    if (person.department_id)
+      counts.set(
+        person.department_id,
+        (counts.get(person.department_id) ?? 0) + 1,
+      );
+  }
+  const [selected, setSelected] = useState(initialId);
   return (
     <Loaded {...read}>
       {({ items }) => {
         const row = items.find((item) => item.id === selected);
         return (
-          <div className="directory-grid">
-            <section className="directory-panel">
-              <header className="directory-head">
-                <h2>{label}</h2>
-              </header>
-              <div className="directory-table catalog-table">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Tên</th>
-                      <th scope="col">Trạng thái</th>
-                      <th scope="col">Thao tác</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {items.map((item) => (
-                      <tr key={item.id}>
-                        <td>{item.name}</td>
-                        <td>{item.active ? "Hoạt động" : "Đã ngừng"}</td>
-                        <td>
-                          <Button
-                            variant="secondary"
-                            onClick={() => setSelected(item.id)}
-                          >
-                            Chỉnh sửa
-                          </Button>
-                        </td>
+          <>
+            {department && (
+              <DepartmentOverview
+                departments={items}
+                accounts={accounts}
+                failed={!!people.state && people.state.kind !== "success"}
+                retry={people.reload}
+              />
+            )}
+            <div
+              className={
+                department
+                  ? "directory-grid department-directory"
+                  : "directory-grid"
+              }
+            >
+              <section className="directory-panel">
+                <header className="directory-head">
+                  <h2>{department ? "Danh sách phòng ban" : label}</h2>
+                </header>
+                <div className="directory-table catalog-table">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Tên</th>
+                        {department && <th scope="col">Tài khoản</th>}
+                        <th scope="col">Trạng thái</th>
+                        <th scope="col">Thao tác</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-            <div>
-              <Form
-                title="Tạo mới"
-                path={path}
-                method="POST"
-                onSaved={read.reload}
-                body={(data) => ({ name: value(data, "name"), active: true })}
-              >
-                <label>
-                  Tên <input name="name" required maxLength={120} />
-                </label>
-              </Form>
-              {row && (
+                    </thead>
+                    <tbody>
+                      {items.map((item) => (
+                        <tr key={item.id}>
+                          <td data-label="Tên">{item.name}</td>
+                          {department && (
+                            <td data-label="Tài khoản">
+                              {accounts ? (counts.get(item.id) ?? 0) : "—"}
+                            </td>
+                          )}
+                          <td data-label="Trạng thái">
+                            <span
+                              className={
+                                department ? "directory-status" : undefined
+                              }
+                              data-active={item.active}
+                            >
+                              {item.active ? "Hoạt động" : "Đã ngừng"}
+                            </span>
+                          </td>
+                          <td data-label="Thao tác">
+                            <Button
+                              variant="secondary"
+                              onClick={() => setSelected(item.id)}
+                            >
+                              Chỉnh sửa
+                            </Button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <div>
                 <Form
-                  key={row.id}
-                  title={row.name}
-                  path={`${path}/${row.id}`}
-                  method="PATCH"
+                  title={department ? "Thêm phòng ban" : "Tạo mới"}
+                  path={path}
+                  method="POST"
                   onSaved={read.reload}
-                  body={(data) => ({
-                    expectedVersion: row.version,
-                    name: value(data, "name"),
-                    active:
-                      resource === "teams" && row.active
-                        ? true
-                        : value(data, "active") === "yes",
-                    reason: value(data, "reason"),
-                    ...(resource === "teams"
-                      ? { intake: data.has("intake") }
-                      : {}),
-                  })}
+                  body={(data) => ({ name: value(data, "name"), active: true })}
                 >
                   <label>
-                    Tên{" "}
-                    <input
-                      name="name"
-                      defaultValue={row.name}
-                      required
-                      maxLength={120}
-                    />
+                    Tên <input name="name" required maxLength={120} />
                   </label>
-                  <label>
-                    Trạng thái{" "}
-                    <select
-                      name="active"
-                      disabled={resource === "teams" && row.active}
-                      defaultValue={row.active ? "yes" : "no"}
-                    >
-                      <option value="yes">Hoạt động</option>
-                      <option value="no">Ngừng</option>
-                    </select>
-                  </label>
-                  {resource === "teams" && (
-                    <label>
-                      <input
-                        name="intake"
-                        type="checkbox"
-                        defaultChecked={row.intake}
-                      />{" "}
-                      Nhóm tiếp nhận
-                    </label>
-                  )}
-                  <Reason />
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    onClick={read.reload}
-                  >
-                    Tải phiên bản mới nhất
-                  </Button>
                 </Form>
-              )}
-              {row?.active && resource === "teams" && (
-                <TeamRetirement
-                  key={`retire-${row.id}`}
-                  team={row}
-                  teams={items}
-                  reload={read.reload}
-                />
-              )}
-              {row?.active && resource === "teams" && (
-                <Membership
-                  key={`members-${row.id}`}
-                  team={row}
-                  reload={read.reload}
-                />
-              )}
+                {row && (
+                  <Form
+                    key={row.id}
+                    title={row.name}
+                    path={`${path}/${row.id}`}
+                    method="PATCH"
+                    onSaved={read.reload}
+                    body={(data) => ({
+                      expectedVersion: row.version,
+                      name: value(data, "name"),
+                      active:
+                        resource === "teams" && row.active
+                          ? true
+                          : value(data, "active") === "yes",
+                      reason: value(data, "reason"),
+                      ...(resource === "teams"
+                        ? { intake: data.has("intake") }
+                        : {}),
+                    })}
+                  >
+                    <label>
+                      Tên{" "}
+                      <input
+                        name="name"
+                        defaultValue={row.name}
+                        required
+                        maxLength={120}
+                      />
+                    </label>
+                    <label>
+                      Trạng thái{" "}
+                      <select
+                        name="active"
+                        disabled={resource === "teams" && row.active}
+                        defaultValue={row.active ? "yes" : "no"}
+                      >
+                        <option value="yes">Hoạt động</option>
+                        <option value="no">Ngừng</option>
+                      </select>
+                    </label>
+                    {resource === "teams" && (
+                      <label>
+                        <input
+                          name="intake"
+                          type="checkbox"
+                          defaultChecked={row.intake}
+                        />{" "}
+                        Nhóm tiếp nhận
+                      </label>
+                    )}
+                    <Reason />
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      onClick={read.reload}
+                    >
+                      Tải phiên bản mới nhất
+                    </Button>
+                  </Form>
+                )}
+                {row?.active && resource === "teams" && (
+                  <TeamRetirement
+                    key={`retire-${row.id}`}
+                    team={row}
+                    teams={items}
+                    reload={read.reload}
+                  />
+                )}
+                {row?.active && resource === "teams" && (
+                  <Membership
+                    key={`members-${row.id}`}
+                    team={row}
+                    reload={read.reload}
+                  />
+                )}
+              </div>
             </div>
-          </div>
+          </>
         );
       }}
     </Loaded>
@@ -968,68 +1042,103 @@ function Sla() {
   return (
     <Loaded {...read}>
       {(policy) => (
-        <Form
-          title="Chính sách SLA"
-          path={path}
-          method="PATCH"
-          onSaved={read.reload}
-          body={(data) => ({
-            expectedVersion: policy.version,
-            reason: value(data, "reason"),
-            priority_budgets: Object.fromEntries(
-              priorities.map((priority) => [
-                priority,
-                {
-                  response_seconds: Number(data.get(`${priority}-response`)),
-                  resolution_seconds: Number(
-                    data.get(`${priority}-resolution`),
-                  ),
-                },
-              ]),
-            ),
-          })}
-        >
-          <p>Phiên bản {policy.version}</p>
-          {priorities.map((priority) => (
-            <fieldset key={priority}>
-              <legend>{priority}</legend>
-              <label>
-                Phản hồi (giây){" "}
-                <input
-                  name={`${priority}-response`}
-                  type="number"
-                  min={1}
-                  required
-                  defaultValue={
-                    policy.priority_budgets[priority].response_seconds
-                  }
-                />
-              </label>
-              <label>
-                Xử lý (giây){" "}
-                <input
-                  name={`${priority}-resolution`}
-                  type="number"
-                  min={1}
-                  required
-                  defaultValue={
-                    policy.priority_budgets[priority].resolution_seconds
-                  }
-                />
-              </label>
-            </fieldset>
-          ))}
-          <Reason />
-          <Button type="button" variant="secondary" onClick={read.reload}>
-            Tải phiên bản mới nhất
-          </Button>
-        </Form>
+        <div className="directory-grid">
+          <Form
+            title="Chính sách SLA"
+            path={path}
+            method="PATCH"
+            onSaved={read.reload}
+            body={(data) => ({
+              expectedVersion: policy.version,
+              reason: value(data, "reason"),
+              priority_budgets: Object.fromEntries(
+                priorities.map((priority) => [
+                  priority,
+                  {
+                    response_seconds: Number(data.get(`${priority}-response`)),
+                    resolution_seconds: Number(
+                      data.get(`${priority}-resolution`),
+                    ),
+                  },
+                ]),
+              ),
+            })}
+          >
+            <p>Phiên bản {policy.version}</p>
+            {priorities.map((priority) => (
+              <fieldset key={priority} className="admin-pair">
+                <legend>{priority}</legend>
+                <label>
+                  Phản hồi (giây){" "}
+                  <input
+                    name={`${priority}-response`}
+                    type="number"
+                    min={1}
+                    required
+                    defaultValue={
+                      policy.priority_budgets[priority].response_seconds
+                    }
+                  />
+                </label>
+                <label>
+                  Xử lý (giây){" "}
+                  <input
+                    name={`${priority}-resolution`}
+                    type="number"
+                    min={1}
+                    required
+                    defaultValue={
+                      policy.priority_budgets[priority].resolution_seconds
+                    }
+                  />
+                </label>
+              </fieldset>
+            ))}
+            <Reason />
+            <Button type="button" variant="secondary" onClick={read.reload}>
+              Tải phiên bản mới nhất
+            </Button>
+          </Form>
+          <aside className="directory-panel admin-guide">
+            <h2>Ngưỡng SLA hiện tại</h2>
+            <p>Phiên bản {policy.version} · Đơn vị giây</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Ưu tiên</th>
+                  <th>Phản hồi</th>
+                  <th>Xử lý</th>
+                </tr>
+              </thead>
+              <tbody>
+                {priorities.map((priority) => (
+                  <tr key={priority}>
+                    <th scope="row">{priority}</th>
+                    <td>
+                      {policy.priority_budgets[priority].response_seconds}
+                    </td>
+                    <td>
+                      {policy.priority_budgets[priority].resolution_seconds}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p>Đối chiếu các ngưỡng trước khi lưu và ghi rõ lý do thay đổi.</p>
+          </aside>
+        </div>
       )}
     </Loaded>
   );
 }
 
-export function RealAdmin({ pathname }: { pathname: string }) {
+export function RealAdmin({
+  pathname,
+  departmentId,
+}: {
+  pathname: string;
+  departmentId?: string;
+}) {
   switch (pathname) {
     case "/admin/users":
       return <Users />;
@@ -1037,7 +1146,12 @@ export function RealAdmin({ pathname }: { pathname: string }) {
       return <UserCreate />;
     case "/admin/departments":
       return (
-        <Catalog key="departments" resource="departments" label="Phòng ban" />
+        <Catalog
+          key={departmentId ?? "departments"}
+          initialId={departmentId}
+          resource="departments"
+          label="Phòng ban"
+        />
       );
     case "/admin/categories":
       return (

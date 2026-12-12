@@ -1,4 +1,8 @@
 "use client";
+import { CoordinationCore, DepartmentCity } from "./coordination-core";
+
+import { MetricArt } from "@/components/layout/metric-art";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { WorkspaceSearch } from "@/components/layout/workspace-page";
@@ -89,17 +93,68 @@ export function RealReports({
   const requested = text(search, "metric");
   const metric = Object.hasOwn(metricLabels, requested) ? requested : "MET01";
   return (
-    <div className="automation reports-view">
+    <div className="automation reports-view" data-dashboard={dashboard}>
       <section className="report-hero">
         <h2>{dashboard ? "Nhịp vận hành hôm nay" : "Báo cáo vận hành"}</h2>
         <Link className="ui-button" href="/tickets?scope=work">
           Xem hàng đợi
         </Link>
       </section>
+      {dashboard && (
+        <div className="report-kpis">
+          {["MET01", "MET02", "MET03", "MET04"].map((id) => (
+            <RealMetricCard key={id} user={user} search={search} metric={id} />
+          ))}
+        </div>
+      )}
+      {dashboard && <Coordination user={user} search={search} />}
       <section className="automation-panel" aria-label="Bộ lọc báo cáo">
+        {!dashboard && (
+          <nav className="report-categories" aria-label="Nhóm báo cáo">
+            {[
+              {
+                name: "Ticket",
+                ids: [
+                  "MET01",
+                  "MET02",
+                  "MET05",
+                  "MET06",
+                  "MET07",
+                  "MET08",
+                  "MET09",
+                ],
+              },
+              { name: "SLA", ids: ["MET03", "MET04", "MET15"] },
+              {
+                name: "Khối lượng công việc",
+                ids: ["MET17", "MET16", "MET18", "MET19", "MET20", "MET21"],
+              },
+              { name: "Bảo hành", ids: ["MET10"] },
+              ...(user.role === "ADMIN"
+                ? [{ name: "Sử dụng AI", ids: ["MET22"] }]
+                : []),
+            ].map(({ name, ids }) => (
+              <Link
+                key={name}
+                aria-current={ids.includes(metric) ? "page" : undefined}
+                href={uiHref(
+                  {
+                    from_date: search.from_date,
+                    to_date: search.to_date,
+                    team_id: search.team_id,
+                  },
+                  ids[0],
+                )}
+              >
+                {name}
+              </Link>
+            ))}
+          </nav>
+        )}
         <form
           className="report-filters"
           key={[
+            metric,
             text(search, "from_date"),
             text(search, "to_date"),
             text(search, "team_id"),
@@ -161,18 +216,11 @@ export function RealReports({
         </p>
         {metric === "MET22" && (
           <p>
-            Ledger dùng chung chỉ dành Admin; không có lọc nhóm vì không đủ bằng
-            chứng phân quyền theo nhóm.
+            Số liệu sử dụng AI dành cho quản trị viên và không hỗ trợ lọc theo
+            nhóm.
           </p>
         )}
       </section>
-      {dashboard && (
-        <div className="report-kpis">
-          {["MET01", "MET02", "MET03", "MET04"].map((id) => (
-            <RealMetricCard key={id} user={user} search={search} metric={id} />
-          ))}
-        </div>
-      )}
       <NativeMetric
         key={new URLSearchParams(
           params(search, metric, Number(text(search, "page")) || 1),
@@ -181,31 +229,6 @@ export function RealReports({
         search={search}
         metric={metric}
       />
-      {dashboard && (
-        <div className="report-columns">
-          <section className="automation-panel">
-            <h2>Không gian điều phối</h2>
-            <p>Đọc công việc và kết quả thực thi theo quyền hiện tại.</p>
-            <Link href="/assistant">Mở hoạt động điều phối</Link>
-            <nav className="automation-actions">
-              {["MET16", "MET18", "MET19", "MET20"].map((id) => (
-                <Link key={id} href={uiHref(search, id)}>
-                  {metricLabels[id]}
-                </Link>
-              ))}
-            </nav>
-          </section>
-          <section className="automation-panel">
-            <h2>Khả năng tiếp nhận</h2>
-            <Link href={uiHref(search, "MET17")}>
-              Đối chiếu công suất và tải native
-            </Link>
-            <p>
-              Ngày thiếu lịch được giữ là chưa biết, không nhận là còn trống.
-            </p>
-          </section>
-        </div>
-      )}
     </div>
   );
 }
@@ -227,8 +250,23 @@ function RealMetricCard({
       ? result.state.data
       : null;
   return (
-    <section className="report-kpi" data-metric={metric}>
-      <Link href={uiHref(search, metric)}>{metricLabels[metric]}</Link>
+    <section className="report-kpi metric-tile" data-metric={metric}>
+      <Link href={uiHref(search, metric)}>
+        <MetricArt
+          linked
+          index={Number(metric.slice(3)) - 1}
+          icon={
+            metric === "MET01"
+              ? "ticket"
+              : metric === "MET02"
+                ? "users"
+                : metric === "MET03"
+                  ? "clock"
+                  : "history"
+          }
+        />
+        {metricLabels[metric]}
+      </Link>
       <AutomationReadFeedback
         status={result.state.status}
         refresh={result.refresh}
@@ -642,5 +680,162 @@ export function RealReportExplanation({
         </>
       )}
     </section>
+  );
+}
+
+const queueMetrics = ["MET16", "MET18", "MET19", "MET20"] as const;
+const layers = { MET01: "Yêu cầu", MET16: "Nhiệm vụ", MET03: "SLA có nguy cơ" };
+
+function Coordination({
+  user,
+  search,
+}: {
+  user: UserView;
+  search: WorkspaceSearch;
+}) {
+  const [departmentMode, setDepartmentMode] = useState(false);
+  const [layer, setLayer] = useState<keyof typeof layers>("MET01");
+  const [page, setPage] = useState(1);
+  const teams = usePrivateRead<{
+    items: { id: string; name: string }[];
+    total: number;
+  }>(user, `/api/v1/lookups?kind=automation_teams&page=${page}&page_size=4`);
+  const groups =
+    teams.state.status === "success" || teams.state.status === "empty"
+      ? teams.state.data
+      : null;
+  const result = usePrivateRead<CoordinationReport>(
+    user,
+    `/api/v1/reports/coordination?${params(search, "MET17")}`,
+  );
+  const report =
+    result.state.status === "success" || result.state.status === "empty"
+      ? result.state.data
+      : null;
+  const capacity = report?.capacity;
+  const destinations = groups?.items.length
+    ? groups.items
+    : [{ id: "", name: "Phạm vi hiện tại" }];
+  return (
+    <div className="report-columns">
+      <section className="coordination" aria-label="Không gian điều phối">
+        <div className="report-hero">
+          <h2>Không gian điều phối</h2>
+          <Link href="/assistant">Mở hoạt động điều phối</Link>
+        </div>
+        <div className="ops-city">
+          <div className="ops-layers" aria-label="Lớp dữ liệu">
+            {(Object.keys(layers) as (keyof typeof layers)[]).map((id) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={!departmentMode && id === layer}
+                onClick={() => {
+                  setDepartmentMode(false);
+                  setLayer(id);
+                }}
+              >
+                {layers[id]}
+              </button>
+            ))}
+            {user.role === "ADMIN" && (
+              <button
+                type="button"
+                aria-pressed={departmentMode}
+                onClick={() => setDepartmentMode(true)}
+              >
+                Phòng ban
+              </button>
+            )}
+          </div>
+          {departmentMode && user.role === "ADMIN" ? (
+            <DepartmentCity />
+          ) : (
+            <>
+              <AutomationReadFeedback
+                status={teams.state.status}
+                refresh={teams.refresh}
+              />
+              {groups && !groups.items.length && (
+                <p>Chưa có nhóm hỗ trợ trong phạm vi của bạn.</p>
+              )}
+              {groups && (
+                <CoordinationCore
+                  key={layer + page}
+                  teams={destinations.map((group) => ({
+                    id: group.id,
+                    name: group.name,
+                    detail: layers[layer],
+                    href: uiHref(
+                      group.id ? { ...search, team_id: group.id } : search,
+                      layer,
+                    ),
+                  }))}
+                  towers={queueMetrics.map((id, i) => ({
+                    id,
+                    name: ["Công việc", "Rủi ro", "Phê duyệt", "Thực thi"][i],
+                    detail: metricLabels[id],
+                    href: uiHref(search, id),
+                  }))}
+                />
+              )}
+              {groups && groups.total > 4 && (
+                <div className="ops-layers">
+                  <button
+                    disabled={page === 1}
+                    onClick={() => setPage(page - 1)}
+                  >
+                    Nhóm trước
+                  </button>
+                  <button
+                    disabled={page * 4 >= groups.total}
+                    onClick={() => setPage(page + 1)}
+                  >
+                    Nhóm sau
+                  </button>
+                </div>
+              )}
+            </>
+          )}{" "}
+        </div>
+      </section>
+      <aside className="automation-panel ops-capacity">
+        <h2>Khả năng tiếp nhận</h2>
+        <AutomationReadFeedback
+          status={result.state.status}
+          refresh={result.refresh}
+        />
+        {capacity ? (
+          <dl>
+            {[
+              ["Công suất đã biết", capacity.known_capacity_minutes],
+              ["Đã phân bổ", capacity.allocated_minutes],
+              ["Còn trống", capacity.free_minutes],
+            ].map(([label, minutes]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{minutes === null ? "Chưa biết" : minutes + " phút"}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          report && <p>Chưa có dữ liệu công suất.</p>
+        )}
+        {capacity && capacity.unknown_days > 0 && (
+          <p>{capacity.unknown_days} ngày chưa rõ lịch.</p>
+        )}
+        <Link href={uiHref(search, "MET17")}>Xem tải và công suất</Link>
+        <div className="ops-queue-list">
+          <h2>Hàng đợi điều phối</h2>
+          <nav aria-label="Hàng đợi điều phối">
+            {queueMetrics.map((id) => (
+              <Link key={id} href={uiHref(search, id)}>
+                {metricLabels[id]}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </aside>
+    </div>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { MetricArt } from "@/components/layout/metric-art";
 import Link from "next/link";
 import { useSession } from "@/features/auth/session";
 import { personalTicketMetric } from "@/lib/demo/dashboard-metrics";
@@ -74,8 +75,9 @@ export function PersonalDashboard() {
         </Link>
       </section>
       <section className="report-kpis" aria-label="Chỉ số cá nhân">
-        {metrics.map(([code, label, count, href]) => (
-          <Link key={code} href={href} className="report-kpi">
+        {metrics.map(([code, label, count, href], index) => (
+          <Link key={code} href={href} className="report-kpi metric-tile">
+            <MetricArt linked index={index} icon="chart" />
             <span>{label}</span>
             <strong>{count}</strong>
             <small>{code} · DEMO</small>

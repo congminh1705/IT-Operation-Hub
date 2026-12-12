@@ -222,11 +222,13 @@ export function RealTicketPlans({
                 <summary>
                   {plan.goal} · {labels[plan.state]}
                 </summary>
-                <ol>
+                <ol className="plan-dependencies">
                   {plan.tasks.map((task) => (
                     <li key={task.id}>
                       <strong>{task.title}</strong>
-                      <p>Còn {task.remaining_minutes} phút</p>
+                      <p>
+                        {task.status} · Còn {task.remaining_minutes} phút
+                      </p>
                       {task.predecessor_ids.length > 0 && (
                         <p>
                           Phụ thuộc{" "}
