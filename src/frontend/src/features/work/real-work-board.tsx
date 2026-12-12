@@ -53,7 +53,11 @@ function TaskCommands({
   task,
   user,
   refresh,
+  expanded,
+  onExpandedChange,
 }: {
+  expanded: boolean;
+  onExpandedChange: (open: boolean) => void;
   task: TaskView;
   user: UserView;
   refresh: () => Promise<void>;
@@ -155,7 +159,10 @@ function TaskCommands({
   }
 
   return (
-    <details>
+    <details
+      open={expanded}
+      onToggle={(event) => onExpandedChange(event.currentTarget.open)}
+    >
       <summary>Cập nhật công việc</summary>
       <form
         className="workforce-editor"
@@ -235,6 +242,10 @@ export function RealWorkBoard({
   user: UserView;
   search: WorkspaceSearch;
 }) {
+  // Moving between lanes remounts the task card. Keep disclosure state on the board.
+  const [expandedTasks, setExpandedTasks] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
   const client = useQueryClient();
   const technician = user.role === "TECHNICIAN";
   const mine =
@@ -354,6 +365,17 @@ export function RealWorkBoard({
                             />
                           )}
                           <TaskCommands
+                            expanded={expandedTasks.has(task.id)}
+                            onExpandedChange={(open) =>
+                              setExpandedTasks((previous) => {
+                                if (previous.has(task.id) === open)
+                                  return previous;
+                                const next = new Set(previous);
+                                if (open) next.add(task.id);
+                                else next.delete(task.id);
+                                return next;
+                              })
+                            }
                             task={task}
                             user={user}
                             refresh={() =>

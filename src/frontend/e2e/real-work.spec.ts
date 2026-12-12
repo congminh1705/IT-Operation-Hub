@@ -242,6 +242,13 @@ test("real task scope, ticket plan and workforce calendar use native APIs", asyn
       await staff.getByRole("button", { name: "Lưu cập nhật" }).click();
       expect((await updated).status()).toBe(200);
     }
+    await expect(
+      staff
+        .locator(".work-card")
+        .filter({ hasText: "Verify the upstream link" })
+        .locator(".work-state"),
+    ).toHaveText("Đang làm");
+    await expect(staff.getByLabel("Thao tác")).toBeVisible();
     await staff.getByLabel("Thao tác").selectOption("progress");
     await staff.getByLabel("Số phút còn lại").fill("10");
     const progressed = staff.waitForResponse(
@@ -277,7 +284,10 @@ test("real task scope, ticket plan and workforce calendar use native APIs", asyn
     });
     await staff.goto("/workforce?scope=mine");
     await expect(
-      staff.getByText("Chưa có lịch", { exact: false }),
+      staff
+        .locator(".calendar-days")
+        .getByText("Chưa có lịch", { exact: false })
+        .first(),
     ).toBeVisible();
     await page.goto("/workforce");
     await page.getByLabel("Nhân sự", { exact: true }).selectOption(staffId);
