@@ -25438,3 +25438,58 @@ Card, execution-board, current-context, history và tracker QA-05 đồng bộ. 
 #### 10. Next step
 
 Tiếp theo QA-05.02.
+
+<a id="task-qa-05-02-attempt-01"></a>
+### QA-05.02 — Attempt 01 — 2026-12-12
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-05.02/attempt-01
+- Task: [QA-05.02](../tasks/QA-05.02.md) • QA-05 / Phase D • PO / Codex
+- State before / after: pending → in-progress → review. Parent EPIC_IN_PROGRESS.
+- Branch: phase-d/qa-05-release-recovery. Base 8f6911e. Previous attempt: none.
+- Started at: 2026-12-12. Ended at: 2026-12-12T12:25:40.563710+07:00
+
+#### 2. Scope and delivered result
+
+Khôi phục đồng bộ PostgreSQL và tệp riêng khi chặn egress. 10 kiểm thử đạt. Khôi phục đủ 2 ticket và 1 tệp. 4 sự kiện chờ về 0, giữ nguyên 1 thông báo và 4 bản ghi sử dụng AI. RPO 0,895 giây, RTO 37,177 giây.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/qa05.sh, src/backend/qa05-probe.py, src/backend/qa05-build.sh, src/backend/app/modules/notifications/service.py, src/backend/tests/test_notifications.py | QA-05.02 | Khôi phục đồng bộ PostgreSQL và tệp riêng khi chặn egress |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| A13 / AC-X08, AC-X09 / 2 | Khôi phục đồng bộ PostgreSQL và tệp riêng khi chặn egress | 10 kiểm thử đạt. Khôi phục đủ 2 ticket và 1 tệp. 4 sự kiện chờ về 0, giữ nguyên 1 thông báo và 4 bản ghi sử dụng AI. RPO 0,895 giây, RTO 37,177 giây. | pass | [Log](../evidence/QA-05.02/result.log) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Repo / Ubuntu WSL, Docker, PostgreSQL 18, Redis 8 | bash src/backend/qa05-build.sh && bash src/backend/qa05.sh restore | Khôi phục đồng bộ PostgreSQL và tệp riêng khi chặn egress | 10 kiểm thử đạt. Khôi phục đủ 2 ticket và 1 tệp. 4 sự kiện chờ về 0, giữ nguyên 1 thông báo và 4 bản ghi sử dụng AI. RPO 0,895 giây, RTO 37,177 giây. | pass |
+| Production | Deploy, external effects | Separate authorization | Out of scope | not-run |
+
+#### 6. Review
+
+Codex tự kiểm tra theo D-40 PRE-04.02. UI N/A. Lần đầu khôi phục đạt trước khi Beat xử lý. Khi chờ xử lý hết, 2 ticket.created_notification bị treo. Đã bổ sung consumer tại 9160804 và xác nhận BR-12 loại người tạo. Không gọi AI ngoài. Ruff đạt, mypy app tests đạt 185 tệp.
+
+#### 7. Remaining blockers and decisions
+
+Chờ PO nghiệm thu chung. Chưa cấp quyền mở traffic, egress hoặc phát hành thật.
+
+#### 8. Artifacts and evidence
+
+[Evidence](../evidence/QA-05.02/result.log) • dữ liệu giả lập, không lưu bí mật hoặc bản dump.
+
+#### 9. Execution record synchronization
+
+Card, execution-board, current-context, history và tracker QA-05 đồng bộ. Chưa mở PR.
+
+#### 10. Next step
+
+Tiếp theo QA-05.03.

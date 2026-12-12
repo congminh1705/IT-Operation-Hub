@@ -16,7 +16,8 @@ purpose: "Map every package criterion and external acceptance closure to executa
 
 # Package acceptance, task ownership and closure
 
-**QA-05 • EPIC_IN_PROGRESS** — 1/3 review. CLI Admin, khóa migration, rollback và policy đạt. 7 pass, 1 deselected. Live/ready 200, một worker pong và khóa Beat chặn tiến trình thứ hai. [QA-05.01](workflow/task-history.md#task-qa-05-01-attempt-01). Tiếp theo QA-05.02.
+**QA-05 • EPIC_IN_PROGRESS** — 2/3 review. 10 kiểm thử đạt. Khôi phục đủ 2 ticket và 1 tệp. 4 sự kiện chờ về 0, giữ nguyên 1 thông báo và 4 bản ghi sử dụng AI. RPO 0,895 giây, RTO 37,177 giây. [QA-05.02](workflow/task-history.md#task-qa-05-02-attempt-01). Tiếp theo QA-05.03.
+
 
 
 **Approved frontend scope:** [v1.1 / D-47](../design/approval.md), including the final interactive login. Use the [63-task design map](../design/implementation-scope.md#task-map). Existing IDs, dependencies, business acceptance and lifecycle remain authoritative; visual approval does not start implementation.

@@ -16,7 +16,8 @@ purpose: "Summarize group scope, completion criteria, child tasks and handoff."
 
 # M5 — Acceptance and operational handover
 
-**QA-05 • EPIC_IN_PROGRESS** — 1/3 review. CLI Admin, khóa migration, rollback và policy đạt. 7 pass, 1 deselected. Live/ready 200, một worker pong và khóa Beat chặn tiến trình thứ hai. [QA-05.01](workflow/task-history.md#task-qa-05-01-attempt-01). Tiếp theo QA-05.02.
+**QA-05 • EPIC_IN_PROGRESS** — 2/3 review. 10 kiểm thử đạt. Khôi phục đủ 2 ticket và 1 tệp. 4 sự kiện chờ về 0, giữ nguyên 1 thông báo và 4 bản ghi sử dụng AI. RPO 0,895 giây, RTO 37,177 giây. [QA-05.02](workflow/task-history.md#task-qa-05-02-attempt-01). Tiếp theo QA-05.03.
+
 
 
 Phase D/M5 groups collect actual integrated quality, acceptance and recovery evidence after the named integration outputs. Failed/unavailable checks remain open; designs or mock success do not establish application acceptance.
