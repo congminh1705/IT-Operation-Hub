@@ -16,7 +16,7 @@ purpose: "Maintain the single catalog for assistant UC/US/AC and validation case
 
 # On-demand AI assistant: use cases, INVEST, and acceptance
 
-**Execution evidence (QA-04, 2026-12-12):** Design-only labels retain the catalog's original planning context. Actual TC-AI01-18/TC-OPS01-12 results are in the [scenario matrix](../implementation/evidence/QA-04.02/scenario-matrix.json), with [real RAG/API receipts](../implementation/evidence/QA-04.02/rag-result.json). These distinguish native, live, reused and controlled failures; PO acceptance is separate. No use-case, acceptance rule or permission is changed here.
+**Execution evidence (QA-04, 2026-12-12):** Design-only labels retain the catalog's original planning context. Actual TC-AI01-18/TC-OPS01-12 results are in the [scenario matrix](../implementation/evidence/QA-04.02/scenario-matrix.json), with [real RAG/API receipts](../implementation/evidence/QA-04.02/rag-result.json). These distinguish native, live, reused and controlled failures; PO accepted QA-04 on 2026-12-12. No use-case, acceptance rule or permission is changed here.
 
 **Target design — not implemented or tested.** This phase covers documentation only. MVP AI includes an assistant and policy-based coordination; Tickets and execution Tasks are separate. KB/RAG is in scope. See decisions D-34–42 and the authoritative documents for each topic.
 

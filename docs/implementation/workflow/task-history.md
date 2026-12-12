@@ -25322,3 +25322,62 @@ Fresh final CI artifacts: [summary](../evidence/QA-04.03/ci-final-summary.json),
 - PO nghiệm thu toàn Parent QA04 qua summary/ma trận/ảnh/receipts.
 - Sau PO chốt:đổi3 task DONE/Parent EPIC_DONE và tạo1 PR với typed English title,Vietnamese eight-section report,API/test/evidence/limits đầy đủ;không tự merge.
 - QA05 là Parent tiếp theo,chỉ bắt đầu sau QA04 accepted+PR merge được xác minh và có yêu cầu riêng. Chưa triển khai QA05 trong phiên này.
+
+<a id="qa04-po-acceptance"></a>
+
+### QA-04 — PO acceptance — 2026-12-12
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-04/po-acceptance
+- Phase D, Owner PO, Executor Codex. Review → DONE theo yêu cầu PO ngày 12/12/2026.
+- [Báo cáo trước nghiệm thu](#task-qa-04-03-attempt-02)
+
+#### 2. Scope and delivered result
+
+PO đã nghiệm thu QA-04 ngày 12/12/2026. QA-04.01, QA-04.02 và QA-04.03 **DONE**. Parent **EPIC_DONE**. Còn QA-05 chưa triển khai.
+
+#### 3. Changed files and key symbols
+
+| Path | Change | Purpose |
+| --- | --- | --- |
+| tasks/QA-04.0[1-3].md, workflow, README.md, 05-acceptance.md, package-task-coverage.md | Đồng bộ DONE | Ghi quyết định PO |
+| Hai danh mục tiêu chí | Cập nhật liên kết trạng thái | Giữ nguyên tiêu chí |
+
+#### 4. Acceptance results
+
+| Task | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| QA-04.01 | Luồng nghiệp vụ | 14 browser, 36 backend | DONE | [Native](#task-qa-04-01-attempt-01) |
+| QA-04.02 | RAG thật và phân quyền | 30 tình huống, 57 ca hồi quy và kiểm tra API thật | DONE | [AI](#task-qa-04-02-attempt-01) |
+| QA-04.03 | Đối chiếu và restart | 89 mục, restart đạt | DONE | [Index](../evidence/QA-04.03/acceptance-index.json) |
+| QA-04 | Ba tiêu chí | PO nghiệm thu | EPIC_DONE | Quyết định trong phiên này |
+
+#### 5. Verification results
+
+| Directory | Command | Expected | Actual | Outcome |
+| --- | --- | --- | --- | --- |
+| GitHub | GET actions/runs/48880932671 | CI đạt | SUCCESS trên 8bfc0f6 | pass |
+| Repo | Đếm trạng thái board | 230 task | 227 done, 3 pending | pass |
+| Runtime | Chạy lại ở phiên chốt | Chỉ đổi tài liệu | Dùng bằng chứng đã kiểm tra | not-run |
+
+#### 6. Review
+
+PO chốt cả Parent. Agent xác nhận CI và đối chiếu hồ sơ.
+
+#### 7. Remaining blockers and decisions
+
+D-29 dùng dữ liệu giả lập. Usage của 12 lượt embedding chưa xác định. A13 và restore thuộc QA-05.
+
+#### 8. Artifacts and evidence
+
+Nhánh phase-d/qa-04-native-live-model-acceptance. Các commit e88ab95, 49c8e1e, 8bfc0f6 và ea94880 đã push. [CI](https://github.com/congminh1705/IT-Operation-Hub/actions/runs/48880932671).
+
+#### 9. Execution record synchronization
+
+Board, context, task cards và danh mục Parent đã đồng bộ. Giữ nguyên bằng chứng tại thời điểm chạy.
+
+#### 10. Next step
+
+Mở một PR vào main. QA-05 chờ xác minh merge và phân công riêng.

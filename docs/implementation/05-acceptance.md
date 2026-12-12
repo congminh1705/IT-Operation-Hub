@@ -102,7 +102,7 @@ These are group/epic summaries. Each heading names the group goal. Implementatio
 
 **Handoff:** Verified outputs feed [QA-05](05-acceptance.md#qa-05) through the exact leaf dependencies. [Criterion owners and closure](package-task-coverage.md#qa-04).
 
-**Technical handoff2026-12-12:** QA-04.01/.02/.03 **review**,Parent **EPIC_IN_PROGRESS**,PO pending.Full source CI48880932671 SUCCESS on8bfc0f6;170 backend/0skip,137 frontend,44 native,strict185;live RAG/restart and89-entry acceptance index verified.[FINAL REPORT](workflow/task-history.md#task-qa-04-03-attempt-02).A13/restore/release remains QA05;no PR/DONE/QA05 started.
+PO đã nghiệm thu QA-04 ngày 12/12/2026. QA-04.01, QA-04.02 và QA-04.03 **DONE**. Parent **EPIC_DONE**. Còn QA-05 chưa triển khai. [Nghiệm thu](workflow/task-history.md#qa04-po-acceptance).
 
 <a id="qa-05"></a>
 
