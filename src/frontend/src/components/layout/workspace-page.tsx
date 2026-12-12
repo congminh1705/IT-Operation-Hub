@@ -72,6 +72,7 @@ export function WorkspacePage({
     "Không có quyền truy cập";
   const query = (first(search.q) ?? "").trim().slice(0, 180);
   const allowed = canOpenDestination(persona, pathname);
+  const ai = allowed && !!content && pathname === "/assistant" && !prefix;
   return (
     <WorkspaceShell
       persona={persona}
@@ -80,12 +81,28 @@ export function WorkspacePage({
       query={query}
       prefix={prefix}
     >
-      <p className="workspace-breadcrumb">
-        Không gian làm việc <span aria-hidden="true">/</span> {label}
-      </p>
-      <div className="workspace-heading">
-        <h1>{content && pathname === "/profile" ? "Hồ sơ cá nhân" : label}</h1>
-        {allowed && descriptions[pathname] && <p>{descriptions[pathname]}</p>}
+      {!ai && (
+        <p className="workspace-breadcrumb">
+          Không gian làm việc <span aria-hidden="true">/</span> {label}
+        </p>
+      )}
+      <div className={ai ? "ai-page-title" : "workspace-heading"}>
+        <h1>
+          {ai
+            ? "Không gian AI"
+            : content && pathname === "/profile"
+              ? "Hồ sơ cá nhân"
+              : label}
+        </h1>
+        {ai ? (
+          <p>
+            {persona.user.role === "ADMIN" || persona.user.role === "IT_MANAGER"
+              ? "Trợ lý hỗ trợ công việc · điều phối chạy nền theo chính sách"
+              : "Nhờ trợ lý thực hiện việc của bạn · theo dõi tiến độ bên cạnh"}
+          </p>
+        ) : (
+          allowed && descriptions[pathname] && <p>{descriptions[pathname]}</p>
+        )}
       </div>
       {allowed ? (
         (content ?? (

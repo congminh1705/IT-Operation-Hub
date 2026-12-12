@@ -65,9 +65,8 @@ export function RealAssistant({ user, id }: { user: UserView; id?: string }) {
                       : "Chọn việc tôi có thể giúp bạn thực hiện."}
                   </p>
                 </div>
-                <ChatHistory key={id ?? "new"} user={user} />
               </header>
-              {!id && (
+              {(!id || user.role !== "TECHNICIAN") && (
                 <Shortcuts
                   user={user}
                   showProgress={() => setTab("activity")}
@@ -84,6 +83,7 @@ export function RealAssistant({ user, id }: { user: UserView; id?: string }) {
                 <NewConversation user={user} />
               )}
             </section>
+            <ChatHistory key={id ?? "new"} user={user} />
             <aside className="automation-panel assistant-context">
               <h3>Nguồn và công việc</h3>
               <Link href="/knowledge">Kho kiến thức</Link>
@@ -205,6 +205,20 @@ function NewConversation({ user }: { user: UserView }) {
   const [locked, setLocked] = useState(false);
   const [scope, setScope] = useState("Cá nhân");
   const [ticket, setTicket] = useState("");
+  const [draft, setDraft] = useState("");
+  const availability = usePrivateRead<{ available: boolean }>(
+    user,
+    "/api/v1/assistant/availability",
+  );
+  const available =
+    (availability.state.status === "success" ||
+      availability.state.status === "empty") &&
+    availability.state.data.available;
+  const [created, setCreated] = useState<ConversationView | null>(null);
+  const [firstMessage, setFirstMessage] = useState<{
+    key: string;
+    body: { content: string; expectedVersion: number };
+  } | null>(null);
   const active = useRef(false);
   useEffect(() => {
     active.current = true;
@@ -217,7 +231,7 @@ function NewConversation({ user }: { user: UserView }) {
   );
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (busy) return;
+    if (busy || (draft.trim() && !available && !firstMessage)) return;
     const values = Object.fromEntries(new FormData(e.currentTarget));
     receipt.current ??= {
       key: crypto.randomUUID(),
@@ -228,21 +242,53 @@ function NewConversation({ user }: { user: UserView }) {
     };
     setLocked(true);
     setBusy(true);
-    const result = await privateGateway.ticket<ConversationView>(
-      "/api/v1/assistant/conversations",
-      { method: "POST", ...receipt.current },
-    );
-    if (!active.current) return;
-    setBusy(false);
-    if (result.kind === "success") {
-      router.push(`/assistant?id=${result.data.id}`);
-    } else if (["unknown", "pending", "unavailable"].includes(result.kind))
-      setMessage("Chưa xác nhận kết quả. Thử lại cùng nội dung.");
-    else {
-      receipt.current = null;
-      setLocked(false);
-      setMessage("Không thể mở hội thoại trong phạm vi hiện tại.");
+    let chat = created;
+    if (!chat) {
+      const result = await privateGateway.ticket<ConversationView>(
+        "/api/v1/assistant/conversations",
+        { method: "POST", ...receipt.current },
+      );
+      if (!active.current) return;
+      if (result.kind !== "success") {
+        setBusy(false);
+        if (["unknown", "pending", "unavailable"].includes(result.kind))
+          setMessage("Chưa xác nhận kết quả. Thử lại cùng nội dung.");
+        else {
+          receipt.current = null;
+          setLocked(false);
+          setMessage("Không thể mở hội thoại trong phạm vi hiện tại.");
+        }
+        return;
+      }
+      chat = result.data;
+      setCreated(chat);
     }
+
+    if (draft.trim()) {
+      const request = firstMessage ?? {
+        key: crypto.randomUUID(),
+        body: { content: draft, expectedVersion: chat.version },
+      };
+      setFirstMessage(request);
+      const response = await privateGateway.ticket<AssistantResult>(
+        `/api/v1/assistant/conversations/${chat.id}/messages`,
+        { method: "POST", ...request },
+      );
+      if (!active.current) return;
+      if (response.kind !== "success") {
+        if (["unknown", "pending", "unavailable"].includes(response.kind))
+          setMessage("Chưa xác nhận kết quả. Kiểm tra lại bằng cùng mã gửi.");
+        else {
+          setFirstMessage(null);
+          setMessage(
+            "Không thể gửi. Bản nháp được giữ lại trong hội thoại này.",
+          );
+        }
+        setBusy(false);
+        return;
+      }
+    }
+    router.push(`/assistant?id=${chat.id}`);
   }
   return (
     <form className="assistant-start" onSubmit={submit}>
@@ -259,8 +305,55 @@ function NewConversation({ user }: { user: UserView }) {
           <path d="M14 5Q15 17 26 18Q15 19 14 30Q13 19 2 18Q13 17 14 5ZM25 2V12M20 7H30" />
         </svg>
         <h3>Tôi có thể giúp gì cho bạn?</h3>
-        <p>Chọn một việc ở trên hoặc mở hội thoại để mô tả điều bạn cần.</p>
+        <p>Chọn một việc ở trên hoặc mô tả điều bạn cần.</p>
+        <small>Chưa có hội thoại</small>
       </div>
+      <div className="ai-composer">
+        <label>
+          Nhắn cho Trợ lý AI
+          <span>
+            <Icon name="ai" />
+            <textarea
+              rows={1}
+              maxLength={200}
+              value={draft}
+              disabled={busy || !!firstMessage || (!created && locked)}
+              onChange={(e) => setDraft(e.target.value)}
+              placeholder="Ví dụ: “Tạo yêu cầu hỗ trợ” hoặc “Tìm hướng dẫn Wi-Fi”"
+            />
+          </span>
+        </label>
+        <Button
+          type="submit"
+          disabled={busy || !draft.trim() || (!available && !firstMessage)}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            aria-hidden="true"
+          >
+            <path d="M3 3 22 12 3 21 7 12Z M7 12H22" />
+          </svg>
+          {busy
+            ? "Đang gửi…"
+            : firstMessage
+              ? "Kiểm tra lại kết quả"
+              : "Gửi cho trợ lý"}
+        </Button>
+        <p>Bạn kiểm tra và xác nhận trước khi gửi hoặc lưu vào nghiệp vụ.</p>
+        {!available && (
+          <p role="status">
+            {availability.state.status === "pending"
+              ? "Đang kiểm tra trạng thái trợ lý…"
+              : "Trợ lý chưa khả dụng. Bạn vẫn có thể dùng biểu mẫu thủ công."}
+          </p>
+        )}
+      </div>
+      <p role="status">{message}</p>
       <details className="ai-scope">
         <summary>
           Phạm vi · {scope} · {ticket || "Chọn ticket liên quan"}
@@ -292,8 +385,11 @@ function NewConversation({ user }: { user: UserView }) {
           />
         </fieldset>
       </details>
-      <p role="status">{message}</p>
-      <Button type="submit" disabled={busy}>
+      <Button
+        variant="secondary"
+        type="submit"
+        disabled={busy || !!draft.trim()}
+      >
         Mở hội thoại
       </Button>
     </form>

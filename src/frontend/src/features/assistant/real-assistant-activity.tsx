@@ -18,6 +18,7 @@ import {
 } from "@/features/automation/real-automation-shared";
 
 export function RealAssistantActivity({ user }: { user: UserView }) {
+  const manager = user.role === "ADMIN" || user.role === "IT_MANAGER";
   const [page, setPage] = useState(1);
   const [run, setRun] = useState("");
   const [ticket, setTicket] = useState("");
@@ -39,16 +40,19 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
             : "Cập nhật tự động"}
         </h2>
         <p>
-          {user.role === "REQUESTER"
-            ? "Theo dõi tiến độ yêu cầu của bạn."
-            : "Hoạt động theo sự kiện và chính sách. Đóng hội thoại không dừng điều phối."}
+          {manager
+            ? "Theo sự kiện và chính sách đã bật."
+            : "Theo dõi tiến độ trong phạm vi bạn được phép xem."}
         </p>
+        {manager && (
+          <span className="automation-status">Tự động · theo chính sách</span>
+        )}
         {(result.state.status === "success" ||
           result.state.status === "empty") &&
           ("approvals" in result.state.data ? (
             <Link
               href="/approvals"
-              className="automation-status"
+              className="automation-status ai-exception-count"
               data-tone={result.state.data.approvals.total ? "waiting" : "done"}
             >
               {result.state.data.approvals.total
@@ -98,7 +102,13 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
             </section>
           ) : (
             <>
-              <section className="automation-panel">
+              <section
+                hidden={
+                  "runs" in result.state.data &&
+                  result.state.data.tasks.total === 0
+                }
+                className="automation-panel ai-task-list"
+              >
                 <h3>Công việc được phép</h3>
                 {result.state.data.tasks.items.length === 0 && (
                   <p>Chưa có công việc trên trang này.</p>
@@ -121,7 +131,7 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
               </section>
               {"runs" in result.state.data && (
                 <>
-                  <section className="automation-panel">
+                  <section className="automation-panel ai-run-list">
                     <h3>Lượt chạy nền</h3>
                     {result.state.data.runs.items.length === 0 && (
                       <p>Chưa có lượt chạy trên trang này.</p>
@@ -157,7 +167,10 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
                       onChange={setPage}
                     />
                   </section>
-                  <section className="automation-panel">
+                  <section
+                    hidden={result.state.data.approvals.total === 0}
+                    className="automation-panel ai-exceptions"
+                  >
                     <h3>Ngoại lệ cần đối chiếu</h3>
                     {result.state.data.approvals.items.length === 0 && (
                       <p>Chưa có ngoại lệ trên trang này.</p>
@@ -186,6 +199,12 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
             </>
           )}
         </div>
+      )}
+      {manager && (
+        <Link className="ui-button" href="/automation/activity">
+          <Icon name="history" />
+          Xem lịch sử hoạt động
+        </Link>
       )}
     </section>
   );
