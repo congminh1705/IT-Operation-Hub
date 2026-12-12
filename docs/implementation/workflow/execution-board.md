@@ -16,7 +16,7 @@ purpose: "Maintain the single status and owner registry for every refined execut
 
 # Executable task board
 
-**QA-05 • EPIC_DONE** — PO đã nghiệm thu 3/3 task **DONE** ngày 12/12/2026. A13 đạt trong diễn tập cô lập. [Nghiệm thu](task-history.md#qa05-po-acceptance). Phase D chờ merge QA-05.
+**QA-05 • EPIC_DONE** — PO đã nghiệm thu 3/3 task **DONE** ngày 12/12/2026. A13 đạt trong diễn tập cô lập. [Nghiệm thu](task-history.md#qa05-po-acceptance). Phase D chờ merge [PR #101](https://github.com/congminh1705/IT-Operation-Hub/pull/101).
 
 
 

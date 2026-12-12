@@ -9,7 +9,7 @@ authority: derived
 
 # Current task context
 
-**QA-05 • EPIC_DONE** — PO đã nghiệm thu 3/3 task **DONE** ngày 12/12/2026. A13 đạt trong diễn tập cô lập. [Nghiệm thu](task-history.md#qa05-po-acceptance). Phase D chờ merge QA-05.
+**QA-05 • EPIC_DONE** — PO đã nghiệm thu 3/3 task **DONE** ngày 12/12/2026. A13 đạt trong diễn tập cô lập. [Nghiệm thu](task-history.md#qa05-po-acceptance). Phase D chờ merge [PR #101](https://github.com/congminh1705/IT-Operation-Hub/pull/101).
 
 
 
@@ -101,7 +101,7 @@ QA-01 activated under whole-Parent authorization. PR96 verified merged at0a8bc32
 
 ## Latest task report
 
-**QA-05 • EPIC_DONE** — PO đã nghiệm thu 3/3 task **DONE** ngày 12/12/2026. A13 đạt trong diễn tập cô lập. [Nghiệm thu](task-history.md#qa05-po-acceptance). Phase D chờ merge QA-05.
+**QA-05 • EPIC_DONE** — PO đã nghiệm thu 3/3 task **DONE** ngày 12/12/2026. A13 đạt trong diễn tập cô lập. [Nghiệm thu](task-history.md#qa05-po-acceptance). Phase D chờ merge [PR #101](https://github.com/congminh1705/IT-Operation-Hub/pull/101).
 
 PO đã nghiệm thu QA-04 ngày 12/12/2026. QA-04.01, QA-04.02 và QA-04.03 **DONE**. Parent **EPIC_DONE**.  [Nghiệm thu](task-history.md#qa04-po-acceptance). [PR #100](https://github.com/congminh1705/IT-Operation-Hub/pull/100) đã merge vào main tại 8f6911e. Commit nghiệm thu 0be485f đã push và xác minh trên GitHub.  CI 48880932671 SUCCESS.
 
