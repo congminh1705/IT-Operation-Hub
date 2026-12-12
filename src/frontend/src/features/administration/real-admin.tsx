@@ -1,5 +1,6 @@
 "use client";
 
+import { useAdminRead as useRead } from "./use-admin-read";
 import { DepartmentOverview } from "./department-overview";
 import Link from "next/link";
 import { useOptionalRealSession } from "@/features/auth/real-session";
@@ -56,27 +57,6 @@ function outcomeText(result: AdminOutcome<unknown>) {
   if (result.kind === "forbidden")
     return "Bạn không có quyền thực hiện thao tác này.";
   return "Chưa xác nhận được kết quả. Kiểm tra trạng thái trên máy chủ trước khi gửi lại.";
-}
-
-function useRead<T>(path?: AdminPath) {
-  const admin = useOptionalRealSession()!.admin;
-  const [result, setResult] = useState<{
-    path: AdminPath;
-    outcome: AdminOutcome<T>;
-  }>();
-  const [revision, setRevision] = useState(0);
-  useEffect(() => {
-    if (!path) return;
-    const controller = new AbortController();
-    void admin<T>(path, { signal: controller.signal }).then((result) => {
-      if (!controller.signal.aborted) setResult({ path, outcome: result });
-    });
-    return () => controller.abort();
-  }, [admin, path, revision]);
-  return {
-    state: result && result.path === path ? result.outcome : undefined,
-    reload: () => setRevision((previous) => previous + 1),
-  };
 }
 
 function useCollection<T>(resource?: AdminPath) {
@@ -869,9 +849,11 @@ function Membership({
 }
 
 function Catalog({
+  initialId = "",
   resource,
   label,
 }: {
+  initialId?: string;
   resource: "departments" | "categories" | "teams";
   label: string;
 }) {
@@ -889,7 +871,7 @@ function Catalog({
         (counts.get(person.department_id) ?? 0) + 1,
       );
   }
-  const [selected, setSelected] = useState("");
+  const [selected, setSelected] = useState(initialId);
   return (
     <Loaded {...read}>
       {({ items }) => {
@@ -1150,7 +1132,13 @@ function Sla() {
   );
 }
 
-export function RealAdmin({ pathname }: { pathname: string }) {
+export function RealAdmin({
+  pathname,
+  departmentId,
+}: {
+  pathname: string;
+  departmentId?: string;
+}) {
   switch (pathname) {
     case "/admin/users":
       return <Users />;
@@ -1158,7 +1146,12 @@ export function RealAdmin({ pathname }: { pathname: string }) {
       return <UserCreate />;
     case "/admin/departments":
       return (
-        <Catalog key="departments" resource="departments" label="Phòng ban" />
+        <Catalog
+          key={departmentId ?? "departments"}
+          initialId={departmentId}
+          resource="departments"
+          label="Phòng ban"
+        />
       );
     case "/admin/categories":
       return (

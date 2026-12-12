@@ -1,6 +1,6 @@
 "use client";
-import { CoordinationCore } from "./coordination-core";
-import { Icon } from "@/components/layout/icon";
+import { CoordinationCore, DepartmentCity } from "./coordination-core";
+
 import { MetricArt } from "@/components/layout/metric-art";
 import { useState } from "react";
 import Link from "next/link";
@@ -693,6 +693,7 @@ function Coordination({
   user: UserView;
   search: WorkspaceSearch;
 }) {
+  const [departmentMode, setDepartmentMode] = useState(false);
   const [layer, setLayer] = useState<keyof typeof layers>("MET01");
   const [page, setPage] = useState(1);
   const teams = usePrivateRead<{
@@ -728,86 +729,74 @@ function Coordination({
               <button
                 key={id}
                 type="button"
-                aria-pressed={id === layer}
-                onClick={() => setLayer(id)}
+                aria-pressed={!departmentMode && id === layer}
+                onClick={() => {
+                  setDepartmentMode(false);
+                  setLayer(id);
+                }}
               >
                 {layers[id]}
               </button>
             ))}
-          </div>
-          <div className="ops-network">
-            <CoordinationCore />
-            <nav aria-label="Sơ đồ điều phối" className="ops-queues">
-              {queueMetrics.map((id, index) => (
-                <Link key={id} href={uiHref(search, id)}>
-                  <span>
-                    <Icon
-                      name={
-                        (
-                          [
-                            "toolbox",
-                            "clock",
-                            "check-circle",
-                            "history",
-                          ] as const
-                        )[index]
-                      }
-                    />
-                    {["Công việc", "Rủi ro", "Phê duyệt", "Thực thi"][index]}
-                    <Icon name="arrow-right" />
-                  </span>
-                  <strong>{metricLabels[id]}</strong>
-                </Link>
-              ))}
-            </nav>
-          </div>
-          <AutomationReadFeedback
-            status={teams.state.status}
-            refresh={teams.refresh}
-          />
-          {groups && !groups.items.length && (
-            <p>Chưa có nhóm hỗ trợ trong phạm vi của bạn.</p>
-          )}
-          {groups && (
-            <div className="ops-map">
-              {destinations.map((group) => (
-                <Link
-                  key={group.id}
-                  href={uiHref(
-                    group.id ? { ...search, team_id: group.id } : search,
-                    layer,
-                  )}
-                  aria-label={layers[layer] + " · " + group.name}
-                >
-                  <Icon name="users" />
-                  <span>
-                    {group.name}
-                    <small>{layers[layer]}</small>
-                  </span>
-                  <Icon name="arrow-right" />
-                </Link>
-              ))}
-            </div>
-          )}
-          {groups && groups.total > 4 && (
-            <div className="ops-layers">
-              <button disabled={page === 1} onClick={() => setPage(page - 1)}>
-                Nhóm trước
-              </button>
+            {user.role === "ADMIN" && (
               <button
-                disabled={page * 4 >= groups.total}
-                onClick={() => setPage(page + 1)}
+                type="button"
+                aria-pressed={departmentMode}
+                onClick={() => setDepartmentMode(true)}
               >
-                Nhóm sau
+                Phòng ban
               </button>
-            </div>
-          )}
-          {groups && (
-            <p>
-              {groups.items.length ? "Chọn nhóm" : "Chọn phạm vi hiện tại"} để
-              xem {layers[layer].toLowerCase()}.
-            </p>
-          )}
+            )}
+          </div>
+          {departmentMode && user.role === "ADMIN" ? (
+            <DepartmentCity />
+          ) : (
+            <>
+              <AutomationReadFeedback
+                status={teams.state.status}
+                refresh={teams.refresh}
+              />
+              {groups && !groups.items.length && (
+                <p>Chưa có nhóm hỗ trợ trong phạm vi của bạn.</p>
+              )}
+              {groups && (
+                <CoordinationCore
+                  key={layer + page}
+                  teams={destinations.map((group) => ({
+                    id: group.id,
+                    name: group.name,
+                    detail: layers[layer],
+                    href: uiHref(
+                      group.id ? { ...search, team_id: group.id } : search,
+                      layer,
+                    ),
+                  }))}
+                  towers={queueMetrics.map((id, i) => ({
+                    id,
+                    name: ["Công việc", "Rủi ro", "Phê duyệt", "Thực thi"][i],
+                    detail: metricLabels[id],
+                    href: uiHref(search, id),
+                  }))}
+                />
+              )}
+              {groups && groups.total > 4 && (
+                <div className="ops-layers">
+                  <button
+                    disabled={page === 1}
+                    onClick={() => setPage(page - 1)}
+                  >
+                    Nhóm trước
+                  </button>
+                  <button
+                    disabled={page * 4 >= groups.total}
+                    onClick={() => setPage(page + 1)}
+                  >
+                    Nhóm sau
+                  </button>
+                </div>
+              )}
+            </>
+          )}{" "}
         </div>
       </section>
       <aside className="automation-panel ops-capacity">

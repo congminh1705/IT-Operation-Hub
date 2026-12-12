@@ -337,6 +337,12 @@ export function RealWorkspaceEntry({
             "/admin/sla",
           ].includes(pathname) && canOpenDestination(persona, pathname) ? (
           <RealAdmin
+            departmentId={
+              pathname === "/admin/departments" &&
+              typeof search.department_id === "string"
+                ? search.department_id
+                : undefined
+            }
             key={JSON.stringify([
               state.user.id,
               state.user.role,
