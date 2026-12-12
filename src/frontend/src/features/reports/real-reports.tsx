@@ -771,7 +771,7 @@ function Coordination({
                       layer,
                     ),
                   }))}
-                  towers={queueMetrics.map((id, i) => ({
+                  rooms={queueMetrics.map((id, i) => ({
                     id,
                     name: ["Công việc", "Rủi ro", "Phê duyệt", "Thực thi"][i],
                     detail: metricLabels[id],
