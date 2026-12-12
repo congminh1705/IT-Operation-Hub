@@ -16,7 +16,8 @@ purpose: "Summarize group scope, completion criteria, child tasks and handoff."
 
 # M5 — Acceptance and operational handover
 
-**QA-05 • EPIC_IN_PROGRESS** — 2/3 review. 10 kiểm thử đạt. Khôi phục đủ 2 ticket và 1 tệp. 4 sự kiện chờ về 0, giữ nguyên 1 thông báo và 4 bản ghi sử dụng AI. RPO 0,895 giây, RTO 37,177 giây. [QA-05.02](workflow/task-history.md#task-qa-05-02-attempt-01). Tiếp theo QA-05.03.
+**QA-05 • EPIC_IN_PROGRESS** — 3/3 review. A13 đạt trong diễn tập cô lập. Chạy lại 17 kiểm thử đạt, 1 ca wheel ngoài lựa chọn. RPO 1,010 giây và RTO 37,298 giây, dưới mục tiêu pilot 24 giờ và 4 giờ. [QA-05.03](workflow/task-history.md#task-qa-05-03-attempt-01). Chờ PO nghiệm thu cả QA-05 trước khi chốt DONE và mở PR.
+
 
 
 
