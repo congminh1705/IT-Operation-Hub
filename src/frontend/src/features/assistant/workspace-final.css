@@ -1,0 +1,215 @@
+.ai-final .assistant-composition-grid {
+  grid-template-columns: minmax(0, 2fr) minmax(285px, 1fr);
+  gap: 20px;
+}
+.ai-final[data-has-activity] .assistant-workspace {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  gap: 12px;
+}
+.ai-final[data-has-activity] .assistant-chat {
+  grid-row: auto;
+}
+.ai-final[data-has-activity] .assistant-context {
+  grid-column: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+}
+.ai-final .assistant-context p {
+  flex-basis: 100%;
+  color: var(--muted);
+}
+.ai-final .ai-tools header,
+.ai-final .ai-status h2,
+.ai-history-menu summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ai-tools header > .shell-icon,
+.ai-status h2 .shell-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  padding: 9px;
+  border-radius: 10px;
+  background: #e6f9f5;
+  color: var(--primary);
+}
+.ai-final .ai-tools h2,
+.ai-final .ai-status h2,
+.ai-final .assistant-context :is(h3, p) {
+  margin: 0;
+}
+.ai-final .ai-tools p,
+.ai-final .ai-status p,
+.ai-final .assistant-welcome p {
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+.ai-final .ai-status .automation-status {
+  margin-top: 14px;
+  white-space: normal;
+}
+.ai-history-menu {
+  margin-left: auto;
+}
+.ai-history-menu summary,
+.ai-scope summary {
+  cursor: pointer;
+  color: var(--primary-hover);
+  font-weight: 600;
+  padding-block: 10px;
+}
+.ai-history-menu summary {
+  gap: 6px;
+}
+.ai-history-menu[open] {
+  flex-basis: 100%;
+}
+.ai-history-menu[open] summary {
+  justify-content: flex-end;
+}
+.ai-history-menu .assistant-history {
+  max-height: 320px;
+  overflow: auto;
+}
+.ai-final .assistant-shortcuts {
+  gap: 12px 16px;
+  margin-top: 20px;
+}
+.ai-final .assistant-shortcuts a {
+  justify-content: center;
+  text-align: center;
+  background: var(--surface);
+  border-color: #c8dfd8;
+  color: var(--ink);
+  font-weight: 550;
+}
+.ai-final .assistant-shortcuts a::after {
+  display: none;
+}
+.ai-final
+  .assistant-shortcuts
+  :is(a:hover, a:focus-visible, button[aria-pressed="true"]) {
+  background: #eafaf6;
+  border-color: #5bbcae;
+}
+.ai-final .assistant-shortcuts .shell-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.ai-final .assistant-start {
+  display: grid;
+  gap: 14px;
+}
+.ai-final .assistant-start p:empty {
+  margin: 0;
+}
+.ai-final .ai-scope {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px 14px;
+}
+.ai-final .ai-scope > fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 8px 0;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+.ai-final .assistant-activity-pane {
+  display: grid;
+  gap: 12px;
+  scroll-margin-top: 84px;
+}
+.ai-final .assistant-activity-pane > form {
+  padding: 16px;
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--line);
+}
+.ai-final .assistant-activity-pane .automation-stepper {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  counter-reset: step;
+}
+.ai-final .automation-stepper li[data-stage] {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 20px 42px;
+  background: none;
+  border: 0;
+  color: var(--ink);
+}
+.ai-final .automation-stepper li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 28px;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+.ai-final .automation-stepper li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8eeeb;
+  font-size: 12px;
+  font-weight: 650;
+}
+.ai-final .automation-stepper li[data-stage="committed"]::before {
+  background: #176440;
+  color: white;
+}
+.ai-final .automation-stepper li[data-stage="failed"]::before {
+  background: #ad3643;
+  color: white;
+}
+.ai-final .automation-stepper li[data-stage="queued"]::before {
+  background: #265caa;
+  color: white;
+}
+.ai-final .automation-stepper p {
+  margin: 4px 0;
+  color: var(--muted);
+}
+.ai-final .ai-back {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .ai-final .assistant-composition-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .ai-final[data-tab="activity"] .ai-back {
+    display: inline-flex;
+  }
+}
+@media (max-width: 560px) {
+  .ai-final .assistant-shortcuts {
+    gap: 8px;
+  }
+  .ai-final .assistant-shortcuts :is(a, button) {
+    font-size: 13px;
+    padding: 8px;
+    white-space: normal;
+    flex-wrap: wrap;
+  }
+  .ai-history-menu {
+    margin-left: 0;
+  }
+}

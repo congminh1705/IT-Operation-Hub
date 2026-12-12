@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "@/components/layout/icon";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -30,11 +31,36 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
       id="assistant-activity-pane"
       aria-label="Hoạt động điều phối độc lập"
     >
-      <h2>Hoạt động điều phối</h2>
-      <p>
-        Đọc trạng thái nghiệp vụ theo quyền hiện tại; đóng hoặc xóa chat không
-        dừng automation.
-      </p>
+      <header className="automation-panel ai-status">
+        <h2>
+          <Icon name="clock" />
+          {user.role === "ADMIN" || user.role === "IT_MANAGER"
+            ? "Điều phối tự động"
+            : "Cập nhật tự động"}
+        </h2>
+        <p>
+          {user.role === "REQUESTER"
+            ? "Theo dõi tiến độ yêu cầu của bạn."
+            : "Hoạt động theo sự kiện và chính sách. Đóng hội thoại không dừng điều phối."}
+        </p>
+        {(result.state.status === "success" ||
+          result.state.status === "empty") &&
+          ("approvals" in result.state.data ? (
+            <Link
+              href="/approvals"
+              className="automation-status"
+              data-tone={result.state.data.approvals.total ? "waiting" : "done"}
+            >
+              {result.state.data.approvals.total
+                ? result.state.data.approvals.total + " ngoại lệ trong phạm vi"
+                : "Không có ngoại lệ trong phạm vi"}
+            </Link>
+          ) : (
+            <span className="automation-status">
+              Chỉ hiển thị việc đúng quyền
+            </span>
+          ))}
+      </header>
       <AutomationReadFeedback
         status={result.state.status}
         refresh={result.refresh}
@@ -105,7 +131,8 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
                         <li key={r.id}>
                           <Button
                             variant="secondary"
-                            onClick={() => setRun(r.id)}
+                            aria-expanded={run === r.id}
+                            onClick={() => setRun(run === r.id ? "" : r.id)}
                           >
                             Xem lượt chạy {r.id.slice(0, 8)}
                           </Button>
@@ -115,6 +142,7 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
                           >
                             {r.status}
                           </span>
+                          {run === r.id && <RunDetail user={user} id={run} />}
                         </li>
                       ))}
                     </ul>
@@ -137,6 +165,8 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
                     <ul>
                       {result.state.data.approvals.items.map((a) => (
                         <li key={a.id}>
+                          <strong>{a.impact}</strong>
+                          <p>{a.reason}</p>
                           <Link href={`/approvals?id=${a.id}`}>
                             {a.decision_status} · {a.execution_status} ·{" "}
                             {a.id.slice(0, 8)}
@@ -157,7 +187,6 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
           )}
         </div>
       )}
-      {run && <RunDetail key={run} user={user} id={run} />}
     </section>
   );
 }
@@ -168,7 +197,7 @@ function RunDetail({ user, id }: { user: UserView; id: string }) {
   );
   return (
     <section className="automation-panel">
-      <h3>Chi tiết thực thi</h3>
+      <h3>Chi tiết thực thi · {id.slice(0, 8)}</h3>
       <AutomationReadFeedback
         status={result.state.status}
         refresh={result.refresh}
@@ -177,7 +206,7 @@ function RunDetail({ user, id }: { user: UserView; id: string }) {
         result.state.status === "empty") && (
         <>
           <ol className="automation-stepper" aria-label="Các bước điều phối">
-            {result.state.data.steps.map((step, index, steps) => (
+            {result.state.data.steps.map((step) => (
               <li
                 key={step.key}
                 data-stage={
@@ -215,7 +244,6 @@ function RunDetail({ user, id }: { user: UserView; id: string }) {
                     }[step.state]
                   }
                 </p>
-                {index < steps.length - 1 && <span aria-hidden="true">→</span>}
               </li>
             ))}
           </ol>
