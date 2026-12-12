@@ -64,6 +64,7 @@
   scrollbar-width: thin;
   scrollbar-color: #bccdc5 transparent;
   padding: 0 4px 16px 0;
+  scroll-padding-block: 8px;
 }
 .shell-nav-group h2 {
   margin: 20px 8px 8px;
@@ -269,6 +270,9 @@
   position: absolute;
   right: 0;
   top: 48px;
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   width: 240px;
   max-width: calc(100vw - 32px);
   padding: 12px;
@@ -325,13 +329,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin: 0 0 20px;
+  margin: 0 0 12px;
   color: #5b6b65;
   font-size: 13px;
 }
 .workspace-heading {
-  margin-bottom: 28px;
-  padding-bottom: 24px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
   border-bottom: 1px solid #dde5e1;
 }
 .workspace-heading h1 {
@@ -447,6 +451,8 @@
   }
   .shell-menu-trigger {
     display: inline-flex;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   [data-input-modality="pointer"] .shell-drawer[open] {
     transition: transform var(--duration-dialog) var(--ease-ui-drawer);
@@ -457,7 +463,7 @@
     }
   }
 }
-  }
+@media (max-width: 720px) {
   .workspace-topbar {
     padding: 12px 16px;
     gap: 8px;
@@ -514,4 +520,35 @@
 }
 .workspace-main {
   scroll-margin-top: 88px;
+}
+
+.shell-nav-group a:focus-visible {
+  outline-offset: -3px;
+}
+.shell-nav-group a[aria-current="page"]:focus-visible {
+  outline-color: white;
+}
+@media (max-height: 560px) {
+  .workspace-sidebar,
+  .shell-drawer[open] {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .shell-drawer[open] .ui-dialog-body,
+  .workspace-shell .shell-navigation {
+    flex: none;
+    overflow: visible;
+  }
+}
+@media (max-width: 720px) {
+  .workspace-heading {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+  .workspace-heading h1 {
+    margin-bottom: 4px;
+  }
+  .shell-profile-link {
+    min-height: 44px;
+  }
 }

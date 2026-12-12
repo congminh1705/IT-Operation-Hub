@@ -179,3 +179,54 @@
 .directory-table .ui-button {
   white-space: nowrap;
 }
+
+.user-directory th[scope="row"] {
+  overflow-wrap: anywhere;
+}
+.user-directory small {
+  font-weight: 400;
+}
+@media (max-width: 960px) {
+  .directory-table.user-directory table,
+  .user-directory tbody {
+    display: block;
+    min-width: 0;
+  }
+  .user-directory thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .user-directory tbody tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr));
+    gap: 12px;
+    padding: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .user-directory tbody :is(th, td) {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .user-directory th[scope="row"] {
+    grid-column: 1 / -1;
+  }
+  .user-directory td:last-child {
+    align-self: end;
+  }
+  .user-directory td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .user-directory .ui-button {
+    white-space: normal;
+    width: 100%;
+  }
+}

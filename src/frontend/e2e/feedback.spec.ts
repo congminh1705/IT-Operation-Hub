@@ -177,6 +177,8 @@ for (const width of [320, 390, 768, 1440]) {
     if (width === 390)
       await page.screenshot({
         path: path.join(evidence, "actual-feedback-390.png"),
+        // This capture can precede hydration. Avoid injecting inline styles into inputs.
+        caret: "initial",
         fullPage: true,
       });
     expect(
