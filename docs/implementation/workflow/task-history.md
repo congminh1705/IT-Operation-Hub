@@ -25383,3 +25383,58 @@ Board, context, task cards và danh mục Parent đã đồng bộ. Giữ nguyê
 Mở một PR vào main. QA-05 chờ xác minh merge và phân công riêng.
 
 [PR #100](https://github.com/congminh1705/IT-Operation-Hub/pull/100) đang mở vào main. Commit nghiệm thu 0be485f đã push và xác minh trên GitHub. Đã kiểm tra tiêu đề, tám mục, nhánh và liên kết bằng chứng.
+
+<a id="task-qa-05-01-attempt-01"></a>
+### QA-05.01 — Attempt 01 — 2026-12-12
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-05.01/attempt-01
+- Task: [QA-05.01](../tasks/QA-05.01.md) • QA-05 / Phase D • PO / Codex
+- State before / after: pending → in-progress → review. Parent EPIC_IN_PROGRESS.
+- Branch: phase-d/qa-05-release-recovery. Base 8f6911e. Previous attempt: none.
+- Started at: 2026-12-12. Ended at: 2026-12-12T12:18:13.613157+07:00
+
+#### 2. Scope and delivered result
+
+Khởi động sạch và kiểm soát lỗi phát hành. CLI Admin, khóa migration, rollback và policy đạt. 7 pass, 1 deselected. Live/ready 200, một worker pong và khóa Beat chặn tiến trình thứ hai.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/auth/bootstrap.py, src/backend/qa05-build.sh, src/backend/qa05.sh | QA-05.01 | Khởi động sạch và kiểm soát lỗi phát hành |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| A13 / AC-X08, AC-X09 / 1 | Khởi động sạch và kiểm soát lỗi phát hành | CLI Admin, khóa migration, rollback và policy đạt. 7 pass, 1 deselected. Live/ready 200, một worker pong và khóa Beat chặn tiến trình thứ hai. | pass | [Log](../evidence/QA-05.01/result.log) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Repo / Ubuntu WSL, Docker, PostgreSQL 18, Redis 8 | bash src/backend/qa05-build.sh && bash src/backend/qa05.sh | Khởi động sạch và kiểm soát lỗi phát hành | CLI Admin, khóa migration, rollback và policy đạt. 7 pass, 1 deselected. Live/ready 200, một worker pong và khóa Beat chặn tiến trình thứ hai. | pass |
+| Production | Deploy, external effects | Separate authorization | Out of scope | not-run |
+
+#### 6. Review
+
+Codex tự kiểm tra theo D-40 PRE-04.02. UI N/A. Đã sửa thiếu metadata org_department tại 62aad5e. DSN readiness dùng postgresql:// theo README. Wheel độc lập nằm ngoài lượt chọn.
+
+#### 7. Remaining blockers and decisions
+
+Chờ PO nghiệm thu chung. Chưa cấp quyền mở traffic, egress hoặc phát hành thật.
+
+#### 8. Artifacts and evidence
+
+[Evidence](../evidence/QA-05.01/result.log) • dữ liệu giả lập, không lưu bí mật hoặc bản dump.
+
+#### 9. Execution record synchronization
+
+Card, execution-board, current-context, history và tracker QA-05 đồng bộ. Chưa mở PR.
+
+#### 10. Next step
+
+Tiếp theo QA-05.02.

@@ -1,3 +1,4 @@
 # Approved design locks hash exact source bytes; preserve them across checkouts.
 docs/** -text
 tools/design/** -text
+src/backend/qa05*.sh text eol=lf

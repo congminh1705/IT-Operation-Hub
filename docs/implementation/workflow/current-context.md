@@ -9,7 +9,10 @@ authority: derived
 
 # Current task context
 
-PO đã nghiệm thu QA-04 ngày 12/12/2026. QA-04.01, QA-04.02 và QA-04.03 **DONE**. Parent **EPIC_DONE**. Còn QA-05 chưa triển khai. [Nghiệm thu](task-history.md#qa04-po-acceptance). [PR #100](https://github.com/congminh1705/IT-Operation-Hub/pull/100) đang mở vào main. Commit nghiệm thu 0be485f đã push và xác minh trên GitHub. Board 227 done, 3 pending. CI 48880932671 SUCCESS.
+**QA-05 • EPIC_IN_PROGRESS** — 1/3 review. CLI Admin, khóa migration, rollback và policy đạt. 7 pass, 1 deselected. Live/ready 200, một worker pong và khóa Beat chặn tiến trình thứ hai. [QA-05.01](task-history.md#task-qa-05-01-attempt-01). Tiếp theo QA-05.02.
+
+
+PO đã nghiệm thu QA-04 ngày 12/12/2026. QA-04.01, QA-04.02 và QA-04.03 **DONE**. Parent **EPIC_DONE**.  [Nghiệm thu](task-history.md#qa04-po-acceptance). [PR #100](https://github.com/congminh1705/IT-Operation-Hub/pull/100) đã merge vào main tại 8f6911e. Commit nghiệm thu 0be485f đã push và xác minh trên GitHub.  CI 48880932671 SUCCESS.
 
 **Lịch sử trước nghiệm thu**
 
@@ -96,7 +99,7 @@ QA-01 activated under whole-Parent authorization. PR96 verified merged at0a8bc32
 
 ## Latest task report
 
-PO đã nghiệm thu QA-04 ngày 12/12/2026. QA-04.01, QA-04.02 và QA-04.03 **DONE**. Parent **EPIC_DONE**. Còn QA-05 chưa triển khai. [Nghiệm thu](task-history.md#qa04-po-acceptance). [PR #100](https://github.com/congminh1705/IT-Operation-Hub/pull/100) đang mở vào main. Commit nghiệm thu 0be485f đã push và xác minh trên GitHub. Board 227 done, 3 pending. CI 48880932671 SUCCESS.
+PO đã nghiệm thu QA-04 ngày 12/12/2026. QA-04.01, QA-04.02 và QA-04.03 **DONE**. Parent **EPIC_DONE**.  [Nghiệm thu](task-history.md#qa04-po-acceptance). [PR #100](https://github.com/congminh1705/IT-Operation-Hub/pull/100) đã merge vào main tại 8f6911e. Commit nghiệm thu 0be485f đã push và xác minh trên GitHub.  CI 48880932671 SUCCESS.
 
 **Lịch sử trước nghiệm thu**
 

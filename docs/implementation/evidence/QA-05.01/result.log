@@ -1,0 +1,13 @@
+Source 62aad5e3a00cd6316825d0b3d7f04d91030bd375
+Initial 8f6911e bootstrap failed NoReferencedTableError auth_account.department_id -> org_department.
+Retry CLI passed, readiness failed with driver-qualified URI. Final run with documented PostgreSQL URI:
+sha256:16d06d0180132fdd477fb0b6b1c29a0a5491936d4dd7c57dfc556b93b8317599 2026-12-12T05:16:55+00:00
+app.migrate committed null -> 0048_assignment_refusal 05:16:59.836631Z to 05:17:00.358705Z
+First Admin created: 1715026b-5bca-4a3c-a20b-cc8f810cf1d8
+QA authorization e9312719-5e93-4737-a195-6cf8bb29d54e
+7 passed, 1 deselected in 8.89s
+live 200 ready 200
+celery@01be91cf0069: OK pong 1 node online.
+second Beat lock denied
+live 200 ready 200
+release verified 2026-12-12T05:17:31+00:00
