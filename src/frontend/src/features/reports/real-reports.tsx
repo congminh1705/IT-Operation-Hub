@@ -1,4 +1,6 @@
 "use client";
+import { CoordinationCore } from "./coordination-core";
+import { Icon } from "@/components/layout/icon";
 import { MetricArt } from "@/components/layout/metric-art";
 import { useState } from "react";
 import Link from "next/link";
@@ -713,7 +715,7 @@ function Coordination({
     ? groups.items
     : [{ id: "", name: "Phạm vi hiện tại" }];
   return (
-    <div className="report-columns">
+    <div className="coordination">
       <section aria-label="Không gian điều phối">
         <div className="report-hero">
           <h2>Không gian điều phối</h2>
@@ -732,6 +734,34 @@ function Coordination({
               </button>
             ))}
           </div>
+          <div className="ops-network">
+            <CoordinationCore />
+            <nav aria-label="Hàng đợi điều phối" className="ops-queues">
+              {(["MET16", "MET18", "MET19", "MET20"] as const).map(
+                (id, index) => (
+                  <Link key={id} href={uiHref(search, id)}>
+                    <span>
+                      <Icon
+                        name={
+                          (
+                            [
+                              "toolbox",
+                              "clock",
+                              "check-circle",
+                              "history",
+                            ] as const
+                          )[index]
+                        }
+                      />
+                      {["Công việc", "Rủi ro", "Phê duyệt", "Thực thi"][index]}
+                      <Icon name="arrow-right" />
+                    </span>
+                    <strong>{metricLabels[id]}</strong>
+                  </Link>
+                ),
+              )}
+            </nav>
+          </div>
           <AutomationReadFeedback
             status={teams.state.status}
             refresh={teams.refresh}
@@ -741,7 +771,7 @@ function Coordination({
           )}
           {groups && (
             <div className="ops-map">
-              {destinations.map((group, index) => (
+              {destinations.map((group) => (
                 <Link
                   key={group.id}
                   href={uiHref(
@@ -750,42 +780,12 @@ function Coordination({
                   )}
                   aria-label={layers[layer] + " · " + group.name}
                 >
-                  <svg viewBox="0 0 180 160" aria-hidden="true">
-                    <path
-                      fill="#182e49"
-                      stroke="currentColor"
-                      strokeOpacity=".45"
-                      d="M5 113 90 70 175 113 90 156Z"
-                    />
-                    <path fill="#26435d" d="M55 34 90 16 125 34 90 52Z" />
-                    <path fill="#1e3650" d="M55 34 90 52V132L55 114Z" />
-                    <path fill="#10243b" d="M90 52 125 34V114L90 132Z" />
-                    {[0, 1, 2, 3, 4].map((row) => (
-                      <g key={row} transform={`translate(0 ${row * 13})`}>
-                        {[0, 1, 2, 3].map((col) => (
-                          <g
-                            key={col}
-                            fill="currentColor"
-                            opacity={(row + col + index) % 3 === 0 ? 1 : 0.24}
-                          >
-                            <rect
-                              x={60 + col * 7}
-                              y={46 + col * 3.5}
-                              width="3"
-                              height="5"
-                            />
-                            <rect
-                              x={96 + col * 7}
-                              y={57 - col * 3.5}
-                              width="3"
-                              height="5"
-                            />
-                          </g>
-                        ))}
-                      </g>
-                    ))}
-                  </svg>
-                  <span>{group.name}</span>
+                  <Icon name="users" />
+                  <span>
+                    {group.name}
+                    <small>{layers[layer]}</small>
+                  </span>
+                  <Icon name="arrow-right" />
                 </Link>
               ))}
             </div>
@@ -837,14 +837,6 @@ function Coordination({
           <p>{capacity.unknown_days} ngày chưa rõ lịch.</p>
         )}
         <Link href={uiHref(search, "MET17")}>Xem tải và công suất</Link>
-        <h2>Hàng đợi điều phối</h2>
-        <nav>
-          {["MET16", "MET18", "MET19", "MET20"].map((id) => (
-            <Link key={id} href={uiHref(search, id)}>
-              {metricLabels[id]}
-            </Link>
-          ))}
-        </nav>
       </aside>
     </div>
   );
