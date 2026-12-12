@@ -154,7 +154,12 @@ test("catalog changes, team membership and role conflicts preserve drafts", asyn
       const overview = page.locator(".dept-overview");
       await expect(overview.locator(".dept-stats article")).toHaveCount(4);
       await expect(overview.locator(".dept-roles > div")).toHaveCount(4);
-      await expect(overview.getByRole("link")).toHaveCount(4);
+      await expect(overview.getByRole("link")).toHaveCount(0);
+      for (const resource of ["users", "teams", "categories", "sla"]) {
+        await expect(
+          page.locator(`.workspace-sidebar a[href="/admin/${resource}"]`),
+        ).toHaveCount(1);
+      }
       await expect(overview.locator(".dept-total strong")).toHaveText(
         String(await page.locator(".department-directory tbody tr").count()),
       );

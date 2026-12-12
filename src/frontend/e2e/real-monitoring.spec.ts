@@ -247,7 +247,7 @@ test("native inbox badge/read retry, current-rights revocation, safe audit detai
       await expect(
         p.getByText("Chức năng chưa triển khai", { exact: true }),
       ).toHaveCount(0);
-      await expect(p.locator(".workspace-heading > p")).toHaveText(/\S/);
+      await expect(p.locator("#workspace-main h1 + p")).toHaveText(/\S/);
       inventory[role].push(path);
     }
     await p.goto("/logout");

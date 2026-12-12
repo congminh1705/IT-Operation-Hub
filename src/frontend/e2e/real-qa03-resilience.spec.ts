@@ -201,7 +201,7 @@ test("native polling pauses in inactive page and resumes; no-approval workspace 
     name: "Hoạt động điều phối độc lập",
   });
   await expect(
-    workspace.getByRole("heading", { name: "Ngoại lệ cần đối chiếu" }),
+    workspace.getByRole("link", { name: "Không có ngoại lệ trong phạm vi" }),
   ).toBeVisible();
   const activityFacts = await (
     await page.request.get("/api/v1/assistant/workspace/activity")
