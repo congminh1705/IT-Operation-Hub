@@ -8,6 +8,7 @@ from uuid import UUID
 
 from app.infrastructure.database import Database, create_database_engine
 from app.modules.auth.service import AuthService
+from app.modules.organization import models as _organization_models  # noqa: F401 - resolve Account.department_id in standalone CLI
 
 
 def main() -> None:
