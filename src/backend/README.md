@@ -1,5 +1,43 @@
 # Local development
 
+## QA-05 release and recovery rehearsal
+
+Run from the repository root on Linux or Ubuntu WSL, with Git, Bash, OpenSSL, Docker and a clean checkout. Use a disposable Docker host. The build downloads dependencies. Both rehearsals run in internal networks with synthetic accounts, no published ports, no live broker and no model keys. Only the generated containers, temporary dump and test files are removed at exit. The local QA images remain.
+
+```bash
+set -euo pipefail
+# Prepare the Python 3.13 + uv base on a new host. Only committed inputs enter the build.
+git archive HEAD:src/backend Dockerfile.workers pyproject.toml uv.lock app |
+  docker build -f Dockerfile.workers -t itoh-wf05-smoke-worker:latest -
+bash src/backend/qa05-build.sh
+bash src/backend/qa05.sh
+bash src/backend/qa05.sh restore
+```
+
+The December rehearsal reused the cached worker base d8402e201570 and installed frozen dependencies into a clean /qa environment. Record the resolved image digest and source SHA for each run. Rebuild after any commit. The image contains test tools and is only for rehearsal.
+
+### Release operator checklist
+
+1. Identify the approved artifact, one migration operator, the compatible previous build and a readable coherent recovery point before upgrading an existing system. Hold traffic, workers and Beat. For a blank database there is no previous release to roll back to.
+2. Run `python -m app.migrate --artifact-sha <commit>` once. Verify advisory lock, starting revision and committed target 0048_assignment_refusal. The test suite covers the 0047_task_actions upgrade, lock contention and transactional DDL failure. On failure inspect revision and partial external changes. Resume an older version only after confirming clean rollback and compatibility. Otherwise quarantine and restore or approve a forward fix.
+3. For a fresh instance use the authorized first Admin procedure below. QA feeds random disposable input through a pipe, which produces a getpass warning. On real installations use a protected terminal and approved blocklist. Use a postgresql:// DSN for readiness. Require live and ready HTTP 200, one worker pong and refusal of a second Beat lock. Verify disable and re-enable with current approval scope using test_automation_policies in its own database schema.
+4. Treat a failed assertion, checksum mismatch, stale image or timeout as a stop. Retain sanitized output. Investigate before repeating. No automated downgrade, traffic switch or provider calls.
+
+### Recovery operator checklist
+
+1. Freeze writes and stop consumers. Record the incident, declaration, backup ID, private object versions and independent ledger of successful or uncertain effects. The harness creates a quiescent custom pg_dump and private archive, hashes both and removes the source containers. Never use this fixture for real data.
+2. Restore into a new PostgreSQL instance with new credentials, empty Redis and private storage. Check the absence of a default route and blocked HTTPS/SMTP probes before restore. Validate both hashes and use pg_restore in one transaction. Do not import broker messages.
+3. With ingress closed, verify readiness, ticket SLA snapshots and clocks, file bytes, owner access and unrelated-user denial, leases, audit, event identities, notification, command and provider receipts. Compare timestamps and IDs against independent records. Quarantine unknown or post-backup effects until operators reconcile with the provider. Never infer failure from a missing receipt.
+4. Only after reconciliation start one scoped worker and one locked Beat. Check drain to zero, no failed deliveries, unchanged completed effects and no duplicate notification or model reservation. Leave external effects blocked. Record declaration delay separately. Measure RPO from the coherent point to the incident and RTO from declaration through validated readiness.
+
+### A13 handover
+
+[Release evidence](../../docs/implementation/evidence/QA-05.01/result.log) • [Recovery evidence](../../docs/implementation/evidence/QA-05.02/result.log) • [Reproduction](../../docs/implementation/evidence/QA-05.03/result.log) • [D-40](../../docs/decisions/design-decisions.md#d-40-release-isolated-recovery-pre-0402)
+
+The pilot restored two tickets and one PDF on a single Docker host. RPO 0.895 s against 24 h and RTO 37.177 s against 4 h met both pilot targets. Detection to declaration took 3 ms in automation. No committed fixture was lost. Reproduction on dacc362 measured 1.010 s RPO, 37.298 s RTO and 4 ms declaration delay. These timings exclude host procurement and image download.
+
+Operations primary owns release, backups, restore, broker and SLA monitoring. A backup operator handles escalation. The service maintainer investigates migration or application faults. The PO decides traffic switch and business failover. Production still requires named operators, escalation channel and hours, acknowledged alert drill, approved infrastructure and cost, separate key custody, encrypted off-host backups, 14 daily points, monthly rehearsal, production objectives and explicit deployment and egress approval. The local exercise uses temporary synthetic archives and does not attest to those controls.
+
 Use Python 3.13.15 and uv. From this directory:
 
 ```sh

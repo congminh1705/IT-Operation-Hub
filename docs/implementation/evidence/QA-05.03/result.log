@@ -1,0 +1,70 @@
+QA-05.03 replay on dacc362 with cached worker base, frozen uv environment, isolated Docker
+sha256:6bea3d86c9d58bbaa837514b0c6e9bd9aeede882d3f461321fdf8d940274bda6 2026-12-12T05:26:20+00:00
+127.0.0.1:5432 - accepting connections
+{"status": "committed", "before": null, "after": "0048_assignment_refusal", "artifact_sha": "dacc3623592e1c53ea238e708a1fb01739bd10d0", "started_at": "2026-12-12T05:26:25.980299+00:00", "ended_at": "2026-12-12T05:26:26.647726+00:00"}
+/usr/local/lib/python3.13/getpass.py:90: GetPassWarning: Can not control echo on the terminal.
+  passwd = fallback_getpass(prompt, stream)
+Warning: Password input may be echoed.
+Temporary first-Admin password:
+Warning: Password input may be echoed.
+Confirm password:
+First Admin created: 223eb57b-85c2-4942-b813-487064318966
+QA authorization a1e111dd-efcd-4159-80c1-89b1347bafed
+.......                                                                  [100%]
+7 passed, 1 deselected in 9.39s
+live 200
+ready 200
+->  celery@9a0abbb02d7e: OK
+        pong
+
+1 node online.
+second Beat lock denied
+live 200
+ready 200
+release verified 2026-12-12T05:26:59+00:00
+sha256:6bea3d86c9d58bbaa837514b0c6e9bd9aeede882d3f461321fdf8d940274bda6 2026-12-12T05:27:00+00:00
+127.0.0.1:5432 - no response
+127.0.0.1:5432 - accepting connections
+{"status": "committed", "before": null, "after": "0048_assignment_refusal", "artifact_sha": "dacc3623592e1c53ea238e708a1fb01739bd10d0", "started_at": "2026-12-12T05:27:04.638976+00:00", "ended_at": "2026-12-12T05:27:05.203887+00:00"}
+/usr/local/lib/python3.13/getpass.py:90: GetPassWarning: Can not control echo on the terminal.
+  passwd = fallback_getpass(prompt, stream)
+Warning: Password input may be echoed.
+Temporary first-Admin password:
+Warning: Password input may be echoed.
+Confirm password:
+First Admin created: dcc823ba-cb2a-4cc9-994b-928f8a87cbb9
+QA authorization c31cf6dd-2316-4e47-ba5e-a2d1472ed040
+..........                                                               [100%]
+10 passed in 10.15s
+seed no default route, HTTPS and SMTP denied
+owner 200, private bytes equal, unrelated requester 404
+{"completed": {"651943f8-f1c3-4d02-901b-d538fe7e0f1c": "c1296dd796c01a39fffbff8a398a77ed", "86e458b1-b439-4cbc-b8b0-a5270bfbbfdc": "584b0f019fa63f7e84b8031e006e1dbe"}, "ticket": [2, "79bce686190c05b5edc23d49ce9a4dddc2901abe5c3200b56ad4b732899772ab"], "ticket_attachment": [1, "1476cf3024db8f630f93900b40d1d25dd50f707821c4a0f7bd5c03cb0e80bc32"], "sla_policy_revision": [1, "51f344d5fd8e9cb13676757e63801dee3fdd0ae3744de909be9d01f621733ee8"], "notification": [1, "abeccc556abbca8a3bf353f3d96e27aa82706826585ddbc0a637329060febc23"], "outbox_delivery": [6, "bc1bc4adb9160213489849074a391b16f335c7b4307d06b9373dad76d1a097a8"], "domain_event": [4, "3712355469b1dd3bbd12c957f4302e45ad817c4b1d20645bf04a31356911a5a8"], "confirmed_command": [3, "852612e53de514ea508356022b7d99c18fa8792ebe17acadd0b99aeb783463ed"], "provider_reservation": [4, "fcebc4aa0bb0fed327507a91e1ed82acb47a4bf66b3be526bbcc5ce48b6f2722"], "audit_log": [3, "18c8da0f3259a6a130c1c61970d6c086fb9787e2fb58211a4214b67f6896a8d7"], "fixture_projection": [1, "bdfb266dedd14d1644ce92c7de67386737c456398cbe3ea62e5f53e44de8e201"]}
+bcb16b85575a4bc2c7274fa887ef671dac95ab96bc0bef69bfa7be1d37ee67ac  db
+9d9d9ec602e888d5e479d33d0119f7bde7cc2dee48827eda52216b0b51f32797  objects
+source removed, declaring loss
+127.0.0.1:5432 - no response
+127.0.0.1:5432 - accepting connections
+guard no default route, HTTPS and SMTP denied
+db: OK
+objects: OK
+live 200
+ready 200
+verify no default route, HTTPS and SMTP denied
+owner 200, private bytes equal, unrelated requester 404
+command, notification, delivery and model retry dedup verified 2 4
+->  celery@411b68e9e392: OK
+        pong
+
+1 node online.
+second Beat lock denied
+pending deliveries=4
+pending deliveries=4
+pending deliveries=4
+pending deliveries=4
+pending deliveries=0
+live 200
+ready 200
+final no default route, HTTPS and SMTP denied
+owner 200, private bytes equal, unrelated requester 404
+final notifications 1 completed 6
+UTC ms point=1797053244396 incident=1797053245406 declared=1797053245410 validated=1797053282708 RPO=1010 RTO=37298

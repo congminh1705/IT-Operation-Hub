@@ -16,19 +16,24 @@ purpose: "Maintain the single status and owner registry for every refined execut
 
 # Executable task board
 
+**QA-05 • EPIC_DONE** — PO đã nghiệm thu 3/3 task **DONE** ngày 12/12/2026. A13 đạt trong diễn tập cô lập. [Nghiệm thu](task-history.md#qa05-po-acceptance). Phase D chờ merge [PR #101](https://github.com/congminh1705/IT-Operation-Hub/pull/101).
+
+
+
+
 ## 1. Scope and authority
 
-PO đã nghiệm thu QA-04 ngày 12/12/2026. QA-04.01, QA-04.02 và QA-04.03 **DONE**. Parent **EPIC_DONE**. Còn QA-05 chưa triển khai. [Nghiệm thu](task-history.md#qa04-po-acceptance). [PR #100](https://github.com/congminh1705/IT-Operation-Hub/pull/100) đang mở vào main. Commit nghiệm thu 0be485f đã push và xác minh trên GitHub.
+PO đã nghiệm thu QA-04 ngày 12/12/2026. QA-04.01, QA-04.02 và QA-04.03 **DONE**. Parent **EPIC_DONE**.  [Nghiệm thu](task-history.md#qa04-po-acceptance). [PR #100](https://github.com/congminh1705/IT-Operation-Hub/pull/100) đã merge vào main tại 8f6911e. Commit nghiệm thu 0be485f đã push và xác minh trên GitHub.
 
 QA-01 PR97 test-clock correction verified by full push+pull_request CI oncaad2d1;both success. [Corrective handoff](task-history.md#task-qa-01-01-attempt-05). Existing PO DONE states retained;PR97 merged before QA-02.
 
-QA-01.01 and QA-01.02 are **DONE**, Parent **EPIC_DONE** after PO acceptance2026-12-11. [Acceptance and delivery](task-history.md#qa01-po-acceptance). [Current handoff](task-history.md#task-qa-01-02-attempt-01). Preceding Phase A/B/C closure is merged through PR96. Hosted CI run48612407434 success on source43f14fd;strict180 app+tests,no Starlette warning. [Updated final report](task-history.md#task-qa-01-01-attempt-03). QA-02 is done;QA-03 is done after PO acceptance;QA-04 is done;QA-05 remains pending.
+QA-01.01 and QA-01.02 are **DONE**, Parent **EPIC_DONE** after PO acceptance2026-12-11. [Acceptance and delivery](task-history.md#qa01-po-acceptance). [Current handoff](task-history.md#task-qa-01-02-attempt-01). Preceding Phase A/B/C closure is merged through PR96. Hosted CI run48612407434 success on source43f14fd;strict180 app+tests,no Starlette warning. [Updated final report](task-history.md#task-qa-01-01-attempt-03). QA-02 is done;QA-03 is done after PO acceptance;QA-04 is done;QA-05 follows below.
 
 
 
 
 
-All **88 work packages are decomposed into 230 executable tasks**: **63 frontend (A), 137 decisions/services (B), 16 real integration (C), and 14 acceptance/recovery (D)**. Execution states are **227 done**, **3 pending**. [PRE-02, PRE-03, PRE-04 and FND-02 are EPIC_DONE in the package registry](../README.md#4-task-tracker). Owner is **PO** for every task. AI Agent support is documented in the workflow; the board has no Executor column.
+All **88 work packages are decomposed into 230 executable tasks**: **63 frontend (A), 137 decisions/services (B), 16 real integration (C), and 14 acceptance/recovery (D)**. Execution states are **230 done**, **0 review**, **0 pending**. [PRE-02, PRE-03, PRE-04 and FND-02 are EPIC_DONE in the package registry](../README.md#4-task-tracker). Owner is **PO** for every task. AI Agent support is documented in the workflow; the board has no Executor column.
 
 The [package registry](../README.md#4-task-tracker) holds epic state; this board alone holds task state and PO ownership. Use the [task workflow](task-workflow.md). [Parent coverage and closure](../package-task-coverage.md) maps every parent criterion to outputs and names any external integration evidence. Package readiness means defined scope; dependencies, affected decisions and future coding authorization still gate execution.
 
@@ -282,9 +287,9 @@ All non-frontend work descends from the Phase A exit FE-18.03. Task prerequisite
 | [QA-04.01](../tasks/QA-04.01.md) | [QA-04](../05-acceptance.md#qa-04) | Execute full native business acceptance journeys | [QA-02.03](../tasks/QA-02.03.md), [QA-03.03](../tasks/QA-03.03.md) | PO | done |
 | [QA-04.02](../tasks/QA-04.02.md) | [QA-04](../05-acceptance.md#qa-04) | Complete real-model RAG and assistant scenario evidence | [QA-04.01](../tasks/QA-04.01.md) | PO | done |
 | [QA-04.03](../tasks/QA-04.03.md) | [QA-04](../05-acceptance.md#qa-04) | Reconcile every acceptance gate and outstanding defect | [QA-04.02](../tasks/QA-04.02.md) | PO | done |
-| [QA-05.01](../tasks/QA-05.01.md) | [QA-05](../05-acceptance.md#qa-05) | Rehearse clean setup and controlled release startup | [QA-04.03](../tasks/QA-04.03.md), [PRE-04.02](../tasks/PRE-04.02.md) | PO | pending |
-| [QA-05.02](../tasks/QA-05.02.md) | [QA-05](../05-acceptance.md#qa-05) | Rehearse isolated database and private-file restore | [QA-05.01](../tasks/QA-05.01.md) | PO | pending |
-| [QA-05.03](../tasks/QA-05.03.md) | [QA-05](../05-acceptance.md#qa-05) | Finalize operations evidence and owner handover | [QA-05.02](../tasks/QA-05.02.md) | PO | pending |
+| [QA-05.01](../tasks/QA-05.01.md) | [QA-05](../05-acceptance.md#qa-05) | Rehearse clean setup and controlled release startup | [QA-04.03](../tasks/QA-04.03.md), [PRE-04.02](../tasks/PRE-04.02.md) | PO | done |
+| [QA-05.02](../tasks/QA-05.02.md) | [QA-05](../05-acceptance.md#qa-05) | Rehearse isolated database and private-file restore | [QA-05.01](../tasks/QA-05.01.md) | PO | done |
+| [QA-05.03](../tasks/QA-05.03.md) | [QA-05](../05-acceptance.md#qa-05) | Finalize operations evidence and owner handover | [QA-05.02](../tasks/QA-05.02.md) | PO | done |
 
 ## 3. Start and phase exit
 

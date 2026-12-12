@@ -1,0 +1,48 @@
+Initial extended drain failed on ffbe064. Two ticket.created_notification rows remained at attempt 0 after 40 polls.
+Final source 9160804, image sha256:087244914181f3e0553a81750d3ee9f9e0b1afd04b5a71d0b1d62dfcc69def75
+127.0.0.1:5432 - no response
+127.0.0.1:5432 - no response
+127.0.0.1:5432 - accepting connections
+{"status": "committed", "before": null, "after": "0048_assignment_refusal", "artifact_sha": "9160804eb2412fd06fe8b2ec1d7e53a18fb804d5", "started_at": "2026-12-12T05:24:24.800144+00:00", "ended_at": "2026-12-12T05:24:25.893672+00:00"}
+/usr/local/lib/python3.13/getpass.py:90: GetPassWarning: Can not control echo on the terminal.
+  passwd = fallback_getpass(prompt, stream)
+Warning: Password input may be echoed.
+Temporary first-Admin password:
+Warning: Password input may be echoed.
+Confirm password:
+First Admin created: 8310a9e9-9d0d-4bf5-8cc0-c3e51ac0fc0e
+QA authorization 6e8d640f-7920-4895-8d7c-c1577320882b
+..........                                                               [100%]
+10 passed in 12.46s
+seed no default route, HTTPS and SMTP denied
+owner 200, private bytes equal, unrelated requester 404
+{"completed": {"d1c3527d-b76c-4904-b57b-62490e545ca8": "a7b63bd6e7f19d6326adac9660d3a3d9", "8f893a03-0966-40f9-baa1-3bca7d7c9e2c": "1632a5b12dc59b7bc1eff4a48938142c"}, "ticket": [2, "4d9e163b91ffcd8c1f45f03340014ecea35fc60bfdbc794fc83d1dfccb4c86a9"], "ticket_attachment": [1, "a606a169dd5cbc43001d280f97ea595480f1449405572e980ebfd864e5bd01fe"], "sla_policy_revision": [1, "51f344d5fd8e9cb13676757e63801dee3fdd0ae3744de909be9d01f621733ee8"], "notification": [1, "f0ba9864959615052555c74bd4dfb594b6d9d948f5185058317b0fab0cb5d771"], "outbox_delivery": [6, "2c3fa0ee5deb84573a2ae9707ce1396db91cabc74a076d03a70175b56a699485"], "domain_event": [4, "448f2ad9f694403a030789db61332980ac08782acbb8c012c829d95152868ed2"], "confirmed_command": [3, "883ca53a64dae18ef8872a3a6348da7f17d468a6df05e65faa3706854e175e8c"], "provider_reservation": [4, "e12ef44f17f23bbc27bd537b655acda402cbeb122488c8c4adf088a07624fe98"], "audit_log": [3, "d8127f4c1ad168562c374084c8ace3f67dbecd49f832597148913f8d2b69e35c"], "fixture_projection": [1, "94fb021658ada32747fb178cc65718a8855d0dc4c1d22cc28ceb74d4291d5109"]}
+f8ca4baf929a87f693ebc405d8bcfea348c73c3ccf418a7f231144f5b9fa0c64  db
+621229a0eead0ce521c46a976f3542986d7adf5d5a7ba8858eb46f5187883009  objects
+source removed, declaring loss
+127.0.0.1:5432 - no response
+127.0.0.1:5432 - accepting connections
+guard no default route, HTTPS and SMTP denied
+db: OK
+objects: OK
+live 200
+ready 200
+verify no default route, HTTPS and SMTP denied
+owner 200, private bytes equal, unrelated requester 404
+command, notification, delivery and model retry dedup verified 2 4
+->  celery@a5ef55af6fd0: OK
+        pong
+
+1 node online.
+second Beat lock denied
+pending deliveries=4
+pending deliveries=4
+pending deliveries=4
+pending deliveries=4
+pending deliveries=0
+live 200
+ready 200
+final no default route, HTTPS and SMTP denied
+owner 200, private bytes equal, unrelated requester 404
+final notifications 1 completed 6
+UTC ms point=1797053089376 incident=1797053090271 declared=1797053090274 validated=1797053127451 RPO=895 RTO=37177

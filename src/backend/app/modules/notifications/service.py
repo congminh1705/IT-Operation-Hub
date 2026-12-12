@@ -26,6 +26,7 @@ from app.modules.work_management.models import WorkTask
 from app.modules.work_management.service import task_query
 
 PURPOSES = (
+    "ticket.created_notification",
     "ticket.assignment_notification",
     "ticket.comment_notification",
     "ticket.state_notification",
@@ -105,6 +106,10 @@ def persist(
 
 
 def consume_notification(db: Session, event: DomainEvent) -> dict[str, Scalar]:
+    # BR-12: the requester created the ticket. A later assignment has its
+    # own event and must not turn delayed creation into another notification.
+    if event.event_type == "ticket.created":
+        return {"created": 0}
     candidates: set[UUID] = set()
     target_id, target_type = event.aggregate_id, "ticket"
     kind = "state"

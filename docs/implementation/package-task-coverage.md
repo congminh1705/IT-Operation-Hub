@@ -16,6 +16,11 @@ purpose: "Map every package criterion and external acceptance closure to executa
 
 # Package acceptance, task ownership and closure
 
+**QA-05 • EPIC_DONE** — PO đã nghiệm thu 3/3 task **DONE** ngày 12/12/2026. A13 đạt trong diễn tập cô lập. [Nghiệm thu](workflow/task-history.md#qa05-po-acceptance). Phase D chờ merge QA-05.
+
+
+
+
 **Approved frontend scope:** [v1.1 / D-47](../design/approval.md), including the final interactive login. Use the [63-task design map](../design/implementation-scope.md#task-map). Existing IDs, dependencies, business acceptance and lifecycle remain authoritative; visual approval does not start implementation.
 
 ## 1. Interpretation
@@ -1332,7 +1337,7 @@ For each table row, the exact criterion text remains in the linked parent card. 
 
 **Package closure:** All child outputs/checks plus the parent's own acceptance and relevant prerequisites; no additional UI closure owner is assigned here.
 
-PO đã nghiệm thu QA-04 ngày 12/12/2026. QA-04.01, QA-04.02 và QA-04.03 **DONE**. Parent **EPIC_DONE**. Còn QA-05 chưa triển khai. [Nghiệm thu](workflow/task-history.md#qa04-po-acceptance). [PR #100](https://github.com/congminh1705/IT-Operation-Hub/pull/100) đang mở vào main. Commit nghiệm thu 0be485f đã push và xác minh trên GitHub.
+PO đã nghiệm thu QA-04 ngày 12/12/2026. QA-04.01, QA-04.02 và QA-04.03 **DONE**. Parent **EPIC_DONE**.  [Nghiệm thu](workflow/task-history.md#qa04-po-acceptance). [PR #100](https://github.com/congminh1705/IT-Operation-Hub/pull/100) đã merge vào main tại 8f6911e. Commit nghiệm thu 0be485f đã push và xác minh trên GitHub.
 
 <a id="qa-05"></a>
 

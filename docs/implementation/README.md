@@ -16,6 +16,11 @@ purpose: "Provide one task tracker and a bounded-context workflow for implementi
 
 # Implementation backlog and task workflow
 
+**QA-05 • EPIC_DONE** — PO đã nghiệm thu 3/3 task **DONE** ngày 12/12/2026. A13 đạt trong diễn tập cô lập. [Nghiệm thu](workflow/task-history.md#qa05-po-acceptance). Phase D chờ merge QA-05.
+
+
+
+
 **Approved frontend scope:** [v1.3 / D-51](../design/approval.md), including the final interactive login. Use the [63-task design map](../design/implementation-scope.md#task-map). Existing IDs, dependencies, business acceptance and lifecycle remain authoritative; visual approval does not start implementation.
 
 This backlog maps **67 stories to 88 work packages and 230 executable tasks** across frontend, real services, integration and acceptance. Every package is fully decomposed; packages remain epic-level scope records rather than coding sessions. D-43 confirms the [task method](workflow/task-workflow.md), and D-44 requests complete decomposition. **Frontend DEMO is Phase A and must be delivered before backend implementation.** The [execution board](workflow/execution-board.md) contains all task states; [parent coverage/closure](package-task-coverage.md) assigns all 264 numbered package criteria. PO has accepted FE-01 through FE-17. PO has also accepted FE-18. Phase A closed after verified FE-18 merge. PO accepted the PRE-01 decision and contract handoff. System acceptance remains pending.
@@ -175,7 +180,7 @@ This **work-package/epic registry** retains all 88 stable scope IDs. The registr
 | [QA-02](05-acceptance.md#qa-02) | Verify integrated authorization and failure recovery | [QA-01](05-acceptance.md#qa-01) | EPIC_DONE |
 | [QA-03](05-acceptance.md#qa-03) | Verify responsive accessibility and measured performance | [QA-01](05-acceptance.md#qa-01) | EPIC_DONE |
 | [QA-04](05-acceptance.md#qa-04) | Run complete MVP journeys and real-model acceptance | [QA-02](05-acceptance.md#qa-02), [QA-03](05-acceptance.md#qa-03), [AI-08](03-ai-automation.md#ai-08), [OPS-19](04-operations-assistant.md#ops-19) | EPIC_DONE |
-| [QA-05](05-acceptance.md#qa-05) | Rehearse release, backup/restore and finish handover | [QA-04](05-acceptance.md#qa-04), [PRE-04](00-decisions.md#pre-04) | EPIC_READY |
+| [QA-05](05-acceptance.md#qa-05) | Rehearse release, backup/restore and finish handover | [QA-04](05-acceptance.md#qa-04), [PRE-04](00-decisions.md#pre-04) | EPIC_DONE |
 
 ## 5. Traceability and evidence
 

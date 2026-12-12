@@ -198,7 +198,8 @@ def test_state_actor_exclusion_and_comment_delivery_through_redis(
     )
     assert result.status_code == 201, result.text
     claims = claim_due(database, PURPOSES, datetime.now(UTC))
-    assert len(claims) == 2
+    # Creation must be acknowledged even though it has no eligible recipient.
+    assert len(claims) == 3
     with Celery("ops04-notifications", broker=redis) as worker:
         worker.conf.task_queues = (Queue("sla"),)
         worker.conf.broker_transport_options = {"global_keyprefix": f"ops04-{uuid4()}:"}

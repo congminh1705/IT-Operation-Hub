@@ -127,6 +127,8 @@ Technical/accessibility testing requires an application. See [user validation pl
 
 ## MVP gates A1–A13
 
+**A13 technical verification, 2026-12-12** — [QA-05 rehearsal](implementation/workflow/task-history.md#task-qa-05-03-attempt-01) covers release and isolated restore. [QA-04 restart](implementation/evidence/QA-04.03/restart-result.json) covers process persistence. PO accepted the rehearsal on 2026-12-12. Original planning labels below remain historical.
+
 | ID | Target condition | Main trace |
 | --- | --- | --- |
 | A1 | Eligible ticket triggers real persisted AI plans/tasks/assignments under enabled policy | AC-OPS03–05 |

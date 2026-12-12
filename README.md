@@ -1,5 +1,7 @@
 # IT Operations Hub
 
+See the [QA-05 release and recovery runbook](src/backend/README.md#qa-05-release-and-recovery-rehearsal) for isolated setup, verification and handover.
+
 > **Frontend format approved by PO (13 November 2026):** [v1.3 / D-51](docs/design/approved-format.md): Mac/Teal application shell, Night City coordination, original login preserved. [Combined dashboard preview](docs/design/final/dashboard/prompt-dashboard/site/index.html). README highlights the main final screens; the linked gallery contains the complete design suite.
 
 IT Operations Hub is an internal IT department management and operations system. It brings support requests, execution work, workforce, assets, and operational information into one workspace. Employees track requests; technicians perform specialist work; the IT Manager sets policies, supervises, intervenes, and approves exceptions.

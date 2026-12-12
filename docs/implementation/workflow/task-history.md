@@ -25383,3 +25383,184 @@ Board, context, task cards và danh mục Parent đã đồng bộ. Giữ nguyê
 Mở một PR vào main. QA-05 chờ xác minh merge và phân công riêng.
 
 [PR #100](https://github.com/congminh1705/IT-Operation-Hub/pull/100) đang mở vào main. Commit nghiệm thu 0be485f đã push và xác minh trên GitHub. Đã kiểm tra tiêu đề, tám mục, nhánh và liên kết bằng chứng.
+
+<a id="task-qa-05-01-attempt-01"></a>
+### QA-05.01 — Attempt 01 — 2026-12-12
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-05.01/attempt-01
+- Task: [QA-05.01](../tasks/QA-05.01.md) • QA-05 / Phase D • PO / Codex
+- State before / after: pending → in-progress → review. Parent EPIC_IN_PROGRESS.
+- Branch: phase-d/qa-05-release-recovery. Base 8f6911e. Previous attempt: none.
+- Started at: 2026-12-12. Ended at: 2026-12-12T12:18:13.613157+07:00
+
+#### 2. Scope and delivered result
+
+Khởi động sạch và kiểm soát lỗi phát hành. CLI Admin, khóa migration, rollback và policy đạt. 7 pass, 1 deselected. Live/ready 200, một worker pong và khóa Beat chặn tiến trình thứ hai.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/app/modules/auth/bootstrap.py, src/backend/qa05-build.sh, src/backend/qa05.sh | QA-05.01 | Khởi động sạch và kiểm soát lỗi phát hành |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| A13 / AC-X08, AC-X09 / 1 | Khởi động sạch và kiểm soát lỗi phát hành | CLI Admin, khóa migration, rollback và policy đạt. 7 pass, 1 deselected. Live/ready 200, một worker pong và khóa Beat chặn tiến trình thứ hai. | pass | [Log](../evidence/QA-05.01/result.log) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Repo / Ubuntu WSL, Docker, PostgreSQL 18, Redis 8 | bash src/backend/qa05-build.sh && bash src/backend/qa05.sh | Khởi động sạch và kiểm soát lỗi phát hành | CLI Admin, khóa migration, rollback và policy đạt. 7 pass, 1 deselected. Live/ready 200, một worker pong và khóa Beat chặn tiến trình thứ hai. | pass |
+| Production | Deploy, external effects | Separate authorization | Out of scope | not-run |
+
+#### 6. Review
+
+Codex tự kiểm tra theo D-40 PRE-04.02. UI N/A. Đã sửa thiếu metadata org_department tại 62aad5e. DSN readiness dùng postgresql:// theo README. Wheel độc lập nằm ngoài lượt chọn.
+
+#### 7. Remaining blockers and decisions
+
+Chờ PO nghiệm thu chung. Chưa cấp quyền mở traffic, egress hoặc phát hành thật.
+
+#### 8. Artifacts and evidence
+
+[Evidence](../evidence/QA-05.01/result.log) • dữ liệu giả lập, không lưu bí mật hoặc bản dump.
+
+#### 9. Execution record synchronization
+
+Card, execution-board, current-context, history và tracker QA-05 đồng bộ. Chưa mở PR.
+
+#### 10. Next step
+
+Tiếp theo QA-05.02.
+
+<a id="task-qa-05-02-attempt-01"></a>
+### QA-05.02 — Attempt 01 — 2026-12-12
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-05.02/attempt-01
+- Task: [QA-05.02](../tasks/QA-05.02.md) • QA-05 / Phase D • PO / Codex
+- State before / after: pending → in-progress → review. Parent EPIC_IN_PROGRESS.
+- Branch: phase-d/qa-05-release-recovery. Base 8f6911e. Previous attempt: none.
+- Started at: 2026-12-12. Ended at: 2026-12-12T12:25:40.563710+07:00
+
+#### 2. Scope and delivered result
+
+Khôi phục đồng bộ PostgreSQL và tệp riêng khi chặn egress. 10 kiểm thử đạt. Khôi phục đủ 2 ticket và 1 tệp. 4 sự kiện chờ về 0, giữ nguyên 1 thông báo và 4 bản ghi sử dụng AI. RPO 0,895 giây, RTO 37,177 giây.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| src/backend/qa05.sh, src/backend/qa05-probe.py, src/backend/qa05-build.sh, src/backend/app/modules/notifications/service.py, src/backend/tests/test_notifications.py | QA-05.02 | Khôi phục đồng bộ PostgreSQL và tệp riêng khi chặn egress |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| A13 / AC-X08, AC-X09 / 2 | Khôi phục đồng bộ PostgreSQL và tệp riêng khi chặn egress | 10 kiểm thử đạt. Khôi phục đủ 2 ticket và 1 tệp. 4 sự kiện chờ về 0, giữ nguyên 1 thông báo và 4 bản ghi sử dụng AI. RPO 0,895 giây, RTO 37,177 giây. | pass | [Log](../evidence/QA-05.02/result.log) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Repo / Ubuntu WSL, Docker, PostgreSQL 18, Redis 8 | bash src/backend/qa05-build.sh && bash src/backend/qa05.sh restore | Khôi phục đồng bộ PostgreSQL và tệp riêng khi chặn egress | 10 kiểm thử đạt. Khôi phục đủ 2 ticket và 1 tệp. 4 sự kiện chờ về 0, giữ nguyên 1 thông báo và 4 bản ghi sử dụng AI. RPO 0,895 giây, RTO 37,177 giây. | pass |
+| Production | Deploy, external effects | Separate authorization | Out of scope | not-run |
+
+#### 6. Review
+
+Codex tự kiểm tra theo D-40 PRE-04.02. UI N/A. Lần đầu khôi phục đạt trước khi Beat xử lý. Khi chờ xử lý hết, 2 ticket.created_notification bị treo. Đã bổ sung consumer tại 9160804 và xác nhận BR-12 loại người tạo. Không gọi AI ngoài. Ruff đạt, mypy app tests đạt 185 tệp.
+
+#### 7. Remaining blockers and decisions
+
+Chờ PO nghiệm thu chung. Chưa cấp quyền mở traffic, egress hoặc phát hành thật.
+
+#### 8. Artifacts and evidence
+
+[Evidence](../evidence/QA-05.02/result.log) • dữ liệu giả lập, không lưu bí mật hoặc bản dump.
+
+#### 9. Execution record synchronization
+
+Card, execution-board, current-context, history và tracker QA-05 đồng bộ. Chưa mở PR.
+
+#### 10. Next step
+
+Tiếp theo QA-05.03.
+
+<a id="task-qa-05-03-attempt-01"></a>
+### QA-05.03 — Attempt 01 — 2026-12-12
+
+#### 1. Report metadata
+
+- Format version: 1
+- Report ID: QA-05.03/attempt-01
+- Task: [QA-05.03](../tasks/QA-05.03.md) • QA-05 / Phase D • PO / Codex
+- State before / after: pending → in-progress → review. Parent EPIC_IN_PROGRESS.
+- Branch: phase-d/qa-05-release-recovery. Base 8f6911e. Previous attempt: none.
+- Started at: 2026-12-12. Ended at: 2026-12-12T12:28:13.751417+07:00
+
+#### 2. Scope and delivered result
+
+Bàn giao A13 và đối chiếu mục tiêu D-40. A13 đạt trong diễn tập cô lập. Chạy lại 17 kiểm thử đạt, 1 ca wheel ngoài lựa chọn. RPO 1,010 giây và RTO 37,298 giây, dưới mục tiêu pilot 24 giờ và 4 giờ.
+
+| Hạng mục | Kết quả bàn giao | Trạng thái |
+| --- | --- | --- |
+| [QA-05.01](#task-qa-05-01-attempt-01) | Sửa bootstrap CLI 62aad5e, kiểm tra migration, worker, Beat và quyền policy ffbe064 | review |
+| [QA-05.02](#task-qa-05-02-attempt-01) | Sửa sự kiện tạo ticket bị treo 9160804. Khôi phục DB, tệp riêng, ACL, SLA, ledger và đối chiếu sau khi xử lý hết hàng đợi dacc362 | review |
+| QA-05.03 | [Runbook](../../../src/backend/README.md#qa-05-release-and-recovery-rehearsal) và chạy lại từ dacc362. Hai lần đo RPO 895/1010 ms, RTO 37177/37298 ms. Độ trễ khai báo tự động 3/4 ms | review |
+| QA-05 | A13 gồm cả [khởi động lại QA-04](../evidence/QA-04.03/restart-result.json). PO cần duyệt kết quả diễn tập | EPIC_IN_PROGRESS |
+
+Operations phụ trách phát hành, backup, phục hồi và cảnh báo. Chủ dịch vụ xử lý lỗi ứng dụng. PO quyết định chuyển lưu lượng. Còn thiếu người trực chính và dự phòng, kênh và giờ trực, kiểm thử cảnh báo, hạ tầng, chi phí, lưu trữ mã hóa 14 điểm ngoài máy và lịch diễn tập tháng. Chưa có quyền triển khai production.
+
+#### 3. Changed files and key symbols
+
+| Repository-relative path | Change / key symbols | Purpose |
+| --- | --- | --- |
+| README.md, src/backend/README.md, docs/06-acceptance-criteria.md | QA-05.03 | Bàn giao A13 và đối chiếu mục tiêu D-40 |
+
+#### 4. Acceptance results
+
+| Criterion | Expected | Actual | Outcome | Evidence |
+| --- | --- | --- | --- | --- |
+| A13 / AC-X08, AC-X09 / 3 | Bàn giao A13 và đối chiếu mục tiêu D-40 | A13 đạt trong diễn tập cô lập. Chạy lại 17 kiểm thử đạt, 1 ca wheel ngoài lựa chọn. RPO 1,010 giây và RTO 37,298 giây, dưới mục tiêu pilot 24 giờ và 4 giờ. | pass | [Log](../evidence/QA-05.03/result.log) |
+
+#### 5. Verification results
+
+| Working directory | Exact command / manual steps | Expected | Actual / reason not run | Outcome |
+| --- | --- | --- | --- | --- |
+| Repo / Ubuntu WSL, Docker, PostgreSQL 18, Redis 8 | bash src/backend/qa05-build.sh && bash src/backend/qa05.sh && bash src/backend/qa05.sh restore | Bàn giao A13 và đối chiếu mục tiêu D-40 | A13 đạt trong diễn tập cô lập. Chạy lại 17 kiểm thử đạt, 1 ca wheel ngoài lựa chọn. RPO 1,010 giây và RTO 37,298 giây, dưới mục tiêu pilot 24 giờ và 4 giờ. | pass |
+| Production | Deploy, external effects | Separate authorization | Out of scope | not-run |
+
+#### 6. Review
+
+Codex tự kiểm tra theo D-40 PRE-04.02. UI N/A. Bản dacc362 dùng lại base Linux đã có. Kiểm thử dữ liệu giả lập trên một máy, dùng provider giả. Chưa đo phục hồi hạ tầng thật hoặc kiểm tra sao lưu ngoài máy.
+
+#### 7. Remaining blockers and decisions
+
+Chờ PO nghiệm thu chung. Chưa cấp quyền mở traffic, egress hoặc phát hành thật.
+
+#### 8. Artifacts and evidence
+
+[Evidence](../evidence/QA-05.03/result.log) • dữ liệu giả lập, không lưu bí mật hoặc bản dump.
+
+#### 9. Execution record synchronization
+
+Card, execution-board, current-context, history và tracker QA-05 đồng bộ. Chưa mở PR.
+
+#### 10. Next step
+
+Chờ PO nghiệm thu cả QA-05 trước khi chốt DONE và mở PR.
+
+<a id="qa05-po-acceptance"></a>
+### QA-05 — PO nghiệm thu ngày 12/12/2026
+
+PO đã duyệt [khởi động](#task-qa-05-01-attempt-01), [phục hồi](#task-qa-05-02-attempt-01) và [bàn giao A13](#task-qa-05-03-attempt-01). QA-05.01, QA-05.02, QA-05.03 chuyển từ review sang **DONE**. QA-05 **EPIC_DONE**. Board 230/230 done.
+
+Codex dùng lại bằng chứng trên dacc362, 17 ca đạt và 1 ca wheel ngoài lựa chọn. PO duyệt diễn tập cô lập. Triển khai production cần phê duyệt riêng. Phase D chờ merge [PR #101](https://github.com/congminh1705/IT-Operation-Hub/pull/101).
