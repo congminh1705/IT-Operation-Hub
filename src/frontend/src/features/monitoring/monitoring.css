@@ -1,6 +1,107 @@
 .notice-bell {
   position: relative;
 }
+.notice-bell[aria-expanded="true"] {
+  background: #e6f5f1;
+  color: #08665f;
+}
+.notice-popover {
+  position: absolute;
+  top: calc(100% - 6px);
+  right: 32px;
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100dvh - 82px);
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  border: 1px solid #dde5e1;
+  background: white;
+  box-shadow: 0 12px 36px #25332f20;
+  color: #223631;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.notice-popover header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  font-size: 17px;
+}
+.notice-popover header span {
+  color: #09675d;
+  font-size: 13px;
+}
+.notice-popover ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: min(56px, 15dvh);
+}
+.notice-popover li {
+  position: relative;
+  border-top: 1px solid #edf1ef;
+  overflow-wrap: anywhere;
+}
+.notice-popover li[data-unread="true"] {
+  background: #f2faf8;
+  font-weight: 600;
+}
+.notice-popover li[data-unread="true"]::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 13px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #087f78;
+  pointer-events: none;
+}
+.notice-popover li > :last-child {
+  display: block;
+  padding: 13px 18px 13px 30px;
+  color: inherit;
+  text-decoration: none;
+}
+.notice-popover p {
+  margin: 0;
+  padding: 24px 12px;
+  color: #52655f;
+  text-align: center;
+}
+.notice-popover > a {
+  padding: 13px;
+  text-align: center;
+  color: #08665f;
+  font-weight: 600;
+  border-top: 1px solid #dde5e1;
+  text-decoration: none;
+}
+.notice-popover a:is(:hover, :focus-visible) {
+  background: #e5f5f0;
+  outline-offset: -3px;
+}
+@media (max-width: 720px) {
+  .notice-popover {
+    right: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .notice-popover {
+    animation: notice-in 150ms ease-out;
+  }
+  @keyframes notice-in {
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+  }
+}
 .notice-badge {
   position: absolute;
   inset-block-start: 1px;

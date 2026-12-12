@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { isTicketDetail } from "@/lib/navigation";
 import { useOptionalSessionStore } from "@/features/auth/session";
 import {
   useOptionalRealSession,
@@ -28,17 +35,40 @@ export function NotificationBell({ prefix }: { prefix: string }) {
 function SignedInBell({ store }: { store: RealSessionStore }) {
   const state = useRealSession(store);
   return state.status === "authenticated" ? (
-    <RealBell user={state.user} />
+    <RealBell key={state.user.id} user={state.user} />
   ) : null;
 }
 
 function RealBell({ user }: { user: UserView }) {
   const { state } = useRealNotifications(user);
-  const unread =
+  const page =
     state.status === "success" || state.status === "empty"
-      ? state.data.unread_count
-      : 0;
-  return <Bell prefix="" unread={unread} />;
+      ? state.data
+      : undefined;
+  return (
+    <Bell
+      prefix=""
+      unread={page?.unread_count ?? 0}
+      message={
+        page
+          ? undefined
+          : state.status === "error"
+            ? "Không thể tải thông báo."
+            : "Đang tải thông báo…"
+      }
+      items={
+        page?.items.slice(0, 5).map((item) => ({
+          id: item.id,
+          label: item.safe_summary,
+          unread: !item.read_at,
+          href:
+            item.resource_reference && isTicketDetail(item.resource_reference)
+              ? item.resource_reference
+              : undefined,
+        })) ?? []
+      }
+    />
+  );
 }
 
 function DemoBell({ prefix }: { prefix: string }) {
@@ -50,27 +80,119 @@ function DemoBell({ prefix }: { prefix: string }) {
     zero,
   );
   const unread = prefix ? 0 : (notices?.unread() ?? 0);
-  return <Bell prefix={prefix} unread={unread} />;
+  const items = prefix
+    ? []
+    : (notices
+        ?.list()
+        .slice(0, 5)
+        .map((row) => ({
+          id: row.id,
+          label: row.label,
+          unread: !row.readAt,
+        })) ?? []);
+  return <Bell prefix={prefix} unread={unread} items={items} />;
 }
 
-function Bell({ prefix, unread }: { prefix: string; unread: number }) {
+function Bell({
+  prefix,
+  unread,
+  items,
+  message,
+}: {
+  prefix: string;
+  unread: number;
+  items: { id: string; label: string; unread: boolean; href?: string }[];
+  message?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    function outside(event: Event) {
+      if (event.target instanceof Node && !root.current?.contains(event.target))
+        setOpen(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        trigger.current?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
   return (
-    <Link
-      className="shell-icon-button notice-bell"
-      href={`${prefix}/notifications`}
-      aria-label="Thông báo"
-      aria-description={unread ? `${unread} thông báo chưa đọc` : undefined}
-    >
-      <Icon name="bell" />
+    <div ref={root}>
+      <button
+        type="button"
+        ref={trigger}
+        className="shell-icon-button notice-bell"
+        aria-controls={open ? id : undefined}
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+        aria-label="Thông báo"
+        aria-describedby={unread ? `${id}-count` : undefined}
+      >
+        <Icon name="bell" />
+        {unread > 0 && (
+          <span
+            className="notice-badge"
+            aria-hidden="true"
+            data-unread-count={unread}
+          >
+            {unread > 99 ? "99+" : unread}
+          </span>
+        )}
+      </button>
       {unread > 0 && (
-        <span
-          className="notice-badge"
-          aria-hidden="true"
-          data-unread-count={unread}
-        >
-          {unread > 99 ? "99+" : unread}
+        <span id={`${id}-count`} hidden>
+          {unread} thông báo chưa đọc
         </span>
       )}
-    </Link>
+      {open && (
+        <section
+          className="notice-popover"
+          id={id}
+          aria-label="Thông báo gần đây"
+        >
+          <header>
+            <strong>Thông báo</strong>
+            <span>{unread} chưa đọc</span>
+          </header>
+          {items.length ? (
+            <ul>
+              {items.map((item) => (
+                <li key={item.id} data-unread={item.unread}>
+                  {item.unread && (
+                    <span className="shell-sr-only">Chưa đọc. </span>
+                  )}
+                  {item.href ? (
+                    <Link href={item.href} onClick={() => setOpen(false)}>
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <span>{item.label}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p role="status">{message ?? "Bạn chưa có thông báo nào."}</p>
+          )}
+          <Link href={`${prefix}/notifications`} onClick={() => setOpen(false)}>
+            Xem tất cả thông báo
+          </Link>
+        </section>
+      )}
+    </div>
   );
 }
