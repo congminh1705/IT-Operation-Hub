@@ -32,13 +32,22 @@ def claim_due(
     *,
     limit: int = 25,
     lease: timedelta = timedelta(minutes=2),
+    aggregate_ids: frozenset[UUID] | None = None,
 ) -> list[Claim]:
     if limit < 1 or lease <= timedelta(0):
         raise ValueError("Claim limit and lease must be positive.")
     with database.transaction() as session:
+        query = select(OutboxDelivery)
+        if aggregate_ids is not None:
+            query = query.where(
+                OutboxDelivery.event_id.in_(
+                    select(DomainEvent.id).where(
+                        DomainEvent.aggregate_id.in_(aggregate_ids)
+                    )
+                )
+            )
         rows = session.scalars(
-            select(OutboxDelivery)
-            .where(
+            query.where(
                 OutboxDelivery.handler_purpose.in_(purposes),
                 OutboxDelivery.delivered_at.is_(None),
                 OutboxDelivery.dead_at.is_(None),

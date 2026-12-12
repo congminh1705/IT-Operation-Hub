@@ -1,5 +1,31 @@
 # IT Operations Hub
 
+## Chạy local trên Windows
+
+Cần Git, Python 3, Node.js 24, pnpm 12.16.1 và Docker Engine kèm Compose trong WSL Ubuntu. Chạy từ thư mục gốc bằng PowerShell, để trống cổng 3000 và 8000.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/local.ps1 up
+```
+
+Mở [đăng nhập](http://127.0.0.1:3000/login). Dùng một trong bốn email `requester@demo`, `technician@demo`, `it_manager@demo`, `admin@demo` và mật khẩu khởi tạo chung `ITOH_LOCAL_PASSWORD` trong `src/backend/.env`. Đây là tài khoản thử nghiệm đăng nhập qua API thật. Chỉ dùng dữ liệu giả lập trên máy cá nhân. HTTP local, mật khẩu chung và danh sách mật khẩu bị chặn rút gọn đều chỉ dành cho thử nghiệm.
+
+Lệnh trên bổ sung biến còn thiếu vào `src/backend/.env` và `src/frontend/.env.local`. Để script tạo mật khẩu ngẫu nhiên trong lần chạy đầu. Nếu đã sao chép mẫu thủ công, điền hai mật khẩu riêng dạng hex. Giữ lại các tệp này và không commit chúng. PostgreSQL, Redis và tệp đính kèm dùng Docker volumes. Khởi động lại không đặt lại mật khẩu hay dữ liệu. Nếu cấu hình frontend đã tồn tại, kiểm tra `ITOH_AUTH_MODE=real` và `ITOH_BACKEND_ORIGIN=http://127.0.0.1:8000`.
+
+- Kiểm tra từ terminal khác bằng `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/local.ps1 status`. Container setup kết thúc với mã 0 là bình thường.
+- Dừng Next.js bằng Ctrl+C, sau đó chạy `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/local.ps1 down` để dừng Docker và giữ dữ liệu. Dùng `up -BackendOnly` nếu Next.js đã chạy.
+- Kiểm tra nhanh bằng cách tạo yêu cầu danh mục Mạng với Requester, rồi đăng nhập Technician trong cửa sổ riêng để nhận yêu cầu.
+
+### Gemini với dữ liệu giả lập
+
+Mặc định `ITOH_LOCAL_AI=off`. Chỉ đặt `ITOH_LOCAL_AI=gemini` và `GEMINI_API_KEY` trong **backend** sau khi xác nhận dự án Google dùng gói miễn phí. Chạy lại lệnh khởi động để áp dụng. Chế độ này gửi nội dung hướng dẫn Wi-Fi Sao Mai giả lập, ID nguồn và một trong ba câu hỏi sau cho Google. Nội dung khác bị chặn trước khi gọi mạng. Đừng dùng dữ liệu thật.
+
+- Mất Wi-Fi thì làm gì?
+- Cách kết nối lại mạng Sao Mai?
+- Cách tạo yêu cầu hỗ trợ mạng?
+
+Giới hạn chung 20 lượt và 100.000 token trong một đợt 7 ngày từ khi bật lần đầu, gồm cả lập chỉ mục, truy xuất và sinh câu trả lời. Một câu hỏi có thể tốn nhiều lượt. Hệ thống chia ngân sách theo tác vụ, vẫn giữ chỗ nếu thiếu số liệu token và không tự gia hạn khi khởi động lại. Quyền quản lý kho kiến thức mẫu có hiệu lực 30 ngày từ lúc tạo. Không có chuyển sang gói trả phí tự động trong ứng dụng. Các luồng AI ngoài bộ mẫu không được cấp quyền gửi dữ liệu. Hạn mức này chỉ áp dụng cho cơ sở dữ liệu local hiện tại.
+
 See the [QA-05 release and recovery runbook](src/backend/README.md#qa-05-release-and-recovery-rehearsal) for isolated setup, verification and handover.
 
 > **Frontend format approved by PO (13 November 2026):** [v1.3 / D-51](docs/design/approved-format.md): Mac/Teal application shell, Night City coordination, original login preserved. [Combined dashboard preview](docs/design/final/dashboard/prompt-dashboard/site/index.html). README highlights the main final screens; the linked gallery contains the complete design suite.
