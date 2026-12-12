@@ -683,6 +683,7 @@ export function RealReportExplanation({
   );
 }
 
+const queueMetrics = ["MET16", "MET18", "MET19", "MET20"] as const;
 const layers = { MET01: "Yêu cầu", MET16: "Nhiệm vụ", MET03: "SLA có nguy cơ" };
 
 function Coordination({
@@ -715,8 +716,8 @@ function Coordination({
     ? groups.items
     : [{ id: "", name: "Phạm vi hiện tại" }];
   return (
-    <div className="coordination">
-      <section aria-label="Không gian điều phối">
+    <div className="report-columns">
+      <section className="coordination" aria-label="Không gian điều phối">
         <div className="report-hero">
           <h2>Không gian điều phối</h2>
           <Link href="/assistant">Mở hoạt động điều phối</Link>
@@ -736,30 +737,28 @@ function Coordination({
           </div>
           <div className="ops-network">
             <CoordinationCore />
-            <nav aria-label="Hàng đợi điều phối" className="ops-queues">
-              {(["MET16", "MET18", "MET19", "MET20"] as const).map(
-                (id, index) => (
-                  <Link key={id} href={uiHref(search, id)}>
-                    <span>
-                      <Icon
-                        name={
-                          (
-                            [
-                              "toolbox",
-                              "clock",
-                              "check-circle",
-                              "history",
-                            ] as const
-                          )[index]
-                        }
-                      />
-                      {["Công việc", "Rủi ro", "Phê duyệt", "Thực thi"][index]}
-                      <Icon name="arrow-right" />
-                    </span>
-                    <strong>{metricLabels[id]}</strong>
-                  </Link>
-                ),
-              )}
+            <nav aria-label="Sơ đồ điều phối" className="ops-queues">
+              {queueMetrics.map((id, index) => (
+                <Link key={id} href={uiHref(search, id)}>
+                  <span>
+                    <Icon
+                      name={
+                        (
+                          [
+                            "toolbox",
+                            "clock",
+                            "check-circle",
+                            "history",
+                          ] as const
+                        )[index]
+                      }
+                    />
+                    {["Công việc", "Rủi ro", "Phê duyệt", "Thực thi"][index]}
+                    <Icon name="arrow-right" />
+                  </span>
+                  <strong>{metricLabels[id]}</strong>
+                </Link>
+              ))}
             </nav>
           </div>
           <AutomationReadFeedback
@@ -837,6 +836,16 @@ function Coordination({
           <p>{capacity.unknown_days} ngày chưa rõ lịch.</p>
         )}
         <Link href={uiHref(search, "MET17")}>Xem tải và công suất</Link>
+        <div className="ops-queue-list">
+          <h2>Hàng đợi điều phối</h2>
+          <nav aria-label="Hàng đợi điều phối">
+            {queueMetrics.map((id) => (
+              <Link key={id} href={uiHref(search, id)}>
+                {metricLabels[id]}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </aside>
     </div>
   );

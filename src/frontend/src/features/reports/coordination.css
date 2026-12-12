@@ -2,6 +2,21 @@
   min-width: 0;
   container-type: inline-size;
 }
+@media (min-width: 961px) {
+  .coordination {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+  .coordination .ops-city {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .coordination .ops-network {
+    flex: 1;
+  }
+}
 .ops-city {
   border-radius: var(--radius-panel);
   color: #deedff;
@@ -150,33 +165,31 @@
   color: #b2c8e1;
   margin: 8px 0 0;
 }
-.coordination .ops-capacity {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 22px;
-  align-items: center;
-  margin-top: 14px;
-}
-.ops-capacity dl {
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 0;
-}
 .ops-capacity dl > div {
-  flex: 1 0 120px;
-  border-left: 1px solid var(--line);
-  padding-left: 16px;
-}
-.ops-capacity dt {
-  font-size: 13px;
-  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
 }
 .ops-capacity dd {
-  margin: 2px 0 0;
-  font-size: 18px;
+  margin: 0;
   font-weight: 650;
+  text-align: right;
+}
+.ops-queue-list {
+  margin-top: 16px;
+}
+.ops-queue-list nav {
+  display: grid;
+}
+.ops-queue-list nav a {
+  padding-block: 9px;
+}
+@media (max-width: 960px) {
+  .ops-queue-list {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .ops-signal {
@@ -249,9 +262,6 @@
   }
   .ops-map a {
     flex: 1;
-  }
-  .ops-capacity dl {
-    flex-basis: 100%;
   }
 }
 @container (max-width:320px) {
