@@ -65,6 +65,16 @@ test("native dashboard report populations, empty mean, shared ledger and report 
   ).toBeVisible();
   const city = admin.getByRole("region", { name: "Không gian điều phối" });
   await expect(city).toBeVisible();
+  for (const [i, metric] of ["MET16", "MET18", "MET19", "MET20"].entries()) {
+    const response = await admin.request.get(
+      "/api/v1/reports/coordination?metric_id=" + metric,
+    );
+    expect(response.ok()).toBeTruthy();
+    const { total } = await response.json();
+    await expect(city.locator(".office-room b").nth(i)).toHaveText(
+      total.toLocaleString("vi-VN"),
+    );
+  }
   await city.getByRole("button", { name: "Nhiệm vụ" }).click();
   await expect(city.locator(".ops-map a").first()).toHaveAttribute(
     "href",
@@ -134,6 +144,7 @@ test("native dashboard report populations, empty mean, shared ledger and report 
   const manager = await mc.newPage();
   await login(manager, "it_manager");
   await manager.goto("/reports?metric=MET22");
+  await expect(manager.locator('[data-report-metric="MET01"]')).toBeVisible();
   expect(
     (
       await manager.request.get(

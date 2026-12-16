@@ -37,6 +37,8 @@ export function RealKnowledge({
   version?: number;
   edit?: boolean;
 }) {
+  if (id && edit && user.role !== "ADMIN" && user.role !== "IT_MANAGER")
+    return <p role="alert">Không có quyền truy cập trang biên tập.</p>;
   return (
     <div className="automation knowledge">
       {id ? (

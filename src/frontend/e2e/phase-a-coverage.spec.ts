@@ -61,6 +61,15 @@ for (const [role, destinations] of Object.entries(routes)) {
       await expect(main.locator(".shell-pending")).toHaveCount(0);
       const actions = await main.locator('a[href=""], a[href="#"]').count();
       expect(actions, `Dead primary link on ${role} ${destination}`).toBe(0);
+      for (const width of [390, 768, 1440]) {
+        await page.setViewportSize({ width, height: 1000 });
+        expect
+          .soft(
+            await page.evaluate(() => document.documentElement.scrollWidth),
+            `${role} ${destination} at ${width}`,
+          )
+          .toBeLessThanOrEqual(width);
+      }
     }
     if (!reference) return;
     await nav.locator('a[href="/dashboard"]').click();
