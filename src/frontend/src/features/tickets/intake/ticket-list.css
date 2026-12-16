@@ -215,13 +215,6 @@
   background: #e6f4ec;
   color: #166534;
 }
-.queue-priority {
-  background: #edf1f5;
-  color: #34445c;
-  padding: 3px 7px;
-  border-radius: 5px;
-  font-weight: 600;
-}
 .queue-sla[data-risk="late"] {
   color: #a32643;
   font-weight: 600;

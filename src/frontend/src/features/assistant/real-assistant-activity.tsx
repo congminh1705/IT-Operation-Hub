@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import type { UserView } from "@/lib/api/types";
 import type {
   WorkspaceActivity,
+  RunView,
   WorkspaceRunDetail,
   ManagementFormView,
 } from "@/lib/api/contract.generated";
@@ -16,6 +17,107 @@ import {
   AutomationPaging,
   automationTone,
 } from "@/features/automation/real-automation-shared";
+
+const events: Record<string, string> = {
+  "load.changed": "Tải công việc thay đổi",
+  "task.assignment_automated": "Phân công tự động",
+  "ticket.sla_risk": "Nguy cơ trễ SLA",
+  "ticket.priority_changed": "Thay đổi mức ưu tiên",
+  "ticket.risk_changed": "Rủi ro yêu cầu thay đổi",
+  "availability.changed": "Lịch làm việc thay đổi",
+  "membership.changed": "Thành viên nhóm thay đổi",
+  "skills.changed": "Kỹ năng thay đổi",
+  "automation.re_evaluation_requested": "Đánh giá lại công việc",
+  "task.assigned": "Đã giao công việc",
+  "task.assignment_lock_changed": "Thay đổi khóa phân công",
+  "task.progressed": "Cập nhật tiến độ",
+  "task.completed": "Hoàn tất công việc",
+  "task.blocked": "Công việc bị chặn",
+};
+const states: Record<string, string> = {
+  Processed: "Đã xử lý",
+  Failed: "Thất bại",
+  Queued: "Chờ xử lý",
+  Claimed: "Đang xử lý",
+  RetryScheduled: "Chờ thử lại",
+};
+const runTime = new Intl.DateTimeFormat("vi-VN", {
+  timeZone: "Asia/Ho_Chi_Minh",
+  hour: "2-digit",
+  minute: "2-digit",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+});
+
+function RunSummary({
+  item,
+  expanded,
+  toggle,
+}: {
+  item: RunView;
+  expanded: boolean;
+  toggle: () => void;
+}) {
+  const labels: Record<string, string> = {
+    "task.assignment_automated": "phân công đã lưu",
+    "automation.exception_review_requested": "yêu cầu xem xét",
+    "automation.deadline_reminder_requested": "yêu cầu nhắc hạn",
+  };
+  const counts = new Map<string, number>();
+  for (const action of item.actions) {
+    const label = labels[action.type] ?? "thao tác khác";
+    counts.set(label, (counts.get(label) ?? 0) + 1);
+  }
+  const more = item.action_count - item.actions.length;
+  const id = item.id.slice(0, 8);
+  return (
+    <button
+      type="button"
+      className="run-toggle"
+      aria-expanded={expanded}
+      aria-label={`Xem lượt chạy ${id}`}
+      aria-describedby={`run-${item.id}`}
+      onClick={toggle}
+    >
+      <span id={`run-${item.id}`} className="run-info">
+        <span className="run-name">
+          {events[item.event_type] ?? "Cập nhật công việc"}
+        </span>
+        <span className="run-meta">
+          <time dateTime={item.occurred_at}>
+            {runTime.format(new Date(item.occurred_at))}
+          </time>{" "}
+          · #{id}
+        </span>
+        <span className="run-state" data-tone={automationTone(item.status)}>
+          {states[item.status] ?? item.status}
+        </span>
+        {item.action_count > 0 && (
+          <span className="run-results">
+            {[...counts].map(([label, n]) => (
+              <span key={label}>
+                {n} {label}
+              </span>
+            ))}
+            {more > 0 && <span>+{more} thao tác khác</span>}
+          </span>
+        )}
+      </span>
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        aria-hidden="true"
+      >
+        <path d="m5 8 5 5 5-5" />
+      </svg>
+    </button>
+  );
+}
 
 export function RealAssistantActivity({ user }: { user: UserView }) {
   const manager = user.role === "ADMIN" || user.role === "IT_MANAGER";
@@ -33,20 +135,38 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
       aria-label="Hoạt động điều phối độc lập"
     >
       <header className="automation-panel ai-status">
-        <h2>
-          <Icon name="clock" />
-          {user.role === "ADMIN" || user.role === "IT_MANAGER"
-            ? "Điều phối tự động"
-            : "Cập nhật tự động"}
-        </h2>
+        <div className="activity-heading">
+          <h2>
+            <Icon name="clock" />
+            {manager ? "Điều phối tự động" : "Cập nhật tự động"}
+          </h2>
+          <button
+            type="button"
+            aria-label="Làm mới hoạt động"
+            title="Làm mới hoạt động"
+            disabled={result.state.status === "pending"}
+            onClick={() => void result.refresh()}
+          >
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 10a8.3 8.3 0 1 0-.9 6M20 4v6h-6" />
+            </svg>
+          </button>
+        </div>
         <p>
           {manager
-            ? "Theo sự kiện và chính sách đã bật."
+            ? "Theo chính sách đã bật · Cập nhật mỗi 30 giây"
             : "Theo dõi tiến độ trong phạm vi bạn được phép xem."}
         </p>
-        {manager && (
-          <span className="automation-status">Tự động · theo chính sách</span>
-        )}
         {(result.state.status === "success" ||
           result.state.status === "empty") &&
           ("approvals" in result.state.data ? (
@@ -55,9 +175,18 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
               className="automation-status ai-exception-count"
               data-tone={result.state.data.approvals.total ? "waiting" : "done"}
             >
-              {result.state.data.approvals.total
-                ? result.state.data.approvals.total + " ngoại lệ trong phạm vi"
-                : "Không có ngoại lệ trong phạm vi"}
+              <Icon
+                name={
+                  result.state.data.approvals.total ? "bell" : "check-circle"
+                }
+              />
+              <span>
+                {result.state.data.approvals.total
+                  ? result.state.data.approvals.total +
+                    " ngoại lệ trong phạm vi"
+                  : "Không có ngoại lệ trong phạm vi"}
+              </span>
+              <Icon name="arrow-right" />
             </Link>
           ) : (
             <span className="automation-status">
@@ -132,33 +261,27 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
               {"runs" in result.state.data && (
                 <>
                   <section className="automation-panel ai-run-list">
-                    <h3>Lượt chạy nền</h3>
+                    <h3>
+                      Lượt chạy nền <span>{result.state.data.runs.total}</span>
+                    </h3>
                     {result.state.data.runs.items.length === 0 && (
                       <p>Chưa có lượt chạy trên trang này.</p>
                     )}
                     <ul>
                       {result.state.data.runs.items.map((r) => (
                         <li key={r.id}>
-                          <Button
-                            variant="secondary"
-                            aria-expanded={run === r.id}
-                            onClick={() => setRun(run === r.id ? "" : r.id)}
-                          >
-                            Xem lượt chạy {r.id.slice(0, 8)}
-                          </Button>
-                          <span
-                            className="automation-status"
-                            data-tone={automationTone(r.status)}
-                          >
-                            {r.status}
-                          </span>
+                          <RunSummary
+                            item={r}
+                            expanded={run === r.id}
+                            toggle={() => setRun(run === r.id ? "" : r.id)}
+                          />
                           {run === r.id && <RunDetail user={user} id={run} />}
                         </li>
                       ))}
                     </ul>
-                    <p>
-                      Trạng thái Processed cho biết hệ thống đã xử lý sự kiện.
-                      Mở chi tiết để kiểm tra thay đổi đã được lưu hay chưa.
+                    <p className="run-hint">
+                      “Đã xử lý” chỉ xác nhận sự kiện đã được xử lý. Mở từng
+                      lượt để kiểm tra kết quả ghi nghiệp vụ.
                     </p>
                     <AutomationPaging
                       page={page}
@@ -215,8 +338,8 @@ function RunDetail({ user, id }: { user: UserView; id: string }) {
     `/api/v1/assistant/workspace/runs/${id}`,
   );
   return (
-    <section className="automation-panel">
-      <h3>Chi tiết thực thi · {id.slice(0, 8)}</h3>
+    <section className="run-detail">
+      <h3>Chi tiết thực thi</h3>
       <AutomationReadFeedback
         status={result.state.status}
         refresh={result.refresh}
@@ -331,19 +454,20 @@ export function RealManagementForms({ user }: { user: UserView }) {
       );
   }
   return (
-    <section className="automation-panel" aria-label="Biểu mẫu quản lý an toàn">
+    <section className="ai-form-access" aria-label="Biểu mẫu quản lý an toàn">
       <h3>Biểu mẫu quản lý</h3>
       <p>
-        Chỉ gửi tên thao tác để xác minh quyền mở form. Thông tin tài khoản, mật
-        khẩu và trường quản trị nhập trực tiếp ở màn bảo mật.
+        Chỉ tên thao tác được gửi để kiểm tra quyền. Hãy nhập thông tin tài
+        khoản, mật khẩu và dữ liệu quản trị ở màn hình bảo mật.
       </p>
-      <label>
-        Biểu mẫu
+      <div className="ai-form-controls">
         <select
+          aria-label="Biểu mẫu"
           value={intent}
           disabled={busy}
           onChange={(e) => {
             setIntent(e.target.value);
+            setMessage("");
             setView(null);
           }}
         >
@@ -376,10 +500,10 @@ export function RealManagementForms({ user }: { user: UserView }) {
               </option>
             ))}
         </select>
-      </label>
-      <Button disabled={busy} onClick={() => void resolve()}>
-        Kiểm tra quyền mở biểu mẫu
-      </Button>
+        <Button disabled={busy} onClick={() => void resolve()}>
+          <Icon name="lock" /> Kiểm tra quyền mở biểu mẫu
+        </Button>
+      </div>
       <p role="status">{message}</p>
       {view && (
         <>

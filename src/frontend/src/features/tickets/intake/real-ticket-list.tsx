@@ -1,5 +1,7 @@
 "use client";
 
+import { Pagination } from "@/components/ui/pagination";
+import { PriorityBadge } from "@/components/ui/priority-badge";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, type FormEvent } from "react";
@@ -152,7 +154,9 @@ export function RealTicketList({
           <select name="priority" defaultValue={filters.get("priority") ?? ""}>
             <option value="">Tất cả</option>
             {priorities.map((value) => (
-              <option key={value}>{value}</option>
+              <option key={value} data-priority={value}>
+                {value}
+              </option>
             ))}
           </select>
         </label>
@@ -207,7 +211,7 @@ export function RealTicketList({
                     </span>
                   </td>
                   <td data-label="Ưu tiên">
-                    <span className="queue-priority">{ticket.priority}</span>
+                    <PriorityBadge value={ticket.priority} />
                   </td>
                   <td
                     data-label="SLA"
@@ -248,12 +252,12 @@ export function RealTicketList({
       {data && (
         <footer className="ticket-list-footer">
           <span>{data.total} yêu cầu</span>
-          <nav className="ticket-list-actions" aria-label="Phân trang">
-            {page > 1 && <Link href={pageHref(page - 1)}>Trang trước</Link>}
-            {page * data.page_size < data.total && (
-              <Link href={pageHref(page + 1)}>Trang sau</Link>
-            )}
-          </nav>
+          <Pagination
+            page={page}
+            total={data.total}
+            size={data.page_size}
+            href={pageHref}
+          />
         </footer>
       )}
     </section>

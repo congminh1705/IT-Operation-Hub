@@ -1,5 +1,6 @@
 "use client";
 
+import { PrioritySummary } from "@/components/ui/priority-badge";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/features/auth/session";
@@ -72,7 +73,9 @@ export function NotificationsScreen() {
           {rows.map((row) => (
             <li key={row.id}>
               <div>
-                <h3>{row.label}</h3>
+                <h3>
+                  <PrioritySummary text={row.label} />
+                </h3>
                 <p>
                   {row.target && row.target + " · "}
                   <time dateTime={row.at}>

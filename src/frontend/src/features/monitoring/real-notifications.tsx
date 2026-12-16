@@ -1,5 +1,7 @@
 "use client";
 
+import { Pagination } from "@/components/ui/pagination";
+import { PrioritySummary } from "@/components/ui/priority-badge";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient, useQueryState } from "@/app/providers";
@@ -143,7 +145,9 @@ export function RealNotifications({ user }: { user: UserView }) {
         <ul className="monitoring-list">
           {items.map((notice) => (
             <li key={notice.id} data-unread={!notice.read_at}>
-              <p>{notice.safe_summary}</p>
+              <p>
+                <PrioritySummary text={notice.safe_summary} />
+              </p>
               <div className="automation-actions">
                 {notice.resource_reference &&
                   isTicketDetail(notice.resource_reference) && (
@@ -171,16 +175,13 @@ export function RealNotifications({ user }: { user: UserView }) {
       ) : (
         <Feedback kind="empty" />
       )}
-      {page > 1 && (
-        <Button type="button" onClick={() => setPage(page - 1)}>
-          Trang trước
-        </Button>
-      )}
-      {page * page_size < total && (
-        <Button type="button" onClick={() => setPage(page + 1)}>
-          Trang sau
-        </Button>
-      )}
+      <Pagination
+        page={page}
+        total={total}
+        size={page_size}
+        onChange={setPage}
+        label="Phân trang thông báo"
+      />
     </section>
   );
 }

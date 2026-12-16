@@ -1,5 +1,6 @@
 "use client";
 
+import { PriorityBadge, PrioritySummary } from "@/components/ui/priority-badge";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useQueryClient, useQueryState } from "@/app/providers";
 import { Feedback } from "@/components/feedback/feedback";
@@ -45,6 +46,39 @@ const clockLabels = {
   resolved: "Đã giải quyết",
   stopped: "Đã dừng",
 };
+
+const ticketStates: Record<TicketStatus, string> = {
+  New: "Mới",
+  Open: "Đã mở",
+  "In Progress": "Đang xử lý",
+  Pending: "Đang chờ",
+  Resolved: "Đã giải quyết",
+  Closed: "Đã đóng",
+  Cancelled: "Đã hủy",
+};
+function TicketContext({ value }: { value: string }) {
+  const match = /^Impact: (LOW|MEDIUM|HIGH); Urgency: (LOW|MEDIUM|HIGH)$/.exec(
+    value,
+  );
+  if (!match) return <p>{value}</p>;
+  const levels: Record<string, string> = {
+    LOW: "Thấp",
+    MEDIUM: "Trung bình",
+    HIGH: "Cao",
+  };
+  return (
+    <dl className="ticket-levels">
+      <div>
+        <dt>Ảnh hưởng</dt>
+        <dd>{levels[match[1]]}</dd>
+      </div>
+      <div>
+        <dt>Khẩn cấp</dt>
+        <dd>{levels[match[2]]}</dd>
+      </div>
+    </dl>
+  );
+}
 
 function transitionOptions(row: TicketView, user: UserView): TicketStatus[] {
   const internal = "assignee_id" in row;
@@ -241,10 +275,13 @@ export function RealTicketDetail({
             {row.code} · {row.title}
           </h2>
           <p className="ticket-detail-badges" data-status={row.status}>
-            {row.status} · {row.priority}
+            <span data-status={row.status}>{ticketStates[row.status]}</span>
+            <PriorityBadge value={row.priority} />
           </p>
           <p className="ticket-draft-description">{row.description}</p>
-          {internal && <p>{row.internal_context}</p>}
+          {internal && row.internal_context && (
+            <TicketContext value={row.internal_context} />
+          )}
           <RealTicketAttachments
             id={id}
             user={user}
@@ -301,7 +338,7 @@ export function RealTicketDetail({
                       <time dateTime={item.occurred_at}>
                         {new Date(item.occurred_at).toLocaleString("vi-VN")}
                       </time>{" "}
-                      {item.safe_summary}
+                      <PrioritySummary text={item.safe_summary} />
                     </li>
                   ))}
               </ol>
@@ -510,7 +547,9 @@ export function RealTicketDetail({
                 Ưu tiên
                 <select name="priority" defaultValue={row.priority}>
                   {["P1", "P2", "P3", "P4"].map((value) => (
-                    <option key={value}>{value}</option>
+                    <option key={value} data-priority={value}>
+                      {value}
+                    </option>
                   ))}
                 </select>
               </label>

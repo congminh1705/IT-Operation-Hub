@@ -13,7 +13,7 @@
     display: flex;
     flex-direction: column;
   }
-  .coordination .city-model {
+  .coordination .office-map {
     margin-block: auto;
   }
 }
@@ -65,23 +65,24 @@
   cursor: default;
 }
 
-.city-model {
+.office-map {
   position: relative;
   isolation: isolate;
   aspect-ratio: 800/455;
   width: 100%;
 }
-.city-streets {
+.office-links {
   position: absolute;
   inset: 0;
   width: 100%;
-  mask-image: radial-gradient(ellipse, black 50%, transparent 77%);
+  height: 100%;
+  pointer-events: none;
 }
-.city-tower {
+.office-room {
   position: absolute;
-  width: 21%;
+  width: 25%;
   left: 23.5%;
-  bottom: 58%;
+  bottom: 57%;
   background: none;
   border: none;
   padding: 0;
@@ -91,39 +92,39 @@
   outline-offset: 4px;
   border-radius: 12px;
 }
-.city-tower[data-site="1"] {
+.office-room[data-site="1"] {
   left: 76.5%;
 }
-.city-tower[data-site="2"],
-.city-tower[data-site="3"] {
-  bottom: 12%;
+.office-room[data-site="2"],
+.office-room[data-site="3"] {
+  bottom: 10%;
   z-index: 2;
 }
-.city-tower[data-site="3"] {
+.office-room[data-site="3"] {
   left: 76.5%;
 }
-.city-tower[data-site="4"] {
+.office-room[data-site="4"] {
   left: 50%;
-  bottom: 34%;
-  width: 24%;
+  bottom: 33%;
+  width: 28%;
   z-index: 1;
 }
-.city-tower[data-site="5"],
-.city-tower[data-site="6"] {
+.office-room[data-site="5"],
+.office-room[data-site="6"] {
   bottom: 28%;
-  width: 30%;
+  width: 34%;
   left: 25%;
 }
-.city-tower[data-site="6"] {
+.office-room[data-site="6"] {
   left: 75%;
 }
-.city-tower svg {
+.office-room svg {
   display: block;
   width: 100%;
   pointer-events: none;
   transform-origin: 50% 80%;
 }
-.city-tower span {
+.office-room span {
   position: absolute;
   left: 50%;
   bottom: 0;
@@ -140,11 +141,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.city-tower:is([aria-pressed="true"], :hover, :focus-visible) svg {
-  filter: drop-shadow(0 0 7px currentColor);
+.office-room:is([aria-pressed="true"], :hover, :focus-visible) svg {
+  filter: drop-shadow(0 0 4px currentColor);
   transform: scale(1.08) translateY(-4px);
 }
-.city-tower[aria-pressed="true"] span {
+.office-room[aria-pressed="true"] span {
   background: #e4fdff;
   color: #09263e;
   border-color: #55e3ff;
@@ -210,32 +211,165 @@
   font-weight: 650;
   text-align: right;
 }
+
+.report-columns.ops-dashboard {
+  align-items: stretch;
+}
+.ops-dashboard .ops-heading,
+.ops-dashboard .ops-queue-list nav a,
+.ops-dashboard .ops-capacity > a,
+.ops-heading a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ops-dashboard .ops-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.ops-dashboard .ops-heading h2,
+.ops-dashboard .ops-capacity h2 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0;
+  font-weight: 650;
+}
+.ops-dashboard .ops-heading h2 {
+  color: #f5faff;
+}
+.ops-dashboard .ops-heading a {
+  color: #8be4dc;
+  font-weight: 550;
+  font-size: 14px;
+  min-height: 32px;
+}
+.ops-dashboard .shell-icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.ops-city .ops-guide {
+  text-align: left;
+  color: #c1d1e6;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 6px 0 18px;
+}
+.ops-dashboard .ops-map {
+  margin-bottom: 0;
+}
+.ops-dashboard .ops-capacity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px;
+}
+.ops-dashboard .ops-period {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.ops-dashboard .ops-capacity dl {
+  margin: 12px 0;
+}
+.ops-capacity dt {
+  min-width: 0;
+}
+.ops-capacity dd {
+  flex-shrink: 0;
+}
+.ops-dashboard .ops-capacity .ops-unknown {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: #fff6e3;
+  color: #754608;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 8px;
+}
+.ops-unknown .shell-icon {
+  margin-top: 2px;
+}
+.ops-dashboard .ops-capacity > a {
+  color: #08665e;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
 .ops-queue-list {
-  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 .ops-queue-list nav {
   display: grid;
+  flex: 1;
+  gap: 8px;
+  margin-top: 14px;
 }
-.ops-queue-list nav a {
-  padding-block: 9px;
+.ops-dashboard .ops-queue-list nav a {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f5f8f7;
+  min-height: 46px;
+  font-size: 14px;
+  line-height: 1.4;
 }
-@media (max-width: 960px) {
-  .ops-queue-list {
-    display: none;
+.ops-queue-list nav a::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #149c78;
+  flex: none;
+}
+.ops-queue-list nav a:nth-child(2)::before {
+  background: #8a60dd;
+}
+.ops-queue-list nav a:nth-child(3)::before {
+  background: #df8123;
+}
+.ops-queue-list nav a:nth-child(4)::before {
+  background: #d34b87;
+}
+.ops-queue-list nav a .shell-icon {
+  margin-left: auto;
+  color: #496961;
+}
+.ops-dashboard .ops-queue-list nav a:hover {
+  background: #e5f4ef;
+}
+@media (min-width: 961px) {
+  .report-columns.ops-dashboard {
+    grid-template-columns: minmax(0, 2fr) minmax(292px, 1fr);
   }
 }
-
+@container (max-width:500px) {
+  .ops-heading,
+  .ops-city .ops-guide {
+    padding-inline: 5px;
+  }
+  .ops-city .ops-guide {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .city-traffic {
-    animation: drive 4s infinite linear;
+  .office-signal {
+    animation: office-flow 4s infinite linear;
   }
-  .city-tower svg {
+  .office-room svg {
     transition:
       transform 0.24s ease-out,
       filter 0.24s ease-out;
   }
 }
-@keyframes drive {
+@keyframes office-flow {
   to {
     stroke-dashoffset: -188;
   }
@@ -253,26 +387,24 @@
   }
 }
 @container (max-width:500px) {
-  .city-model {
+  .office-map {
     aspect-ratio: 1.25;
   }
-  .city-streets {
-    top: 14%;
-  }
-  .city-tower {
-    width: 26%;
+
+  .office-room {
+    width: 31%;
     left: 19%;
     bottom: 62%;
   }
-  .city-tower[data-site="1"],
-  .city-tower[data-site="3"] {
+  .office-room[data-site="1"],
+  .office-room[data-site="3"] {
     left: 81%;
   }
-  .city-tower[data-site="4"] {
-    width: 30%;
+  .office-room[data-site="4"] {
+    width: 34%;
     bottom: 36%;
   }
-  .city-tower span {
+  .office-room span {
     padding: 4px 5px;
     font-size: 11px;
     max-width: 140%;

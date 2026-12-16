@@ -196,7 +196,9 @@ function PolicyForm({
             }
           >
             {["P1", "P2", "P3", "P4"].map((priority) => (
-              <option key={priority}>{priority}</option>
+              <option key={priority} data-priority={priority}>
+                {priority}
+              </option>
             ))}
           </select>
         </label>

@@ -1,5 +1,6 @@
 "use client";
 
+import { PriorityBadge } from "@/components/ui/priority-badge";
 import Link from "next/link";
 import {
   createContext,
@@ -227,7 +228,9 @@ function PreviewReceipt({
             <>
               <p>{String(p.ticket.title)}</p>
               <p>{String(p.ticket.description)}</p>
-              <p>Ưu tiên từ hệ thống: {p.priority}</p>
+              <p>
+                Ưu tiên từ hệ thống: <PriorityBadge value={p.priority} />
+              </p>
             </>
           )}
           {p.kind && <p>Thao tác: {p.kind}</p>}

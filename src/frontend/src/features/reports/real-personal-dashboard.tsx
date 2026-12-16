@@ -1,6 +1,7 @@
 "use client";
 import { MetricArt } from "@/components/layout/metric-art";
 import Link from "next/link";
+import { ReportRecord } from "./report-record";
 import { useState } from "react";
 import type { UserView } from "@/lib/api/types";
 import type {
@@ -154,7 +155,7 @@ export function RealPersonalDashboard({ user }: { user: UserView }) {
                 <ul className="report-list">
                   {section.items.map((item) => (
                     <li key={item.id}>
-                      <Link
+                      <ReportRecord
                         href={
                           section.kind === "asset"
                             ? `/assets?scope=mine&id=${item.id}`
@@ -162,24 +163,25 @@ export function RealPersonalDashboard({ user }: { user: UserView }) {
                               ? `/work?scope=mine&task=${item.id}`
                               : `/tickets/${item.id}`
                         }
-                      >
-                        {"code" in item ? item.code : "Công việc"} ·{" "}
-                        {"title" in item
-                          ? item.title
-                          : "asset_type" in item
-                            ? item.asset_type
-                            : ""}
-                      </Link>
-                      <p>
-                        {"status" in item
-                          ? item.status
-                          : "state" in item
-                            ? item.state
-                            : ""}
-                        {"remaining_minutes" in item
-                          ? ` · Còn ${item.remaining_minutes} phút`
-                          : ""}
-                      </p>
+                        code={"code" in item ? item.code : "Công việc"}
+                        title={
+                          "title" in item
+                            ? item.title
+                            : "asset_type" in item
+                              ? item.asset_type
+                              : undefined
+                        }
+                        status={
+                          "status" in item
+                            ? item.status
+                            : "state" in item
+                              ? item.state
+                              : undefined
+                        }
+                      />
+                      {"remaining_minutes" in item && (
+                        <p>Còn {item.remaining_minutes} phút</p>
+                      )}
                       {"next_actions" in item && (
                         <p>
                           {item.next_actions

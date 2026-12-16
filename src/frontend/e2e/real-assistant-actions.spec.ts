@@ -1,3 +1,4 @@
+import { nextWorkDate } from "./work-date";
 import { nativeEvidenceDir } from "./native-evidence";
 import { test, expect, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
@@ -301,8 +302,9 @@ test("native reviewed cards edit digest, reconcile lost response, reject stale a
   current = await (
     await admin.request.get(`/api/v1/tickets/${ticket.id}`)
   ).json();
-  const start = "2026-12-15T08:00:00+07:00",
-    end = "2026-12-15T09:00:00+07:00";
+  const workDate = nextWorkDate();
+  const start = `${workDate}T08:00:00+07:00`,
+    end = `${workDate}T09:00:00+07:00`;
   await write(
     admin,
     `/workforce/${techId}`,
@@ -311,7 +313,7 @@ test("native reviewed cards edit digest, reconcile lost response, reject stale a
       reason: "Synthetic verified working calendar",
       days: [
         {
-          local_date: "2026-12-15",
+          local_date: workDate,
           holiday: false,
           budget_minutes: 60,
           working_intervals: [{ starts_at: start, ends_at: end }],
@@ -346,7 +348,7 @@ test("native reviewed cards edit digest, reconcile lost response, reject stale a
     assignee_id: techId,
     team_id: ticket.team_id,
     reason: "Synthetic current capacity assignment",
-    allocations: [{ starts_at: start, ends_at: "2026-12-15T08:30:00+07:00" }],
+    allocations: [{ starts_at: start, ends_at: `${workDate}T08:30:00+07:00` }],
   });
   await write(staff, `/tasks/${task.id}/transitions`, {
     expectedVersion: 2,

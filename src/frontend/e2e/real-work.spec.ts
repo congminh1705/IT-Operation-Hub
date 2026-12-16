@@ -1,3 +1,4 @@
+import { nextWorkDate } from "./work-date";
 import { nativeEvidenceDir } from "./native-evidence";
 import { expect, test, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
@@ -83,8 +84,9 @@ test("real task scope, ticket plan and workforce calendar use native APIs", asyn
     .getByLabel("Tên công việc", { exact: true })
     .fill("Verify the upstream link");
   await plans.getByLabel("Ước tính phút").fill("30");
-  await plans.getByLabel("Bắt đầu công việc").fill("2026-12-15T08:00");
-  await plans.getByLabel("Kết thúc công việc").fill("2026-12-15T09:00");
+  const workDate = nextWorkDate();
+  await plans.getByLabel("Bắt đầu công việc").fill(`${workDate}T08:00`);
+  await plans.getByLabel("Kết thúc công việc").fill(`${workDate}T09:00`);
   await plans
     .getByLabel("Nguồn ước tính", { exact: true })
     .fill("synthetic-estimate");
@@ -140,7 +142,7 @@ test("real task scope, ticket plan and workforce calendar use native APIs", asyn
     await saveWorkforce(page);
     await expect(page.getByText("Đã lưu cấu hình nhân sự.")).toBeVisible();
     await page.getByLabel("Loại cập nhật").selectOption("calendar");
-    await page.getByLabel("Ngày làm việc", { exact: true }).fill("2026-12-15");
+    await page.getByLabel("Ngày làm việc", { exact: true }).fill(workDate);
     await page.getByLabel("Ngân sách phút").fill("60");
     await page.getByLabel("Bắt đầu", { exact: true }).fill("08:00");
     await page.getByLabel("Kết thúc", { exact: true }).fill("09:00");
@@ -204,8 +206,8 @@ test("real task scope, ticket plan and workforce calendar use native APIs", asyn
         {
           title: "Follow-up verification",
           estimated_minutes: 10,
-          starts_at: "2026-12-15T10:00:00+07:00",
-          ends_at: "2026-12-15T11:00:00+07:00",
+          starts_at: `${workDate}T10:00:00+07:00`,
+          ends_at: `${workDate}T11:00:00+07:00`,
           effort_evidence_ref: "synthetic-followup",
           effort_evidence_version: 1,
           required_skill_ids: [],
@@ -310,10 +312,10 @@ test("real task scope, ticket plan and workforce calendar use native APIs", asyn
     for (const hour of ["10", "12"]) {
       await page
         .getByLabel("Bắt đầu", { exact: true })
-        .fill(`2026-12-15T${hour}:00`);
+        .fill(`${workDate}T${hour}:00`);
       await page
         .getByLabel("Kết thúc", { exact: true })
-        .fill(`2026-12-15T${hour}:30`);
+        .fill(`${workDate}T${hour}:30`);
       await page
         .getByLabel("Lý do", { exact: true })
         .fill("Synthetic absence after revision");

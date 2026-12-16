@@ -1,9 +1,11 @@
 """Assistant readiness, metered turns and source-current history."""
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 from hashlib import sha256
+from typing import Literal
 from uuid import UUID, uuid4, uuid5
 
 from sqlalchemy import func, select
@@ -74,6 +76,12 @@ def safe_text(value: str) -> bool:
 
 
 @dataclass(frozen=True)
+class ProjectReply:
+    outcome: Literal["ANSWER", "REFUSED", "NEEDS_INFORMATION", "SEARCH"]
+    text: str
+
+
+@dataclass(frozen=True)
 class AssistantProfile:
     """A trusted injection for the approved synthetic pilot only."""
 
@@ -85,6 +93,7 @@ class AssistantProfile:
     demo_ticket_ids: frozenset[UUID] = frozenset()
     # Trusted injection only for an isolated database containing synthetic report data.
     synthetic_report_database: bool = False
+    project_reply: Callable[[str, str], ProjectReply] | None = None
 
 
 def provider_configured(
@@ -267,6 +276,19 @@ def project_turn(
     turn: ChatTurn,
     now: datetime | None = None,
 ) -> AssistantResult:
+    if turn.state in ("guide", "scope_refusal", "clarify"):
+        return AssistantResult(
+            message_id=turn.id,
+            conversation_id=chat.id,
+            question=turn.question,
+            content=turn.answer or "",
+            citations=[],
+            outcome="ANSWER"
+            if turn.state == "guide"
+            else "REFUSED"
+            if turn.state == "scope_refusal"
+            else "NEEDS_INFORMATION",
+        )
     if turn.state == "report":
         if actor.role not in MANAGEMENT:
             return insufficient(chat, turn, question=None)
@@ -393,6 +415,7 @@ class TurnStart:
     id: UUID
     visibility: str
     replay: AssistantResult | None = None
+    search_query: str | None = None
 
 
 def start_turn(
@@ -520,6 +543,17 @@ def start_turn(
                 context.digest,
             ]
         ]
+    reply = None
+    if profile.project_reply and not references:
+        previous = db.scalar(
+            select(ChatTurn.question).where(
+                ChatTurn.conversation_id == chat.id,
+                ChatTurn.version == chat.version,
+                ChatTurn.created_at > now - CHAT_RETENTION,
+                ChatTurn.state.in_(("guide", "clarify", "answered")),
+            )
+        )
+        reply = profile.project_reply(body.content, previous or "")
     row = ChatTurn(
         id=uuid4(),
         conversation_id=chat.id,
@@ -535,7 +569,17 @@ def start_turn(
     )
     chat.version += 1
     db.add(row)
-    return TurnStart(row.id, chat.visibility)
+    if reply and reply.outcome != "SEARCH":
+        row.state = {
+            "ANSWER": "guide",
+            "REFUSED": "scope_refusal",
+            "NEEDS_INFORMATION": "clarify",
+        }[reply.outcome]
+        row.answer = reply.text
+        return TurnStart(row.id, chat.visibility, project_turn(db, actor, chat, row))
+    return TurnStart(
+        row.id, chat.visibility, search_query=reply.text if reply else None
+    )
 
 
 async def generate(

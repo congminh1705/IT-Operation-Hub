@@ -1,5 +1,6 @@
 "use client";
 
+import { Pagination } from "@/components/ui/pagination";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useQueryClient, useQueryState } from "@/app/providers";
@@ -395,18 +396,13 @@ export function RealWorkBoard({
             <Feedback kind="empty" />
           ))}
         {data && (
-          <nav className="work-controls" aria-label="Phân trang công việc">
-            {page > 1 && (
-              <Link href={`/work?scope=${urlScope}&page=${page - 1}`}>
-                Trang trước
-              </Link>
-            )}
-            {page * data.page_size < data.total && (
-              <Link href={`/work?scope=${urlScope}&page=${page + 1}`}>
-                Trang sau
-              </Link>
-            )}
-          </nav>
+          <Pagination
+            page={page}
+            total={data.total}
+            size={data.page_size}
+            href={(n) => `/work?scope=${urlScope}&page=${n}`}
+            label="Phân trang công việc"
+          />
         )}
       </section>
     </div>

@@ -31,6 +31,14 @@ async function readPlans(
   }
   return { ...first, data };
 }
+const taskStates = {
+  "To Do": "Cần làm",
+  Ready: "Sẵn sàng",
+  "In Progress": "Đang thực hiện",
+  Blocked: "Bị chặn",
+  Done: "Hoàn thành",
+  Cancelled: "Đã hủy",
+};
 const labels = {
   Draft: "Bản nháp",
   Effective: "Đang áp dụng",
@@ -169,7 +177,7 @@ export function RealTicketPlans({
         />
       )}
       {management && effective && (
-        <fieldset disabled={busy || Boolean(selected)}>
+        <fieldset className="ticket-carry" disabled={busy || Boolean(selected)}>
           <legend>Công việc mang sang kế hoạch mới</legend>
           <p>
             Xác nhận giữ nguyên người phụ trách, trạng thái, lịch phân bổ và
@@ -189,7 +197,12 @@ export function RealTicketPlans({
                   )
                 }
               />
-              {task.title} · {task.status} · phiên bản {task.version}
+              <span>
+                {task.title}
+                <small>
+                  {taskStates[task.status]} · Phiên bản {task.version}
+                </small>
+              </span>
             </label>
           ))}
         </fieldset>
@@ -227,7 +240,8 @@ export function RealTicketPlans({
                     <li key={task.id}>
                       <strong>{task.title}</strong>
                       <p>
-                        {task.status} · Còn {task.remaining_minutes} phút
+                        {taskStates[task.status]} · Còn {task.remaining_minutes}{" "}
+                        phút
                       </p>
                       {task.predecessor_ids.length > 0 && (
                         <p>

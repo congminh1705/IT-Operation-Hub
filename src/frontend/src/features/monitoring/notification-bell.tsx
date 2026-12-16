@@ -1,5 +1,6 @@
 "use client";
 
+import { PrioritySummary } from "@/components/ui/priority-badge";
 import Link from "next/link";
 import {
   useEffect,
@@ -177,10 +178,12 @@ function Bell({
                   )}
                   {item.href ? (
                     <Link href={item.href} onClick={() => setOpen(false)}>
-                      {item.label}
+                      <PrioritySummary text={item.label} />
                     </Link>
                   ) : (
-                    <span>{item.label}</span>
+                    <span>
+                      <PrioritySummary text={item.label} />
+                    </span>
                   )}
                 </li>
               ))}

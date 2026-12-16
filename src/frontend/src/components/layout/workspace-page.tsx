@@ -81,11 +81,6 @@ export function WorkspacePage({
       query={query}
       prefix={prefix}
     >
-      {!ai && (
-        <p className="workspace-breadcrumb">
-          Không gian làm việc <span aria-hidden="true">/</span> {label}
-        </p>
-      )}
       <div className={ai ? "ai-page-title" : "workspace-heading"}>
         <h1>
           {ai

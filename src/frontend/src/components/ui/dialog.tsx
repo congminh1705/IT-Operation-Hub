@@ -6,7 +6,7 @@ import { Button } from "./button";
 export type DialogProps = {
   open: boolean;
   title: string;
-  description: string;
+  description: ReactNode;
   onRequestClose: () => void;
   children: ReactNode;
   id?: string;

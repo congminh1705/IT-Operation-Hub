@@ -1,5 +1,6 @@
 "use client";
 
+import { Pagination } from "@/components/ui/pagination";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient, useQueryState } from "@/app/providers";
 import { Button } from "@/components/ui/button";
@@ -188,17 +189,12 @@ export function AutomationPaging({
 }) {
   if (page === 1 && total <= size) return null;
   return (
-    <nav className="automation-actions" aria-label="Phân trang">
-      <Button disabled={page <= 1} onClick={() => onChange(page - 1)}>
-        Trang trước
-      </Button>
-      <span>Trang {page}</span>
-      <Button
-        disabled={page * size >= total}
-        onClick={() => onChange(page + 1)}
-      >
-        Trang sau
-      </Button>
-    </nav>
+    <Pagination
+      page={page}
+      total={total}
+      size={size}
+      onChange={onChange}
+      label="Phân trang"
+    />
   );
 }

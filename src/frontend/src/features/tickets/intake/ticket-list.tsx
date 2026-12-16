@@ -1,4 +1,6 @@
 "use client";
+import { Pagination } from "@/components/ui/pagination";
+import { PriorityBadge } from "@/components/ui/priority-badge";
 import { personalTicketMetric } from "@/lib/demo/dashboard-metrics";
 import {
   canReadOrganizationMetrics,
@@ -345,7 +347,12 @@ export function TicketList({ search }: { search: WorkspaceSearch }) {
             >
               <option value="">Tất cả</option>
               {options[field].map((value) => (
-                <option key={value}>{value}</option>
+                <option
+                  key={value}
+                  data-priority={field === "priority" ? value : undefined}
+                >
+                  {value}
+                </option>
               ))}
             </select>
           </label>
@@ -407,7 +414,12 @@ export function TicketList({ search }: { search: WorkspaceSearch }) {
                   key={field}
                   aria-label={`Bỏ ${params.get(field)}`}
                 >
-                  {params.get(field)} ×
+                  {field === "priority" ? (
+                    <PriorityBadge value={params.get(field)} />
+                  ) : (
+                    params.get(field)
+                  )}{" "}
+                  ×
                 </Link>
               );
             })}
@@ -460,7 +472,9 @@ export function TicketList({ search }: { search: WorkspaceSearch }) {
                     {row.state}
                   </span>
                 </td>
-                <td data-label="Ưu tiên">{row.priority}</td>
+                <td data-label="Ưu tiên">
+                  <PriorityBadge value={row.priority} />
+                </td>
                 <td data-label="Phụ trách">
                   {row.assignee}
                   <small>{row.team}</small>
@@ -476,10 +490,12 @@ export function TicketList({ search }: { search: WorkspaceSearch }) {
         <span>
           {filtered.length} yêu cầu · Trang {page}/{pages}
         </span>
-        <nav aria-label="Phân trang" className="ticket-list-actions">
-          {page > 1 && <Link href={pageHref(page - 1)}>Trang trước</Link>}
-          {page < pages && <Link href={pageHref(page + 1)}>Trang sau</Link>}
-        </nav>
+        <Pagination
+          page={page}
+          total={filtered.length}
+          size={size}
+          href={pageHref}
+        />
       </footer>
     </section>
   );

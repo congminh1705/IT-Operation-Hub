@@ -195,7 +195,24 @@ test("requester creates and searches real ticket; technician sees own internal r
       await management.close();
     }
 
-    const transition = async (target: Page, status: string, note?: string) => {
+    const labels = {
+      Open: "Đã mở",
+      "In Progress": "Đang xử lý",
+      Pending: "Đang chờ",
+      Resolved: "Đã giải quyết",
+      Closed: "Đã đóng",
+    };
+    const checkBadges = async (target: Page, status: keyof typeof labels) => {
+      const badges = target.locator(".ticket-detail-badges");
+      await expect(badges).toHaveAttribute("data-status", status);
+      await expect(badges.locator("[data-status]")).toHaveText(labels[status]);
+      await expect(badges.locator("[data-priority]")).toHaveText(/^P[1-4]$/);
+    };
+    const transition = async (
+      target: Page,
+      status: keyof typeof labels,
+      note?: string,
+    ) => {
       await target.locator('select[name="target_status"]').selectOption(status);
       if (note) {
         await target.getByLabel("Lý do", { exact: true }).fill(note);
@@ -208,9 +225,7 @@ test("requester creates and searches real ticket; technician sees own internal r
       );
       await target.getByRole("button", { name: "Cập nhật trạng thái" }).click();
       expect((await result).status()).toBe(200);
-      await expect(
-        target.getByText(new RegExp(`^${status} · P[1-4]$`)),
-      ).toBeVisible();
+      await checkBadges(target, status);
     };
     await staff.goto(detail);
     await transition(staff, "Open");
@@ -227,7 +242,7 @@ test("requester creates and searches real ticket; technician sees own internal r
       .fill("The issue still occurs");
     await page.getByRole("button", { name: "Xem trước phản hồi" }).click();
     await page.getByRole("button", { name: "Xác nhận gửi" }).click();
-    await expect(page.getByText(/^In Progress · P[1-4]$/)).toBeVisible();
+    await checkBadges(page, "In Progress");
     await staff.goto(detail);
     await transition(
       staff,

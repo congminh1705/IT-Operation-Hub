@@ -39,7 +39,7 @@ from app.modules.organization.team_scope import lock_team_configuration
 from app.modules.tickets.assignment import TicketCommandRejected
 from app.modules.tickets.models import Ticket
 from app.modules.work_management.allocation import active_slots, validate_reservation
-from app.modules.work_management.feasibility import task_candidates
+from app.modules.work_management.feasibility import eligible_candidate, task_candidates
 from app.modules.work_management.models import PlanVersion, WorkTask
 from app.modules.workforce.calendar import Interval
 from app.workers.delivery import Effect, Handler
@@ -121,13 +121,28 @@ def current_evaluation(
             task.assignee_id if scope.reminder_recipient == "assignee" else actor.id
         )
     keep_current_reservation = False
-    if task.assignee_id is not None and task.assignee_id in candidates:
+    if (
+        task.assignee_id is not None
+        and not protected
+        and not risk
+        and not account_work
+        and eligible_candidate(
+            db, task, db.get_one(Account, task.assignee_id), "general", now
+        )
+    ):
         existing = active_slots(db, task)
         try:
             validate_reservation(
-                db, task, task.assignee_id,
-                [Interval(starts_at=row.starts_at, ends_at=row.ends_at) for row in existing],
-                task.remaining_minutes, now, existing,
+                db,
+                task,
+                task.assignee_id,
+                [
+                    Interval(starts_at=row.starts_at, ends_at=row.ends_at)
+                    for row in existing
+                ],
+                task.remaining_minutes,
+                now,
+                existing,
             )
         except TicketCommandRejected:
             # Feasibility in a different slot does not preserve an invalid reservation.
@@ -281,6 +296,8 @@ def proposal_for_affected_task(
     context: Evaluation,
     clock: Clock,
     generate: ReplanGenerator | None,
+    *,
+    fallback: bool = False,
 ) -> AssignmentSnapshot | None:
     if generate is None:
         return prepare_assignment(
@@ -302,9 +319,14 @@ def proposal_for_affected_task(
                 policy_id=context.policy_id,
                 clock=clock,
                 generate=partial(generate, intent),
+                expected_candidates=frozenset(context.candidates),
             )
         )
-    except TicketCommandRejected:
+    except TicketCommandRejected as exc:
+        if fallback and exc.code == "CANDIDATE_RANKING_UNAVAILABLE":
+            return proposal_for_affected_task(
+                database, event, item, context, clock, None
+            )
         return None
     if not isinstance(ranked, tuple) or any(
         entry.candidate_id not in context.candidates for entry in ranked
@@ -314,7 +336,12 @@ def proposal_for_affected_task(
 
 
 def affected_work_handler(
-    database: Database, clock: Clock, *, generate: ReplanGenerator | None = None
+    database: Database,
+    clock: Clock,
+    *,
+    generate: ReplanGenerator | None = None,
+    local_ranker: Callable[[UUID, tuple[UUID, ...]], ReplanGenerator | None]
+    | None = None,
 ) -> Handler:
     def evaluate(db: Session, event: DomainEvent) -> Effect:
         items = affected_tasks(db, event)
@@ -339,8 +366,19 @@ def affected_work_handler(
                 if context.keep_current_reservation:
                     continue
                 if context.candidates:
+                    ranker = (
+                        local_ranker(item.id, context.candidates)
+                        if local_ranker
+                        else generate
+                    )
                     snapshot = proposal_for_affected_task(
-                        database, event, item, context, clock, generate
+                        database,
+                        event,
+                        item,
+                        context,
+                        clock,
+                        ranker,
+                        fallback=local_ranker is not None,
                     )
                     if snapshot is None:
                         exceptions += request_review(
@@ -368,8 +406,13 @@ def affected_work_handler(
                         continue
                     if isinstance(status := result["status"], str):
                         remember_assignment_refusal(
-                            database, intent_id, event.id, item.id, context.team_id,
-                            status, read_utc(clock),
+                            database,
+                            intent_id,
+                            event.id,
+                            item.id,
+                            context.team_id,
+                            status,
+                            read_utc(clock),
                         )
                 exceptions += request_review(database, event, item, context, clock)
             except TicketCommandRejected:

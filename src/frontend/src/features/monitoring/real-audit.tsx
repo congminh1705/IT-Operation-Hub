@@ -1,4 +1,6 @@
 "use client";
+import { Pagination } from "@/components/ui/pagination";
+import { PrioritySummary } from "@/components/ui/priority-badge";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { WorkspaceSearch } from "@/components/layout/workspace-page";
@@ -116,7 +118,9 @@ export function RealAudit({
                     <td>
                       {item.actor_type} · {item.actor_id.slice(0, 8)}
                     </td>
-                    <td>{item.safe_summary}</td>
+                    <td>
+                      <PrioritySummary text={item.safe_summary} />
+                    </td>
                     <td>{item.resource_reference}</td>
                     <td>
                       <Link href={"/audit?" + query + "&entry=" + item.id}>
@@ -131,19 +135,13 @@ export function RealAudit({
           {data.total === 0 && (
             <p>Không có sự kiện trong phạm vi và bộ lọc này.</p>
           )}
-          <nav className="automation-actions">
-            {page > 1 && (
-              <Link href={"/audit?" + auditQuery(search, page - 1)}>
-                Trang trước
-              </Link>
-            )}
-            <span>Trang {page}</span>
-            {page * 20 < data.total && (
-              <Link href={"/audit?" + auditQuery(search, page + 1)}>
-                Trang sau
-              </Link>
-            )}
-          </nav>
+          <Pagination
+            page={page}
+            total={data.total}
+            size={20}
+            href={(n) => "/audit?" + auditQuery(search, n)}
+            label="Phân trang nhật ký"
+          />
         </>
       )}
       {selected && <AuditDetail key={selected} user={user} id={selected} />}

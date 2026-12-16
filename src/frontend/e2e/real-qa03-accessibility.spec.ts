@@ -1,3 +1,4 @@
+import { nextWorkDate } from "./work-date";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -145,6 +146,7 @@ test("populated ticket and dependency list remain keyboard operable at 320px", a
     .filter({ hasText: "Tạo phiên bản kế hoạch" })
     .press("Enter");
   await plans.getByLabel("Mục tiêu").fill("QA03 dependency alternative");
+  const workDate = nextWorkDate();
   for (let i = 0; i < 2; i++) {
     if (i)
       await plans
@@ -158,11 +160,11 @@ test("populated ticket and dependency list remain keyboard operable at 320px", a
     await plans
       .getByLabel("Bắt đầu công việc")
       .nth(i)
-      .fill(`2026-12-15T${i ? "09" : "08"}:00`);
+      .fill(`${workDate}T${i ? "09" : "08"}:00`);
     await plans
       .getByLabel("Kết thúc công việc")
       .nth(i)
-      .fill(`2026-12-15T${i ? "10" : "09"}:00`);
+      .fill(`${workDate}T${i ? "10" : "09"}:00`);
     await plans
       .getByLabel("Nguồn ước tính", { exact: true })
       .nth(i)

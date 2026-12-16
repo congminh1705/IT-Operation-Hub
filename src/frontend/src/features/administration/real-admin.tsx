@@ -1,5 +1,7 @@
 "use client";
 
+import { Pagination } from "@/components/ui/pagination";
+import { PriorityBadge } from "@/components/ui/priority-badge";
 import { useAdminRead as useRead } from "./use-admin-read";
 import { DepartmentOverview } from "./department-overview";
 import Link from "next/link";
@@ -561,22 +563,13 @@ function Users() {
                 </tbody>
               </table>
             </div>
-            <Button
-              type="button"
-              variant="secondary"
-              disabled={page === 1}
-              onClick={() => setPage(page - 1)}
-            >
-              Trang trước
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              disabled={page * page_size >= total}
-              onClick={() => setPage(page + 1)}
-            >
-              Trang sau
-            </Button>
+            <Pagination
+              page={page}
+              total={total}
+              size={page_size}
+              onChange={setPage}
+              label="Phân trang người dùng"
+            />
             {account && (
               <Loaded {...org}>
                 {({ items: rows }) => (
@@ -1067,7 +1060,9 @@ function Sla() {
             <p>Phiên bản {policy.version}</p>
             {priorities.map((priority) => (
               <fieldset key={priority} className="admin-pair">
-                <legend>{priority}</legend>
+                <legend>
+                  <PriorityBadge value={priority} />
+                </legend>
                 <label>
                   Phản hồi (giây){" "}
                   <input
@@ -1113,7 +1108,9 @@ function Sla() {
               <tbody>
                 {priorities.map((priority) => (
                   <tr key={priority}>
-                    <th scope="row">{priority}</th>
+                    <th scope="row">
+                      <PriorityBadge value={priority} />
+                    </th>
                     <td>
                       {policy.priority_budgets[priority].response_seconds}
                     </td>

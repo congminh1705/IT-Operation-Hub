@@ -1,3 +1,4 @@
+import { Pagination } from "@/components/ui/pagination";
 import { useId, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/layout/icon";
@@ -7,205 +8,319 @@ import "./coordination.css";
 type Site = { id: string; name: string; detail: string; href: string };
 const tones = ["#4af5be", "#b499ff", "#ffb263", "#ff87ad", "#69deff"];
 
-function Tower({ index }: { index: number }) {
-  const id = useId();
-  const center = index === 4;
-  const height = [90, 108, 74, 85, 130][index];
-  const width = center ? 54 : 46;
-  const top = height + (index % 2 === 0 ? 49 : 27);
+function Chair({
+  x,
+  y,
+  staff = false,
+}: {
+  x: number;
+  y: number;
+  staff?: boolean;
+}) {
   return (
-    <svg viewBox={`-95 -${top} 190 ${top + 58}`} aria-hidden="true">
-      <defs>
-        <linearGradient id={id + "glass"} x2=".9" y2="1">
-          <stop stopColor="#638db5" />
-          <stop offset=".38" stopColor="#244263" />
-          <stop offset=".8" stopColor="#0c203c" />
-          <stop offset="1" stopColor="#43668d" />
-        </linearGradient>
-        <pattern
-          id={id + "windows"}
-          width="14"
-          height="10"
-          patternUnits="userSpaceOnUse"
-        >
-          <rect width="14" height="10" fill="#05192d" opacity=".43" />
-          <path d="M1 1h5v6H1z" fill="currentColor" opacity=".7" />
-          <path d="M8 1h5v6H8z" fill="#a8eaff" opacity=".24" />
-          <path d="M0 9h14" stroke="#8aafd5" opacity=".3" />
-        </pattern>
-      </defs>
-      <ellipse rx="87" ry="38" cy="9" fill="#01081b" opacity=".65" />
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse rx="17" ry="7" fill="#061934" opacity=".5" />
       <path
-        d="M-83 0 0 39 83 0V7L0 47 -83 7Z"
-        fill="#203552"
-        stroke="currentColor"
+        d="M-10 4 10 -4M-10 -4 10 4M0 0v-12"
+        stroke="#0b172a"
+        strokeWidth="3"
       />
-      <path d="M-83 0 0 -39 83 0 0 39Z" fill="#182f4d" stroke="currentColor" />
-      <path d="M-74 0 0 -34 74 0 0 34Z" fill="currentColor" opacity=".16" />
-      {[1, -1].map((side) => (
-        <g key={side} transform={`matrix(${side} -.47 0 1 0 ${width * 0.47})`}>
-          <rect
-            y={-height}
-            width={width}
-            height={height}
-            fill={`url(#${id}glass)`}
-          />
-          <rect
-            x="3"
-            y={-height + 4}
-            width={width - 6}
-            height={height - 12}
-            fill={`url(#${id}windows)`}
-          />
-          {side === 1 && (
-            <rect
-              width={width}
-              height={height}
-              y={-height}
-              fill="#030b28"
-              opacity=".44"
-            />
-          )}
-          {[0, 1, 2].map((j) => (
-            <path
-              key={j}
-              d={`M${(j * width) / 2} 0v-${height}`}
-              stroke="#a4cfee"
-              strokeWidth="1.4"
-              opacity=".7"
-            />
-          ))}
+      <path d="M-15 -13 0 -21 15 -13 0 -5Z" fill="#192d47" />
+      {staff && (
+        <>
           <path
-            d={`M0 -5h${width}M0 -${height - 3}h${width}`}
-            stroke="currentColor"
+            d="M-8 -14v-13q7-8 16-2l12 4 -2 5 -9 -1v7Z"
+            fill="currentColor"
+          />
+          <circle cy="-36" r="8" fill="#ffc693" />
+          <path
+            d="M-8 -33Q-13 -48 2 -45Q9 -44 9 -39L4 -38 2 -32Z"
+            fill="#101727"
+          />
+          <path
+            d="M-7 -36q0-11 12-7M-5 -37v5"
+            stroke="#c7f7ff"
             strokeWidth="2"
+            fill="none"
           />
-          <rect
-            x="6"
-            y="-13"
-            width="10"
-            height="13"
-            fill="#9cddff"
-            opacity=".75"
-          />
-        </g>
-      ))}
-      <g transform={`translate(0 -${height})`}>
+        </>
+      )}
+      <path
+        d="M-15 -13 -17 -29Q-17 -33 -13 -31L-1 -25Q2 -24 1 -20L0 -5Z"
+        fill="#233955"
+        stroke="#7596b4"
+      />
+      <path
+        d="M-13 -26 -3 -21M-12 -22 -4 -18"
+        stroke="#52718c"
+        strokeWidth="2"
+      />
+    </g>
+  );
+}
+
+function Desk({ x, y, staff }: { x: number; y: number; staff: boolean }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M-36 4 10 -19 40 -4 -6 19Z" fill="#0a2038" opacity=".5" />
+      <path
+        d="M-33 -20v24m29-10v22m40-42v22"
+        stroke="#162944"
+        strokeWidth="5"
+      />
+      <path d="M-39 -20 -7 -4 39 -27V-22L-7 1 -39 -15Z" fill="#486584" />
+      <path d="M-39 -20 7 -43 39 -27 -7 -4Z" fill="#c3d8e8" stroke="#f2fcff" />
+      <path d="M-17 -19 3 -29 10 -25 -10 -15Z" fill="#365473" />
+      <path d="M5 -26v-12" stroke="#152842" strokeWidth="4" />
+      <g transform="matrix(1 .5 0 1 -12 -62)">
+        <rect
+          width="38"
+          height="25"
+          rx="2"
+          fill="#09172a"
+          stroke="#6388a8"
+          strokeWidth="2"
+        />
         <path
-          d={`M-${width} 0 0 -${width * 0.47} ${width} 0 0 ${width * 0.47}Z`}
-          fill="#486482"
+          d="M4 5h18M4 10h9M8 15h17M8 20h8"
           stroke="currentColor"
           strokeWidth="2"
         />
-        <path d="M-36 0 0 -17 36 0 0 17Z" fill="#102744" stroke="#98b4ce" />
-        {index % 2 === 0 ? (
+        <path d="M24 5h9M16 10h12" stroke="#fff" strokeWidth="2" />
+      </g>
+      <Chair x={-23} y={13} staff={staff} />
+    </g>
+  );
+}
+
+function ServerRack({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M-22 -60 0 -71 22 -60 0 -49Z" fill="#7697b6" />
+      <path d="M-22 -60 0 -49V11L-22 0Z" fill="#314462" />
+      <g transform="matrix(1 -.5 0 1 0 -49)">
+        <rect width="22" height="60" fill="#0b152b" stroke="#82a4c3" />
+        {Array.from({ length: 8 }, (_, i) => (
+          <g key={i} transform={`translate(2 ${4 + i * 7})`}>
+            <rect width="18" height="5" fill="#304967" />
+            <path d="M2 2h8" stroke="#101932" strokeWidth="2" />
+            <circle
+              cx="15"
+              cy="2.5"
+              r="1.5"
+              fill={i % 3 ? "currentColor" : "#ffc968"}
+            />
+          </g>
+        ))}
+      </g>
+    </g>
+  );
+}
+
+function Office({ index }: { index: number }) {
+  const id = useId();
+  const meeting = index === 2;
+  return (
+    <svg viewBox="0 0 240 204" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x2="0" y2="1">
+          <stop stopColor="#475e80" />
+          <stop offset="1" stopColor="#1b3354" />
+        </linearGradient>
+        <pattern
+          id={id + "tile"}
+          width="44"
+          height="22"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M0 11 22 0 44 11 22 22Z"
+            fill="none"
+            stroke="#364b68"
+            strokeWidth=".9"
+          />
+        </pattern>
+      </defs>
+      <path
+        d="M8 130 120 186 232 130V141L120 197 8 141Z"
+        fill="#132944"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <path d="M8 130 120 74 232 130 120 186Z" fill="#7892aa" />
+      <path d="M8 130 120 74 232 130 120 186Z" fill={`url(#${id}tile)`} />
+      <path d="M8 130V62L120 6 232 62V130L120 74Z" fill={`url(#${id})`} />
+      <path d="M120 6 232 62V130L120 74Z" fill="#071d37" opacity=".46" />
+      <path
+        d="M8 130V62L120 6 232 62V130M120 6V74"
+        stroke="#9ebbd7"
+        strokeWidth="3"
+        fill="none"
+      />
+      <path
+        d="M10 68 120 13 230 68"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+      />
+      <g transform="matrix(1 -.5 0 1 23 73)">
+        <rect
+          width="81"
+          height="39"
+          rx="2"
+          fill="#091934"
+          stroke="#9cbbd8"
+          strokeWidth="2"
+        />
+        {index === 0 || meeting ? (
           <>
-            <path
-              d="M-23 0 0 11 23 0V-12L0 -1 -23 -12Z"
-              fill="#254968"
-              stroke="currentColor"
-            />
-            <path
-              d="M-23 -12 0 -23 23 -12 0 -1Z"
-              fill="#74acc9"
-              stroke="#cefbff"
-            />
-            <path d="M0 -12v-32" stroke="#bed7eb" strokeWidth="2" />
-            <circle cy="-44" r="3" fill="#ff8958" />
+            {[5, 31, 57].map((x) => (
+              <g key={x}>
+                <rect x={x} y="5" width="18" height="4" fill="currentColor" />
+                <rect x={x} y="13" width="18" height="9" fill="#bed7e8" />
+                <rect
+                  x={x}
+                  y="25"
+                  width="18"
+                  height="8"
+                  fill={x === 57 ? "#132b4e" : "#8eacd5"}
+                />
+              </g>
+            ))}
           </>
         ) : (
           <>
-            <ellipse rx="20" ry="10" fill="none" stroke="currentColor" />
             <path
-              d="M-12 -1 -2 4 M2 -4 12 1 M-7 1.5 7 -1.5"
-              stroke="white"
+              d="M4 12h73M4 24h73M15 3v33M40 3v33M65 3v33"
+              stroke="#26496a"
+            />
+            <path
+              d="M4 27 15 20 25 24 40 9 51 16 65 6 77 12"
+              stroke="currentColor"
+              strokeWidth="3"
+              fill="none"
+            />
+            <path
+              d="M4 32 27 29 45 32 61 20 77 26"
+              stroke="#f6af73"
               strokeWidth="2"
+              fill="none"
             />
           </>
         )}
       </g>
-      {[-67, 58, 66].map((x, i) => (
-        <g key={x} transform={`translate(${x} ${i === 1 ? 7 : 0})`}>
-          <path d="M0 3V-9" stroke="#9cb9c6" strokeWidth="2" />
-          <path d="M-6 -4 0 -24 6 -4 0 -1Z" fill="#1e9e91" />
-          <path d="M0 -24 6 -4 0 -1Z" fill="#125867" />
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-function Streets() {
-  return (
-    <svg className="city-streets" viewBox="0 0 800 410" aria-hidden="true">
-      <defs>
-        <pattern
-          id="street-grid"
-          patternUnits="userSpaceOnUse"
+      <g transform="matrix(1 .5 0 1 133 29)">
+        <rect
           width="80"
-          height="38"
-        >
+          height="34"
+          fill="#10355c"
+          stroke="#88aaca"
+          strokeWidth="2"
+        />
+        {[0, 20, 40, 60].map((x) => (
+          <g key={x}>
+            <path d={`M${x + 1} 2h17v30h-17Z`} fill="#74c8ff" opacity=".4" />
+            <path
+              d={`M${x + 2} 28l15-23`}
+              stroke="#cff9ff"
+              strokeWidth="3"
+              opacity=".35"
+            />
+          </g>
+        ))}
+      </g>
+      {meeting ? (
+        <>
+          <Chair x={106} y={100} />
+          <Chair x={155} y={119} staff />
+          <path d="M90 114v23m60-19v24" stroke="#233654" strokeWidth="8" />
           <path
-            d="M0 19 40 0 80 19 40 38Z"
-            stroke="#40659b"
-            opacity=".32"
-            fill="none"
-          />
-        </pattern>
-      </defs>
-      <rect width="800" height="410" fill="url(#street-grid)" />
-      {tones.slice(0, 4).map((color, i) => (
-        <g
-          key={color}
-          transform={`translate(400 221) scale(${i % 2 ? 1 : -1} ${i < 2 ? -1 : 1})`}
-          fill="none"
-        >
-          <path
-            d="M0 0 212 96 398 9M212 96 398 181"
-            stroke="#2b4766"
-            strokeWidth="24"
-          />
-          <path
-            d="M0 0 212 96 398 9M212 96 398 181"
-            stroke="#09172a"
-            strokeWidth="21"
-          />
-          <path
-            d="M0 0 212 96 398 9M212 96 398 181"
-            stroke="#9bbada"
-            opacity=".65"
-            strokeDasharray="7 7"
-          />
-          <path
-            className="city-traffic"
-            d="M0 5 212 101 398 14"
-            stroke={color}
+            d="M58 118 112 91 181 125 127 153Z"
+            fill="#efc998"
+            stroke="#af815b"
             strokeWidth="3"
-            strokeDasharray="10 84"
-            strokeLinecap="round"
           />
-        </g>
-      ))}
+          <path
+            d="M92 110 110 101 122 107 104 116ZM125 130 144 120 159 127 140 137Z"
+            fill="white"
+          />
+          <Chair x={85} y={145} staff />
+          <Chair x={126} y={164} />
+        </>
+      ) : (
+        <>
+          {index === 1 || index === 4 ? (
+            <>
+              <ServerRack x={147} y={94} />
+              <ServerRack x={175} y={108} />
+              {index === 1 && <ServerRack x={203} y={122} />}
+            </>
+          ) : (
+            <Desk x={166} y={115} staff={index === 0} />
+          )}
+          <Desk x={index === 1 ? 103 : 92} y={134} staff />
+        </>
+      )}
+      <g transform="translate(37 132)">
+        <path d="M-8 -13H8L6 0H-6Z" fill="#d8e5ed" />
+        <path
+          d="M0 -12Q-19 -31 -12 -34Q-3 -34 0 -12Q-6 -41 3 -42Q9 -40 0 -12Q9 -36 13 -27Z"
+          fill="#46d3a4"
+        />
+      </g>
     </svg>
   );
 }
 
+function Connections({ count }: { count: number }) {
+  return (
+    <svg
+      className="office-links"
+      viewBox="0 0 800 455"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      {count === 2 ? (
+        <path d="M200 225H600" stroke="#6ebfd1" strokeWidth="3" />
+      ) : (
+        tones.slice(0, Math.min(count, 4)).map((color, i) => (
+          <g
+            key={color}
+            transform={`translate(400 242) scale(${i % 2 ? 1 : -1} ${i < 2 ? -1 : 1})`}
+            fill="none"
+          >
+            <path d="M0 0 212 105" stroke="#243b59" strokeWidth="8" />
+            <path d="M0 0 212 105" stroke={color} strokeWidth="1.5" />
+            <path
+              className="office-signal"
+              d="M0 0 212 105"
+              stroke="#fff"
+              strokeWidth="3"
+              strokeDasharray="6 88"
+              strokeLinecap="round"
+            />
+          </g>
+        ))
+      )}
+    </svg>
+  );
+}
 export function CoordinationCore({
   teams = [],
-  towers,
+  rooms,
 }: {
   teams?: Site[];
-  towers: Site[];
+  rooms: Site[];
 }) {
   const [teamId, setTeam] = useState("");
   const [selected, setSelected] = useState<string>();
   const team = teams.find((t) => t.id === teamId) ?? teams[0];
-  const sites = team ? [...towers, team] : towers;
+  const sites = team ? [...rooms, team] : rooms;
   const current = sites.find((t) => t.id === selected) ?? team ?? sites[0];
   return (
     <>
-      <div className="city-model">
-        <Streets />
+      <div className="office-map">
+        {sites.length > 1 && <Connections count={sites.length} />}
         {sites.map((site, i) => {
           const index = team
             ? i
@@ -217,7 +332,7 @@ export function CoordinationCore({
           return (
             <button
               type="button"
-              className="city-tower"
+              className="office-room"
               data-site={index}
               key={site.id}
               aria-pressed={site === current}
@@ -225,7 +340,19 @@ export function CoordinationCore({
               onClick={() => setSelected(site.id)}
               title={site.name}
             >
-              <Tower index={index % 5} />
+              <Office
+                index={
+                  team
+                    ? i
+                    : /^(công nghệ thông tin|it|phòng it)$/iu.test(site.name)
+                      ? 4
+                      : i === 2
+                        ? 2
+                        : i === 1
+                          ? 3
+                          : 0
+                }
+              />
               <span>{site.name}</span>
             </button>
           );
@@ -252,7 +379,7 @@ export function CoordinationCore({
           href={current.href}
           aria-label={current.detail + " · " + current.name}
         >
-          <span>
+          <span aria-live="polite" aria-atomic="true">
             <strong>{current.name}</strong>
             <small>{current.detail}</small>
           </span>
@@ -283,7 +410,7 @@ export function DepartmentCity() {
       {items.length ? (
         <CoordinationCore
           key={page}
-          towers={items.map((d) => ({
+          rooms={items.map((d) => ({
             id: d.id,
             name: d.name,
             detail: d.active ? "Hoạt động" : "Đã ngừng",
@@ -294,17 +421,13 @@ export function DepartmentCity() {
         <p>Không có phòng ban trên trang này.</p>
       )}
       {(page > 1 || total > 4) && (
-        <div className="ops-layers">
-          <button disabled={page === 1} onClick={() => setPage(page - 1)}>
-            Trang trước
-          </button>
-          <button
-            disabled={page * 4 >= total}
-            onClick={() => setPage(page + 1)}
-          >
-            Trang sau
-          </button>
-        </div>
+        <Pagination
+          page={page}
+          total={total}
+          size={4}
+          onChange={setPage}
+          label="Phân trang phòng ban"
+        />
       )}
     </>
   );

@@ -789,7 +789,7 @@ def organization_router(
                             auth.database,
                             actor_id,
                             started.id,
-                            body.content,
+                            started.search_query or body.content,
                             started.visibility,
                             assistant_profile,
                             clock,

@@ -43,11 +43,16 @@ async def rank_assignment_candidates(
     policy_id: UUID,
     clock: Clock,
     generate: Callable[[ProviderInput], Awaitable[ProviderResult]],
+    expected_candidates: frozenset[UUID] | None = None,
 ) -> tuple[AssignmentSnapshot, ...] | CandidateShortage:
     now = read_utc(clock)
     with database.session() as db:
         actor, _ = scoped_actor(db, actor_id, task_id)
         page = task_candidates(db, actor, task_id, "general", now)
+        if expected_candidates is not None and expected_candidates != frozenset(
+            c.account_id for c in page.candidates
+        ):
+            raise TicketCommandRejected(409, "STALE_EXECUTION_SNAPSHOT")
         if not page.candidates:
             return CandidateShortage(
                 task_id, page.task_version, tuple(sorted(page.infeasible.items()))
