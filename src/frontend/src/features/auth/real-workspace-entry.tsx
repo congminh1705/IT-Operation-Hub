@@ -156,9 +156,11 @@ export function RealWorkspaceEntry({
           />
         ) : pathname === "/assistant" ? (
           <>
-            {search.source === "report" && (
-              <RealReportExplanation user={state.user} search={search} />
-            )}
+            {search.source === "report" &&
+              canOpenDestination(persona, "/reports") &&
+              (search.metric !== "MET22" || state.user.role === "ADMIN") && (
+                <RealReportExplanation user={state.user} search={search} />
+              )}
             <RealAssistant
               key={JSON.stringify([
                 state.user.id,

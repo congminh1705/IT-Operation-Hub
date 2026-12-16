@@ -1,5 +1,6 @@
 "use client";
 import { PriorityBadge } from "@/components/ui/priority-badge";
+import { MetricBars } from "./metric-bars";
 import { MetricArt } from "@/components/layout/metric-art";
 import Link from "next/link";
 import { useSession } from "@/features/auth/session";
@@ -85,6 +86,10 @@ export function PersonalDashboard() {
           </Link>
         ))}
       </section>
+      <MetricBars
+        title="Số lượng theo nhóm"
+        rows={metrics.map(([, label, value, href]) => ({ label, value, href }))}
+      />
       <div className="report-columns">
         <section className="automation-panel" aria-labelledby="personal-next">
           <h2 id="personal-next">

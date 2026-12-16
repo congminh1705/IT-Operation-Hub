@@ -97,7 +97,12 @@ function DemoWorkspaceEntry({
         ) : pathname === "/assistant" ? (
           <AssistantWorkspace
             id={params.get("id") ?? undefined}
-            report={params.get("report") === "1" ? search : undefined}
+            report={
+              params.get("report") === "1" &&
+              persona.navigation.includes("reports")
+                ? search
+                : undefined
+            }
           />
         ) : pathname === "/knowledge" ? (
           <KnowledgeScreen

@@ -5,269 +5,242 @@ import { Icon } from "@/components/layout/icon";
 import { useAdminRead } from "../administration/use-admin-read";
 import "./coordination.css";
 
-type Site = { id: string; name: string; detail: string; href: string };
+type Site = {
+  id: string;
+  name: string;
+  detail: string;
+  value?: React.ReactNode;
+  href: string;
+};
 const tones = ["#4af5be", "#b499ff", "#ffb263", "#ff87ad", "#69deff"];
 
-function Chair({
+function Workstation({
   x,
-  y,
-  staff = false,
+  shirt,
+  headset = false,
 }: {
   x: number;
-  y: number;
-  staff?: boolean;
+  shirt: string;
+  headset?: boolean;
 }) {
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <ellipse rx="17" ry="7" fill="#061934" opacity=".5" />
-      <path
-        d="M-10 4 10 -4M-10 -4 10 4M0 0v-12"
-        stroke="#0b172a"
-        strokeWidth="3"
-      />
-      <path d="M-15 -13 0 -21 15 -13 0 -5Z" fill="#192d47" />
-      {staff && (
-        <>
-          <path
-            d="M-8 -14v-13q7-8 16-2l12 4 -2 5 -9 -1v7Z"
-            fill="currentColor"
-          />
-          <circle cy="-36" r="8" fill="#ffc693" />
-          <path
-            d="M-8 -33Q-13 -48 2 -45Q9 -44 9 -39L4 -38 2 -32Z"
-            fill="#101727"
-          />
-          <path
-            d="M-7 -36q0-11 12-7M-5 -37v5"
-            stroke="#c7f7ff"
-            strokeWidth="2"
-            fill="none"
-          />
-        </>
-      )}
-      <path
-        d="M-15 -13 -17 -29Q-17 -33 -13 -31L-1 -25Q2 -24 1 -20L0 -5Z"
-        fill="#233955"
-        stroke="#7596b4"
+    <g transform={`translate(${x} 94)`}>
+      <ellipse cy="12" rx="23" ry="4" fill="#102440" opacity=".35" />
+      <path d="M-23 8V-5H23V8" stroke="#1b304d" strokeWidth="4" fill="none" />
+      <rect x="-26" y="-9" width="52" height="5" rx="2" fill="#e7eefc" />
+      <rect
+        x="-17"
+        y="-30"
+        width="34"
+        height="21"
+        rx="2"
+        fill="#091934"
+        stroke="#b8cfed"
       />
       <path
-        d="M-13 -26 -3 -21M-12 -22 -4 -18"
-        stroke="#52718c"
+        d="M-13 -25H6M-13 -21H-5M-13 -17H-9"
+        stroke={shirt}
         strokeWidth="2"
       />
-    </g>
-  );
-}
-
-function Desk({ x, y, staff }: { x: number; y: number; staff: boolean }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <path d="M-36 4 10 -19 40 -4 -6 19Z" fill="#0a2038" opacity=".5" />
-      <path
-        d="M-33 -20v24m29-10v22m40-42v22"
-        stroke="#162944"
-        strokeWidth="5"
-      />
-      <path d="M-39 -20 -7 -4 39 -27V-22L-7 1 -39 -15Z" fill="#486584" />
-      <path d="M-39 -20 7 -43 39 -27 -7 -4Z" fill="#c3d8e8" stroke="#f2fcff" />
-      <path d="M-17 -19 3 -29 10 -25 -10 -15Z" fill="#365473" />
-      <path d="M5 -26v-12" stroke="#152842" strokeWidth="4" />
-      <g transform="matrix(1 .5 0 1 -12 -62)">
-        <rect
-          width="38"
-          height="25"
-          rx="2"
-          fill="#09172a"
-          stroke="#6388a8"
-          strokeWidth="2"
-        />
+      <path d="M-6 1Q-6 -15 6 -15Q18 -15 18 1" fill={shirt} />
+      <circle cx="6" cy="-21" r="7" fill="#f3b590" />
+      <path d="M0 -19C-3 -32 15 -32 14 -22L12 -16H5L3 -22Z" fill="#192440" />
+      {headset && (
         <path
-          d="M4 5h18M4 10h9M8 15h17M8 20h8"
-          stroke="currentColor"
-          strokeWidth="2"
+          d="M-1 -19C-3 -32 14 -34 14 -20V-17M-2 -19V-16"
+          fill="none"
+          stroke="#fff"
+          strokeWidth="2.5"
         />
-        <path d="M24 5h9M16 10h12" stroke="#fff" strokeWidth="2" />
-      </g>
-      <Chair x={-23} y={13} staff={staff} />
+      )}
+      <rect
+        x="-4"
+        y="-7"
+        width="20"
+        height="15"
+        rx="5"
+        fill="#223655"
+        stroke="#728eb0"
+      />
+      <path d="M6 8V13M0 14H12" stroke="#142846" strokeWidth="3" />
     </g>
   );
 }
-
-function ServerRack({ x, y }: { x: number; y: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <path d="M-22 -60 0 -71 22 -60 0 -49Z" fill="#7697b6" />
-      <path d="M-22 -60 0 -49V11L-22 0Z" fill="#314462" />
-      <g transform="matrix(1 -.5 0 1 0 -49)">
-        <rect width="22" height="60" fill="#0b152b" stroke="#82a4c3" />
-        {Array.from({ length: 8 }, (_, i) => (
-          <g key={i} transform={`translate(2 ${4 + i * 7})`}>
-            <rect width="18" height="5" fill="#304967" />
-            <path d="M2 2h8" stroke="#101932" strokeWidth="2" />
-            <circle
-              cx="15"
-              cy="2.5"
-              r="1.5"
-              fill={i % 3 ? "currentColor" : "#ffc968"}
-            />
-          </g>
-        ))}
-      </g>
-    </g>
-  );
-}
-
 function Office({ index }: { index: number }) {
   const id = useId();
+  const center = index === 4;
   const meeting = index === 2;
   return (
-    <svg viewBox="0 0 240 204" aria-hidden="true">
+    <svg viewBox="0 0 188 130" aria-hidden="true">
       <defs>
-        <linearGradient id={id} x2="0" y2="1">
-          <stop stopColor="#475e80" />
-          <stop offset="1" stopColor="#1b3354" />
+        <linearGradient id={id + "wall"} x2="0" y2="1">
+          <stop stopColor="currentColor" stopOpacity=".44" />
+          <stop offset="1" stopColor="#233752" />
         </linearGradient>
-        <pattern
-          id={id + "tile"}
-          width="44"
-          height="22"
-          patternUnits="userSpaceOnUse"
-        >
-          <path
-            d="M0 11 22 0 44 11 22 22Z"
-            fill="none"
-            stroke="#364b68"
-            strokeWidth=".9"
-          />
-        </pattern>
+        <linearGradient id={id + "floor"} x2="0" y2="1">
+          <stop stopColor="#465c7b" />
+          <stop offset="1" stopColor="#95acc7" />
+        </linearGradient>
       </defs>
       <path
-        d="M8 130 120 186 232 130V141L120 197 8 141Z"
-        fill="#132944"
+        d="M9 99L28 67H160L179 99V107Q179 114 171 114H17Q9 114 9 107Z"
+        fill="#1b2b48"
         stroke="currentColor"
-        strokeWidth="2"
-      />
-      <path d="M8 130 120 74 232 130 120 186Z" fill="#7892aa" />
-      <path d="M8 130 120 74 232 130 120 186Z" fill={`url(#${id}tile)`} />
-      <path d="M8 130V62L120 6 232 62V130L120 74Z" fill={`url(#${id})`} />
-      <path d="M120 6 232 62V130L120 74Z" fill="#071d37" opacity=".46" />
-      <path
-        d="M8 130V62L120 6 232 62V130M120 6V74"
-        stroke="#9ebbd7"
-        strokeWidth="3"
-        fill="none"
+        strokeWidth="1.5"
       />
       <path
-        d="M10 68 120 13 230 68"
-        fill="none"
+        d="M9 99L28 65H160L179 99Q180 106 171 106H17Q8 106 9 99"
+        fill={`url(#${id}floor)`}
+      />
+      <path d="M28 71V22Q28 10 40 10H148Q160 10 160 22V71Z" fill="#142541" />
+      <path
+        d="M28 71V22Q28 10 40 10H148Q160 10 160 22V71Z"
+        fill={`url(#${id}wall)`}
+        stroke="currentColor"
+      />
+      <path
+        d="M28 18L12 36V94L28 71M160 18L176 36V94L160 71"
+        fill="#2a415f"
+        stroke="#6a86a5"
+      />
+      <path
+        d="M46 11H142M21 110H167"
         stroke="currentColor"
         strokeWidth="3"
+        strokeLinecap="round"
       />
-      <g transform="matrix(1 -.5 0 1 23 73)">
-        <rect
-          width="81"
-          height="39"
-          rx="2"
-          fill="#091934"
-          stroke="#9cbbd8"
-          strokeWidth="2"
-        />
-        {index === 0 || meeting ? (
-          <>
-            {[5, 31, 57].map((x) => (
-              <g key={x}>
-                <rect x={x} y="5" width="18" height="4" fill="currentColor" />
-                <rect x={x} y="13" width="18" height="9" fill="#bed7e8" />
-                <rect
-                  x={x}
-                  y="25"
-                  width="18"
-                  height="8"
-                  fill={x === 57 ? "#132b4e" : "#8eacd5"}
-                />
-              </g>
+      <rect
+        x="42"
+        y="20"
+        width="104"
+        height="44"
+        rx="5"
+        fill="#0b1a33"
+        stroke="#9ab3cd"
+      />
+      {index === 0 &&
+        [0, 1, 2].map((n) => (
+          <g key={n} transform={`translate(${49 + n * 32} 26)`}>
+            <rect width="26" height="4" rx="2" fill="currentColor" />
+            {Array.from({ length: 3 - n }, (_, i) => (
+              <rect
+                key={i}
+                y={8 + i * 8}
+                width="26"
+                height="6"
+                rx="1"
+                fill="#d8f4ff"
+              />
             ))}
-          </>
-        ) : (
-          <>
-            <path
-              d="M4 12h73M4 24h73M15 3v33M40 3v33M65 3v33"
-              stroke="#26496a"
-            />
-            <path
-              d="M4 27 15 20 25 24 40 9 51 16 65 6 77 12"
-              stroke="currentColor"
-              strokeWidth="3"
-              fill="none"
-            />
-            <path
-              d="M4 32 27 29 45 32 61 20 77 26"
-              stroke="#f6af73"
-              strokeWidth="2"
-              fill="none"
-            />
-          </>
-        )}
-      </g>
-      <g transform="matrix(1 .5 0 1 133 29)">
-        <rect
-          width="80"
-          height="34"
-          fill="#10355c"
-          stroke="#88aaca"
-          strokeWidth="2"
-        />
-        {[0, 20, 40, 60].map((x) => (
-          <g key={x}>
-            <path d={`M${x + 1} 2h17v30h-17Z`} fill="#74c8ff" opacity=".4" />
-            <path
-              d={`M${x + 2} 28l15-23`}
-              stroke="#cff9ff"
-              strokeWidth="3"
-              opacity=".35"
-            />
           </g>
         ))}
-      </g>
-      {meeting ? (
-        <>
-          <Chair x={106} y={100} />
-          <Chair x={155} y={119} staff />
-          <path d="M90 114v23m60-19v24" stroke="#233654" strokeWidth="8" />
+      {index === 1 && (
+        <g>
           <path
-            d="M58 118 112 91 181 125 127 153Z"
-            fill="#efc998"
-            stroke="#af815b"
+            d="M48 50L59 40L70 46L84 29L96 37L110 27"
+            fill="none"
+            stroke="currentColor"
             strokeWidth="3"
           />
+          <path d="M125 23L137 44H113Z" fill="#ffca71" />
+          <path d="M125 29V37M125 39V42" stroke="#162037" strokeWidth="3" />
+        </g>
+      )}
+      {meeting && (
+        <g>
+          {[30, 42, 54].map((y) => (
+            <path
+              key={y}
+              d={`M56 ${y}l3 3 6 -7M71 ${y}h28`}
+              stroke="currentColor"
+              strokeWidth="2.5"
+              fill="none"
+            />
+          ))}
+          <circle cx="122" cy="42" r="14" fill="currentColor" />
           <path
-            d="M92 110 110 101 122 107 104 116ZM125 130 144 120 159 127 140 137Z"
-            fill="white"
+            d="M114 42L120 48L131 35"
+            fill="none"
+            stroke="#182947"
+            strokeWidth="4"
           />
-          <Chair x={85} y={145} staff />
-          <Chair x={126} y={164} />
-        </>
+        </g>
+      )}
+      {index === 3 && (
+        <path
+          d="M63 30L51 40L63 50M84 27L72 53M93 30L105 40L93 50"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="4"
+        />
+      )}
+      {center && (
+        <g>
+          <circle cx="94" cy="42" r="18" fill="#133862" />
+          <path
+            d="M81 46V40A13 13 0 0 1 107 40V48Q107 54 97 54M81 39V48M107 39V48"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          {[53, 61, 69, 119, 127, 135].map((x, i) => (
+            <path
+              key={x}
+              d={`M${x} 42v${[5, 10, 7][i % 3]}m0 -${[10, 20, 14][i % 3]}v10`}
+              stroke="#70daff"
+              strokeWidth="3"
+            />
+          ))}
+        </g>
+      )}
+      {meeting ? (
+        <g>
+          {[47, 141].map((x) => (
+            <g key={x}>
+              <path
+                d={`M${x - 11} 92v-9a11 11 0 0 1 22 0v9`}
+                fill={x === 47 ? "#5367b7" : "#ffa361"}
+              />
+              <circle cx={x} cy="68" r="8" fill="#f4bc99" />
+              <path d={`M${x - 8} 68a8 9 0 0 1 16 0l-8 -4Z`} fill="#142544" />
+            </g>
+          ))}
+          <path d="M67 92V104M121 92V104" stroke="#1c304c" strokeWidth="5" />
+          <rect x="49" y="81" width="90" height="16" rx="8" fill="#b06c4b" />
+          <rect x="49" y="78" width="90" height="15" rx="8" fill="#ffcd97" />
+          <path d="M71 81h15v8H71ZM103 81h15v8h-15Z" fill="white" />
+        </g>
       ) : (
         <>
-          {index === 1 || index === 4 ? (
-            <>
-              <ServerRack x={147} y={94} />
-              <ServerRack x={175} y={108} />
-              {index === 1 && <ServerRack x={203} y={122} />}
-            </>
+          <Workstation
+            x={center || index === 0 ? 62 : 74}
+            shirt="currentColor"
+            headset={center}
+          />
+          {center || index === 0 ? (
+            <Workstation x={124} shirt="#f7b67c" headset={center} />
           ) : (
-            <Desk x={166} y={115} staff={index === 0} />
+            <g>
+              {[0, 1, 2, 3].map((i) => (
+                <g key={i} transform={`translate(111 ${46 + 13 * i})`}>
+                  <rect
+                    width="43"
+                    height="13"
+                    rx="3"
+                    fill="#14243e"
+                    stroke="#829db7"
+                  />
+                  <path d="M6 6H24" stroke="#657d9a" strokeWidth="3" />
+                  <circle cx="36" cy="6" r="2" fill="currentColor" />
+                </g>
+              ))}
+            </g>
           )}
-          <Desk x={index === 1 ? 103 : 92} y={134} staff />
         </>
       )}
-      <g transform="translate(37 132)">
-        <path d="M-8 -13H8L6 0H-6Z" fill="#d8e5ed" />
-        <path
-          d="M0 -12Q-19 -31 -12 -34Q-3 -34 0 -12Q-6 -41 3 -42Q9 -40 0 -12Q9 -36 13 -27Z"
-          fill="#46d3a4"
-        />
-      </g>
+      <path d="M27 83Q9 64 23 68L28 77Q30 54 36 64L31 83" fill="#51deb2" />
+      <path d="M20 80H36L33 94H23Z" fill="#e6ebf7" />
     </svg>
   );
 }
@@ -289,11 +262,11 @@ function Connections({ count }: { count: number }) {
             transform={`translate(400 242) scale(${i % 2 ? 1 : -1} ${i < 2 ? -1 : 1})`}
             fill="none"
           >
-            <path d="M0 0 212 105" stroke="#243b59" strokeWidth="8" />
-            <path d="M0 0 212 105" stroke={color} strokeWidth="1.5" />
+            <path d="M0 0 240 105" stroke="#243b59" strokeWidth="8" />
+            <path d="M0 0 240 105" stroke={color} strokeWidth="1.5" />
             <path
               className="office-signal"
-              d="M0 0 212 105"
+              d="M0 0 240 105"
               stroke="#fff"
               strokeWidth="3"
               strokeDasharray="6 88"
@@ -353,7 +326,10 @@ export function CoordinationCore({
                           : 0
                 }
               />
-              <span>{site.name}</span>
+              <span>
+                {site.value}
+                <em>{site.name}</em>
+              </span>
             </button>
           );
         })}

@@ -1,3 +1,70 @@
+.reports-view,
+.reports-view :is(.automation-panel, .report-columns, .report-group-grid) > * {
+  min-width: 0;
+}
+.metric-bars {
+  margin: 0;
+  padding: 18px;
+  background: white;
+  border: 1px solid #d8e5e1;
+  border-radius: 14px;
+  display: grid;
+  gap: 12px;
+  container-type: inline-size;
+  min-width: 0;
+}
+.metric-bars figcaption {
+  font-weight: 700;
+}
+.metric-bars :is(div, a) {
+  display: grid;
+  grid-template-columns: minmax(0, 32%) 1fr auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.metric-bars i {
+  height: 10px;
+  background: #eaf1ef;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.metric-bars b {
+  display: block;
+  height: 100%;
+  background: #087e75;
+  border-radius: inherit;
+}
+.metric-bars :nth-child(3) b {
+  background: #4664ae;
+}
+.metric-bars :nth-child(4) b {
+  background: #8654b5;
+}
+.metric-bars :nth-child(5) b {
+  background: #bf542d;
+}
+.metric-bars strong {
+  font-variant-numeric: tabular-nums;
+}
+.metric-bars small {
+  color: #566860;
+}
+.ops-capacity .metric-bars {
+  padding: 0;
+  border: 0;
+}
+@container (max-width:420px) {
+  .metric-bars :is(div, a) {
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+  }
+  .metric-bars i {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+}
 .report-hero {
   display: flex;
   justify-content: space-between;
