@@ -1,4 +1,5 @@
 "use client";
+import { Pagination } from "@/components/ui/pagination";
 import { PriorityBadge } from "@/components/ui/priority-badge";
 import { personalTicketMetric } from "@/lib/demo/dashboard-metrics";
 import {
@@ -489,10 +490,12 @@ export function TicketList({ search }: { search: WorkspaceSearch }) {
         <span>
           {filtered.length} yêu cầu · Trang {page}/{pages}
         </span>
-        <nav aria-label="Phân trang" className="ticket-list-actions">
-          {page > 1 && <Link href={pageHref(page - 1)}>Trang trước</Link>}
-          {page < pages && <Link href={pageHref(page + 1)}>Trang sau</Link>}
-        </nav>
+        <Pagination
+          page={page}
+          total={filtered.length}
+          size={size}
+          href={pageHref}
+        />
       </footer>
     </section>
   );

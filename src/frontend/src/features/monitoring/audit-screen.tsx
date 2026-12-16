@@ -1,5 +1,6 @@
 "use client";
 
+import { Pagination } from "@/components/ui/pagination";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { WorkspaceSearch } from "@/components/layout/workspace-page";
@@ -216,26 +217,13 @@ export function AuditScreen({ search }: { search: WorkspaceSearch }) {
             <p>Không có sự kiện phù hợp.</p>
           )}
           {pages > 1 && (
-            <nav className="automation-actions" aria-label="Phân trang nhật ký">
-              {page > 1 && (
-                <Link
-                  className="ui-button"
-                  data-variant="secondary"
-                  href={href(page - 1)}
-                >
-                  Trang trước
-                </Link>
-              )}
-              {page < pages && (
-                <Link
-                  className="ui-button"
-                  data-variant="secondary"
-                  href={href(page + 1)}
-                >
-                  Trang sau
-                </Link>
-              )}
-            </nav>
+            <Pagination
+              page={page}
+              total={filtered.length}
+              size={pageSize}
+              href={href}
+              label="Phân trang nhật ký"
+            />
           )}
         </>
       )}

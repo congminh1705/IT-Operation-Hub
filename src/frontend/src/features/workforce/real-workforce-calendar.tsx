@@ -1,5 +1,6 @@
 "use client";
 
+import { Pagination } from "@/components/ui/pagination";
 import { MetricArt } from "@/components/layout/metric-art";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useQueryClient, useQueryState } from "@/app/providers";
@@ -129,21 +130,15 @@ export function RealWorkforceCalendar({ user }: { user: UserView }) {
         </label>
       )}
       {management && (total > 100 || peoplePage > 1) && (
-        <nav className="work-controls" aria-label="Phân trang nhân sự">
-          <Button
-            disabled={peoplePage === 1}
-            onClick={() => setPeoplePage((current) => current - 1)}
-          >
-            Nhân sự trang trước
-          </Button>
-          <span>Trang {peoplePage}</span>
-          <Button
-            disabled={peoplePage * 100 >= total}
-            onClick={() => setPeoplePage((current) => current + 1)}
-          >
-            Nhân sự trang sau
-          </Button>
-        </nav>
+        <Pagination
+          page={peoplePage}
+          total={total}
+          size={100}
+          onChange={setPeoplePage}
+          label="Phân trang nhân sự"
+          previous="Nhân sự trang trước"
+          next="Nhân sự trang sau"
+        />
       )}
       {peopleError && (
         <p role="alert">

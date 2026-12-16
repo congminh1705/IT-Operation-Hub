@@ -1,6 +1,7 @@
 "use client";
 
 import { Icon } from "@/components/layout/icon";
+import { AssistantSurface } from "./assistant-surface";
 import Link from "next/link";
 import { RealConfirmedActions } from "./real-confirmed-actions";
 import {
@@ -54,25 +55,7 @@ export function RealAssistant({ user, id }: { user: UserView; id?: string }) {
       <div className="assistant-composition-grid">
         <div className="assistant-chat-pane" id="assistant-chat-pane">
           <div className="automation assistant-workspace">
-            <section className="automation-panel ai-tools">
-              <header>
-                <Icon name="ai" />
-                <div>
-                  <h2>Trợ lý AI</h2>
-                  <p>
-                    {id
-                      ? "Hội thoại riêng của bạn"
-                      : "Chọn việc tôi có thể giúp bạn thực hiện."}
-                  </p>
-                </div>
-              </header>
-              {(!id || user.role !== "TECHNICIAN") && (
-                <Shortcuts
-                  user={user}
-                  showProgress={() => setTab("activity")}
-                />
-              )}
-            </section>
+            <ChatHistory key={id ?? "new"} user={user} />
             <section
               className="automation-panel assistant-chat"
               aria-label="Hội thoại"
@@ -83,19 +66,56 @@ export function RealAssistant({ user, id }: { user: UserView; id?: string }) {
                 <NewConversation user={user} />
               )}
             </section>
-            <ChatHistory key={id ?? "new"} user={user} />
-            <aside className="automation-panel assistant-context">
-              <h3>Nguồn và công việc</h3>
-              <Link href="/knowledge">Kho kiến thức</Link>
-              <Link href="/tickets?scope=mine">Xem yêu cầu của tôi</Link>
-              {user.role === "REQUESTER" && (
-                <Link href="/assets?scope=mine">Thiết bị của tôi</Link>
-              )}
-              <Link href="/tickets/new">Tạo yêu cầu bằng biểu mẫu</Link>
-              <p>Chat không cấp thêm quyền hoặc quyền chạy nền.</p>
-            </aside>
+            <div className="ai-toolbox">
+              <section className="ai-tools">
+                <header>
+                  <Icon name="ai" />
+                  <div>
+                    <h2>Tiện ích trợ lý AI</h2>
+                    <p>
+                      {id
+                        ? "Hội thoại riêng của bạn"
+                        : "Mở nhanh các công cụ theo vai trò của bạn."}
+                    </p>
+                  </div>
+                </header>
+                {(!id || user.role !== "TECHNICIAN") && (
+                  <Shortcuts
+                    user={user}
+                    showProgress={() => setTab("activity")}
+                  />
+                )}
+              </section>
+              <aside className="ai-resources">
+                <h3>Nguồn và công việc</h3>
+                <div>
+                  <Link href="/knowledge">
+                    <Icon name="folder" />
+                    Kho kiến thức
+                  </Link>
+                  <Link href="/tickets?scope=mine">
+                    <Icon name="inbox" />
+                    Xem yêu cầu của tôi
+                  </Link>
+                  {user.role === "REQUESTER" && (
+                    <Link href="/assets?scope=mine">
+                      <Icon name="toolbox" />
+                      Thiết bị của tôi
+                    </Link>
+                  )}
+                  <Link href="/tickets/new">
+                    <Icon name="ticket" />
+                    Tạo yêu cầu bằng biểu mẫu
+                  </Link>
+                </div>
+              </aside>
+              <RealManagementForms user={user} />
+              <p className="ai-permission-note">
+                <Icon name="lock" />
+                Chat không cấp thêm quyền hoặc quyền chạy nền.
+              </p>
+            </div>
           </div>
-          <RealManagementForms user={user} />
         </div>
         <RealAssistantActivity user={user} />
       </div>
@@ -145,8 +165,11 @@ function Shortcuts({
           href={href}
           onClick={href.startsWith("#") ? showProgress : undefined}
         >
-          <Icon name={icon} />
+          <span>
+            <Icon name={icon} />
+          </span>
           {label}
+          <Icon name="arrow-right" />
         </Link>
       ))}
     </nav>
@@ -197,6 +220,101 @@ function ChatHistory({ user }: { user: UserView }) {
     </details>
   );
 }
+function ChatComposer({
+  value,
+  change,
+  locked,
+  blocked,
+  busy,
+  retry,
+  showSuggestions = false,
+}: {
+  value: string;
+  change: (value: string) => void;
+  locked: boolean;
+  blocked: boolean;
+  busy: boolean;
+  retry: boolean;
+  showSuggestions?: boolean;
+}) {
+  const input = useRef<HTMLTextAreaElement>(null);
+  const disabled = blocked || !value.trim();
+  return (
+    <>
+      <div className="chat-entry">
+        <textarea
+          ref={input}
+          rows={2}
+          aria-label="Nhắn cho Trợ lý AI"
+          placeholder="Nhập câu hỏi của bạn…"
+          maxLength={200}
+          value={value}
+          disabled={locked}
+          onChange={(e) => change(e.target.value)}
+          onKeyDown={(e) => {
+            if (
+              e.key !== "Enter" ||
+              e.shiftKey ||
+              e.nativeEvent.isComposing ||
+              e.keyCode === 229
+            )
+              return;
+            e.preventDefault();
+            if (!disabled) e.currentTarget.form?.requestSubmit();
+          }}
+        />
+        <div>
+          <small>
+            <span>Shift + Enter để xuống dòng · </span>
+            {value.length}/200
+          </small>
+          <Button type="submit" disabled={disabled}>
+            {busy
+              ? "Đang gửi…"
+              : retry
+                ? "Kiểm tra lại kết quả"
+                : "Gửi cho trợ lý"}
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path d="M12 20V4m-7 7 7-7 7 7" />
+            </svg>
+          </Button>
+        </div>
+      </div>
+      {showSuggestions && !locked && !value && (
+        <div className="chat-prompts">
+          {[
+            ["Kết nối Wi-Fi", "Tôi cần làm gì để kết nối Wi-Fi công ty?"],
+            ["Lỗi đăng nhập", "Hướng dẫn tôi xử lý khi không đăng nhập được."],
+            [
+              "Yêu cầu hỗ trợ",
+              "Tôi cần chuẩn bị thông tin gì để tạo yêu cầu hỗ trợ IT?",
+            ],
+          ].map(([label, prompt]) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => {
+                change(prompt);
+                input.current?.focus();
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
 function NewConversation({ user }: { user: UserView }) {
   const privateGateway = usePrivateTransport();
   const router = useRouter();
@@ -304,46 +422,19 @@ function NewConversation({ user }: { user: UserView }) {
         >
           <path d="M14 5Q15 17 26 18Q15 19 14 30Q13 19 2 18Q13 17 14 5ZM25 2V12M20 7H30" />
         </svg>
-        <h3>Tôi có thể giúp gì cho bạn?</h3>
-        <p>Chọn một việc ở trên hoặc mô tả điều bạn cần.</p>
-        <small>Chưa có hội thoại</small>
+        <h2>Tôi có thể giúp gì cho bạn?</h2>
+        <p>Hỏi về hướng dẫn IT hoặc mô tả sự cố bạn gặp.</p>
       </div>
       <div className="ai-composer">
-        <label>
-          Nhắn cho Trợ lý AI
-          <span>
-            <Icon name="ai" />
-            <textarea
-              rows={1}
-              maxLength={200}
-              value={draft}
-              disabled={busy || !!firstMessage || (!created && locked)}
-              onChange={(e) => setDraft(e.target.value)}
-              placeholder="Ví dụ: “Tạo yêu cầu hỗ trợ” hoặc “Tìm hướng dẫn Wi-Fi”"
-            />
-          </span>
-        </label>
-        <Button
-          type="submit"
-          disabled={busy || !draft.trim() || (!available && !firstMessage)}
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            aria-hidden="true"
-          >
-            <path d="M3 3 22 12 3 21 7 12Z M7 12H22" />
-          </svg>
-          {busy
-            ? "Đang gửi…"
-            : firstMessage
-              ? "Kiểm tra lại kết quả"
-              : "Gửi cho trợ lý"}
-        </Button>
+        <ChatComposer
+          showSuggestions
+          value={draft}
+          change={setDraft}
+          locked={busy || !!firstMessage || (!created && locked)}
+          blocked={busy || (!available && !firstMessage)}
+          busy={busy}
+          retry={!!firstMessage}
+        />
         <p>Bạn kiểm tra và xác nhận trước khi gửi hoặc lưu vào nghiệp vụ.</p>
         {!available && (
           <p role="status">
@@ -522,26 +613,52 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
               history.state.status === "empty") &&
               history.state.data.items.map((m) => (
                 <li key={m.message_id}>
-                  <p>{m.content}</p>
-                  {m.question && <p>{m.question}</p>}
-                  <p>{m.outcome}</p>
-                  {m.outcome === "DRAFT" &&
-                    (conversation.state.status === "success" ||
-                      conversation.state.status === "empty") &&
-                    conversation.state.data.ticket_id && (
-                      <Link
-                        href={`/tickets/${conversation.state.data.ticket_id}?assistant_chat=${id}&assistant_turn=${m.message_id}`}
+                  <AssistantSurface
+                    turn={m}
+                    canManageUsers={user.active && user.role === "ADMIN"}
+                  >
+                    {m.outcome === "NEEDS_INFORMATION" && (
+                      <button
+                        type="button"
+                        disabled={busy || unknown}
+                        onClick={(e) =>
+                          e.currentTarget
+                            .closest(".assistant-chat")
+                            ?.querySelector<HTMLTextAreaElement>(
+                              ".chat-entry textarea",
+                            )
+                            ?.focus()
+                        }
                       >
-                        Mở ô phản hồi và kiểm tra bản nháp
-                      </Link>
+                        Bổ sung thông tin
+                      </button>
                     )}
-                  <ul>
-                    {m.citations.map((c) => (
-                      <li key={c.source_reference}>
-                        <VerifiedCitation user={user} citation={c} />
-                      </li>
-                    ))}
-                  </ul>
+                    {m.outcome === "REFUSED" && (
+                      <Link href="/knowledge">Tra cứu kho kiến thức</Link>
+                    )}
+                    {m.outcome === "DRAFT" &&
+                      (conversation.state.status === "success" ||
+                        conversation.state.status === "empty") &&
+                      conversation.state.data.ticket_id && (
+                        <Link
+                          href={`/tickets/${conversation.state.data.ticket_id}?assistant_chat=${id}&assistant_turn=${m.message_id}`}
+                        >
+                          Mở ô phản hồi và kiểm tra bản nháp
+                        </Link>
+                      )}
+                    {m.citations.length > 0 && (
+                      <>
+                        <h4>Nguồn tham khảo</h4>
+                        <ul>
+                          {m.citations.map((c) => (
+                            <li key={c.source_reference}>
+                              <VerifiedCitation user={user} citation={c} />
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}{" "}
+                  </AssistantSurface>
                 </li>
               ))}
           </ul>
@@ -614,16 +731,23 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
               </label>
             </>
           )}
-        <label>
-          Nhắn cho Trợ lý AI
-          <textarea
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            required
-            maxLength={200}
-            disabled={busy || unknown}
-          />
-        </label>
+        <ChatComposer
+          value={text}
+          change={setText}
+          locked={busy || unknown}
+          blocked={
+            busy ||
+            !authorized ||
+            (!unknown &&
+              !(
+                (availability.state.status === "success" ||
+                  availability.state.status === "empty") &&
+                availability.state.data.available
+              ))
+          }
+          busy={busy}
+          retry={!!unknown}
+        />
         <p role="status">{message}</p>
         <p>
           {availability.state.status === "success" ||
@@ -633,39 +757,60 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
               : "Trợ lý chưa khả dụng. Bạn vẫn có thể dùng biểu mẫu thủ công."
             : "Chưa xác minh trạng thái trợ lý."}
         </p>
-        <Button
-          type="submit"
-          disabled={
-            busy ||
-            !authorized ||
-            (!unknown &&
-              (!(
-                availability.state.status === "success" ||
-                availability.state.status === "empty"
-              ) ||
-                !availability.state.data.available))
-          }
-        >
-          {unknown ? "Kiểm tra lại kết quả" : "Gửi cho trợ lý"}
-        </Button>
       </form>
-      {authorized &&
-        (conversation.state.status === "success" ||
-          conversation.state.status === "empty") && (
-          <Button
-            variant="secondary"
-            onClick={() =>
-              setCards(
-                conversation.state.status === "success" ||
-                  conversation.state.status === "empty"
-                  ? conversation.state.data
-                  : null,
-              )
-            }
-          >
-            Mở thẻ hành động có xác nhận
-          </Button>
+      <div
+        className="chat-actions"
+        role="group"
+        aria-label="Thao tác hội thoại"
+      >
+        {confirmDelete ? (
+          <strong className="chat-delete-question" role="status">
+            Xóa hội thoại này?
+          </strong>
+        ) : (
+          <div className="chat-actions-main">
+            {authorized &&
+              (conversation.state.status === "success" ||
+                conversation.state.status === "empty") && (
+                <Button
+                  variant="secondary"
+                  onClick={() =>
+                    setCards(
+                      conversation.state.status === "success" ||
+                        conversation.state.status === "empty"
+                        ? conversation.state.data
+                        : null,
+                    )
+                  }
+                >
+                  Mở thẻ hành động có xác nhận
+                </Button>
+              )}
+            <Link className="ui-button" href="/tickets/new">
+              Tạo yêu cầu bằng biểu mẫu
+            </Link>
+          </div>
         )}
+        <div className="chat-actions-delete">
+          {confirmDelete && (
+            <Button
+              variant="secondary"
+              disabled={busy || unknown}
+              onClick={() => setConfirmDelete(false)}
+            >
+              Hủy xóa
+            </Button>
+          )}
+          <Button
+            variant="danger"
+            data-confirming={confirmDelete}
+            disabled={busy || unknown}
+            onClick={() => void remove()}
+          >
+            {confirmDelete ? "Xác nhận xóa hội thoại" : "Xóa hội thoại"}
+          </Button>
+        </div>
+      </div>
       {cards && (
         <fieldset disabled={!authorized}>
           <RealConfirmedActions
@@ -675,16 +820,6 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
           />
         </fieldset>
       )}
-      <Link className="ui-button" href="/tickets/new">
-        Tạo yêu cầu bằng biểu mẫu
-      </Link>
-      <Button
-        variant="danger"
-        disabled={busy || unknown}
-        onClick={() => void remove()}
-      >
-        {confirmDelete ? "Xác nhận xóa hội thoại" : "Xóa hội thoại"}
-      </Button>
     </>
   );
 }

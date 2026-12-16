@@ -327,14 +327,6 @@
     }
   }
 }
-.workspace-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 0 0 12px;
-  color: #5b6b65;
-  font-size: 13px;
-}
 .workspace-heading {
   margin-bottom: 20px;
   padding-bottom: 16px;

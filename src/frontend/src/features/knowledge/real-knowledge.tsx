@@ -1,5 +1,6 @@
 "use client";
 
+import { Pagination } from "@/components/ui/pagination";
 import Link from "next/link";
 import {
   RealRecordChoices,
@@ -299,17 +300,14 @@ function KnowledgeEditorial({ user, id }: { user: UserView; id: string }) {
               </li>
             ))}
           </ul>
-          <nav aria-label="Phiên bản bài viết">
-            <Button disabled={page === 1} onClick={() => setPage(page - 1)}>
-              Phiên bản trước
-            </Button>
-            <Button
-              disabled={result.state.data.versions.length < 20}
-              onClick={() => setPage(page + 1)}
-            >
-              Phiên bản tiếp
-            </Button>
-          </nav>
+          <Pagination
+            page={page}
+            hasNext={result.state.data.versions.length >= 20}
+            previous="Phiên bản trước"
+            next="Phiên bản tiếp"
+            onChange={setPage}
+            label="Phân trang bài viết"
+          />
           <Button
             onClick={() =>
               setSnapshot(

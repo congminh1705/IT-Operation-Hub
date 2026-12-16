@@ -1,5 +1,6 @@
 "use client";
 
+import { Pagination } from "@/components/ui/pagination";
 import { PrioritySummary } from "@/components/ui/priority-badge";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -174,16 +175,13 @@ export function RealNotifications({ user }: { user: UserView }) {
       ) : (
         <Feedback kind="empty" />
       )}
-      {page > 1 && (
-        <Button type="button" onClick={() => setPage(page - 1)}>
-          Trang trước
-        </Button>
-      )}
-      {page * page_size < total && (
-        <Button type="button" onClick={() => setPage(page + 1)}>
-          Trang sau
-        </Button>
-      )}
+      <Pagination
+        page={page}
+        total={total}
+        size={page_size}
+        onChange={setPage}
+        label="Phân trang thông báo"
+      />
     </section>
   );
 }

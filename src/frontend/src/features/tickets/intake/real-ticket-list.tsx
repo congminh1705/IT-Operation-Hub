@@ -1,5 +1,6 @@
 "use client";
 
+import { Pagination } from "@/components/ui/pagination";
 import { PriorityBadge } from "@/components/ui/priority-badge";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -251,12 +252,12 @@ export function RealTicketList({
       {data && (
         <footer className="ticket-list-footer">
           <span>{data.total} yêu cầu</span>
-          <nav className="ticket-list-actions" aria-label="Phân trang">
-            {page > 1 && <Link href={pageHref(page - 1)}>Trang trước</Link>}
-            {page * data.page_size < data.total && (
-              <Link href={pageHref(page + 1)}>Trang sau</Link>
-            )}
-          </nav>
+          <Pagination
+            page={page}
+            total={data.total}
+            size={data.page_size}
+            href={pageHref}
+          />
         </footer>
       )}
     </section>

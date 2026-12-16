@@ -153,7 +153,10 @@ export function RealTicketAttachments({
         <p role="status">Không tải được danh sách tệp.</p>
       )}
       {canUpload && (
-        <form onSubmit={(event) => void upload(event)}>
+        <form
+          className="ticket-upload"
+          onSubmit={(event) => void upload(event)}
+        >
           <label>
             {commentId ? "Tệp phản hồi" : "Tệp đính kèm"}
             <input

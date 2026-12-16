@@ -102,7 +102,11 @@ test("native citations, unknown replay, revoked source, provider outage and huma
   await page
     .getByRole("button", { name: "Gửi cho trợ lý", exact: true })
     .click();
-  await expect(page.getByText("REFUSED", { exact: true })).toBeVisible();
+  await expect(
+    page
+      .locator('[data-outcome="REFUSED"]')
+      .getByText("Không thể thực hiện", { exact: true }),
+  ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Tạo yêu cầu bằng biểu mẫu" }).first(),
   ).toBeVisible();
@@ -137,7 +141,11 @@ test("native citations, unknown replay, revoked source, provider outage and huma
   await staff
     .getByRole("button", { name: "Gửi cho trợ lý", exact: true })
     .click();
-  await expect(staff.getByText("DRAFT", { exact: true })).toBeVisible();
+  await expect(
+    staff
+      .locator('[data-outcome="DRAFT"]')
+      .getByText("Bản nháp phản hồi", { exact: true }),
+  ).toBeVisible();
   await staff
     .getByRole("link", {
       name: "Mở ô phản hồi và kiểm tra bản nháp",

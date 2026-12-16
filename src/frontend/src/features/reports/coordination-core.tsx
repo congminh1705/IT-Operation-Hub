@@ -1,3 +1,4 @@
+import { Pagination } from "@/components/ui/pagination";
 import { useId, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/layout/icon";
@@ -378,7 +379,7 @@ export function CoordinationCore({
           href={current.href}
           aria-label={current.detail + " · " + current.name}
         >
-          <span>
+          <span aria-live="polite" aria-atomic="true">
             <strong>{current.name}</strong>
             <small>{current.detail}</small>
           </span>
@@ -420,17 +421,13 @@ export function DepartmentCity() {
         <p>Không có phòng ban trên trang này.</p>
       )}
       {(page > 1 || total > 4) && (
-        <div className="ops-layers">
-          <button disabled={page === 1} onClick={() => setPage(page - 1)}>
-            Trang trước
-          </button>
-          <button
-            disabled={page * 4 >= total}
-            onClick={() => setPage(page + 1)}
-          >
-            Trang sau
-          </button>
-        </div>
+        <Pagination
+          page={page}
+          total={total}
+          size={4}
+          onChange={setPage}
+          label="Phân trang phòng ban"
+        />
       )}
     </>
   );
