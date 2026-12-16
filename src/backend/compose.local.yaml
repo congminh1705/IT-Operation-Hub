@@ -71,6 +71,9 @@ services:
       retries: 15
   worker:
     <<: *runtime
+    environment:
+      <<: *common
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     command: ["celery", "-A", "app.workers.runtime", "worker", "-Q", "ai,sla,index", "-c", "2", "--loglevel=WARNING"]
     depends_on: &ready
       api: {condition: service_healthy}

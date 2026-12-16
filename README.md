@@ -18,13 +18,23 @@ Lệnh trên bổ sung biến còn thiếu vào `src/backend/.env` và `src/fron
 
 ### Gemini với dữ liệu giả lập
 
-Mặc định `ITOH_LOCAL_AI=off`. Chỉ đặt `ITOH_LOCAL_AI=gemini` và `GEMINI_API_KEY` trong **backend** sau khi xác nhận dự án Google dùng gói miễn phí. Chạy lại lệnh khởi động để áp dụng. Chế độ này gửi nội dung hướng dẫn Wi-Fi Sao Mai giả lập, ID nguồn và một trong ba câu hỏi sau cho Google. Nội dung khác bị chặn trước khi gọi mạng. Đừng dùng dữ liệu thật.
+Mặc định `ITOH_LOCAL_AI=off`. Chỉ đặt `ITOH_LOCAL_AI=gemini` và `GEMINI_API_KEY` trong **backend** sau khi xác nhận dự án Google dùng gói miễn phí. Chạy lại lệnh khởi động để áp dụng. Khi tra cứu Wi-Fi, chế độ này gửi nội dung hướng dẫn Wi-Fi Sao Mai giả lập, ID nguồn và một trong ba câu hỏi sau cho Google. Các câu hỏi tương đương được chuyển về câu mẫu trên máy. Hướng dẫn nghiệp vụ dùng nội dung cục bộ. Đừng dùng dữ liệu thật.
 
 - Mất Wi-Fi thì làm gì?
 - Cách kết nối lại mạng Sao Mai?
 - Cách tạo yêu cầu hỗ trợ mạng?
 
 Giới hạn chung 20 lượt và 100.000 token trong một đợt 7 ngày từ khi bật lần đầu, gồm cả lập chỉ mục, truy xuất và sinh câu trả lời. Một câu hỏi có thể tốn nhiều lượt. Hệ thống chia ngân sách theo tác vụ, vẫn giữ chỗ nếu thiếu số liệu token và không tự gia hạn khi khởi động lại. Quyền quản lý kho kiến thức mẫu có hiệu lực 30 ngày từ lúc tạo. Không có chuyển sang gói trả phí tự động trong ứng dụng. Các luồng AI ngoài bộ mẫu không được cấp quyền gửi dữ liệu. Hạn mức này chỉ áp dụng cho cơ sở dữ liệu local hiện tại.
+
+### Chạy thử điều phối trên local
+
+Chỉ áp dụng cho dữ liệu giả lập trong Compose `itoh_local`. Dùng các lệnh dưới đây từ `src/backend` trong môi trường có Docker. Nếu demo đã có sẵn, mở AI Workspace để xem lịch sử.
+
+1. Chạy `docker compose -f compose.local.yaml exec api python -m local_runtime.dispatch_demo` khi nhóm Hỗ trợ IT chưa có công việc và kỹ thuật viên demo chưa có lịch. Đợi worker phân công và ghi nhận các trường hợp thiếu nguồn lực.
+2. Chạy lại lệnh với `--reserve` để thêm kỹ thuật viên dự phòng và tình huống xếp hạng. Đăng nhập Admin, thêm Trưởng phòng IT demo vào nhóm Hỗ trợ IT trong trang Nhóm IT. Thay đổi thành viên kích hoạt đánh giá lại và yêu cầu tài khoản vừa thêm đăng nhập lại.
+3. Mở AI Workspace để kiểm tra lượt chạy, ngoại lệ và thông báo. Mỗi chính sách demo có hiệu lực ba ngày và giới hạn một lần giao việc. Đề xuất cần lịch khả thi, hết hạn sau tối đa 24 giờ và phải do người có quyền quyết định.
+
+Khi Gemini được bật, worker dùng chung ngân sách phía trên. Chỉ tác vụ có kỹ năng xếp hạng demo với đúng hai ứng viên giả lập mới gọi mô hình. Yêu cầu chứa chỉ dẫn xếp hạng, bí danh UUID ngẫu nhiên, phiên bản lịch và số phút đến khi hoàn thành. Khi hết hạn mức hoặc mất kết nối, hệ thống dùng quy tắc phân công và vẫn kiểm tra quyền, chính sách cùng lịch hiện hành.
 
 See the [QA-05 release and recovery runbook](src/backend/README.md#qa-05-release-and-recovery-rehearsal) for isolated setup, verification and handover.
 

@@ -4,7 +4,7 @@ from datetime import datetime
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict
-from sqlalchemy import and_, false, func, or_, select, true
+from sqlalchemy import String, and_, false, func, or_, select, true
 from sqlalchemy.orm import Session
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -157,9 +157,24 @@ def projection(
         )
     ]
     approvals: list[RunApproval] = []
+    # Several triggers can point to the same immutable review snapshot.
+    review_ids = (
+        select(OutboxDelivery.effect["proposal_id"].as_string())
+        .join(DomainEvent)
+        .where(
+            DomainEvent.causation_id == event.id,
+            OutboxDelivery.handler_purpose == "automation.exception_review",
+            OutboxDelivery.delivered_at.is_not(None),
+        )
+    )
     linked = db.scalars(
         select(ExceptionProposal)
-        .where(ExceptionProposal.snapshot["sources"].contains([{"id": str(event.id)}]))
+        .where(
+            or_(
+                ExceptionProposal.snapshot["sources"].contains([{"id": str(event.id)}]),
+                ExceptionProposal.id.cast(String).in_(review_ids),
+            )
+        )
         .order_by(ExceptionProposal.created_at, ExceptionProposal.id)
     )
     for proposal in linked:
