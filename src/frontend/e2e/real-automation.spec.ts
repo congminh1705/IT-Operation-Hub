@@ -1,3 +1,4 @@
+import { nextWorkDate } from "./work-date";
 import { expect, test, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -192,6 +193,7 @@ test("native workflow, policy, separate approval outcome and retry stay scoped",
     (person: { display_name: string }) =>
       person.display_name === "Integration TECHNICIAN",
   );
+  const workDate = nextWorkDate();
   await post(
     page,
     `/workforce/${technician.id}`,
@@ -200,13 +202,13 @@ test("native workflow, policy, separate approval outcome and retry stay scoped",
       reason: "Synthetic approved work schedule",
       days: [
         {
-          local_date: "2026-12-15",
+          local_date: workDate,
           holiday: false,
           budget_minutes: 60,
           working_intervals: [
             {
-              starts_at: "2026-12-15T08:00:00+07:00",
-              ends_at: "2026-12-15T09:00:00+07:00",
+              starts_at: `${workDate}T08:00:00+07:00`,
+              ends_at: `${workDate}T09:00:00+07:00`,
             },
           ],
         },
@@ -221,8 +223,8 @@ test("native workflow, policy, separate approval outcome and retry stay scoped",
     .getByLabel("Quy trình đã công bố", { exact: true })
     .selectOption(workflow.id);
   await plans.getByLabel("Mục tiêu").fill("Synthetic approval plan");
-  await plans.getByLabel("Bắt đầu công việc").fill("2026-12-15T08:00");
-  await plans.getByLabel("Kết thúc công việc").fill("2026-12-15T09:00");
+  await plans.getByLabel("Bắt đầu công việc").fill(`${workDate}T08:00`);
+  await plans.getByLabel("Kết thúc công việc").fill(`${workDate}T09:00`);
   await plans.getByRole("button", { name: "Lưu bản nháp kế hoạch" }).click();
   await expect(plans.getByText(/Đã lưu bản nháp kế hoạch/)).toBeVisible();
   const plan = (
