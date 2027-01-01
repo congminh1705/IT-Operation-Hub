@@ -148,7 +148,12 @@ def get_approval(db: Session, actor: Account, proposal_id: UUID) -> ApprovalView
 
 
 def list_approvals(
-    db: Session, actor: Account, page: int, page_size: int
+    db: Session,
+    actor: Account,
+    page: int,
+    page_size: int,
+    *,
+    pending_only: bool = False,
 ) -> ApprovalPage:
     if not actor.active or actor.role not in MANAGEMENT:
         raise TicketCommandRejected(403, "FORBIDDEN")
@@ -160,7 +165,9 @@ def list_approvals(
     ):
         snapshot = ExceptionSnapshot.model_validate(row.snapshot)
         if visible(db, actor, snapshot):
-            items.append(view(db, row, snapshot))
+            item = view(db, row, snapshot)
+            if not pending_only or item.decision_status == "Pending":
+                items.append(item)
     offset = (page - 1) * page_size
     return ApprovalPage(
         items=items[offset : offset + page_size],

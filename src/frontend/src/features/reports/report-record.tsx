@@ -1,3 +1,4 @@
+import { assetLabels } from "../assets/asset-labels";
 import Link from "next/link";
 import { Icon } from "@/components/layout/icon";
 
@@ -27,7 +28,14 @@ export function ReportRecord({
   status?: string;
 }) {
   const [label, tone] =
-    status && Object.hasOwn(states, status) ? states[status] : [status, "gray"];
+    status && Object.hasOwn(states, status)
+      ? states[status]
+      : [
+          status && Object.hasOwn(assetLabels, status)
+            ? assetLabels[status]
+            : status,
+          "gray",
+        ];
   return (
     <Link className="report-record" href={href}>
       <span className="record-code">{code}</span>

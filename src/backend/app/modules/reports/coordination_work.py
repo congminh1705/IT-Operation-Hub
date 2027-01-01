@@ -20,7 +20,7 @@ from app.modules.work_management.models import (
     TaskDependency,
     WorkTask,
 )
-from app.modules.workforce.calendar import period_availability
+from app.modules.workforce.calendar import availability_by_account
 from app.modules.workforce.models import WorkforceSkills
 
 
@@ -184,24 +184,20 @@ def capacity_facts(
         )
         .distinct()
         .order_by(Account.id)
+    ).all()
+    calendars = availability_by_account(
+        db,
+        {key: version for key, version in staff if version is not None},
+        window.from_date,
+        window.to_date,
     )
     days = (window.to_date - window.from_date).days + 1
     result = []
-    for account_id, version in staff:
-        availability = (
-            {
-                entry.local_date: entry.capacity_minutes
-                for entry in period_availability(
-                    db,
-                    account_id,
-                    version,
-                    window.from_date,
-                    window.to_date,
-                )
-            }
-            if version is not None
-            else {}
-        )
+    for account_id, _version in staff:
+        availability = {
+            entry.local_date: entry.capacity_minutes
+            for entry in calendars.get(account_id, [])
+        }
         for offset in range(days):
             local_date = window.from_date + timedelta(days=offset)
             capacity = availability.get(local_date)

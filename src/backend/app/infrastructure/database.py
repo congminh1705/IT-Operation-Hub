@@ -6,17 +6,21 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.infrastructure.observability import observe_database
+
 
 def create_database_engine(url: str | URL) -> Engine:
     parsed = make_url(url)
     if parsed.drivername not in {"postgresql", "postgresql+psycopg"}:
         raise ValueError("A PostgreSQL URL using Psycopg is required.")
-    return create_engine(
+    engine = create_engine(
         parsed.set(drivername="postgresql+psycopg"),
         pool_pre_ping=True,
         hide_parameters=True,
         connect_args={"connect_timeout": 3},
     )
+    observe_database(engine)
+    return engine
 
 
 class Database:

@@ -1,5 +1,6 @@
 "use client";
 
+import { assetTypeLabel } from "./asset-labels";
 import { useState, type FormEvent } from "react";
 import type { UserView } from "@/lib/api/types";
 import {
@@ -99,7 +100,9 @@ export function RealAssetMetadata({
           >
             {["LAPTOP", "DESKTOP", "MONITOR", "PRINTER", "NETWORK-DEVICE"].map(
               (type) => (
-                <option key={type}>{type}</option>
+                <option key={type} value={type}>
+                  {assetTypeLabel(type)}
+                </option>
               ),
             )}
           </select>

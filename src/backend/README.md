@@ -19,7 +19,7 @@ The December rehearsal reused the cached worker base d8402e201570 and installed 
 ### Release operator checklist
 
 1. Identify the approved artifact, one migration operator, the compatible previous build and a readable coherent recovery point before upgrading an existing system. Hold traffic, workers and Beat. For a blank database there is no previous release to roll back to.
-2. Run `python -m app.migrate --artifact-sha <commit>` once. Verify advisory lock, starting revision and committed target 0048_assignment_refusal. The test suite covers the 0047_task_actions upgrade, lock contention and transactional DDL failure. On failure inspect revision and partial external changes. Resume an older version only after confirming clean rollback and compatibility. Otherwise quarantine and restore or approve a forward fix.
+2. Run `python -m app.migrate --artifact-sha <commit>` once. Verify advisory lock, starting revision and committed target 0049_ticket_order. The test suite covers the 0048_assignment_refusal upgrade, lock contention and transactional DDL failure. On failure inspect revision and partial external changes. Resume an older version only after confirming clean rollback and compatibility. Otherwise quarantine and restore or approve a forward fix.
 3. For a fresh instance use the authorized first Admin procedure below. QA feeds random disposable input through a pipe, which produces a getpass warning. On real installations use a protected terminal and approved blocklist. Use a postgresql:// DSN for readiness. Require live and ready HTTP 200, one worker pong and refusal of a second Beat lock. Verify disable and re-enable with current approval scope using test_automation_policies in its own database schema.
 4. Treat a failed assertion, checksum mismatch, stale image or timeout as a stop. Retain sanitized output. Investigate before repeating. No automated downgrade, traffic switch or provider calls.
 
@@ -814,3 +814,97 @@ On failure, keep new traffic/workers stopped. Inspect actual Alembic revision an
 Compatibility evidence is bounded: all48 revisions on an empty isolated schema, prior47 to48 with retained account/department data, current API CSRF before/after and actual worker SLA/notification task after upgrade. Full PostgreSQL/Redis regression and native production frontend browser checks complement those cases. This does not certify every historical binary against every schema or authorize zero-downtime deployment; incompatible future migrations need their own release plan.
 
 The release wheel bundles Alembic configuration and all48 migration revisions under app/_release. The installed-wheel test runs outside the source checkout against an isolated PostgreSQL schema, reusing frozen third-party dependencies and asserting the imported app comes from the installed wheel. This complements checkout-based migration checks; no production upgrade is implied.
+
+## Phase E backend verification
+
+Revision `0049_ticket_order` adds `ix_ticket_order` on
+`ticket(created_at DESC, id)` for stable queue pagination. The migration
+uses a transactional index build. Schedule it while writes are paused,
+since PostgreSQL can block writers during the build. Downgrading to 0048
+drops only this index. The application does not migrate on HTTP requests.
+
+### Code ownership
+
+- `app/modules/organization/http.py` registers the domain routes in their
+  original order. Keep session validation, CSRF, idempotent commands and
+  snapshot reads in `organization/routing.py`. Add endpoints to the relevant
+  `organization/routes/` module. Keep lookups and schemas separate.
+- `app/modules/sla/queries.py` evaluates pressure on unfinished tickets in
+  PostgreSQL. Update both the SQL expression and `sla/projection.py` when
+  changing threshold semantics. Dashboard groups may overlap. Each has
+  its own count, offset and deterministic newest-first ordering.
+- `app/modules/reports/tickets.py` aggregates cohort, daily and workload
+  data in PostgreSQL under a repeatable-read snapshot. MET08 reconstructs
+  clock history in batches of 250. Capacity uses two calendar queries
+  per batch of up to 1,000 account IDs, with per-person version checks.
+
+### Operational signals
+
+The middleware emits an `http_request` JSON event through
+`uvicorn.error.itoh`. Match its `request_id` to the `X-Request-ID` response
+header and to response bodies that expose a request ID. The server assigns
+this ID. An unhandled exception before response start can lack the header.
+The route is a template. `db_queries` and `db_ms` count successful cursor
+executions and their cumulative duration, excluding result decoding and pool wait.
+The event excludes SQL text, query parameters, cookies and request bodies.
+Configure access logs separately.
+
+Follow `request_id` to `outbox_staged`, then match `event_id` and
+`correlation_id` to `outbox_attempt` in worker logs. Staging precedes commit
+and an attempt can roll back. Check durable effects before concluding
+delivery succeeded. A stale failure at or after lease expiry is ignored.
+The dispatcher can reclaim expired work. Successful delivery clears the
+previous failure code. Check pending count, oldest age, dead deliveries
+and broker readiness with `python -m app.workers.health`.
+
+Celery enables the application telemetry logger at INFO after configuring
+the worker. Unrelated loggers keep their configured levels. Restart the
+worker after deployment to load this change.
+Collect INFO messages from the API and workers. For a bounded window
+of trusted JSON messages, run the following in PowerShell.
+
+```powershell
+Get-Content -LiteralPath .\telemetry.log -Tail 10000 | python -m app.infrastructure.telemetry_summary --p95-ms 500
+```
+
+The summary groups HTTP P95, SQL execution P95, query counts and failures
+by route template. Provider events report status, latency, known token
+totals and missing usage separately. They do not include prompts, output
+or prices. Exit 1 indicates a route above the supplied threshold, an
+incomplete response or HTTP 5xx. Exit 2 indicates no usable events or
+invalid CLI options. The threshold applies to every route in the input.
+Select a window and routes appropriate for the operation being monitored.
+
+### Reproduce the checks
+
+From `src/backend`, use the locked dev environment and disposable
+PostgreSQL and Redis services via `ITOH_TEST_DATABASE_URL` and
+`ITOH_TEST_REDIS_URL`. Keep these separate from application data.
+
+- `python -m pytest -q` runs regression tests. Linux also runs the
+  worker kill after commit and before Redis acknowledgement.
+- `python -m pytest -q tests/test_ai_quality.py tests/test_phase_e.py tests/test_phase_e_integration.py tests/test_telemetry_summary.py`
+  checks offline routing, provider handling, candidate order, SQL parity,
+  query counts and telemetry. The pilot cases evaluate product guidance
+  and routing to approved questions. They do not measure the quality
+  of live model responses.
+- `python -m tests.test_sla_pressure` compares the CPU cost of the full
+  projection and the pressure helper over 10,000 calls.
+- `python -m pytest -qs tests/phase_e_load.py` seeds 10,000 tickets by
+  default. Set `ITOH_LOAD_TICKETS=100000` for the larger run. This opt-in
+  benchmark captures the MET01 statement and compares five PostgreSQL
+  plans per condition. It rolls back a test downgrade before starting
+  the HTTP measurements. After 300 loopback reads across four roles,
+  50 concurrent clients create tickets, add comments to one ticket and
+  read lists. Each mutation is replayed with its original key. The test
+  checks committed row counts in the disposable schema and records P95
+  pool acquisition (including pre-ping) and cursor times for the read phase.
+  See [Phase E evidence](../../docs/implementation/05-acceptance.md#phase-e-verification).
+
+## Phase F assistant surfaces
+
+[Surface builders](app/modules/assistant/surfaces.py) derive response layouts
+from authorized turns and workspace runs. Use the [API checks](../../docs/api/README.md#phase-f-surface-contract)
+after changes. Run pytest against a disposable PostgreSQL database for
+test_assistant_surfaces.py, test_assistant_workspace.py and test_private_assistant.py.
+The tests use controlled transports and require no Gemini credentials.

@@ -2,7 +2,6 @@
 
 import re
 from datetime import date, datetime
-from json import dumps
 from typing import Literal
 from urllib.parse import urlencode
 from uuid import UUID
@@ -89,7 +88,6 @@ class ReportFacts(BaseModel):
             lines.append("Mean active resolution (seconds): —")
         if self.metric_id == "MET22":
             lines.append("Unavailable usage and cost fields are unknown.")
-        lines.append(dumps(self.facts, ensure_ascii=False, indent=2, allow_nan=False))
         return "\n".join(lines)
 
 
@@ -155,6 +153,7 @@ def read_report_facts(
             if metric == "MET22"
             else "VISIBLE_TEAMS"
             if actor.role == "IT_MANAGER"
+            and metric in {value.value for value in CoordinationMetric}
             else "ORGANIZATION"
         ),
         source=source,

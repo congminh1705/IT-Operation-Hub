@@ -1,4 +1,6 @@
 "use client";
+import { runPanels, statusLabel, ticketLabel } from "./surface-catalog";
+import { HostSurface } from "../assistant/assistant-surface";
 import { Icon } from "@/components/layout/icon";
 import Link from "next/link";
 import { useState } from "react";
@@ -224,8 +226,9 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
             <section className="automation-panel">
               <h3>Tiến độ yêu cầu</h3>
               <p>
-                {result.state.data.ticket?.status ??
-                  "Chọn yêu cầu trong danh sách để xem tiến độ theo quyền của bạn."}
+                {result.state.data.ticket
+                  ? ticketLabel(result.state.data.ticket.status)
+                  : "Chọn yêu cầu trong danh sách để xem tiến độ theo quyền của bạn."}
               </p>
               <Link href="/tickets?scope=mine">Yêu cầu của tôi</Link>
             </section>
@@ -246,7 +249,7 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
                   {result.state.data.tasks.items.map((t) => (
                     <li key={t.id}>
                       <Link href="/work?scope=mine">
-                        {t.title} · {t.status}
+                        {t.title} · {statusLabel(t.status)}
                       </Link>
                     </li>
                   ))}
@@ -302,9 +305,10 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
                       {result.state.data.approvals.items.map((a) => (
                         <li key={a.id}>
                           <strong>{a.impact}</strong>
-                          <p>{a.reason}</p>
+                          <p>{proposalReason(a.reason)}</p>
                           <Link href={`/approvals?id=${a.id}`}>
-                            {a.decision_status} · {a.execution_status} ·{" "}
+                            {statusLabel(a.decision_status)} ·{" "}
+                            {executionLabel(a.execution_status)} ·{" "}
                             {a.id.slice(0, 8)}
                           </Link>
                         </li>
@@ -338,73 +342,19 @@ function RunDetail({ user, id }: { user: UserView; id: string }) {
     `/api/v1/assistant/workspace/runs/${id}`,
   );
   return (
-    <section className="run-detail">
-      <h3>Chi tiết thực thi</h3>
-      <AutomationReadFeedback
-        status={result.state.status}
-        refresh={result.refresh}
-      />
-      {(result.state.status === "success" ||
-        result.state.status === "empty") && (
-        <>
-          <ol className="automation-stepper" aria-label="Các bước điều phối">
-            {result.state.data.steps.map((step) => (
-              <li
-                key={step.key}
-                data-stage={
-                  {
-                    COMMITTED: "committed",
-                    CURRENT: "queued",
-                    FUTURE: "future",
-                    FAILED: "failed",
-                    UNKNOWN: "approved",
-                    NOT_APPLIED: "skipped",
-                  }[step.state]
-                }
-              >
-                <strong>
-                  {
-                    {
-                      trigger: "Kích hoạt",
-                      evaluation: "Đánh giá",
-                      proposal: "Đề xuất",
-                      decision: "Quyết định",
-                      effect: "Ghi nghiệp vụ",
-                      monitor: "Theo dõi",
-                    }[step.key]
-                  }
-                </strong>
-                <p>
-                  {
-                    {
-                      COMMITTED: "Đã ghi nhận",
-                      CURRENT: "Bước hiện tại",
-                      FUTURE: "Chưa đến bước",
-                      FAILED: "Không thành công",
-                      UNKNOWN: "Chưa xác nhận kết quả",
-                      NOT_APPLIED: "Không áp dụng",
-                    }[step.state]
-                  }
-                </p>
-              </li>
-            ))}
-          </ol>
-          <ul>
-            {result.state.data.exceptions.map((item) => (
-              <li key={item.id}>
-                <Link href={`/approvals?id=${item.id}`}>
-                  Đối chiếu ngoại lệ {item.id.slice(0, 8)}
-                </Link>
-                <p>
-                  Quyết định: {item.decision_status} · Kết quả thực thi:{" "}
-                  {item.execution_status}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </section>
+    <HostSurface kind="Run">
+      <section className="run-detail">
+        <h3>Chi tiết thực thi</h3>
+        <AutomationReadFeedback
+          status={result.state.status}
+          refresh={result.refresh}
+        />
+        {(result.state.status === "success" ||
+          result.state.status === "empty") && (
+          <RunPanels user={user} id={id} data={result.state.data} />
+        )}
+      </section>
+    </HostSurface>
   );
 }
 const formRoutes: Record<string, string> = {
@@ -454,69 +404,269 @@ export function RealManagementForms({ user }: { user: UserView }) {
       );
   }
   return (
-    <section className="ai-form-access" aria-label="Biểu mẫu quản lý an toàn">
-      <h3>Biểu mẫu quản lý</h3>
-      <p>
-        Chỉ tên thao tác được gửi để kiểm tra quyền. Hãy nhập thông tin tài
-        khoản, mật khẩu và dữ liệu quản trị ở màn hình bảo mật.
-      </p>
-      <div className="ai-form-controls">
-        <select
-          aria-label="Biểu mẫu"
-          value={intent}
-          disabled={busy}
-          onChange={(e) => {
-            setIntent(e.target.value);
-            setMessage("");
-            setView(null);
-          }}
-        >
-          {Object.keys(formRoutes)
-            .filter((k) => user.role === "ADMIN" || !k.startsWith("admin."))
-            .map((k) => (
-              <option key={k} value={k}>
-                {
-                  (
-                    {
-                      "ticket.assign": "Phân công ticket",
-                      "task.assign": "Phân công công việc",
-                      "task.lock": "Khóa phân công",
-                      "approval.decide": "Duyệt ngoại lệ",
-                      "asset.create": "Thêm tài sản",
-                      "asset.edit": "Sửa tài sản",
-                      "asset.assignment": "Cấp phát tài sản",
-                      "asset.return": "Thu hồi tài sản",
-                      "asset.transition": "Đổi trạng thái tài sản",
-                      "admin.user_create": "Tạo người dùng",
-                      "admin.user_update": "Quản lý người dùng",
-                      "admin.user_handover": "Bàn giao quyền truy cập",
-                      "policy.edit": "Chính sách tự động hóa",
-                      "workforce.absence": "Ghi nhận vắng mặt",
-                      "knowledge.secure_form": "Biên tập tri thức",
-                      "task.assignment_compensation": "Đối chiếu phân công",
-                    } as Record<string, string>
-                  )[k]
-                }
-              </option>
-            ))}
-        </select>
-        <Button disabled={busy} onClick={() => void resolve()}>
-          <Icon name="lock" /> Kiểm tra quyền mở biểu mẫu
-        </Button>
-      </div>
-      <p role="status">{message}</p>
-      {view && (
-        <>
-          <p>
-            {view.render_mode === "UNSUPPORTED_HANDOFF"
-              ? "Thao tác này chưa có handoff trực tiếp; mở chức năng gốc để đối chiếu thủ công."
-              : view.render_mode === "SECURE_HANDOFF"
-                ? "Tiếp tục ở màn bảo mật; không nhập dữ liệu quản trị vào chat."
-                : "Tiếp tục ở biểu mẫu nghiệp vụ; vẫn cần xác nhận tại đó."}
-          </p>
-          <Link href={formRoutes[view.form_key]}>Mở chức năng gốc</Link>
-        </>
-      )}
-    </section>
+    <HostSurface kind="Management">
+      <section className="ai-form-access" aria-label="Biểu mẫu quản lý an toàn">
+        <h3>Biểu mẫu quản lý</h3>
+        <p>
+          Chỉ tên thao tác được gửi để kiểm tra quyền. Hãy nhập thông tin tài
+          khoản, mật khẩu và dữ liệu quản trị ở màn hình bảo mật.
+        </p>
+        <div className="ai-form-controls">
+          <select
+            aria-label="Biểu mẫu"
+            value={intent}
+            disabled={busy}
+            onChange={(e) => {
+              setIntent(e.target.value);
+              setMessage("");
+              setView(null);
+            }}
+          >
+            {Object.keys(formRoutes)
+              .filter((k) => user.role === "ADMIN" || !k.startsWith("admin."))
+              .map((k) => (
+                <option key={k} value={k}>
+                  {
+                    (
+                      {
+                        "ticket.assign": "Phân công ticket",
+                        "task.assign": "Phân công công việc",
+                        "task.lock": "Khóa phân công",
+                        "approval.decide": "Duyệt ngoại lệ",
+                        "asset.create": "Thêm tài sản",
+                        "asset.edit": "Sửa tài sản",
+                        "asset.assignment": "Cấp phát tài sản",
+                        "asset.return": "Thu hồi tài sản",
+                        "asset.transition": "Đổi trạng thái tài sản",
+                        "admin.user_create": "Tạo người dùng",
+                        "admin.user_update": "Quản lý người dùng",
+                        "admin.user_handover": "Bàn giao quyền truy cập",
+                        "policy.edit": "Chính sách tự động hóa",
+                        "workforce.absence": "Ghi nhận vắng mặt",
+                        "knowledge.secure_form": "Biên tập tri thức",
+                        "task.assignment_compensation": "Đối chiếu phân công",
+                      } as Record<string, string>
+                    )[k]
+                  }
+                </option>
+              ))}
+          </select>
+          <Button disabled={busy} onClick={() => void resolve()}>
+            <Icon name="lock" /> Kiểm tra quyền mở biểu mẫu
+          </Button>
+        </div>
+        <p role="status">{message}</p>
+        {view && (
+          <>
+            <p>
+              {view.render_mode === "UNSUPPORTED_HANDOFF"
+                ? "Thao tác này chưa có handoff trực tiếp; mở chức năng gốc để đối chiếu thủ công."
+                : view.render_mode === "SECURE_HANDOFF"
+                  ? "Tiếp tục ở màn bảo mật; không nhập dữ liệu quản trị vào chat."
+                  : "Tiếp tục ở biểu mẫu nghiệp vụ; vẫn cần xác nhận tại đó."}
+            </p>
+            <Link href={formRoutes[view.form_key]}>Mở chức năng gốc</Link>
+          </>
+        )}
+      </section>
+    </HostSurface>
+  );
+}
+
+function executionLabel(value: string) {
+  return value === "Pending" ? "Chờ thực thi" : statusLabel(value);
+}
+function proposalReason(value: string) {
+  switch (value) {
+    case "capacity":
+      return "Điều chỉnh công suất";
+    case "schedule":
+      return "Điều chỉnh lịch làm việc";
+    case "assignment":
+      return "Thay đổi phân công";
+    case "commitment":
+      return "Điều chỉnh cam kết";
+    default:
+      return "Cần đối chiếu trong phiếu duyệt";
+  }
+}
+function RunPanels({
+  user,
+  id,
+  data,
+}: {
+  user: UserView;
+  id: string;
+  data: WorkspaceRunDetail;
+}) {
+  const panels = user.active ? runPanels(data, user.role, id) : [];
+  if (!panels.length)
+    return (
+      <p role="status">Không thể xác minh kế hoạch trong phạm vi hiện tại.</p>
+    );
+  const completed = data.steps.filter(
+    (step) => step.state === "COMMITTED",
+  ).length;
+  const current = data.steps.find((step) => step.state === "CURRENT");
+  const titles = {
+    trigger: "Kích hoạt",
+    evaluation: "Đánh giá",
+    proposal: "Đề xuất",
+    decision: "Quyết định",
+    effect: "Ghi nghiệp vụ",
+    monitor: "Theo dõi",
+  };
+  const records = new Map(data.exceptions.map((item) => [item.id, item]));
+  return (
+    <div className="run-panels">
+      {panels.map(([key, kind]) => {
+        if (kind === "Plan")
+          return (
+            <section key={key} data-panel={kind}>
+              <h4>Kế hoạch điều phối</h4>
+              <p>
+                Sự kiện lúc {runTime.format(new Date(data.run.occurred_at))}
+              </p>
+              {data.steps.length > 0 && (
+                <>
+                  <progress
+                    aria-label="Số bước đã ghi nhận"
+                    max={data.steps.length}
+                    value={completed}
+                  />
+                  <p>
+                    Đã ghi nhận {completed}/{data.steps.length} bước
+                  </p>
+                </>
+              )}
+              {current && (
+                <p>
+                  Đang ở bước <strong>{titles[current.key]}</strong>
+                </p>
+              )}
+              <ol
+                className="automation-stepper"
+                aria-label="Các bước điều phối"
+              >
+                {data.steps.map((step) => (
+                  <li
+                    key={step.key}
+                    data-stage={
+                      {
+                        COMMITTED: "committed",
+                        CURRENT: "queued",
+                        FUTURE: "future",
+                        FAILED: "failed",
+                        UNKNOWN: "approved",
+                        NOT_APPLIED: "skipped",
+                      }[step.state]
+                    }
+                  >
+                    <strong>{titles[step.key]} </strong>
+                    <p>
+                      {
+                        {
+                          COMMITTED: "Đã ghi nhận",
+                          CURRENT: "Bước hiện tại",
+                          FUTURE: "Chưa đến bước",
+                          FAILED: "Không thành công",
+                          UNKNOWN: "Chưa xác nhận kết quả",
+                          NOT_APPLIED: "Không áp dụng",
+                        }[step.state]
+                      }
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          );
+        const item = records.get(key.slice(key.indexOf("-") + 1));
+        if (!item) return null;
+        if (kind === "Candidate")
+          return (
+            <section key={key} data-panel={kind}>
+              <h4>Ứng viên đề xuất · {item.id.slice(0, 8)}</h4>
+              <p>
+                {item.before_assignee_name ?? "Chưa xác định"} →{" "}
+                <strong>{item.after_assignee_name ?? "Chưa xác định"}</strong>
+              </p>
+              {item.after_team_name && <p>Nhóm · {item.after_team_name}</p>}
+              <p>
+                {proposalReason(item.reason)} · {item.after.minutes} phút đề
+                xuất
+              </p>
+              <p>
+                {item.proposed_slots.length
+                  ? item.proposed_slots.length + " khung giờ đề xuất"
+                  : "Chưa có khung giờ đề xuất"}
+              </p>
+              {item.visible_open_tasks != null &&
+              item.visible_remaining_minutes != null ? (
+                <>
+                  <dl>
+                    <dt>Công việc đang mở</dt>
+                    <dd>{item.visible_open_tasks}</dd>
+                    <dt>Thời lượng còn lại</dt>
+                    <dd>{item.visible_remaining_minutes} phút</dd>
+                  </dl>
+                  <small>
+                    Chỉ tính kế hoạch đang hiệu lực trong phạm vi bạn được xem.
+                    Cần kiểm tra lịch trước khi phân công.
+                  </small>
+                </>
+              ) : (
+                <small>Chưa có dữ liệu về tải hiện tại của ứng viên.</small>
+              )}
+            </section>
+          );
+        return (
+          <section key={key} data-panel={kind}>
+            <h4>Đề xuất ngoại lệ · {item.id.slice(0, 8)}</h4>
+            <p>{proposalReason(item.reason)}</p>
+            <dl>
+              <dt>Nhóm hiện tại</dt>
+              <dd>{item.before_team_name ?? "Chưa xác định"}</dd>
+              <dt>Nhóm đề xuất</dt>
+              <dd>{item.after_team_name ?? "Chưa xác định"}</dd>
+              <dt>Thời lượng</dt>
+              <dd>
+                {item.before.minutes} → {item.after.minutes} phút
+              </dd>
+            </dl>
+            <Link href={"/tickets/" + encodeURIComponent(item.ticket_id)}>
+              Xem yêu cầu liên quan
+            </Link>
+            <p>Tác động · {item.impact}</p>
+            {item.proposed_slots.length > 0 && (
+              <details>
+                <summary>
+                  Khung giờ đề xuất ({item.proposed_slots.length}) · GMT+7
+                </summary>
+                <ul>
+                  {item.proposed_slots.map((slot, i) => (
+                    <li key={i}>
+                      {[slot.starts_at, slot.ends_at]
+                        .map((at) =>
+                          new Date(at).toLocaleString("vi-VN", {
+                            timeZone: "Asia/Ho_Chi_Minh",
+                          }),
+                        )
+                        .join(" – ")}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            <p>
+              Quyết định · {statusLabel(item.decision_status)} · Thực thi ·{" "}
+              {executionLabel(item.execution_status)}
+            </p>
+            <Link href={"/approvals?id=" + encodeURIComponent(item.id)}>
+              Đối chiếu ngoại lệ {item.id.slice(0, 8)}
+            </Link>
+          </section>
+        );
+      })}
+    </div>
   );
 }

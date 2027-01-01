@@ -1,4 +1,5 @@
 "use client";
+import { HostSurface } from "../assistant/assistant-surface";
 import Link from "next/link";
 import { useState } from "react";
 import { useSession } from "@/features/auth/session";
@@ -27,27 +28,29 @@ export function ReportExplanation({ search }: { search: WorkspaceSearch }) {
   const report = readOrganizationReport(store, persona, filters);
   if (!report?.range) return null;
   return (
-    <section
-      className="automation-panel reports-view report-explanation"
-      aria-label="Giải thích báo cáo"
-      data-report-at={filters.at}
-    >
-      <h2>Giải thích báo cáo DEMO</h2>
-      <p data-report-context>
-        {filters.from} → {filters.to} ·{" "}
-        {report.teams.find(([id]) => id === filters.team)?.[1] ??
-          (filters.team ? "Nhóm không có dữ liệu" : "Toàn tổ chức")}{" "}
-        · Snapshot {reportSnapshotLabel(filters.at)} GMT+7
-      </p>
-      <p>
-        Hàng đợi hiện tại {report.population.MET01.length} · Giải quyết mới nhất
-        trong kỳ {report.population.MET07.length}. Công việc và tải dùng
-        snapshot hiện tại, kết quả hành động dùng kỳ đã chọn.
-      </p>
-      <OperationalFacts report={report} />
-      <Link href={"/reports?" + reportQuery(filters) + "&tab=workload"}>
-        Về báo cáo nguồn
-      </Link>
-    </section>
+    <HostSurface kind="ReportExplanation">
+      <section
+        className="automation-panel reports-view report-explanation"
+        aria-label="Giải thích báo cáo"
+        data-report-at={filters.at}
+      >
+        <h2>Giải thích báo cáo DEMO</h2>
+        <p data-report-context>
+          {filters.from} → {filters.to} ·{" "}
+          {report.teams.find(([id]) => id === filters.team)?.[1] ??
+            (filters.team ? "Nhóm không có dữ liệu" : "Toàn tổ chức")}{" "}
+          · Snapshot {reportSnapshotLabel(filters.at)} GMT+7
+        </p>
+        <p>
+          Hàng đợi hiện tại {report.population.MET01.length} · Giải quyết mới
+          nhất trong kỳ {report.population.MET07.length}. Công việc và tải dùng
+          snapshot hiện tại, kết quả hành động dùng kỳ đã chọn.
+        </p>
+        <OperationalFacts report={report} />
+        <Link href={"/reports?" + reportQuery(filters) + "&tab=workload"}>
+          Về báo cáo nguồn
+        </Link>
+      </section>
+    </HostSurface>
   );
 }

@@ -1,4 +1,6 @@
 "use client";
+import { formOptions, ticketLabel, statusLabel } from "./surface-catalog";
+import { HostSurface, CommandSurface } from "../assistant/assistant-surface";
 
 import { PriorityBadge } from "@/components/ui/priority-badge";
 import Link from "next/link";
@@ -18,6 +20,10 @@ import type {
   TaskView,
   TicketView,
 } from "@/lib/api/contract.generated";
+import {
+  categoryPath,
+  readCategories,
+} from "../tickets/intake/read-categories";
 import { usePrivateTransport, usePrivateRead } from "./real-private-read";
 import {
   AutomationReadFeedback,
@@ -219,106 +225,110 @@ function PreviewReceipt({
     <>
       <p role="status">{command.message}</p>
       {p && !command.editing && (
-        <section
-          className="automation-notice"
-          aria-label="Bản xem trước đã xác minh"
-        >
-          <h3>Xác nhận nội dung sẽ ghi</h3>
-          {p.ticket && (
-            <>
-              <p>{String(p.ticket.title)}</p>
-              <p>{String(p.ticket.description)}</p>
-              <p>
-                Ưu tiên từ hệ thống: <PriorityBadge value={p.priority} />
-              </p>
-            </>
-          )}
-          {p.kind && <p>Thao tác: {p.kind}</p>}
-          {p.text && <p>{p.text}</p>}
-          {p.reason && <p>{p.reason}</p>}
-          {p.result && <p>{p.result}</p>}
-          {p.remaining_minutes !== undefined &&
-            p.remaining_minutes !== null && (
-              <p>Còn lại: {p.remaining_minutes} phút</p>
-            )}
-          {p.files?.map((f) => (
-            <p key={f.sha256}>
-              {f.filename} · {f.size_bytes} bytes · SHA-256 {f.sha256}
-            </p>
-          ))}
-          <p>
-            Phiên bản xem trước {p.version} · Hết hạn{" "}
-            {new Date(p.expires_at).toLocaleString("vi-VN")}
-          </p>
-          <p className="assistant-receipt-digest">Digest: {p.preview_digest}</p>
-          <p>Mã kết quả: {p.id}</p>
-          {!command.outcome && (
-            <>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={ack}
-                  disabled={command.busy || command.unknown}
-                  onChange={(e) => setAck(e.target.checked)}
-                />
-                Tôi đã kiểm tra nội dung và xác nhận ghi nghiệp vụ
-              </label>
-              <div className="automation-actions">
-                <Button
-                  disabled={
-                    command.busy || ((!ack || expired) && !command.unknown)
-                  }
-                  onClick={() => void command.confirm()}
-                >
-                  {command.unknown
-                    ? "Kiểm tra lại cùng thao tác"
-                    : "Xác nhận ghi nghiệp vụ"}
-                </Button>
-                <Button
-                  variant="secondary"
-                  disabled={command.busy || command.unknown}
-                  onClick={() => {
-                    setAck(false);
-                    command.edit();
-                  }}
-                >
-                  Sửa và tạo lại bản xem trước
-                </Button>
-              </div>
-            </>
-          )}
-          <Button
-            variant="secondary"
-            disabled={command.busy}
-            onClick={() => void command.readOutcome()}
+        <HostSurface kind="Confirmation">
+          <section
+            className="automation-notice"
+            aria-label="Bản xem trước đã xác minh"
           >
-            Đọc kết quả đã lưu
-          </Button>
-          {command.outcome && (
-            <p role="status">
-              Kết quả đã ghi nhận ·{" "}
-              {String(
-                command.outcome.current_status ??
-                  command.outcome.status ??
-                  "Đã tạo yêu cầu",
-              )}{" "}
-              · Phiên bản{" "}
-              {String(
-                command.outcome.ticket_version ??
-                  command.outcome.task_version ??
-                  command.outcome.version ??
-                  "—",
+            <h3>Xác nhận nội dung sẽ ghi</h3>
+            {p.ticket && (
+              <>
+                <p>{String(p.ticket.title)}</p>
+                <p>{String(p.ticket.description)}</p>
+                <p>
+                  Ưu tiên từ hệ thống: <PriorityBadge value={p.priority} />
+                </p>
+              </>
+            )}
+            {p.kind && <p>Thao tác · {statusLabel(p.kind)}</p>}
+            {p.text && <p>{p.text}</p>}
+            {p.reason && <p>{p.reason}</p>}
+            {p.result && <p>{p.result}</p>}
+            {p.remaining_minutes !== undefined &&
+              p.remaining_minutes !== null && (
+                <p>Còn lại: {p.remaining_minutes} phút</p>
               )}
+            {p.files?.map((f) => (
+              <p key={f.sha256}>
+                {f.filename} · {f.size_bytes} bytes · SHA-256 {f.sha256}
+              </p>
+            ))}
+            <p>
+              Phiên bản xem trước {p.version} · Hết hạn{" "}
+              {new Date(p.expires_at).toLocaleString("vi-VN")}
             </p>
-          )}
-          {command.outcome && (
-            <Link
-              href={`/tickets/${String(command.outcome.ticket_id ?? command.outcome.id)}`}
+            <p className="assistant-receipt-digest">
+              Digest: {p.preview_digest}
+            </p>
+            <p>Mã kết quả: {p.id}</p>
+            {!command.outcome && (
+              <>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={ack}
+                    disabled={command.busy || command.unknown}
+                    onChange={(e) => setAck(e.target.checked)}
+                  />
+                  Tôi đã kiểm tra nội dung và xác nhận ghi nghiệp vụ
+                </label>
+                <div className="automation-actions">
+                  <Button
+                    disabled={
+                      command.busy || ((!ack || expired) && !command.unknown)
+                    }
+                    onClick={() => void command.confirm()}
+                  >
+                    {command.unknown
+                      ? "Kiểm tra lại cùng thao tác"
+                      : "Xác nhận ghi nghiệp vụ"}
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    disabled={command.busy || command.unknown}
+                    onClick={() => {
+                      setAck(false);
+                      command.edit();
+                    }}
+                  >
+                    Sửa và tạo lại bản xem trước
+                  </Button>
+                </div>
+              </>
+            )}
+            <Button
+              variant="secondary"
+              disabled={command.busy}
+              onClick={() => void command.readOutcome()}
             >
-              Mở hồ sơ nghiệp vụ
-            </Link>
-          )}
-        </section>
+              Đọc kết quả đã lưu
+            </Button>
+            {command.outcome && (
+              <p role="status">
+                Kết quả đã ghi nhận ·{" "}
+                {String(
+                  command.outcome.current_status ??
+                    command.outcome.status ??
+                    "Đã tạo yêu cầu",
+                )}{" "}
+                · Phiên bản{" "}
+                {String(
+                  command.outcome.ticket_version ??
+                    command.outcome.task_version ??
+                    command.outcome.version ??
+                    "—",
+                )}
+              </p>
+            )}
+            {command.outcome && (
+              <Link
+                href={`/tickets/${String(command.outcome.ticket_id ?? command.outcome.id)}`}
+              >
+                Mở hồ sơ nghiệp vụ
+              </Link>
+            )}
+          </section>
+        </HostSurface>
       )}
     </>
   );
@@ -327,58 +337,73 @@ export function RealConfirmedActions({
   user,
   conversation,
   readable,
+  locked,
+  setLocked,
 }: {
   user: UserView;
   conversation: ConversationView;
   readable: boolean;
+  locked: boolean;
+  setLocked: (locked: boolean) => void;
 }) {
-  const [mode, setMode] = useState("create");
-  const [locked, setLocked] = useState(false);
+  const [mode, setMode] = useState("TicketDraft");
+  const options = formOptions(
+    { role: user.role, active: user.active, ticket: conversation.ticket_id },
+    conversation.visibility === "INTERNAL",
+  );
+
   return (
     <CommandLock.Provider value={setLocked}>
       <CurrentAuthority.Provider value={readable}>
-        <section
-          className="assistant-cards"
-          aria-label="Thẻ hành động có xác nhận"
-        >
-          <h3>Thực hiện qua biểu mẫu đã xác minh</h3>
-          <label>
-            Nhóm thao tác
-            <select
-              disabled={locked || !readable}
-              value={mode}
-              onChange={(e) => setMode(e.target.value)}
-            >
-              <option value="create">Tạo yêu cầu</option>
-              {conversation.ticket_id && (
-                <option value="ticket">Thao tác ticket liên quan</option>
-              )}
-              {user.role !== "REQUESTER" &&
-                conversation.visibility === "INTERNAL" && (
-                  <option value="task">Công việc IT trong ticket</option>
-                )}
-            </select>
-          </label>
-          {mode === "create" ? (
-            <TicketDraftForm
-              key={conversation.id}
-              user={user}
-              conversation={conversation}
+        <HostSurface kind="ActionForm">
+          <section
+            className="assistant-cards"
+            aria-label="Thẻ hành động có xác nhận"
+          >
+            <h3>Thực hiện qua biểu mẫu đã xác minh</h3>
+            <label>
+              Nhóm thao tác
+              <select
+                disabled={locked || !readable}
+                value={mode}
+                onChange={(e) => setMode(e.target.value)}
+              >
+                {Array.from(options, ([key, label]) => (
+                  <option key={key} value={key}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <CommandSurface
+              selected={mode}
+              options={options}
+              forms={{
+                TicketDraft: (
+                  <TicketDraftForm
+                    key={conversation.id}
+                    user={user}
+                    conversation={conversation}
+                  />
+                ),
+                TicketCommand: (
+                  <TicketCommandForm
+                    key={conversation.id}
+                    user={user}
+                    conversation={conversation}
+                  />
+                ),
+                TaskCommand: (
+                  <TaskCommandForm
+                    key={conversation.id}
+                    user={user}
+                    conversation={conversation}
+                  />
+                ),
+              }}
             />
-          ) : mode === "ticket" && conversation.ticket_id ? (
-            <TicketCommandForm
-              key={conversation.id}
-              user={user}
-              conversation={conversation}
-            />
-          ) : (
-            <TaskCommandForm
-              key={conversation.id}
-              user={user}
-              conversation={conversation}
-            />
-          )}
-        </section>
+          </section>
+        </HostSurface>
       </CurrentAuthority.Provider>
     </CommandLock.Provider>
   );
@@ -390,10 +415,7 @@ function TicketDraftForm({
   user: UserView;
   conversation: ConversationView;
 }) {
-  const categories = usePrivateRead<{ items: { id: string; name: string }[] }>(
-    user,
-    "/api/v1/lookups?kind=ticket_categories&page_size=100",
-  );
+  const categories = usePrivateRead(user, categoryPath, readCategories);
   const [files, setFiles] = useState<File[]>([]);
   const command = useConfirmedPreview(
     "/api/v1/assistant/ticket-drafts",
@@ -458,16 +480,28 @@ function TicketDraftForm({
         <label>
           Ảnh hưởng
           <select name="impact" defaultValue="MEDIUM">
-            {["LOW", "MEDIUM", "HIGH"].map((v) => (
-              <option key={v}>{v}</option>
+            {Object.entries({
+              LOW: "Thấp",
+              MEDIUM: "Trung bình",
+              HIGH: "Cao",
+            }).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
             ))}
           </select>
         </label>
         <label>
           Khẩn cấp
           <select name="urgency" defaultValue="MEDIUM">
-            {["LOW", "MEDIUM", "HIGH"].map((v) => (
-              <option key={v}>{v}</option>
+            {Object.entries({
+              LOW: "Thấp",
+              MEDIUM: "Trung bình",
+              HIGH: "Cao",
+            }).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
             ))}
           </select>
         </label>
@@ -518,7 +552,7 @@ function TicketCommandForm({
         source.state.status === "empty") && (
         <>
           <p>
-            {source.state.data.code} · {source.state.data.status}
+            {source.state.data.code} · {ticketLabel(source.state.data.status)}
           </p>
           <Button
             onClick={() =>
@@ -667,7 +701,7 @@ function TaskCommandForm({
             {source.state.data.items.map((t) => (
               <li key={t.id}>
                 <Button onClick={() => setTask(t)}>
-                  {t.title} · {t.status}
+                  {t.title} · {statusLabel(t.status)}
                 </Button>
               </li>
             ))}
@@ -746,7 +780,7 @@ function TaskActionInput({
               ["block", "Báo bị chặn"],
               ["progress", "Cập nhật còn lại"],
               ["result", "Ghi kết quả"],
-              ["done", "Xác nhận Done"],
+              ["done", "Xác nhận hoàn thành"],
             ].map(([k, l]) => (
               <option key={k} value={k}>
                 {l}

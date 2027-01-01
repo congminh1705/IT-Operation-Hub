@@ -606,8 +606,8 @@ def test_provisioning_requires_trusted_evidence_and_protects_initial_password(
     from sqlalchemy.orm import Session
 
     from app.infrastructure.models import AuditLog, ConfirmedCommand
-    from app.modules.organization import http as organization_http
     from app.modules.organization.models import Department
+    from app.modules.organization.routes import users as user_routes
     from app.modules.users.provisioning import ProvisioningVerification
 
     caplog.set_level(logging.INFO, logger="sqlalchemy.engine.Engine")
@@ -717,7 +717,7 @@ def test_provisioning_requires_trusted_evidence_and_protects_initial_password(
             raise SQLAlchemyError("synthetic audit failure")
 
         with monkeypatch.context() as scoped:
-            scoped.setattr(organization_http, "write_audit", fail_audit)
+            scoped.setattr(user_routes, "write_audit", fail_audit)
             failed = admin.post(
                 path, json=draft, headers={**headers, "Idempotency-Key": "verified"}
             )

@@ -1,15 +1,15 @@
 """Technician dashboard projections from current team and work scopes."""
 
 from datetime import datetime
-from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, literal, or_, select, true, union_all
 from sqlalchemy.orm import Session, aliased
 
 from app.modules.auth.models import Account
-from app.modules.sla.projection import project_sla
+from app.modules.sla.projection import Pressure
+from app.modules.sla.queries import UNFINISHED_TICKETS, unfinished_pressure
 from app.modules.tickets.assignment import TicketCommandRejected
 from app.modules.tickets.dashboard import (
     DashboardPage,
@@ -21,9 +21,6 @@ from app.modules.tickets.read import TicketAccess
 from app.modules.work_management.allocation import TERMINAL
 from app.modules.work_management.models import PlanCarryover, PlanVersion, WorkTask
 from app.modules.work_management.service import task_query
-
-UNFINISHED_TICKETS = ("New", "Open", "In Progress", "Pending")
-type Pressure = Literal["WITHIN_TARGET", "AT_RISK", "BREACHED"]
 
 
 class TechnicianTicket(DashboardTicket):
@@ -50,21 +47,6 @@ class TechnicianDashboard(BaseModel):
     sla_at_risk: DashboardPage[TechnicianTicket]
     sla_breached: DashboardPage[TechnicianTicket]
     assigned_tasks: DashboardPage[DashboardTask]
-
-
-def sla_pressure(ticket: Ticket, now: datetime) -> Pressure:
-    sla = project_sla(ticket, now)
-    # A completed first-response clock cannot count toward current pressure.
-    clocks = (
-        (sla.resolution,)
-        if sla.first_response_at is not None
-        else (sla.response, sla.resolution)
-    )
-    if any(clock.threshold == 100 for clock in clocks):
-        return "BREACHED"
-    if any(clock.threshold == 80 for clock in clocks):
-        return "AT_RISK"
-    return "WITHIN_TARGET"
 
 
 def assigned_task_page(
@@ -137,34 +119,72 @@ def technician_dashboard(
         for page in (assigned_page, unclaimed_page, risk_page, breach_page)
     )
     access = TicketAccess.resolve(db, actor)
-    rows = db.scalars(
-        select(Ticket)
+    # Classify each scoped ticket once. Only IDs from the four visible pages
+    # are joined back to the ticket table, including overlapping populations.
+    scoped = (
+        select(
+            Ticket.id,
+            Ticket.created_at,
+            Ticket.assignee_id,
+            unfinished_pressure(now).label("pressure"),
+        )
         .where(access.predicate("work"), Ticket.status.in_(UNFINISHED_TICKETS))
-        .order_by(Ticket.created_at.desc(), Ticket.id)
-        .execution_options(yield_per=250)
+        .cte("scoped")
+        .prefix_with("MATERIALIZED")
     )
-    for ticket in rows:
-        pressure = sla_pressure(ticket, now)
-        sections = []
-        if ticket.assignee_id == actor.id:
-            sections.append(assigned)
-        elif ticket.assignee_id is None:
-            sections.append(unclaimed)
-        if pressure == "AT_RISK":
-            sections.append(risk)
-        elif pressure == "BREACHED":
-            sections.append(breach)
-        for section in sections:
-            offset = (section.page - 1) * page_size
-            if offset <= section.total < offset + page_size:
-                section.items.append(
-                    TechnicianTicket(
-                        **dashboard_ticket(ticket).model_dump(),
-                        team_id=ticket.team_id,
-                        sla_pressure=pressure,
-                    )
+    sections = (assigned, unclaimed, risk, breach)
+    predicates = (
+        scoped.c.assignee_id == actor.id,
+        scoped.c.assignee_id.is_(None),
+        scoped.c.pressure == "AT_RISK",
+        scoped.c.pressure == "BREACHED",
+    )
+    parts = []
+    for index, (section, condition) in enumerate(
+        zip(sections, predicates, strict=True)
+    ):
+        visible = (
+            select(scoped.c.id, scoped.c.pressure)
+            .where(condition)
+            .order_by(scoped.c.created_at.desc(), scoped.c.id)
+            .offset((section.page - 1) * page_size)
+            .limit(page_size)
+            .subquery()
+        )
+        counts = (
+            select(func.count().label("total"))
+            .select_from(scoped)
+            .where(condition)
+            .subquery()
+        )
+        parts.append(
+            select(
+                literal(index).label("section"),
+                counts.c.total,
+                visible.c.id,
+                visible.c.pressure,
+            )
+            .select_from(counts)
+            .outerjoin(visible, true())
+        )
+    pages = union_all(*parts).subquery()
+    statement = (
+        select(pages.c.section, pages.c.total, pages.c.pressure, Ticket)
+        .select_from(pages)
+        .outerjoin(Ticket, Ticket.id == pages.c.id)
+        .order_by(pages.c.section, Ticket.created_at.desc(), Ticket.id)
+    )
+    for key, total, level, ticket in db.execute(statement):
+        section = sections[key]
+        section.total = total
+        if ticket is not None:
+            section.items.append(
+                TechnicianTicket(
+                    **dashboard_ticket(ticket).model_dump(),
+                    team_id=ticket.team_id,
+                    sla_pressure=level,
                 )
-            section.total += 1
+            )
     return TechnicianDashboard(
         as_of=now,
         assigned_tickets=assigned,

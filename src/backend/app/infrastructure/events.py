@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.infrastructure.clock import Clock, read_utc, utc_now
 from app.infrastructure.models import AuditLog, DomainEvent, OutboxDelivery, Scalar
+from app.infrastructure.observability import emit
 
 
 @dataclass(frozen=True)
@@ -181,4 +182,5 @@ def enqueue_event(
             for handler in handlers
         ]
     )
+    emit("outbox_staged", event_id=str(event_id), correlation_id=str(correlation_id))
     return event_id

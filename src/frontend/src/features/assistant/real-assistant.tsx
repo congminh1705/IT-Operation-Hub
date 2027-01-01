@@ -1,6 +1,8 @@
 "use client";
+import { reference } from "./surface-catalog";
 
 import { Icon } from "@/components/layout/icon";
+import { BusinessReply } from "./business-reply";
 import { AssistantSurface } from "./assistant-surface";
 import Link from "next/link";
 import { RealConfirmedActions } from "./real-confirmed-actions";
@@ -228,6 +230,7 @@ function ChatComposer({
   busy,
   retry,
   showSuggestions = false,
+  role,
 }: {
   value: string;
   change: (value: string) => void;
@@ -236,9 +239,10 @@ function ChatComposer({
   busy: boolean;
   retry: boolean;
   showSuggestions?: boolean;
+  role?: UserView["role"];
 }) {
   const input = useRef<HTMLTextAreaElement>(null);
-  const disabled = blocked || !value.trim();
+  const disabled = blocked || (!retry && !value.trim());
   return (
     <>
       <div className="chat-entry">
@@ -291,6 +295,21 @@ function ChatComposer({
       {showSuggestions && !locked && !value && (
         <div className="chat-prompts">
           {[
+            ...(role === "ADMIN" || role === "IT_MANAGER"
+              ? [
+                  ...(role === "ADMIN"
+                    ? [["Quản trị", "Tổng quan hệ thống"]]
+                    : []),
+                  ["SLA hôm nay", "Hôm nay có bao nhiêu ticket quá hạn?"],
+                  ["Tải công việc", "Ai đang quá tải?"],
+                  ["Chờ duyệt", "Có đề xuất nào đang chờ duyệt?"],
+                ]
+              : role === "TECHNICIAN"
+                ? [["Việc tiếp theo", "Công việc tiếp theo của tôi là gì?"]]
+                : [
+                    ["Yêu cầu của tôi", "Tôi đang có những ticket nào?"],
+                    ["Tài sản", "Thiết bị của tôi"],
+                  ]),
             ["Kết nối Wi-Fi", "Tôi cần làm gì để kết nối Wi-Fi công ty?"],
             ["Lỗi đăng nhập", "Hướng dẫn tôi xử lý khi không đăng nhập được."],
             [
@@ -349,7 +368,7 @@ function NewConversation({ user }: { user: UserView }) {
   );
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (busy || (draft.trim() && !available && !firstMessage)) return;
+    if (busy) return;
     const values = Object.fromEntries(new FormData(e.currentTarget));
     receipt.current ??= {
       key: crypto.randomUUID(),
@@ -394,7 +413,17 @@ function NewConversation({ user }: { user: UserView }) {
       );
       if (!active.current) return;
       if (response.kind !== "success") {
-        if (["unknown", "pending", "unavailable"].includes(response.kind))
+        if (
+          response.kind === "unavailable" &&
+          response.error.code === "ASSISTANT_UNAVAILABLE"
+        ) {
+          setFirstMessage(null);
+          setMessage(
+            "Chưa thể tạo câu trả lời. Bạn có thể đổi câu hỏi để tra cứu dữ liệu nghiệp vụ.",
+          );
+        } else if (
+          ["unknown", "pending", "unavailable"].includes(response.kind)
+        )
           setMessage("Chưa xác nhận kết quả. Kiểm tra lại bằng cùng mã gửi.");
         else {
           setFirstMessage(null);
@@ -428,10 +457,11 @@ function NewConversation({ user }: { user: UserView }) {
       <div className="ai-composer">
         <ChatComposer
           showSuggestions
+          role={user.role}
           value={draft}
           change={setDraft}
           locked={busy || !!firstMessage || (!created && locked)}
-          blocked={busy || (!available && !firstMessage)}
+          blocked={busy}
           busy={busy}
           retry={!!firstMessage}
         />
@@ -440,7 +470,7 @@ function NewConversation({ user }: { user: UserView }) {
           <p role="status">
             {availability.state.status === "pending"
               ? "Đang kiểm tra trạng thái trợ lý…"
-              : "Trợ lý chưa khả dụng. Bạn vẫn có thể dùng biểu mẫu thủ công."}
+              : "Bạn vẫn có thể tra cứu dữ liệu nghiệp vụ theo quyền. Tạo câu trả lời bằng mô hình đang tạm dừng."}
           </p>
         )}
       </div>
@@ -500,6 +530,8 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
     `/api/v1/assistant/conversations/${encodeURIComponent(id)}` as const;
   const conversation = usePrivateRead<ConversationView>(user, path);
   const [page, setPage] = useState(1);
+  const [cardsOpen, setCardsOpen] = useState(false);
+  const [cardsLocked, setCardsLocked] = useState(false);
   const [cards, setCards] = useState<ConversationView | null>(null);
   const history = usePrivateRead<{ items: AssistantResult[]; total: number }>(
     user,
@@ -518,13 +550,14 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
   const receipt = useRef<{ key: string; body: Record<string, unknown> } | null>(
     null,
   );
+  const lastSent = useRef("");
   const deleteKey = useRef("");
   const authorized =
     (conversation.state.status === "success" ||
       conversation.state.status === "empty") &&
     (history.state.status === "success" || history.state.status === "empty");
-  async function send(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  async function send(e?: FormEvent<HTMLFormElement>, followup?: string) {
+    e?.preventDefault();
     if (busy || !authorized) return;
     if (!receipt.current) {
       if (
@@ -535,7 +568,7 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
       receipt.current = {
         key: crypto.randomUUID(),
         body: {
-          content: text,
+          content: followup ?? text,
           expectedVersion: conversation.state.data.version,
           ...(intent !== "answer" && conversation.state.data.ticket_id
             ? { ticket_action: intent }
@@ -552,9 +585,24 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
     if (result.kind === "success") {
       receipt.current = null;
       setUnknown(false);
-      setText("");
+      lastSent.current = result.data.message_id;
+      if (!followup) setText("");
+      if (
+        history.state.status === "success" ||
+        history.state.status === "empty"
+      )
+        setPage(Math.floor(history.state.data.total / 10) + 1);
       setMessage(
         "Đã nhận kết quả; đang kiểm tra lại lịch sử và nguồn hiện tại.",
+      );
+    } else if (
+      result.kind === "unavailable" &&
+      result.error.code === "ASSISTANT_UNAVAILABLE"
+    ) {
+      receipt.current = null;
+      setUnknown(false);
+      setMessage(
+        "Chưa thể tạo câu trả lời. Hãy thử câu hỏi nghiệp vụ hoặc dùng biểu mẫu.",
       );
     } else if (["unknown", "pending", "unavailable"].includes(result.kind)) {
       setUnknown(true);
@@ -611,54 +659,112 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
           <ul className="assistant-messages">
             {(history.state.status === "success" ||
               history.state.status === "empty") &&
-              history.state.data.items.map((m) => (
-                <li key={m.message_id}>
+              history.state.data.items.map((m, index) => (
+                <li
+                  key={m.message_id}
+                  ref={(el) => {
+                    if (el && lastSent.current === m.message_id) {
+                      lastSent.current = "";
+                      el.scrollIntoView({ block: "nearest" });
+                    }
+                  }}
+                >
                   <AssistantSurface
                     turn={m}
-                    canManageUsers={user.active && user.role === "ADMIN"}
-                  >
-                    {m.outcome === "NEEDS_INFORMATION" && (
-                      <button
-                        type="button"
-                        disabled={busy || unknown}
-                        onClick={(e) =>
-                          e.currentTarget
-                            .closest(".assistant-chat")
-                            ?.querySelector<HTMLTextAreaElement>(
-                              ".chat-entry textarea",
-                            )
-                            ?.focus()
-                        }
-                      >
-                        Bổ sung thông tin
-                      </button>
-                    )}
-                    {m.outcome === "REFUSED" && (
-                      <Link href="/knowledge">Tra cứu kho kiến thức</Link>
-                    )}
-                    {m.outcome === "DRAFT" &&
-                      (conversation.state.status === "success" ||
-                        conversation.state.status === "empty") &&
-                      conversation.state.data.ticket_id && (
-                        <Link
-                          href={`/tickets/${conversation.state.data.ticket_id}?assistant_chat=${id}&assistant_turn=${m.message_id}`}
+                    context={{
+                      role: user.role,
+                      active: user.active,
+                      userId: user.id,
+                      ticket:
+                        conversation.state.status === "success" ||
+                        conversation.state.status === "empty"
+                          ? conversation.state.data.ticket_id
+                          : null,
+                    }}
+                    bindings={{
+                      ...(m.business
+                        ? {
+                            [m.business.kind]: (
+                              <BusinessReply
+                                latest={
+                                  (history.state.status === "success" ||
+                                    history.state.status === "empty") &&
+                                  (page - 1) * 10 + index + 1 ===
+                                    history.state.data.total
+                                }
+                                data={m.business}
+                                user={user}
+                                refresh={async () => {
+                                  await history.refresh();
+                                }}
+                                followup={
+                                  !busy &&
+                                  !unknown &&
+                                  !text.trim() &&
+                                  (history.state.status === "success" ||
+                                    history.state.status === "empty") &&
+                                  (page - 1) * 10 + index + 1 ===
+                                    history.state.data.total
+                                    ? (prompt) => void send(undefined, prompt)
+                                    : undefined
+                                }
+                              />
+                            ),
+                          }
+                        : {}),
+                      Users: (
+                        <nav
+                          aria-label="Quản lý quyền"
+                          className="chat-destinations"
                         >
-                          Mở ô phản hồi và kiểm tra bản nháp
-                        </Link>
-                      )}
-                    {m.citations.length > 0 && (
-                      <>
-                        <h4>Nguồn tham khảo</h4>
-                        <ul>
-                          {m.citations.map((c) => (
-                            <li key={c.source_reference}>
-                              <VerifiedCitation user={user} citation={c} />
-                            </li>
-                          ))}
-                        </ul>
-                      </>
-                    )}{" "}
-                  </AssistantSurface>
+                          <Link href="/admin/users">
+                            Mở danh sách người dùng →
+                          </Link>
+                          <Link href="/admin/users/new">＋ Tạo người dùng</Link>
+                        </nav>
+                      ),
+                      Clarify: (
+                        <button
+                          type="button"
+                          disabled={busy || unknown}
+                          onClick={(e) =>
+                            e.currentTarget
+                              .closest(".assistant-chat")
+                              ?.querySelector<HTMLTextAreaElement>(
+                                ".chat-entry textarea",
+                              )
+                              ?.focus()
+                          }
+                        >
+                          Bổ sung thông tin
+                        </button>
+                      ),
+                      Knowledge: (
+                        <Link href="/knowledge">Tra cứu kho kiến thức</Link>
+                      ),
+                      Draft: (conversation.state.status === "success" ||
+                        conversation.state.status === "empty") &&
+                        conversation.state.data.ticket_id && (
+                          <Link
+                            href={`/tickets/${conversation.state.data.ticket_id}?assistant_chat=${id}&assistant_turn=${m.message_id}`}
+                          >
+                            Mở ô phản hồi và kiểm tra bản nháp
+                          </Link>
+                        ),
+                      Sources: (
+                        <>
+                          <h4>Nguồn tham khảo</h4>
+                          <ul>
+                            {m.citations.map((c) => (
+                              <li key={c.source_reference}>
+                                <VerifiedCitation user={user} citation={c} />
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      ),
+                    }}
+                  />
                 </li>
               ))}
           </ul>
@@ -735,16 +841,7 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
           value={text}
           change={setText}
           locked={busy || unknown}
-          blocked={
-            busy ||
-            !authorized ||
-            (!unknown &&
-              !(
-                (availability.state.status === "success" ||
-                  availability.state.status === "empty") &&
-                availability.state.data.available
-              ))
-          }
+          blocked={busy || !authorized}
           busy={busy}
           retry={!!unknown}
         />
@@ -754,7 +851,7 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
           availability.state.status === "empty"
             ? availability.state.data.available
               ? "Trợ lý sẵn sàng"
-              : "Trợ lý chưa khả dụng. Bạn vẫn có thể dùng biểu mẫu thủ công."
+              : "Bạn vẫn có thể tra cứu dữ liệu nghiệp vụ theo quyền. Tạo câu trả lời bằng mô hình đang tạm dừng."
             : "Chưa xác minh trạng thái trợ lý."}
         </p>
       </form>
@@ -774,16 +871,22 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
                 conversation.state.status === "empty") && (
                 <Button
                   variant="secondary"
-                  onClick={() =>
-                    setCards(
-                      conversation.state.status === "success" ||
-                        conversation.state.status === "empty"
-                        ? conversation.state.data
-                        : null,
+                  aria-expanded={cardsOpen}
+                  aria-controls={cards ? "assistant-action-form" : undefined}
+                  disabled={cardsLocked}
+                  onClick={() => {
+                    if (
+                      !cards &&
+                      (conversation.state.status === "success" ||
+                        conversation.state.status === "empty")
                     )
-                  }
+                      setCards(conversation.state.data);
+                    setCardsOpen(!cardsOpen);
+                  }}
                 >
-                  Mở thẻ hành động có xác nhận
+                  {cardsOpen
+                    ? "Thu gọn thẻ hành động"
+                    : "Mở thẻ hành động có xác nhận"}
                 </Button>
               )}
             <Link className="ui-button" href="/tickets/new">
@@ -812,10 +915,16 @@ function ChatThread({ user, id }: { user: UserView; id: string }) {
         </div>
       </div>
       {cards && (
-        <fieldset disabled={!authorized}>
+        <fieldset
+          id="assistant-action-form"
+          hidden={!cardsOpen}
+          disabled={!authorized || !cardsOpen}
+        >
           <RealConfirmedActions
             user={user}
             conversation={cards}
+            locked={cardsLocked}
+            setLocked={setCardsLocked}
             readable={authorized}
           />
         </fieldset>
@@ -830,18 +939,35 @@ function VerifiedCitation({
   user: UserView;
   citation: AssistantResult["citations"][number];
 }) {
-  const match = /^\/api\/v1\/knowledge\/([0-9a-f-]{36})\/versions\/(\d+)$/.exec(
-    citation.source_reference,
-  );
-  return match ? (
-    <VerifiedKnowledgeLink
-      user={user}
-      id={match[1]}
-      version={Number(match[2])}
-    />
-  ) : (
-    <span>Nguồn cần mở lại trong chức năng gốc để kiểm tra quyền.</span>
-  );
+  const r = reference(citation);
+  if (r?.kind === "knowledge")
+    return (
+      <VerifiedKnowledgeLink
+        user={user}
+        id={r.id}
+        version={citation.source_version}
+      />
+    );
+  if (r?.kind === "tickets")
+    return (
+      <Link href={"/tickets/" + r.id}>
+        Ticket · {r.id.slice(0, 8)} · v{citation.source_version}
+      </Link>
+    );
+  if (r?.kind === "assets")
+    return (
+      <Link
+        href={
+          "/assets?scope=" +
+          (user.role === "REQUESTER" ? "mine" : "work") +
+          "&id=" +
+          r.id
+        }
+      >
+        Tài sản · {r.id.slice(0, 8)} · v{citation.source_version}
+      </Link>
+    );
+  return <span>Nguồn cần mở lại trong chức năng gốc để kiểm tra quyền.</span>;
 }
 function VerifiedKnowledgeLink({
   user,

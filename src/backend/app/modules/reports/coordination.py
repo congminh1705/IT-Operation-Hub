@@ -114,11 +114,11 @@ def coordination_report(
         capacity, report.capacity = capacity_facts(db, teams, visible, window)
         rows = list(capacity)
     elif metric == CoordinationMetric.APPROVAL:
-        approvals, report.approvals = approval_facts(db, actor, teams, now)
+        approvals, report.approvals = approval_facts(db, visible, teams, now)
         rows = list(approvals)
     elif metric == CoordinationMetric.ACTION:
         assert window is not None
-        actions = action_facts(db, actor, teams, window, now)
+        actions = action_facts(db, visible, teams, window, now)
         rows = list(actions)
         report.counts = dict(Counter(action.outcome for action in actions))
     else:

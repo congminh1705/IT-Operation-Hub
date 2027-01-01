@@ -27,6 +27,10 @@ ACTIONS = "/api/v1/assistant/task-actions"
 
 @pytest.fixture
 def work(database: Database) -> dict[str, Any]:
+    return prepare_work(database)
+
+
+def prepare_work(database:Database,day:str="2026-11-25", extra_capacity:bool=False)->dict[str,Any]:
     category, team = prepare_catalog(database)
     app = create_app(AuthService(database), SETTINGS)
     admin, tech, requester = [TestClient(app, base_url=ORIGIN) for _ in range(3)]
@@ -39,7 +43,7 @@ def work(database: Database) -> dict[str, Any]:
         db.add(TeamMember(team_id=UUID(team), account_id=tech_id, active=True))
         db.get_one(Ticket, tid).assignee_id = tech_id
 
-    slots = [allocation("08:00", "08:30")]
+    slots = [{k:v.replace("2026-11-25",day) for k,v in allocation("08:00","08:30").items()}]
     response = patch(
         admin,
         ah,
@@ -49,10 +53,10 @@ def work(database: Database) -> dict[str, Any]:
             "reason": "Verified working calendar",
             "days": [
                 {
-                    "local_date": "2026-11-25",
+                    "local_date": day,
                     "holiday": False,
-                    "budget_minutes": 30,
-                    "working_intervals": slots,
+                    "budget_minutes": 60 if extra_capacity else 30,
+                    "working_intervals": [{**slots[0],"ends_at":day+"T09:00:00+07:00"}] if extra_capacity else slots,
                 }
             ],
         },
@@ -60,6 +64,8 @@ def work(database: Database) -> dict[str, Any]:
     assert response.status_code == 200, response.text
     plan = manual_input("")
     work_task = {**plan["tasks"][0], "required_skill_ids": []}
+    for field in ("starts_at","ends_at"):
+        work_task[field]=work_task[field].replace("2026-11-25",day)
     plan["tasks"] = [
         {**work_task, "title": name} for name in ("Main task", "Prerequisite")
     ]

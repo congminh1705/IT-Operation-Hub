@@ -7,7 +7,7 @@ import {
   type TicketPath,
 } from "@/lib/api/http-account";
 import { queryKey } from "@/lib/api/query-keys";
-import type { UserView } from "@/lib/api/types";
+import type { ApiOutcome, UserView } from "@/lib/api/types";
 
 export const privateGateway = createHttpAccountGateway();
 export function usePrivateTransport() {
@@ -49,7 +49,11 @@ export function usePrivateTransport() {
   );
 }
 /** Revalidate sensitive projections without displaying the prior cached response. */
-export function usePrivateRead<T>(user: UserView, path: TicketPath) {
+export function usePrivateRead<T>(
+  user: UserView,
+  path: TicketPath,
+  loader?: (signal: AbortSignal) => Promise<ApiOutcome<T>>,
+) {
   const client = useQueryClient();
   const key = useMemo(
     () =>
@@ -65,8 +69,9 @@ export function usePrivateRead<T>(user: UserView, path: TicketPath) {
   useEffect(() => {
     let active = true;
     const read = async () => {
-      await client.fetch(key, (signal) =>
-        privateGateway.readTicket<T>(path, signal),
+      await client.fetch(
+        key,
+        loader ?? ((signal) => privateGateway.readTicket<T>(path, signal)),
       );
       if (active) setValidated(path);
     };
@@ -83,10 +88,13 @@ export function usePrivateRead<T>(user: UserView, path: TicketPath) {
       window.removeEventListener("focus", visible);
       document.removeEventListener("visibilitychange", visible);
     };
-  }, [client, key, path]);
+  }, [client, key, path, loader]);
   return {
     state: validated === path ? state : { status: "pending" as const },
     refresh: () =>
-      client.fetch(key, (signal) => privateGateway.readTicket<T>(path, signal)),
+      client.fetch(
+        key,
+        loader ?? ((signal) => privateGateway.readTicket<T>(path, signal)),
+      ),
   };
 }

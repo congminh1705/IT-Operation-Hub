@@ -94,6 +94,13 @@ async def rank_assignment_candidates(
     output = result.output
     if result.status != "succeeded" or not isinstance(output, Proposal):
         raise TicketCommandRejected(422, "CANDIDATE_RANKING_UNAVAILABLE")
+    return validate_ranking(output, snapshots)
+
+
+def validate_ranking(
+    output: Proposal, snapshots: dict[UUID, AssignmentSnapshot]
+) -> tuple[AssignmentSnapshot, ...]:
+    """Only accept an evidenced permutation in feasible completion order."""
     order = output.candidate_order
     if (
         output.kind != "proposal"
@@ -101,6 +108,7 @@ async def rank_assignment_candidates(
         or order is None
         or len(order) != len(snapshots)
         or set(order) != snapshots.keys()
+        or len(output.source_ids) != len(snapshots)
         or set(output.source_ids) != snapshots.keys()
     ):
         raise TicketCommandRejected(422, "INVALID_CANDIDATE_RANKING")

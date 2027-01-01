@@ -1,4 +1,5 @@
 "use client";
+import { AssistantSurface, HostSurface } from "./assistant-surface";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -180,12 +181,21 @@ export function AssistantScreen({ id }: { id?: string }) {
               <ol className="assistant-messages" aria-label="Tin nhắn">
                 {chat.messages.map((entry) => (
                   <li key={entry.id}>
-                    <p>
-                      <strong>Bạn</strong> · {entry.prompt}
-                    </p>
-                    <p>
-                      <strong>Trợ lý DEMO</strong> · {entry.answer}
-                    </p>
+                    <AssistantSurface
+                      context={{
+                        role: persona.user.role,
+                        active: true,
+                        demo: true,
+                      }}
+                      turn={{
+                        conversation_id: chat.id,
+                        message_id: String(entry.id),
+                        content: entry.answer ?? "Chưa có phản hồi.",
+                        question: entry.prompt,
+                        outcome: "ANSWER",
+                        citations: [],
+                      }}
+                    />
                   </li>
                 ))}
               </ol>
@@ -277,11 +287,13 @@ export function AssistantScreen({ id }: { id?: string }) {
           </>
         )}
         {(!id || chat) && (
-          <AssistantCards
-            key={chat?.audience ?? audience}
-            audience={chat?.audience ?? audience}
-            generationEnabled={enabled}
-          />
+          <HostSurface kind="ActionForm">
+            <AssistantCards
+              key={chat?.audience ?? audience}
+              audience={chat?.audience ?? audience}
+              generationEnabled={enabled}
+            />
+          </HostSurface>
         )}
       </section>
       <aside
@@ -289,7 +301,9 @@ export function AssistantScreen({ id }: { id?: string }) {
         aria-label="Ngữ cảnh và hỗ trợ"
       >
         <h2>Ngữ cảnh</h2>
-        <AssistantActions />
+        <HostSurface kind="Management">
+          <AssistantActions />
+        </HostSurface>
         <p>{labels[chat?.audience ?? audience]}</p>
         <Link href="/knowledge">Kho kiến thức</Link>
         <Link href="/tickets/new">Tạo yêu cầu hỗ trợ</Link>

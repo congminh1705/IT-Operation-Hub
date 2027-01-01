@@ -1,6 +1,9 @@
 "use client";
+import { reportLabels } from "../assistant/surface-catalog";
+import { HostSurface } from "../assistant/assistant-surface";
 import { Pagination } from "@/components/ui/pagination";
-import { CoordinationCore, DepartmentCity } from "./coordination-core";
+import "./coordination.css";
+import { Department3DExplorer } from "./office/department-3d-explorer";
 
 import { Icon } from "@/components/layout/icon";
 import { MetricArt } from "@/components/layout/metric-art";
@@ -28,26 +31,8 @@ import { Button } from "@/components/ui/button";
 import "../automation/automation.css";
 import "./reports.css";
 
-export const metricLabels: Record<string, string> = {
-  MET01: "Yêu cầu chưa hoàn tất",
-  MET02: "Chưa có người phụ trách",
-  MET03: "SLA có nguy cơ trễ",
-  MET04: "SLA đã quá hạn",
-  MET05: "Phân nhóm ticket tạo trong kỳ",
-  MET06: "Tạo trong kỳ",
-  MET07: "Giải quyết mới nhất trong kỳ",
-  MET08: "Thời gian xử lý chủ động trung bình",
-  MET09: "Ticket theo người phụ trách",
-  MET10: "Bảo hành thiết bị",
-  MET15: "Vi phạm SLA đã ghi nhận",
-  MET16: "Công việc chưa hoàn tất",
-  MET17: "Tải và công suất",
-  MET18: "Công việc có rủi ro",
-  MET19: "Quyết định và kết quả duyệt",
-  MET20: "Kết quả hành động trong kỳ",
-  MET21: "Tiếp nhận đến phân công đủ",
-  MET22: "Sử dụng nhà cung cấp",
-};
+import { metricLabels } from "./metric-labels";
+export { metricLabels } from "./metric-labels";
 type NativeReport =
   TicketMetricReport | WarrantyMetricReport | CoordinationReport | UsageReport;
 const text = (search: WorkspaceSearch, key: string) =>
@@ -189,7 +174,7 @@ export function RealReports({
                 .filter(([id]) => id !== "MET22" || user.role === "ADMIN")
                 .map(([id, label]) => (
                   <option key={id} value={id}>
-                    {id} · {label}
+                    {label}
                   </option>
                 ))}
             </select>
@@ -235,6 +220,16 @@ export function RealReports({
           </p>
         )}
       </section>
+      {(dashboard ||
+        [
+          "MET01",
+          "MET02",
+          "MET05",
+          "MET06",
+          "MET07",
+          "MET08",
+          "MET09",
+        ].includes(metric)) && <TicketTrend user={user} search={search} />}
       <NativeMetric
         filterPath={filterPath}
         key={new URLSearchParams(
@@ -289,7 +284,7 @@ function RealMetricCard({
       {data && (
         <>
           <strong>{data.total}</strong>
-          <small>{metric}</small>
+
           <SourceTime at={data.as_of} />
         </>
       )}
@@ -344,9 +339,7 @@ function NativeMetric({
       data-report-metric={metric}
     >
       <div className="report-heading">
-        <h2>
-          <span>{metric}</span> {metricLabels[metric]}
-        </h2>
+        <h2>{metricLabels[metric]}</h2>
         {data && <p data-report-total>Tổng {data.total}</p>}
       </div>
       <AutomationReadFeedback
@@ -630,79 +623,81 @@ export function RealReportExplanation({
       ? result.state.data
       : null;
   return (
-    <section
-      className="automation automation-panel report-explanation"
-      aria-label="Giải thích báo cáo"
-    >
-      <h2>Giải thích số liệu từ nguồn hiện tại</h2>
-      <AutomationReadFeedback
-        status={result.state.status}
-        refresh={result.refresh}
-      />
-      {data && (
-        <>
-          <p>
-            {metricLabels[metric]} · {data.scope} · {data.source}
-          </p>
-          {typeof data.facts.as_of === "string" && (
-            <SourceTime at={data.facts.as_of} />
-          )}
-          <p>
-            Tổng:{" "}
-            {typeof data.facts.total === "number"
-              ? data.facts.total
-              : "Chưa biết"}
-          </p>
-          {metric === "MET08" && (
+    <HostSurface kind="ReportExplanation">
+      <section
+        className="automation automation-panel report-explanation"
+        aria-label="Giải thích báo cáo"
+      >
+        <h2>Giải thích số liệu từ nguồn hiện tại</h2>
+        <AutomationReadFeedback
+          status={result.state.status}
+          refresh={result.refresh}
+        />
+        {data && (
+          <>
             <p>
-              Trung bình:{" "}
-              {typeof data.facts.mean_active_seconds === "number"
-                ? `${data.facts.mean_active_seconds} giây`
-                : "—"}{" "}
-              · n=
-              {typeof data.facts.sample_count === "number"
-                ? data.facts.sample_count
-                : 0}
+              {metricLabels[metric]} · {reportLabels(data).scope} ·{" "}
+              {reportLabels(data).source}
             </p>
-          )}
-          {metric === "MET22" && (
+            {typeof data.facts.as_of === "string" && (
+              <SourceTime at={data.facts.as_of} />
+            )}
             <p>
-              Usage và chi phí chưa đo được giữ là chưa biết; không suy ra từ số
-              token dự trữ.
+              Tổng:{" "}
+              {typeof data.facts.total === "number"
+                ? data.facts.total
+                : "Chưa biết"}
             </p>
-          )}
-          {["counts", "capacity", "assignments", "totals"].map((key) => {
-            const values = factObject(data.facts[key]);
-            return values ? <Facts key={key} values={values} /> : null;
-          })}
-          {factObject(data.facts.approvals) && (
-            <>
-              <Facts values={factObject(data.facts.approvals)!} />
-              <h3>Quyết định</h3>
-              <Facts
-                values={
-                  factObject(factObject(data.facts.approvals)?.decisions) ?? {}
-                }
-              />
-              <h3>Kết quả thực thi</h3>
-              <Facts
-                values={
-                  factObject(factObject(data.facts.approvals)?.executions) ?? {}
-                }
-              />
-            </>
-          )}
-          <p>
-            Cùng truy vấn nghiệp vụ với báo cáo nguồn, làm mới theo quyền hiện
-            tại; không cố định dữ liệu tại thời điểm mở link và không gọi model
-            chỉ để hiển thị số liệu.
-          </p>
-          <Link href={uiHref(search, metric)}>
-            Mở báo cáo nguồn cùng kỳ/nhóm
-          </Link>
-        </>
-      )}
-    </section>
+            {metric === "MET08" && (
+              <p>
+                Trung bình:{" "}
+                {typeof data.facts.mean_active_seconds === "number"
+                  ? `${data.facts.mean_active_seconds} giây`
+                  : "—"}{" "}
+                · n=
+                {typeof data.facts.sample_count === "number"
+                  ? data.facts.sample_count
+                  : 0}
+              </p>
+            )}
+            {metric === "MET22" && (
+              <p>Mức sử dụng và chi phí chưa đo được hiển thị là chưa biết.</p>
+            )}
+            {["counts", "capacity", "assignments", "totals"].map((key) => {
+              const values = factObject(data.facts[key]);
+              return values ? <Facts key={key} values={values} /> : null;
+            })}
+            {factObject(data.facts.approvals) && (
+              <>
+                <Facts values={factObject(data.facts.approvals)!} />
+                <h3>Quyết định</h3>
+                <Facts
+                  values={
+                    factObject(factObject(data.facts.approvals)?.decisions) ??
+                    {}
+                  }
+                />
+                <h3>Kết quả thực thi</h3>
+                <Facts
+                  values={
+                    factObject(factObject(data.facts.approvals)?.executions) ??
+                    {}
+                  }
+                />
+              </>
+            )}
+            <p>
+              Cùng truy vấn nghiệp vụ với báo cáo nguồn, làm mới theo quyền hiện
+              tại; không cố định dữ liệu tại thời điểm mở link và không gọi
+              model chỉ để hiển thị số liệu.
+            </p>
+            <Link href={uiHref(search, metric)}>
+              Mở báo cáo nguồn cùng kỳ/nhóm
+            </Link>
+          </>
+        )}
+      </section>
+    </HostSurface>
   );
 }
 
@@ -716,17 +711,9 @@ function Coordination({
   user: UserView;
   search: WorkspaceSearch;
 }) {
-  const [departmentMode, setDepartmentMode] = useState(false);
+  const [mode, setMode] = useState<"areas" | "teams" | "departments">("areas");
+  const departmentMode = mode === "departments";
   const [layer, setLayer] = useState<keyof typeof layers>("MET01");
-  const [page, setPage] = useState(1);
-  const teams = usePrivateRead<{
-    items: { id: string; name: string }[];
-    total: number;
-  }>(user, `/api/v1/lookups?kind=automation_teams&page=${page}&page_size=4`);
-  const groups =
-    teams.state.status === "success" || teams.state.status === "empty"
-      ? teams.state.data
-      : null;
   const result = usePrivateRead<CoordinationReport>(
     user,
     `/api/v1/reports/coordination?${params(search, "MET17")}`,
@@ -736,9 +723,6 @@ function Coordination({
       ? result.state.data
       : null;
   const capacity = report?.capacity;
-  const destinations = groups?.items.length
-    ? groups.items
-    : [{ id: "", name: "Phạm vi hiện tại" }];
   return (
     <div className="report-columns ops-dashboard">
       <section className="coordination" aria-label="Không gian điều phối">
@@ -749,19 +733,24 @@ function Coordination({
               Mở hoạt động điều phối <Icon name="arrow-right" />
             </Link>
           </div>
-          <p className="ops-guide">
-            {departmentMode
-              ? "Chọn một phòng để xem trạng thái và mở trang quản lý phòng ban."
-              : "Chọn chỉ số cho nhóm ở giữa. Chọn một trong bốn phòng xung quanh để xem báo cáo tương ứng."}
-          </p>
           <div className="ops-layers" aria-label="Lớp dữ liệu">
+            <button
+              type="button"
+              aria-pressed={mode === "areas"}
+              onClick={() => {
+                setMode("areas");
+                setLayer("MET01");
+              }}
+            >
+              Nhóm hỗ trợ nội bộ
+            </button>
             {(Object.keys(layers) as (keyof typeof layers)[]).map((id) => (
               <button
                 key={id}
                 type="button"
-                aria-pressed={!departmentMode && id === layer}
+                aria-pressed={mode === "teams" && id === layer}
                 onClick={() => {
-                  setDepartmentMode(false);
+                  setMode("teams");
                   setLayer(id);
                 }}
               >
@@ -772,56 +761,22 @@ function Coordination({
               <button
                 type="button"
                 aria-pressed={departmentMode}
-                onClick={() => setDepartmentMode(true)}
+                onClick={() => setMode("departments")}
               >
                 Phòng ban
               </button>
             )}
           </div>
-          {departmentMode && user.role === "ADMIN" ? (
-            <DepartmentCity />
-          ) : (
-            <>
-              <AutomationReadFeedback
-                status={teams.state.status}
-                refresh={teams.refresh}
-              />
-              {groups && !groups.items.length && (
-                <p>Chưa có nhóm hỗ trợ trong phạm vi của bạn.</p>
-              )}
-              {groups && (
-                <CoordinationCore
-                  key={layer + page}
-                  teams={destinations.map((group) => ({
-                    id: group.id,
-                    name: group.name,
-                    detail: metricLabels[layer],
-                    href: uiHref(
-                      group.id ? { ...search, team_id: group.id } : search,
-                      layer,
-                    ),
-                  }))}
-                  rooms={queueMetrics.map((id, i) => ({
-                    id,
-                    name: ["Công việc", "Rủi ro", "Phê duyệt", "Thực thi"][i],
-                    detail: metricLabels[id],
-                    href: uiHref(search, id),
-                  }))}
-                />
-              )}
-              {groups && groups.total > 4 && (
-                <Pagination
-                  page={page}
-                  total={groups.total}
-                  size={4}
-                  onChange={setPage}
-                  label="Phân trang nhóm"
-                  previous="Nhóm trước"
-                  next="Nhóm sau"
-                />
-              )}
-            </>
-          )}{" "}
+          <Department3DExplorer
+            key={JSON.stringify([user.id, user.role, user.version, mode])}
+            user={user}
+            department={departmentMode && user.role === "ADMIN"}
+            areas={mode === "areas"}
+            metric={mode === "areas" ? "Yêu cầu đang mở" : metricLabels[layer]}
+            href={(id) =>
+              uiHref(id ? { ...search, team_id: id } : search, layer)
+            }
+          />
         </div>
       </section>
       <aside className="automation-panel ops-capacity">
@@ -977,5 +932,83 @@ function ReportTeamPicker({
         </div>
       </details>
     </div>
+  );
+}
+
+function TicketTrend({
+  user,
+  search,
+}: {
+  user: UserView;
+  search: WorkspaceSearch;
+}) {
+  const scope = {
+    from_date: search.from_date,
+    to_date: search.to_date,
+    team_id: search.team_id,
+  };
+  function path(id: string): TicketPath {
+    const query = params(scope, id);
+    query.set("page_size", "1");
+    return `/api/v1/reports?${query}`;
+  }
+  const created = usePrivateRead<TicketMetricReport>(user, path("MET06"));
+  const resolved = usePrivateRead<TicketMetricReport>(user, path("MET07"));
+  const a = created.state,
+    b = resolved.state;
+  if (a.status !== "success" && a.status !== "empty")
+    return (
+      <AutomationReadFeedback status={a.status} refresh={created.refresh} />
+    );
+  if (b.status !== "success" && b.status !== "empty")
+    return (
+      <AutomationReadFeedback status={b.status} refresh={resolved.refresh} />
+    );
+  const days = a.data.days ?? [];
+  const counts = new Map(b.data.days?.map((d) => [d.key, d.total]));
+  if (
+    !days.length ||
+    days.length !== counts.size ||
+    days.some((d) => !counts.has(d.key))
+  )
+    return <p>Chưa có đủ dữ liệu để so sánh theo ngày.</p>;
+  const max = Math.max(1, ...days.map((d) => d.total), ...counts.values());
+  return (
+    <section className="ticket-trend" aria-label="Xu hướng yêu cầu">
+      <h3>Xu hướng yêu cầu</h3>
+      <p>
+        <span>Tạo mới</span>
+        <span>Giải quyết gần nhất</span>
+      </p>
+      <div
+        className="trend-scroll"
+        tabIndex={0}
+        role="group"
+        aria-label="So sánh theo ngày, chọn cột để xem yêu cầu"
+      >
+        {days.map((day) => (
+          <div key={day.key} className="trend-day">
+            {(["MET06", "MET07"] as const).map((id) => {
+              const total = id === "MET06" ? day.total : counts.get(day.key)!;
+              const label = `${metricLabels[id]}, ${day.key}: ${total}`;
+              return (
+                <Link
+                  key={id}
+                  href={uiHref({ ...scope, day: day.key }, id)}
+                  aria-label={label}
+                  title={label}
+                >
+                  {total}
+                  <i style={{ height: `${(total / max) * 72}%` }} />
+                </Link>
+              );
+            })}
+            <time dateTime={day.key}>
+              {day.key.slice(5).split("-").reverse().join("/")}
+            </time>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }

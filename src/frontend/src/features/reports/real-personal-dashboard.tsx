@@ -1,4 +1,5 @@
 "use client";
+import { assetTypeLabel } from "../assets/asset-labels";
 import { MetricArt } from "@/components/layout/metric-art";
 import Link from "next/link";
 import { ReportRecord } from "./report-record";
@@ -28,13 +29,13 @@ export function SourceTime({ at }: { at: string }) {
   );
 }
 export function RealPersonalDashboard({ user }: { user: UserView }) {
-  const [page, setPage] = useState(1);
+  const [pages, setPages] = useState<Record<string, number>>({});
   const requester = user.role === "REQUESTER";
   const result = usePrivateRead<RequesterDashboard | TechnicianDashboard>(
     user,
     requester
-      ? `/api/v1/dashboards/requester?request_page=${page}&asset_page=${page}&page_size=10`
-      : `/api/v1/dashboards/technician?assigned_page=${page}&unclaimed_page=${page}&risk_page=${page}&breach_page=${page}&task_page=${page}&page_size=10`,
+      ? `/api/v1/dashboards/requester?request_page=${pages.MET11 ?? 1}&asset_page=${pages.MET12 ?? 1}&page_size=10`
+      : `/api/v1/dashboards/technician?assigned_page=${pages.MET13 ?? 1}&unclaimed_page=${pages.MET14 ?? 1}&risk_page=${pages.risk ?? 1}&breach_page=${pages.breached ?? 1}&task_page=${pages.tasks ?? 1}&page_size=10`,
   );
   const data =
     result.state.status === "success" || result.state.status === "empty"
@@ -168,7 +169,7 @@ export function RealPersonalDashboard({ user }: { user: UserView }) {
                           "title" in item
                             ? item.title
                             : "asset_type" in item
-                              ? item.asset_type
+                              ? assetTypeLabel(item.asset_type)
                               : undefined
                         }
                         status={
@@ -203,10 +204,12 @@ export function RealPersonalDashboard({ user }: { user: UserView }) {
                   <p>Chưa có dữ liệu trong phạm vi này.</p>
                 )}
                 <AutomationPaging
-                  page={page}
+                  page={pages[section.key] ?? 1}
                   total={section.total}
                   size={10}
-                  onChange={setPage}
+                  onChange={(page) =>
+                    setPages((current) => ({ ...current, [section.key]: page }))
+                  }
                 />
               </section>
             ))}

@@ -9,7 +9,7 @@ priority: 1
 status: design-draft
 owner: PO
 approval: needs-review
-updated: 2026-11-01
+updated: 2026-12-21
 authority: primary
 purpose: "Define the AI assistant/coordinator, sources, policies, and action boundaries."
 ---
@@ -139,3 +139,76 @@ Confirmed by Hoang Cong Minh on 11 November 2026 as a future solution direction,
 - Preserve Gemini free-tier constraints in D-48, backend authorization, confirmations and existing worker/domain boundaries. Framework choice alone does not authorize more model calls or spending.
 
 This direction adds no task, dependency, acceptance gate, package installation or frontend scope. Existing RAG deliverables remain required; only framework adoption and additional sophistication are deferred. Before adoption, record a separate technical decision with the concrete use case, trade-offs, persistence/recovery design, quota implications and bounded task refinement. See [decision D-49](decisions/design-decisions.md#d-49---future-rag-context-and-orchestration-direction).
+
+## Phase E implementation evidence
+
+The scoped assistant, approval and recovery checks are recorded in
+[acceptance evidence](implementation/05-acceptance.md#phase-e-verification).
+The verified-free pilot used one synthetic Wi-Fi example with a verified guide.
+Keep provider budgets and the [operator checks](../src/backend/README.md#phase-e-backend-verification)
+in place. The pilot gives no general retrieval or production readiness guarantee.
+
+## Phase F assistant surfaces
+
+The backend resolves intent and authorizes reads before building a typed surface
+on AssistantResult and WorkspaceRunDetail. The frontend validates the A2UI 1.0
+application subset against the current record and binds it to trusted components. All four roles share the renderer for answers, drafts, clarifications and
+refusals. Demo replies reuse the layout with live actions disabled. Model text
+can supply numbered instructions. It cannot supply executable components,
+navigation targets, permissions or command payloads.
+
+- The renderer validates a bounded tree and restricts controls to the active context.
+  Draft handoff requires a matching ticket citation. Knowledge links recheck the
+  exact version. Ticket and asset links use fixed destinations and the destination
+  checks current access.
+- Management report cards bind to AssistantResult.report and verify the metric
+  and citation path. Authorized readers see localized summaries, charts, scope,
+  filters and a link to the native report. Unverified report layouts and legacy
+  text-only reports show a safe link without raw data. Missing values remain
+  distinct from zero.
+- Ticket and task forms, confirmation receipts, management handoffs, run details and
+  report explanations use trusted React components. The existing server preview,
+  digest, version, confirmation and recovery rules still apply.
+- Plan shows authorized run steps. Proposal displays the exception, impact,
+  proposed time slots, decision and execution state. Candidate shows the proposed
+  assignee or team when present. Open task counts and remaining minutes use
+  currently visible effective plans. This is a scoped workload indicator, not
+  a guarantee of schedule availability or a ranking of other candidates.
+  The original approval screen remains responsible for decisions.
+- Missing surfaces support older responses and demo data. Invalid chat layouts
+  fall back to plain text without actions. Invalid run layouts suppress details.
+  See the [API binding](api/README.md#phase-f-surface-contract).
+
+## Phase F.2 business replies
+
+A personal conversation without a ticket binding can run deterministic Vietnamese
+queries even when model generation is unavailable. The router normalizes case,
+diacritics and punctuation. The existing ticket-specific and explicit report
+requests retain precedence. Supported business questions use domain reads only.
+Unmatched questions still follow the assistant configuration and provider budget.
+
+Cards offer follow-up questions for ticket priority and overdue status, task
+status, warranty and workload. Short filters use the previous business reply
+when it immediately precedes the question. An explicit request such as
+“Quay lại công việc” searches the last ten turns of the same private chat for
+a matching topic and filter. The service asks for clarification when no match
+remains. It reads current data under current permissions on every replay.
+
+| Example | Authorized response |
+| --- | --- |
+| Hôm nay có bao nhiêu ticket quá hạn? | Management sees current unfinished tickets by SLA pressure and overdue category. This is a live queue, not a historical count of crossings during the day. |
+| Chỉ xem nhóm Network | The immediately preceding SLA or dispatch filter supplies context. Network can resolve to the Mạng category. Ambiguous names require clarification. |
+| Ai có thể xử lý? | Eligible management scope sees up to five unlocked tasks for overdue tickets. The first task can request feasible candidates from the allocation service. |
+| Công việc tiếp theo của tôi là gì? | Assigned, ready or ongoing tasks in effective plans, ordered by ticket priority, SLA pressure, task deadline and stable ID. Excludes open dependencies and work holds. |
+| Ai đang quá tải? | Daily capacity compared to allocated minutes in the visible team scope. Unknown schedules remain unknown. |
+| Có đề xuất nào đang chờ duyệt? | Pending scoped approvals with a link to the original decision screen. |
+| Tôi đang có những ticket nào? | Unfinished requests created for the caller. |
+| Máy tính của tôi còn bảo hành không? | Own assigned assets. The holder sees warranty status (valid, expired or unknown) without the expiry date or serial number. |
+| Tổng quan hệ thống | Admin account totals, policy count and links to management tools. |
+
+SLA response and resolution clocks use the native ticket policy snapshot.
+The first candidate recommendation uses earliest feasible allocation finish
+and account ID to break ties. It is a scheduling heuristic. Updating or assigning
+a task still requires explicit submission through the native forms. No chat text
+directly invokes writes. Browser cards refresh from current authorization and
+data on replay. A previous answer can change as ticket or task state changes.

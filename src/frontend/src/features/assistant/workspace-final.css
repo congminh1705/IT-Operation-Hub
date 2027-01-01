@@ -1042,3 +1042,186 @@
     transition: background-color 160ms ease-out;
   }
 }
+
+.ai-final .chat-metric {
+  --metric-accent: var(--color-primary, #145b55);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ai-final .chat-metric figure {
+  margin: 12px 0;
+  max-height: 16rem;
+  overflow: auto;
+}
+.ai-final .chat-metric figure div {
+  display: grid;
+  grid-template-columns: minmax(6rem, auto) minmax(2rem, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.ai-final .chat-metric meter {
+  width: 100%;
+  accent-color: var(--metric-accent);
+}
+
+.ai-final .run-panels {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ai-final .run-panels > section {
+  padding: 12px;
+  border: 1px solid #dbe8e6;
+  border-radius: 12px;
+  min-width: 0;
+}
+.ai-final .run-panels [data-panel="Candidate"] {
+  background: #f3f8f7;
+}
+.ai-final .run-panels h4 {
+  margin: 0 0 8px;
+}
+
+.ai-final .assistant-chat fieldset {
+  min-inline-size: 0;
+}
+.ai-final #assistant-action-form[hidden] {
+  display: none;
+}
+.ai-final .assistant-cards :is(input, textarea, select) {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+.ai-final .assistant-cards :is(input[type="checkbox"], input[type="radio"]) {
+  width: auto;
+}
+.ai-final .run-panels progress {
+  width: 100%;
+  accent-color: var(--color-primary, #145b55);
+}
+.ai-final .chat-metric dl,
+.ai-final .run-panels dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.ai-final :is(.chat-metric, .run-panels) dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ai-final .chat-metric figure div {
+  grid-template-columns: minmax(0, 1fr) minmax(2rem, 1fr) auto;
+}
+
+.ai-final .business-reply {
+  --biz-border: #cee1de;
+  --biz-accent: var(--color-primary, #145b55);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.business-reply .biz-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.business-reply .biz-grid > div,
+.business-reply .biz-task {
+  border: 1px solid var(--biz-border);
+  border-radius: 12px;
+  padding: 10px;
+  background: white;
+  min-width: 0;
+}
+.business-reply .biz-grid > div {
+  font-size: 13px;
+  text-align: center;
+  padding: 10px 3px;
+}
+.business-reply .biz-grid b {
+  display: block;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.business-reply [data-level="BREACHED"] {
+  color: #a32c25;
+}
+.business-reply [data-level="AT_RISK"] {
+  color: #875000;
+}
+.business-reply [data-level="WITHIN_TARGET"] {
+  color: var(--biz-accent);
+}
+.business-reply .biz-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.business-reply figure button {
+  background: transparent;
+  color: var(--biz-accent);
+  text-decoration: underline;
+  text-align: left;
+  border: 0;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.business-reply :is(input, select, textarea, fieldset, details, button) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.business-reply summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.business-reply .biz-task {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.business-reply .biz-task h4 {
+  margin: 0;
+}
+
+.ai-final .business-reply figure {
+  margin: 0;
+}
+.ai-final .business-reply figcaption {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.ai-final .business-reply figure div {
+  grid-template-columns: minmax(0, 1.2fr) minmax(2rem, 1fr) 2ch;
+  min-height: 38px;
+}
+.ai-final .assistant-chat .business-reply figure button {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 6px 0;
+  text-align: left;
+  justify-content: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  line-height: 1.4;
+}
+.ai-final .business-reply meter::-webkit-meter-optimum-value {
+  background: var(--biz-accent);
+}
+.ai-final .business-reply meter::-moz-meter-bar {
+  background: var(--biz-accent);
+}
+.ai-final .business-reply .biz-actions .ui-button {
+  min-height: 42px;
+}

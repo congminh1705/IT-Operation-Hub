@@ -12,11 +12,13 @@ from fastapi.routing import APIRoute
 
 from app.health import router as health_router
 from app.infrastructure.database import Database, create_database_engine
+from app.infrastructure.observability import RequestTelemetry
 from app.modules.assistant.service import AssistantProfile
 from app.modules.attachments.storage import LocalStorage, PrivateStorage
 from app.modules.auth.http import AuthSettings, auth_router, failure
 from app.modules.auth.service import AuthService
-from app.modules.organization.http import error_response, organization_router
+from app.modules.organization.http import organization_router
+from app.modules.organization.routing import error_response
 
 
 def create_app(
@@ -73,6 +75,8 @@ def create_app(
                 engine.dispose()
 
     application = FastAPI(title="IT Operation Hub", lifespan=lifespan)
+
+    application.add_middleware(RequestTelemetry)
 
     @application.exception_handler(RequestValidationError)
     async def validation_error(
@@ -170,14 +174,17 @@ def create_app(
         prefix="/api/v1",
     )
     public_paths = {
-        "/api/v1/health/live", "/api/v1/health/ready",
-        "/api/v1/auth/csrf", "/api/v1/auth/login",
+        "/api/v1/health/live",
+        "/api/v1/health/ready",
+        "/api/v1/auth/csrf",
+        "/api/v1/auth/login",
     }
     for route in application.routes:
         if isinstance(route, APIRoute):
             extra = dict(route.openapi_extra or {})
             extra.setdefault(
-                "security", [] if route.path in public_paths else [{"SessionCookie": []}]
+                "security",
+                [] if route.path in public_paths else [{"SessionCookie": []}],
             )
             route.openapi_extra = extra
     return application

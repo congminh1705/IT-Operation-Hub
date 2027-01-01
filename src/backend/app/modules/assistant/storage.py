@@ -1,10 +1,10 @@
 """PostgreSQL storage for private assistant conversations and the pilot switch."""
 
 from datetime import datetime, timedelta
-from typing import Literal
+from typing import Literal, Self
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import DateTime, ForeignKey, String, Text, delete, func, or_, select
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, Session, mapped_column
@@ -17,6 +17,10 @@ from app.modules.tickets.assignment import TicketCommandRejected
 from app.modules.tickets.conversation import conversation_access
 from app.modules.tickets.models import Ticket
 from app.modules.tickets.read import TicketAccess
+
+from .business import BusinessCard
+from .report_facts import ReportFacts
+from .surfaces import AssistantSurface, reply_layout
 
 type Visibility = Literal["PUBLIC", "INTERNAL"]
 type Receipt = tuple[UUID, int, int, str]
@@ -106,6 +110,20 @@ class AssistantResult(BaseModel):
     question: str | None
     citations: list[Citation]
     outcome: Literal["ANSWER", "DRAFT", "NEEDS_INFORMATION", "REFUSED"]
+
+    report: ReportFacts | None = None
+    business: BusinessCard | None = None
+    surface: AssistantSurface | None = None
+
+    @model_validator(mode="after")
+    def bind_layout(self) -> Self:
+        self.surface = reply_layout(
+            f"{self.conversation_id}-{self.message_id}",
+            self.outcome,
+            bool(self.citations),
+            self.business.kind if self.business else None,
+        )
+        return self
 
 
 class AssistantResultPage(BaseModel):
