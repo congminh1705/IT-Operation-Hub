@@ -1,5 +1,6 @@
 "use client";
 import { assetTypeLabel } from "../assets/asset-labels";
+import { MetricBars } from "./metric-bars";
 import { MetricArt } from "@/components/layout/metric-art";
 import Link from "next/link";
 import { ReportRecord } from "./report-record";
@@ -30,17 +31,26 @@ export function SourceTime({ at }: { at: string }) {
 }
 export function RealPersonalDashboard({ user }: { user: UserView }) {
   const [pages, setPages] = useState<Record<string, number>>({});
+  const page = (key: string) => pages[key] ?? 1;
   const requester = user.role === "REQUESTER";
   const result = usePrivateRead<RequesterDashboard | TechnicianDashboard>(
     user,
     requester
-      ? `/api/v1/dashboards/requester?request_page=${pages.MET11 ?? 1}&asset_page=${pages.MET12 ?? 1}&page_size=10`
-      : `/api/v1/dashboards/technician?assigned_page=${pages.MET13 ?? 1}&unclaimed_page=${pages.MET14 ?? 1}&risk_page=${pages.risk ?? 1}&breach_page=${pages.breached ?? 1}&task_page=${pages.tasks ?? 1}&page_size=10`,
+      ? `/api/v1/dashboards/requester?request_page=${page("MET11")}&asset_page=${page("MET12")}&page_size=10`
+      : `/api/v1/dashboards/technician?assigned_page=${page("MET13")}&unclaimed_page=${page("MET14")}&risk_page=${page("risk")}&breach_page=${page("breached")}&task_page=${page("tasks")}&page_size=10`,
   );
   const data =
     result.state.status === "success" || result.state.status === "empty"
       ? result.state.data
       : null;
+  if (
+    data &&
+    ("waiting_requests" in data !== requester ||
+      "assigned_tickets" in data === requester)
+  )
+    return (
+      <p role="alert">Không thể hiển thị tổng quan trong phạm vi hiện tại.</p>
+    );
   const sections = data
     ? "waiting_requests" in data
       ? [
@@ -143,6 +153,19 @@ export function RealPersonalDashboard({ user }: { user: UserView }) {
               </a>
             ))}
           </div>
+          <MetricBars
+            title={
+              requester
+                ? "Yêu cầu và thiết bị của bạn"
+                : "Khối lượng theo nhóm việc"
+            }
+            rows={sections.map((s) => ({
+              label: s.title,
+              value: s.total,
+              href: "#dashboard-" + s.key,
+            }))}
+            note={requester ? undefined : "Một ticket có thể thuộc nhiều nhóm."}
+          />
           <div className="report-group-grid personal-sections">
             {sections.map((section) => (
               <section
@@ -204,11 +227,11 @@ export function RealPersonalDashboard({ user }: { user: UserView }) {
                   <p>Chưa có dữ liệu trong phạm vi này.</p>
                 )}
                 <AutomationPaging
-                  page={pages[section.key] ?? 1}
+                  page={page(section.key)}
                   total={section.total}
                   size={10}
-                  onChange={(page) =>
-                    setPages((current) => ({ ...current, [section.key]: page }))
+                  onChange={(n) =>
+                    setPages((old) => ({ ...old, [section.key]: n }))
                   }
                 />
               </section>

@@ -125,7 +125,7 @@ export function getNavigation(persona: WorkspaceIdentity): NavigationItem[] {
       icon: "settings",
       group: "workspace",
       capability: "assistant",
-      roles: internal,
+      roles: persona.demo ? internal : managers,
     },
     {
       id: "knowledge",

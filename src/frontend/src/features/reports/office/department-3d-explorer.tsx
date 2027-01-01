@@ -63,15 +63,21 @@ function TeamMetric({
   );
 }
 export function Department3DExplorer({
+  list,
+  setList,
   user,
   department,
   areas,
+  teamId,
   href,
   metric,
 }: {
+  list: boolean;
+  setList: (list: boolean) => void;
   user: UserView;
   department: boolean;
   areas: boolean;
+  teamId: string;
   href: (id: string) => string;
   metric: string;
 }) {
@@ -79,7 +85,6 @@ export function Department3DExplorer({
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
-  const [list, setList] = useState(false);
   const [failed, setFailed] = useState(false);
   const [full, setFull] = useState(false);
   const [labels, setLabels] = useState(true);
@@ -89,7 +94,11 @@ export function Department3DExplorer({
   const canvas = useRef<HTMLCanvasElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const scene = useRef<Scene | null>(null);
-  const source = data ? officeRooms(data, department, href) : [];
+  const source = data
+    ? officeRooms(data, department, href).filter(
+        (room) => department || !teamId || room.id === teamId,
+      )
+    : [];
   const rooms = areas ? supportRooms(source) : source;
   const filtered = rooms.filter(
     (r) =>
@@ -160,7 +169,7 @@ export function Department3DExplorer({
       scene.current?.dispose();
       scene.current = null;
     };
-  }, [inventory, list]);
+  }, [inventory, list, setList]);
   useEffect(() => {
     if (ready === inventory)
       scene.current?.select(

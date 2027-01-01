@@ -1,4 +1,5 @@
 "use client";
+import { MetricBars } from "./metric-bars";
 import { MetricArt } from "@/components/layout/metric-art";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -93,25 +94,37 @@ export function OrganizationReports({
       ))}
     </div>
   );
+  const warrantyBuckets = [
+    ["expiring", "Sắp hết hạn"],
+    ["expired", "Đã hết hạn"],
+    ["unknown", "Chưa có ngày"],
+  ] as const;
   const warranty = (
     <section className="automation-panel" aria-label="Bảo hành thiết bị">
       <h2>Bảo hành thiết bị</h2>
       <p>MET10 · Hôm nay đến hết ngày thứ 30 · Toàn tổ chức</p>
-      <ul className="report-list">
-        {(
-          [
-            ["expiring", "Sắp hết hạn"],
-            ["expired", "Đã hết hạn"],
-            ["unknown", "Chưa có ngày"],
-          ] as const
-        ).map(([key, name]) => (
-          <li key={key}>
-            <Link href={`/assets?scope=work&warranty=${key}&at=${filters.at}`}>
-              {name} · {report.warranty[key].length}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {dashboard ? (
+        <MetricBars
+          title="Thiết bị theo hạn bảo hành"
+          rows={warrantyBuckets.map(([key, label]) => ({
+            label,
+            value: report.warranty[key].length,
+            href: `/assets?scope=work&warranty=${key}&at=${filters.at}`,
+          }))}
+        />
+      ) : (
+        <ul className="report-list">
+          {warrantyBuckets.map(([key, name]) => (
+            <li key={key}>
+              <Link
+                href={`/assets?scope=work&warranty=${key}&at=${filters.at}`}
+              >
+                {name} · {report.warranty[key].length}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
   return (
@@ -141,6 +154,17 @@ export function OrganizationReports({
         <h2>Hàng đợi hiện tại</h2>
         <p>Tất cả ngày tạo. Bộ lọc kỳ chỉ áp dụng cho số liệu theo kỳ.</p>
         {kpis(queueIds)}
+        {dashboard && (
+          <MetricBars
+            title="Tình hình hàng đợi"
+            rows={queueIds.map((id) => ({
+              label: labels[id],
+              value: report.population[id].length,
+              href: metricTicketHref(id, filters),
+            }))}
+            note="Một ticket có thể thuộc nhiều nhóm."
+          />
+        )}
       </section>
       {dashboard ? (
         <div className="report-columns">

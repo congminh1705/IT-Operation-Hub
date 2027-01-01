@@ -189,8 +189,12 @@
 .ops-queue-list nav a:nth-child(4)::before {
   background: #d34b87;
 }
-.ops-queue-list nav a .shell-icon {
+.ops-queue-list nav a b {
   margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-hover);
+}
+.ops-queue-list nav a .shell-icon {
   color: #496961;
 }
 .ops-dashboard .ops-queue-list nav a:hover {
