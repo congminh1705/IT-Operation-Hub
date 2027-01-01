@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from hmac import compare_digest
 from typing import Literal, cast
 from urllib.parse import urlsplit
-from uuid import UUID, uuid4
+from uuid import UUID
 
 from fastapi import APIRouter, Request, Response
 from fastapi.params import Depends as Dependency
@@ -20,6 +20,7 @@ from app.infrastructure.commands import (
     run_idempotent,
 )
 from app.infrastructure.events import Actor, SafeFacts, Target, write_audit
+from app.infrastructure.observability import request_identifier
 from app.modules.auth.models import Account
 from app.modules.auth.service import (
     ABSOLUTE,
@@ -160,7 +161,7 @@ def failure(
         Error(
             code=code,
             message=message,
-            request_id=str(uuid4()),
+            request_id=request_identifier(),
             field_errors=field_errors,
         ).model_dump(exclude_none=True),
         status_code=status,
@@ -585,7 +586,7 @@ def auth_router(service: AuthService | None, settings: AuthSettings) -> APIRoute
                 Error(
                     code="PASSWORD_CHANGE_REQUIRED",
                     message="Can doi mat khau tam thoi.",
-                    request_id=str(uuid4()),
+                    request_id=request_identifier(),
                 ).model_dump(exclude_none=True),
                 status_code=403,
                 headers={"Cache-Control": "no-store"},

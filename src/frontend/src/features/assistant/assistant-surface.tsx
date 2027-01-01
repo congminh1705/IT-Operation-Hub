@@ -3,99 +3,36 @@ import type { ReactNode } from "react";
 import type { AssistantResult } from "@/lib/api/contract.generated";
 import { Icon } from "@/components/layout/icon";
 
-const resultTitles = {
-  ANSWER: "Trợ lý AI",
-  DRAFT: "Bản nháp phản hồi",
-  REFUSED: "Không thể thực hiện",
-  NEEDS_INFORMATION: "Cần thêm thông tin",
-} satisfies Record<AssistantResult["outcome"], string>;
+import { Fragment } from "react";
+import {
+  surface,
+  validatedNodes,
+  turnSurface,
+  turnSlots,
+  replyPanels,
+  canDisplay,
+  isReport,
+  snapshot,
+  type Slot,
+  type Context,
+} from "./surface-catalog";
 
-type Component =
-  | { id: string; component: "Column"; children: string[] }
-  | { id: string; component: "Card"; child: string }
-  | { id: string; component: "Text"; text: string };
-
-// A2UI 1.0 Basic Catalog subset. Only the adapter defines layout and IDs.
-// Model output stays literal text, never a component, URL or action.
-export function turnSurface(turn: AssistantResult) {
-  const body = ["title"];
-  const components: Component[] = [
-    {
-      id: "root",
-      component: "Column",
-      children: turn.question ? ["question", "reply"] : ["reply"],
-    },
-    { id: "reply", component: "Card", child: "body" },
-    { id: "body", component: "Column", children: body },
-    { id: "title", component: "Text", text: resultTitles[turn.outcome] },
-  ];
-  const lines = turn.content.trim().split(/\r?\n/);
-  const start = lines.findIndex((line) => /^1[.)]\s+/.test(line));
-  const steps: string[] = [];
-  if (turn.outcome === "ANSWER" && start >= 0) {
-    for (const line of lines.slice(start)) {
-      const match = line.match(/^(\d+)[.)]\s+(.+)$/);
-      if (!match || Number(match[1]) !== steps.length + 1) break;
-      steps.push(match[2]);
-    }
-  }
-  function addText(id: string, text: string) {
-    if (!text.trim()) return;
-    body.push(id);
-    components.push({ id, component: "Text", text });
-  }
-  if (steps.length >= 2) {
-    addText("intro", lines.slice(0, start).join("\n"));
-    body.push("steps");
-    const ids = steps.map((_, i) => "step-" + (i + 1));
-    components.push({ id: "steps", component: "Column", children: ids });
-    steps.forEach((text, i) => {
-      const id = ids[i];
-      components.push(
-        { id, component: "Card", child: id + "-label" },
-        { id: id + "-label", component: "Text", text },
-      );
-    });
-    addText("note", lines.slice(start + steps.length).join("\n"));
-  } else addText("answer", turn.content);
-
-  if (turn.question)
-    components.push({ id: "question", component: "Text", text: turn.question });
-  return {
-    version: "1.0",
-    createSurface: {
-      surfaceId: turn.conversation_id + "-" + turn.message_id,
-      catalogId:
-        "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
-      components,
-    },
-  };
-}
-
-export function AssistantSurface({
-  turn,
-  canManageUsers,
-  children,
-}: {
-  turn: AssistantResult;
-  canManageUsers: boolean;
-  children: ReactNode;
-}) {
-  const { createSurface } = turnSurface(turn);
-  const nodes = new Map(
-    createSurface.components.map((node) => [node.id, node]),
-  );
-  const accessGuide =
-    canManageUsers &&
-    turn.outcome === "ANSWER" &&
-    !turn.citations.length &&
-    turn.content.startsWith("Để cấp quyền trong IT Operation Hub,") &&
-    nodes.has("steps");
+function renderSurface(
+  message: ReturnType<typeof surface>,
+  allowed: Set<Slot>,
+  bindings: Partial<Record<Slot, ReactNode>>,
+  fallback: ReactNode,
+  outcome?: AssistantResult["outcome"],
+) {
+  const nodes = validatedNodes(message, allowed);
+  if (!nodes) return fallback;
   function renderNode(id: string): ReactNode {
-    const node = nodes.get(id);
+    const node = nodes!.get(id);
     if (!node) return null;
     switch (node.component) {
       case "Column":
+        if (!outcome)
+          return <Fragment key={id}>{node.children.map(renderNode)}</Fragment>;
         if (id === "steps")
           return (
             <ol key={id} className="chat-steps">
@@ -106,21 +43,12 @@ export function AssistantSurface({
       case "Card":
         if (id !== "reply") return <li key={id}>{renderNode(node.child)}</li>;
         return (
-          <div key={id} className="chat-answer" data-outcome={turn.outcome}>
+          <div key={id} className="chat-answer" data-outcome={outcome}>
             {renderNode(node.child)}
-            {accessGuide && (
-              <nav aria-label="Quản lý quyền" className="chat-destinations">
-                <Link href="/admin/users">
-                  Mở danh sách người dùng <span aria-hidden="true">→</span>
-                </Link>
-                <Link href="/admin/users/new">
-                  <span aria-hidden="true">＋</span> Tạo người dùng
-                </Link>
-              </nav>
-            )}
-            {children}
           </div>
         );
+      default:
+        return <Fragment key={id}>{bindings[node.component]}</Fragment>;
       case "Text":
         return id === "title" ? (
           <strong key={id}>
@@ -144,4 +72,150 @@ export function AssistantSurface({
     }
   }
   return renderNode("root");
+}
+
+export function HostSurface({
+  kind,
+  children,
+}: {
+  kind: Extract<
+    Slot,
+    | "Proposal"
+    | "Run"
+    | "ActionForm"
+    | "Confirmation"
+    | "Management"
+    | "ReportExplanation"
+  >;
+  children: ReactNode;
+}) {
+  const message = surface(kind, [
+    { id: "root", component: "Column", children: [kind] },
+    { id: kind, component: kind },
+  ]);
+  return renderSurface(message, new Set([kind]), { [kind]: children }, null);
+}
+
+export function AssistantSurface({
+  turn,
+  context,
+  bindings = {},
+}: {
+  turn: AssistantResult;
+  context: Context;
+  bindings?: Partial<Record<Slot, ReactNode>>;
+}) {
+  if (!canDisplay(turn, context))
+    return <p>Không thể hiển thị với quyền hiện tại.</p>;
+  const report = snapshot(turn, context);
+  const allowed = replyPanels(turn, turnSlots(turn, context, report));
+  if (isReport(turn) && (!report || !allowed))
+    return (
+      <p role="status">
+        Không thể xác minh số liệu. <Link href="/reports">Mở báo cáo</Link>
+      </p>
+    );
+  if (!allowed)
+    return (
+      <>
+        <p>{turn.question}</p>
+        <p>{turn.content}</p>
+        <small>Không thể xác minh bố cục. Các thao tác đã được ẩn.</small>
+      </>
+    );
+  return renderSurface(
+    turnSurface(turn, context, allowed),
+    allowed,
+    {
+      ...bindings,
+      Report: report && (
+        <section className="chat-metric">
+          <strong>{report.title}</strong>
+          <p>
+            Thời điểm dữ liệu ·{" "}
+            <time dateTime={report.at}>
+              {new Date(report.at).toLocaleString("vi-VN", {
+                timeZone: "Asia/Ho_Chi_Minh",
+              })}{" "}
+              GMT+7
+            </time>
+          </p>
+          <dl>
+            {report.stats.map(([label, value]) => (
+              <Fragment key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </Fragment>
+            ))}
+            <dt>Tổng số bản ghi hoặc nhóm</dt>
+            <dd>{report.total?.toLocaleString("vi-VN") ?? "Chưa biết"}</dd>
+          </dl>
+          {report.total === 0 && <p>Không có dữ liệu cho bộ lọc này.</p>}
+          {report.charts.map(({ label, rows }) => {
+            const peak = rows.reduce((max, row) => Math.max(max, row.total), 1);
+            return (
+              <figure key={label}>
+                <figcaption>{label}</figcaption>
+                {rows.map((row, i) => (
+                  <div key={i}>
+                    <span>{row.key}</span>
+                    <meter
+                      aria-label={row.key}
+                      min={0}
+                      max={peak}
+                      value={row.total}
+                    />
+                    <b>{row.total}</b>
+                  </div>
+                ))}
+              </figure>
+            );
+          })}
+          <details>
+            <summary>Nguồn và bộ lọc</summary>
+            <dl>
+              <dt>Nguồn</dt>
+              <dd>{report.source}</dd>
+              <dt>Phạm vi</dt>
+              <dd>{report.scope}</dd>
+              {report.details.map(([label, value]) => (
+                <Fragment key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </Fragment>
+              ))}
+            </dl>
+            <Link href={report.href}>Mở báo cáo gốc</Link>
+          </details>
+        </section>
+      ),
+    },
+    <>
+      <p>{turn.question}</p>
+      <p>{turn.content}</p>
+    </>,
+    turn.outcome,
+  );
+}
+
+export function CommandSurface({
+  options,
+  selected,
+  forms,
+}: {
+  options: ReadonlyMap<Slot, string>;
+  selected: string;
+  forms: Record<"TicketDraft" | "TicketCommand" | "TaskCommand", ReactNode>;
+}) {
+  const key = Array.from(options.keys()).find((name) => name === selected);
+  if (!key) return <p>Thao tác không còn khả dụng với quyền hiện tại.</p>;
+  return renderSurface(
+    surface("command", [
+      { id: "root", component: "Column", children: [key] },
+      { id: key, component: key },
+    ]),
+    new Set(options.keys()),
+    forms,
+    null,
+  );
 }

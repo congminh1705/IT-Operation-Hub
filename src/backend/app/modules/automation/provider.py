@@ -16,6 +16,8 @@ from pydantic import (
     ValidationError,
 )
 
+from app.infrastructure.observability import emit
+
 type Mode = Literal["assistant", "background"]
 type Operation = Literal["generation", "embedding"]
 type Outcome = Literal[
@@ -131,6 +133,22 @@ def input_size(request: ProviderInput, limits: ProviderLimits) -> int:
 
 
 async def call_provider(
+    transport: ProviderTransport, request: ProviderInput, limits: ProviderLimits
+) -> ProviderResult:
+    result = await _invoke_provider(transport, request, limits)
+    emit(
+        "provider_result",
+        operation=request.operation,
+        mode=request.mode,
+        status=result.status,
+        latency_ms=result.latency_ms,
+        input_tokens=result.usage.input_tokens if result.usage else None,
+        output_tokens=result.usage.output_tokens if result.usage else None,
+    )
+    return result
+
+
+async def _invoke_provider(
     transport: ProviderTransport, request: ProviderInput, limits: ProviderLimits
 ) -> ProviderResult:
     input_size(request, limits)

@@ -3,7 +3,7 @@ from typing import Literal, cast
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.modules.sla.policy import Priority, PriorityBudgets
+from app.modules.sla.policy import Budget, Priority, PriorityBudgets
 from app.modules.tickets.models import Ticket, TicketSLABreach
 
 type ClockLabel = Literal[
@@ -43,11 +43,15 @@ class SLAView(BaseModel):
     breach_history: list[BreachView]
 
 
+type Pressure = Literal["WITHIN_TARGET", "AT_RISK", "BREACHED"]
+
+
+def threshold_for(elapsed: int, budget: int) -> Literal[80, 100] | None:
+    return 100 if elapsed >= budget else 80 if elapsed * 100 >= budget * 80 else None
+
+
 def show_clock(elapsed: int, budget: int, override: ClockLabel | None) -> ClockView:
-    threshold: Literal[80, 100] | None
-    threshold = (
-        100 if elapsed >= budget else 80 if elapsed * 100 >= budget * 80 else None
-    )
+    threshold = threshold_for(elapsed, budget)
     label: ClockLabel = (
         "breached"
         if threshold == 100
@@ -64,9 +68,9 @@ def show_clock(elapsed: int, budget: int, override: ClockLabel | None) -> ClockV
     )
 
 
-def project_sla(
-    ticket: Ticket, now: datetime, history: tuple[TicketSLABreach, ...] = ()
-) -> SLAView:
+def clock_values(
+    ticket: Ticket, now: datetime
+) -> tuple[Budget, int, int, ClockLabel | None, ClockLabel | None]:
     budget = PriorityBudgets.model_validate(ticket.sla_snapshot).for_priority(
         cast(Priority, ticket.priority)
     )
@@ -87,6 +91,24 @@ def project_sla(
         resolution_label = "paused"
     else:
         resolution += max(0, int((now - ticket.resolution_started_at).total_seconds()))
+    return budget, response, resolution, response_label, resolution_label
+
+
+def sla_pressure(ticket: Ticket, now: datetime) -> Pressure:
+    """Completed first responses no longer contribute to current pressure."""
+    budget, response, resolution, _, _ = clock_values(ticket, now)
+    level = threshold_for(resolution, budget.resolution_seconds) or 0
+    if ticket.first_response_at is None:
+        level = max(level, threshold_for(response, budget.response_seconds) or 0)
+    return "BREACHED" if level == 100 else "AT_RISK" if level == 80 else "WITHIN_TARGET"
+
+
+def project_sla(
+    ticket: Ticket, now: datetime, history: tuple[TicketSLABreach, ...] = ()
+) -> SLAView:
+    budget, response, resolution, response_label, resolution_label = clock_values(
+        ticket, now
+    )
     return SLAView(
         response_used_seconds=ticket.response_used_seconds,
         resolution_used_seconds=ticket.resolution_used_seconds,

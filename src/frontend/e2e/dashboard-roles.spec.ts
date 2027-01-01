@@ -62,20 +62,25 @@ for (const role of ["REQUESTER", "TECHNICIAN", "IT_MANAGER", "ADMIN"])
     });
     await page.goto("/dashboard");
     await expect(page.locator(".metric-bars").first()).toBeVisible();
-    await expect(page.locator(".office-room")).toHaveCount(management ? 5 : 0);
+    await expect(page.locator(".dx")).toHaveCount(management ? 1 : 0);
     await expect(
       page.locator('a[href="/automation/policies"]').first(),
     ).toHaveCount(management ? 1 : 0);
     if (management) {
-      await expect(page.locator(".office-room b")).toHaveText([
+      await expect(page.locator(".ops-queue-list nav a b")).toHaveText([
         "16",
         "18",
         "19",
         "20",
-        "1",
       ]);
+      await page.locator(".ops-layers button").nth(1).click();
+      await expect(page.locator(".dx-stage small").first()).toContainText(
+        "· 1",
+      );
       await page.getByRole("button", { name: "Nhiệm vụ", exact: true }).click();
-      await expect(page.locator(".office-room b").last()).toHaveText("16");
+      await expect(page.locator(".dx-stage small").first()).toContainText(
+        "· 16",
+      );
       await expect(page.locator(".ops-map a")).toHaveAttribute(
         "href",
         /team_id=team1/,
@@ -112,13 +117,9 @@ for (const role of ["REQUESTER", "TECHNICIAN", "IT_MANAGER", "ADMIN"])
     }
     if (management) {
       for (const [i, id] of ["MET16", "MET18", "MET19", "MET20"].entries()) {
-        const room = page.locator(".office-room").nth(i);
-        await room.click();
-        await expect(room).toHaveAttribute("aria-pressed", "true");
-        await expect(page.locator(".ops-map a")).toHaveAttribute(
-          "href",
-          new RegExp("metric=" + id),
-        );
+        const link = page.locator(".ops-queue-list nav a").nth(i);
+        await expect(link).toBeVisible();
+        await expect(link).toHaveAttribute("href", new RegExp("metric=" + id));
       }
     }
     if (role !== "ADMIN") {

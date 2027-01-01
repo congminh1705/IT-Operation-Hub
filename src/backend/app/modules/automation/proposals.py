@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 """Immutable exception evidence and independent lifecycle fields."""
 
 from datetime import datetime, timedelta
@@ -102,6 +104,43 @@ def lock_current_snapshot(
     task = session.get(
         WorkTask, snapshot.task.id, with_for_update=lock, populate_existing=True
     )
+
+    def versions(expected: dict[UUID, int]) -> dict[UUID, int]:
+        workforce = (
+            select(WorkforceSkills)
+            .where(WorkforceSkills.account_id.in_(expected))
+            .order_by(WorkforceSkills.account_id)
+            .execution_options(populate_existing=True)
+        )
+        if lock:
+            workforce = workforce.with_for_update()
+        return {row.account_id: row.version for row in session.scalars(workforce)}
+
+    return validate_snapshot(
+        snapshot,
+        policy,
+        ticket,
+        plan,
+        task,
+        lambda plan_id, task_id: (
+            session.get(PlanCarryover, (plan_id, task_id)) is not None
+        ),
+        lambda policy, scope: live_grant(session, policy, scope, now),
+        versions,
+    )
+
+
+def validate_snapshot(
+    snapshot: ExceptionSnapshot,
+    policy: AutomationPolicy | None,
+    ticket: Ticket | None,
+    plan: PlanVersion | None,
+    task: WorkTask | None,
+    carried: Callable[[UUID, UUID], bool],
+    granted: Callable[[AutomationPolicy, PolicyScope], bool],
+    versions: Callable[[dict[UUID, int]], dict[UUID, int]],
+) -> tuple[AutomationPolicy, WorkTask]:
+    """Share snapshot rules while retaining command lock order and report batching."""
     if (
         policy is None
         or policy.version != snapshot.policy.version
@@ -118,10 +157,7 @@ def lock_current_snapshot(
         or task.status in {"Done", "Cancelled"}
     ):
         raise TicketCommandRejected(409, "STALE_APPROVAL_SNAPSHOT")
-    if (
-        task.plan_version_id != plan.id
-        and session.get(PlanCarryover, (plan.id, task.id)) is None
-    ):
+    if task.plan_version_id != plan.id and not carried(plan.id, task.id):
         raise TicketCommandRejected(409, "STALE_APPROVAL_SNAPSHOT")
     scope = PolicyScope.model_validate(policy.scope)
     teams = {ticket.team_id, task.team_id, snapshot.proposed.team_id}
@@ -129,7 +165,7 @@ def lock_current_snapshot(
         not teams <= set(scope.team_ids)
         or ticket.priority not in scope.priorities
         or not set(scope.actions) & {"assign", "reassign"}
-        or not live_grant(session, policy, scope, now)
+        or not granted(policy, scope)
     ):
         raise TicketCommandRejected(409, "APPROVAL_POLICY_UNAVAILABLE")
     if snapshot.before != Impact(
@@ -144,15 +180,7 @@ def lock_current_snapshot(
     }
     if len(expected) != len(snapshot.workforce) or not people <= expected.keys():
         raise TicketCommandRejected(409, "INCOMPLETE_APPROVAL_SNAPSHOT")
-    workforce = (
-        select(WorkforceSkills)
-        .where(WorkforceSkills.account_id.in_(expected))
-        .order_by(WorkforceSkills.account_id)
-        .execution_options(populate_existing=True)
-    )
-    if lock:
-        workforce = workforce.with_for_update()
-    current = {row.account_id: row.version for row in session.scalars(workforce)}
+    current = versions(expected)
     if current != expected:
         raise TicketCommandRejected(409, "STALE_APPROVAL_SNAPSHOT")
     return policy, task

@@ -19,7 +19,9 @@ REPORTS = "/api/v1/reports"
 NOW = datetime(2026, 12, 4, 5, tzinfo=UTC)
 
 
-def event(db: Session, actor_id: UUID, ticket_id: UUID, version: int, name: str, at: datetime) -> UUID:
+def event(
+    db: Session, actor_id: UUID, ticket_id: UUID, version: int, name: str, at: datetime
+) -> UUID:
     return enqueue_event(
         db,
         actor=Actor("user", actor_id),
@@ -331,3 +333,32 @@ def test_warranty_local_bounds_scope_and_paging(database: Database) -> None:
     assert read(warranty_bucket="EXPIRED")["items"][0]["code"] == "EXPIRED"
     assert read(warranty_bucket="UNKNOWN")["items"][0]["code"] == "UNKNOWN"
     assert read(team_id=str(uuid4()))["total"] == 0
+
+
+def test_large_queue_page(database: Database) -> None:
+    from time import perf_counter
+
+    from sqlalchemy import insert
+
+    category, _ = prepare_catalog(database)
+    app = create_app(AuthService(database, clock=lambda: NOW), SETTINGS)
+    admin, owner = [TestClient(app, base_url=ORIGIN) for _ in range(2)]
+    actor(database, admin, "ADMIN")
+    _, headers = actor(database, owner, "REQUESTER")
+    identifier = UUID(create_ticket(owner, headers, category, "Queue benchmark")["id"])
+    with database.transaction() as db:
+        seed = db.get_one(Ticket, identifier)
+        values = {c.name: getattr(seed, c.name) for c in Ticket.__table__.columns}
+        db.execute(
+            insert(Ticket),
+            [dict(values, id=uuid4(), code=f"BENCH-{i:06d}") for i in range(999)],
+        )
+    started = perf_counter()
+    for page, expected in [(1, 20), (50, 20), (51, 0)]:
+        response = admin.get(
+            REPORTS, params={"metric_id": "MET01", "page": page, "page_size": 20}
+        )
+        assert response.status_code == 200
+        assert response.json()["total"] == 1000
+        assert len(response.json()["items"]) == expected
+    print(f"MET01 1000 tickets, three reads: {perf_counter() - started:.3f}s")

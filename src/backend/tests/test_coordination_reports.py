@@ -256,6 +256,72 @@ def test_coordination_reports_reconcile_current_and_committed_sources(
         "p95_seconds": 10800,
     }
     assert read("MET20", team_id=str(uuid4()))["total"] == 0
+    # Exercise both report paths with real approval references and ensure
+    # the number of SQL statements stays bounded across the batch.
+    from sqlalchemy import event
+
+    def measure(metric: str) -> tuple[int, int]:
+        statements = []
+
+        def capture(*args: object) -> None:
+            statements.append(1)
+
+        event.listen(database.engine, "before_cursor_execute", capture)
+        try:
+            total = read(metric)["total"]
+            return int(total), len(statements)
+        finally:
+            event.remove(database.engine, "before_cursor_execute", capture)
+
+    for count in (1, 99):
+        with database.transaction() as db:
+            for _ in range(count):
+                key = uuid4()
+                db.add(
+                    ExceptionProposal(
+                        id=uuid4(),
+                        ticket_id=tid,
+                        snapshot=snapshot.model_dump(mode="json"),
+                        created_at=NOW,
+                        expires_at=NOW + timedelta(hours=1),
+                        version=1,
+                        decision_status="Pending",
+                        execution_status="Pending",
+                    )
+                )
+                db.add(
+                    ExceptionProposal(
+                        id=key,
+                        ticket_id=tid,
+                        snapshot=snapshot.model_dump(mode="json"),
+                        created_at=NOW,
+                        expires_at=NOW + timedelta(hours=1),
+                        version=1,
+                        decision_status="Approved",
+                        execution_status="Succeeded",
+                    )
+                )
+                enqueue_event(
+                    db,
+                    actor=Actor("user", admin_id),
+                    target=Target("work_task", first),
+                    event_type="task.assignment_overridden",
+                    schema_version=1,
+                    aggregate_version=3,
+                    correlation_id=key,
+                    handlers=("fixture.assignment",),
+                    facts=SafeFacts(approval_id=key),
+                    clock=lambda: NOW,
+                )
+        measured = [measure(metric) for metric in ("MET19", "MET20")]
+        if count == 1:
+            baseline = measured
+        else:
+            assert measured == [
+                (baseline[0][0] + 198, baseline[0][1]),
+                (baseline[1][0] + 99, baseline[1][1]),
+            ]
+            assert read("MET19")["approvals"]["decisions"]["Superseded"] == 100
     with database.transaction() as db:
         db.get_one(TeamMember, (team, manager_id)).active = False
     assert read("MET16")["total"] == read("MET20")["total"] == 0

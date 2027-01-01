@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.infrastructure.database import Database
 from app.infrastructure.models import DomainEvent, OutboxDelivery, Scalar
+from app.infrastructure.observability import emit
 
 MAX_ATTEMPTS = 5
 
@@ -118,8 +119,16 @@ def consume(
         ):
             return None
         event = session.get_one(DomainEvent, row.event_id)
+        emit(
+            "outbox_attempt",
+            event_id=str(event.id),
+            correlation_id=str(event.correlation_id),
+            delivery_id=str(delivery_id),
+            attempt=attempt,
+        )
         effect = handler(session, event)
         row.effect = effect
+        row.failure_code = None
         row.delivered_at = now
         row.lease_until = None
         return effect
@@ -146,6 +155,7 @@ def record_failure(
             or row.dead_at is not None
             or row.attempt != attempt
             or row.lease_until is None
+            or row.lease_until <= now
         ):
             return
         if row.attempt >= MAX_ATTEMPTS * (1 + row.redrive_count):

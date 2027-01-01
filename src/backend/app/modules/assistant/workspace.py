@@ -4,7 +4,7 @@ from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.modules.auth.models import Account
@@ -20,8 +20,12 @@ from app.modules.tickets.assignment import MANAGEMENT, TicketCommandRejected
 from app.modules.tickets.models import Ticket
 from app.modules.tickets.read import TicketAccess
 from app.modules.tickets.service import TicketStatus
-from app.modules.work_management.service import TaskPage, list_tasks
+from app.modules.work_management.allocation import TERMINAL
+from app.modules.work_management.models import PlanVersion, WorkTask
+from app.modules.work_management.service import TaskPage, list_tasks, task_query
 from app.modules.workforce.calendar import Interval
+
+from .surfaces import AssistantSurface, Panel, layout
 
 
 class WorkspaceTicketProgress(BaseModel):
@@ -111,6 +115,8 @@ class WorkspaceException(ApprovalView):
     ticket_id: UUID
     task_id: UUID
     proposed_slots: tuple[Interval, ...]
+    visible_open_tasks: int | None = None
+    visible_remaining_minutes: int | None = None
 
 
 class WorkspaceRunDetail(BaseModel):
@@ -118,6 +124,7 @@ class WorkspaceRunDetail(BaseModel):
     run: RunView
     steps: list[WorkspaceRunStep]
     exceptions: list[WorkspaceException]
+    surface: AssistantSurface | None = None
 
 
 def effect_state(
@@ -181,6 +188,33 @@ def workspace_run(db: Session, actor: Account, id: UUID) -> WorkspaceRunDetail:
                 proposed_slots=snapshot.proposed_slots,
             )
         )
+    # One aggregate for the visible effective plans, independent of proposal history.
+    people = {item.after.assignee_id for item in exceptions if item.after.assignee_id}
+    if people:
+        visible = (
+            task_query(db, actor)
+            .where(
+                WorkTask.assignee_id.in_(people),
+                WorkTask.status.not_in(TERMINAL),
+                PlanVersion.state == "Effective",
+            )
+            .subquery()
+        )
+        loads = {
+            person: (tasks, remaining)
+            for person, tasks, remaining in db.execute(
+                select(
+                    visible.c.assignee_id,
+                    func.count(),
+                    func.sum(visible.c.remaining_minutes),
+                ).group_by(visible.c.assignee_id)
+            )
+        }
+        for item in exceptions:
+            if item.after.assignee_id:
+                item.visible_open_tasks, item.visible_remaining_minutes = loads.get(
+                    item.after.assignee_id, (0, 0)
+                )
     evaluation: WorkspaceStepState = "CURRENT"
     if run.status == "Processed":
         evaluation = "COMMITTED"
@@ -208,4 +242,11 @@ def workspace_run(db: Session, actor: Account, id: UUID) -> WorkspaceRunDetail:
             ),
         ]
     )
-    return WorkspaceRunDetail(run=run, steps=steps, exceptions=exceptions)
+    panels: list[tuple[str, Panel]] = [("Plan", "Plan")]
+    for item in exceptions:
+        panels.append((f"proposal-{item.id}", "Proposal"))
+        if item.after_assignee_name or item.after_team_name:
+            panels.append((f"candidate-{item.id}", "Candidate"))
+    return WorkspaceRunDetail(
+        run=run, steps=steps, exceptions=exceptions, surface=layout(str(run.id), panels)
+    )

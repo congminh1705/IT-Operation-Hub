@@ -105,3 +105,36 @@ AssistantResult includes action_cards (declarations, not effects). A trusted reg
 ## Complete implemented boundary (QA-01)
 
 Export FastAPI OpenAPI to a temporary JSON, then run `python docs/api/check_runtime_contract.py <runtime-export.json> --prove-drift` from the repository root using the backend environment. Missing/unexpected operations, operationId mismatches, parameters/request/response/security drift fail. The negative control intentionally removes a team-list parameter to demonstrate rejection outside the original generated-client slice. Run `python docs/api/generate_frontend_contract.py --check` and `python -m unittest discover -s docs/api -p "test_*.py"` separately. CI retains runtime export and build artifacts; historical actual evidence lives under docs/implementation/evidence/QA-01.01/.
+
+## Phase F surface contract
+
+AssistantResult and WorkspaceRunDetail carry an optional surface for rolling
+upgrades. Current responses include version 1.0, catalog urn:itoh:a2ui:assistant:1
+and a root Column. Message panels bind to the enclosing turn. Source and control
+panels follow its outcome. The turn surface ID joins conversation and message
+UUIDs with a hyphen. Run surfaces use the run UUID. Proposal and Candidate IDs
+reference scoped exceptions. Nodes contain no arbitrary URLs or commands.
+Clients check IDs, panel membership and current permissions before rendering.
+No new operation, persistent layout or provider request is required.
+
+Report turns return the existing ReportFacts schema in AssistantResult.report.
+The content field holds explanatory text only. Clients should bind the metric
+and report_path to the authorized turn and citation. WorkspaceException exposes
+visible_open_tasks and visible_remaining_minutes for a proposed assignee.
+These aggregates count unfinished work in effective plans within the caller's
+task scope. An absent assignee has no workload value.
+
+## Phase F.2 chat tools
+
+AssistantResult.business optionally carries a BusinessCard, scoped BusinessRow
+records and existing TaskView projections. The server selects a matching
+SurfaceNode kind. The client checks role, task ownership for personal queues,
+object IDs, turn and panel binding before mounting the trusted UI. Model output
+does not specify URLs or commands. No new database migration is required.
+The existing messages endpoint uses the same expectedVersion and idempotency key
+for natural-language follow-ups. Short filters use the previous turn.
+Explicit topic resumption can reuse the most recent matching business query
+within the last ten turns of that private conversation. Results are reauthorized.
+Personal asset rows include derived warranty status in detail and omit expiry
+dates and serial numbers. Native task mutation endpoints still
+check authorization, version and business rules.

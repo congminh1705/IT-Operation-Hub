@@ -119,3 +119,13 @@ For the INT-01.02 administration and password checks, run
 `.venv/Scripts/python.exe tests/real_auth_browser.py e2e/real-admin.spec.ts`
 from `src/backend` with the same PostgreSQL and Chrome settings. The harness
 creates synthetic D-29 verification evidence in the isolated test schema.
+
+## Phase F assistant UI
+
+The server panel validator, local adapter and tree validator live in [surface-catalog.ts](src/features/assistant/surface-catalog.ts).
+[AssistantSurface](src/features/assistant/assistant-surface.tsx) renders the local
+catalog. Register new controls explicitly, gate them by current role and outcome,
+and bind them to existing application handlers. Keep model text literal.
+Run `npx vitest run src/features/assistant/surface-catalog.test.ts` for the
+role matrix, malformed trees, citation binding and report snapshots.
+See [delivery evidence](../../docs/implementation/05-acceptance.md#phase-f-verification).

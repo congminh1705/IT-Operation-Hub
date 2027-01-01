@@ -3,7 +3,17 @@
 import os
 
 from celery import Celery
+from celery.signals import after_setup_logger
 from kombu.entity import Exchange, Queue
+
+from app.infrastructure.observability import logger as telemetry_logger
+
+
+@after_setup_logger.connect
+def enable_worker_telemetry(**kwargs: object) -> None:
+    """Keep operational events visible even with Celery's WARNING default."""
+    telemetry_logger.setLevel("INFO")
+
 
 QUEUES = ("ai", "sla", "index")
 

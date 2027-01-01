@@ -16,7 +16,8 @@ import { encodeTicketAttachment } from "./real-ticket-attachments";
 import "./ticket-form.css";
 
 const gateway = createHttpAccountGateway();
-type Categories = { items: { id: string; name: string }[] };
+import { readCategories } from "./read-categories";
+import type { NamedPage as Categories } from "@/lib/api/contract.generated";
 
 export function RealTicketForm({
   user,
@@ -50,12 +51,7 @@ export function RealTicketForm({
   const active = useRef(false);
   useEffect(() => {
     active.current = true;
-    void client.fetch(key, (signal) =>
-      gateway.readTicket<Categories>(
-        "/api/v1/lookups?kind=ticket_categories&page_size=100",
-        signal,
-      ),
-    );
+    void client.fetch(key, readCategories);
     return () => {
       active.current = false;
     };

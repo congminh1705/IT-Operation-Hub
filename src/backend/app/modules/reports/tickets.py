@@ -8,18 +8,18 @@ from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import Select, func, select
+from sqlalchemy import Select, func, select, true
 from sqlalchemy.orm import Session
 
 from app.infrastructure.models import DomainEvent
 from app.modules.auth.models import Account
 from app.modules.sla.policy import Priority
+from app.modules.sla.queries import UNFINISHED_TICKETS, unfinished_pressure
 from app.modules.tickets.assignment import MANAGEMENT, TicketCommandRejected
 from app.modules.tickets.dashboard import DashboardTicket, dashboard_ticket
 from app.modules.tickets.models import Ticket, TicketSLABreach
 from app.modules.tickets.read import TicketAccess
 from app.modules.tickets.service import TicketStatus
-from app.modules.work_management.dashboard import UNFINISHED_TICKETS, sla_pressure
 from app.modules.workforce.calendar import BUSINESS_ZONE
 
 
@@ -264,6 +264,9 @@ def ticket_report(
             start_at = datetime.combine(filters.day, time.min, BUSINESS_ZONE)
             end_before = start_at + timedelta(days=1)
         query = query.where(date_column >= start_at, date_column < end_before)
+    if metric in (ReportMetric.SLA_RISK, ReportMetric.SLA_BREACH):
+        level = "AT_RISK" if metric == ReportMetric.SLA_RISK else "BREACHED"
+        query = query.where(unfinished_pressure(now) == level)
     if metric == ReportMetric.UNASSIGNED:
         query = query.where(Ticket.assignee_id.is_(None))
     if metric == ReportMetric.HISTORICAL_BREACH:
@@ -293,46 +296,132 @@ def ticket_report(
                 or filters.day == window.from_date + timedelta(days=offset)
             }
         )
-    states: Counter[str] = Counter()
-    priorities: Counter[str] = Counter()
-    teams: Counter[str] = Counter()
-    workload: dict[UUID | None, WorkloadBucket] = {}
+    # Report routes run inside REPEATABLE READ. Aggregate over the full
+    # filtered population before fetching only the requested detail page.
+    if metric in DAILY_METRICS:
+        event_time = (
+            latest_resolution if metric == ReportMetric.RESOLVED else Ticket.created_at
+        )
+        local_day = func.date(func.timezone(BUSINESS_ZONE.key, event_time))
+        for day, count in db.execute(
+            query.with_only_columns(local_day, func.count(Ticket.id)).group_by(
+                local_day
+            )
+        ):
+            day_counts[day.isoformat()] = count
+        result.days = buckets(day_counts)
+        result.total = sum(day_counts.values())
+    if metric == ReportMetric.COHORT:
+        states: Counter[str] = Counter()
+        priorities: Counter[str] = Counter()
+        teams: Counter[str] = Counter()
+        groups = query.with_only_columns(
+            Ticket.status, Ticket.priority, Ticket.team_id, func.count(Ticket.id)
+        ).group_by(Ticket.status, Ticket.priority, Ticket.team_id)
+        for state, priority, team, count in db.execute(groups):
+            states[state] += count
+            priorities[priority] += count
+            teams[str(team)] += count
+        result.groups = TicketCohortGroups(
+            state=buckets(states), priority=buckets(priorities), team=buckets(teams)
+        )
+        result.total = sum(states.values())
+    if metric == ReportMetric.WORKLOAD:
+        loads = (
+            query.with_only_columns(
+                Ticket.assignee_id,
+                func.count(Ticket.id),
+                func.count().filter(Ticket.status == "In Progress"),
+                func.count().filter(Ticket.status == "Pending"),
+                func.count().filter(unfinished_pressure(now) == "BREACHED"),
+            )
+            .group_by(Ticket.assignee_id)
+            .order_by(Ticket.assignee_id.asc().nulls_first())
+        )
+        result.workload = [
+            WorkloadBucket(
+                assignee_id=key,
+                total=count,
+                in_progress=active,
+                pending=pending,
+                overdue=overdue,
+            )
+            for key, count, active, pending, overdue in db.execute(loads)
+        ]
+        result.total = sum(item.total for item in result.workload)
+    offset = (filters.page - 1) * filters.page_size
+    # These metrics need no per-ticket aggregation. Keep the correlated
+    # resolution lookup on the visible page only, including on deep pages.
+    page_only = metric in {
+        ReportMetric.UNFINISHED,
+        ReportMetric.UNASSIGNED,
+        ReportMetric.HISTORICAL_BREACH,
+        ReportMetric.SLA_RISK,
+        ReportMetric.SLA_BREACH,
+    }
+    if page_only:
+        # One statement keeps the count and page on the same snapshot.
+        # The left join preserves total even for pages beyond the last row.
+        if metric in (ReportMetric.SLA_RISK, ReportMetric.SLA_BREACH):
+            # The SLA predicate depends on the current clock and JSON budget.
+            # Share its result between the page and count scans.
+            matched = (
+                query.with_only_columns(Ticket.id, Ticket.created_at)
+                .cte("matched")
+                .prefix_with("MATERIALIZED")
+            )
+            totals = select(func.count().label("total")).select_from(matched).subquery()
+            visible = (
+                select(matched.c.id)
+                .order_by(matched.c.created_at.desc(), matched.c.id)
+                .offset(offset)
+                .limit(filters.page_size)
+                .subquery()
+            )
+        else:
+            totals = query.with_only_columns(
+                func.count(Ticket.id).label("total")
+            ).subquery()
+            visible = (
+                query.with_only_columns(Ticket.id)
+                .order_by(Ticket.created_at.desc(), Ticket.id)
+                .offset(offset)
+                .limit(filters.page_size)
+                .subquery()
+            )
+        statement = (
+            select(totals.c.total, Ticket, latest_resolution)
+            .select_from(totals)
+            .outerjoin(visible, true())
+            .outerjoin(Ticket, Ticket.id == visible.c.id)
+            .order_by(Ticket.created_at.desc(), Ticket.id)
+        )
+        for total, item, latest in db.execute(statement):
+            result.total = total
+            if item is not None:
+                result.items.append(
+                    ReportTicket(
+                        **dashboard_ticket(item).model_dump(),
+                        team_id=item.team_id,
+                        assignee_id=item.assignee_id,
+                        created_at=item.created_at,
+                        latest_resolved_at=latest,
+                        active_resolution_seconds=None,
+                    )
+                )
+        return result
+    needs_history = metric == ReportMetric.ACTIVE_RESOLUTION
+    if not needs_history:
+        query = query.offset(offset).limit(filters.page_size)
     duration_total = 0
     samples = 0
-    offset = (filters.page - 1) * filters.page_size
     for ticket, resolved_at, active_seconds in report_rows(
         db, query.order_by(Ticket.created_at.desc(), Ticket.id), metric, now
     ):
-        if metric == ReportMetric.SLA_RISK and sla_pressure(ticket, now) != "AT_RISK":
-            continue
-        if (
-            metric == ReportMetric.SLA_BREACH
-            and sla_pressure(ticket, now) != "BREACHED"
-        ):
-            continue
-        if metric == ReportMetric.COHORT:
-            states[ticket.status] += 1
-            priorities[ticket.priority] += 1
-            teams[str(ticket.team_id)] += 1
-        if metric in DAILY_METRICS:
-            event_at = (
-                resolved_at if metric == ReportMetric.RESOLVED else ticket.created_at
-            )
-            assert event_at is not None
-            day_counts[event_at.astimezone(BUSINESS_ZONE).date().isoformat()] += 1
         if active_seconds is not None:
             duration_total += active_seconds
             samples += 1
-        if metric == ReportMetric.WORKLOAD:
-            assignee = ticket.assignee_id
-            if assignee not in workload:
-                workload[assignee] = WorkloadBucket(assignee_id=assignee)
-            bucket = workload[assignee]
-            bucket.total += 1
-            bucket.in_progress += int(ticket.status == "In Progress")
-            bucket.pending += int(ticket.status == "Pending")
-            bucket.overdue += int(sla_pressure(ticket, now) == "BREACHED")
-        if offset <= result.total < offset + filters.page_size:
+        if not needs_history or offset <= result.total < offset + filters.page_size:
             result.items.append(
                 ReportTicket(
                     **dashboard_ticket(ticket).model_dump(),
@@ -343,19 +432,9 @@ def ticket_report(
                     active_resolution_seconds=active_seconds,
                 )
             )
-        result.total += 1
-    if metric == ReportMetric.COHORT:
-        result.groups = TicketCohortGroups(
-            state=buckets(states),
-            priority=buckets(priorities),
-            team=buckets(teams),
-        )
-    result.days = buckets(day_counts)
-    if metric == ReportMetric.ACTIVE_RESOLUTION:
+        if needs_history:
+            result.total += 1
+    if needs_history:
         result.sample_count = samples
         result.mean_active_seconds = duration_total / samples if samples else None
-    result.workload = [
-        workload[key]
-        for key in sorted(workload, key=lambda value: (value is not None, str(value)))
-    ]
     return result

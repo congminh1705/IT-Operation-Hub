@@ -9,7 +9,7 @@ priority: 1
 status: planned
 owner: PO
 approval: needs-review
-updated: 2026-12-12
+updated: 2026-12-21
 authority: derived
 purpose: "Provide one task tracker and a bounded-context workflow for implementing the existing design."
 ---
@@ -204,3 +204,17 @@ Application evidence is currently **NOT RUN**. Documentation checks for this bac
 
 
 Parent delivery: one PR per completed work package, using a Parent branch such as `phase-b/fnd-18-audit-search` and PR title `Phase B | FND-18 | <specific outcome>`. FE-01 PR #1 and FE-02 baseline PR #2 are merged. FE-02 remaining delivery merged in PR #3. All four FE-02 tasks are done and PO closed the Parent on 2026-11-30. Preserve the phase branch; follow [workflow PR rules](workflow/task-workflow.md#parent-pull-requests).
+
+## Follow-up implementation on main
+
+Phase E covers backend reliability, approval concurrency, worker recovery,
+report performance and a bounded Gemini pilot. See [measurements and remaining
+limits](05-acceptance.md#phase-e-verification) and the
+[operator procedures](../../src/backend/README.md#phase-e-backend-verification).
+These follow-ups leave baseline package counts and sign-off unchanged.
+
+Phase F implements backend layouts and frontend rendering for [assistant surfaces](../10-ai-assistant.md#phase-f-assistant-surfaces).
+See [frontend checks](05-acceptance.md#phase-f-verification) for the scope of local verification.
+
+Phase F.2 adds [business replies](../10-ai-assistant.md#phase-f2-business-replies)
+and [acceptance evidence](05-acceptance.md#phase-f2-verification).

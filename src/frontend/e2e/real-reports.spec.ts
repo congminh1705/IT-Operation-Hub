@@ -71,7 +71,7 @@ test("native dashboard report populations, empty mean, shared ledger and report 
     );
     expect(response.ok()).toBeTruthy();
     const { total } = await response.json();
-    await expect(city.locator(".office-room b").nth(i)).toHaveText(
+    await expect(admin.locator(".ops-queue-list nav a b").nth(i)).toHaveText(
       total.toLocaleString("vi-VN"),
     );
   }

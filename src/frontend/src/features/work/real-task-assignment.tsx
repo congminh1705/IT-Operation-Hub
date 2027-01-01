@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import type { TaskView } from "@/lib/api/contract.generated";
 import { createHttpAccountGateway } from "@/lib/api/http-account";
@@ -16,13 +16,29 @@ type Candidates = {
   candidates: Candidate[];
   infeasible: Record<string, number>;
 };
+function earliest(page: Candidates) {
+  const finish = (c: Candidate) =>
+    c.allocations.reduce(
+      (end, slot) => Math.max(end, Date.parse(slot.ends_at)),
+      0,
+    ) || Infinity;
+  return {
+    ...page,
+    candidates: [...page.candidates].sort(
+      (a, b) =>
+        finish(a) - finish(b) || a.account_id.localeCompare(b.account_id),
+    ),
+  };
+}
 const gateway = createHttpAccountGateway();
 
 export function RealTaskAssignment({
   task,
   refresh,
+  recommend = false,
 }: {
   task: TaskView;
+  recommend?: boolean;
   refresh: () => Promise<void>;
 }) {
   const [options, setOptions] = useState<Candidates | null>(null);
@@ -32,8 +48,29 @@ export function RealTaskAssignment({
   const attempt = useRef<{ key: string; body: Record<string, unknown> } | null>(
     null,
   );
-  if (task.status === "Done" || task.status === "Cancelled") return null;
   const path = `/api/v1/tasks/${encodeURIComponent(task.id)}` as const;
+  const version = task.version;
+  const terminal = task.status === "Done" || task.status === "Cancelled";
+  useEffect(() => {
+    if (!recommend || terminal) return;
+    const controller = new AbortController();
+    void gateway
+      .readTicket<Candidates>(
+        `${path}/allocation-candidates?action=general`,
+        controller.signal,
+      )
+      .then((result) => {
+        if (controller.signal.aborted) return;
+        if (result.kind === "success" && result.data.task_version === version)
+          setOptions(earliest(result.data));
+        else
+          setMessage(
+            "Chưa xác minh được lịch phân công. Hãy tải lại phương án.",
+          );
+      });
+    return () => controller.abort();
+  }, [path, version, recommend, terminal]);
+  if (terminal) return null;
 
   async function load() {
     if (busy) return;
@@ -42,7 +79,8 @@ export function RealTaskAssignment({
     const result = await gateway.readTicket<Candidates>(
       `${path}/allocation-candidates?action=general`,
     );
-    if (result.kind === "success") setOptions(result.data);
+    if (result.kind === "success" && result.data.task_version === version)
+      setOptions(recommend ? earliest(result.data) : result.data);
     else setMessage("Không lấy được phương án phân công.");
     setBusy(false);
   }
@@ -99,11 +137,17 @@ export function RealTaskAssignment({
   }
 
   return (
-    <details>
+    <details open={recommend || undefined}>
       <summary>Phân công công việc</summary>
       <Button disabled={busy || unknown} onClick={() => void load()}>
         Tải phương án phân công
       </Button>
+      {recommend && options?.candidates.length ? (
+        <p>
+          Đề xuất {options.candidates[0].display_name} theo thời điểm hoàn thành
+          sớm nhất trong các lịch khả thi. Kiểm tra lịch và xác nhận bên dưới.
+        </p>
+      ) : null}
       {options &&
         (options.candidates.length ? (
           <form

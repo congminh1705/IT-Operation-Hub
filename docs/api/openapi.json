@@ -17609,6 +17609,28 @@
             "format": "uuid",
             "title": "Task Id"
           },
+          "visible_open_tasks": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visible Open Tasks"
+          },
+          "visible_remaining_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visible Remaining Minutes"
+          },
           "proposed_slots": {
             "items": {
               "$ref": "#/components/schemas/Interval"
@@ -17698,6 +17720,16 @@
             },
             "type": "array",
             "title": "Exceptions"
+          },
+          "surface": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssistantSurface"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -20890,6 +20922,170 @@
         ],
         "title": "AssistantMessage"
       },
+      "BusinessRow": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority"
+          },
+          "pressure": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pressure"
+          },
+          "response_remaining_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response Remaining Seconds"
+          },
+          "resolution_remaining_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution Remaining Seconds"
+          },
+          "resolution_paused": {
+            "type": "boolean",
+            "title": "Resolution Paused",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "detail"
+        ],
+        "title": "BusinessRow"
+      },
+      "BusinessCard": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "SlaOverview",
+              "TaskQueue",
+              "TicketList",
+              "AssetList",
+              "ApprovalList",
+              "Workload",
+              "Dispatch",
+              "AdminSummary"
+            ],
+            "title": "Kind"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "default": 0
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scope"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Counts"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/BusinessRow"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/BusinessRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/TaskView"
+            },
+            "type": "array",
+            "title": "Tasks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "at",
+          "title"
+        ],
+        "title": "BusinessCard"
+      },
       "AssistantResult": {
         "properties": {
           "message_id": {
@@ -20933,6 +21129,36 @@
               "REFUSED"
             ],
             "title": "Outcome"
+          },
+          "report": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReportFacts"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "business": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BusinessCard"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "surface": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssistantSurface"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -27769,6 +27995,105 @@
           "total"
         ],
         "title": "WorkforcePage"
+      },
+      "AssistantSurface": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "pattern": "^1\\.0$",
+            "title": "Version",
+            "default": "1.0"
+          },
+          "createSurface": {
+            "$ref": "#/components/schemas/SurfaceBody"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "createSurface"
+        ],
+        "title": "AssistantSurface"
+      },
+      "SurfaceBody": {
+        "properties": {
+          "surfaceId": {
+            "type": "string",
+            "title": "Surfaceid"
+          },
+          "catalogId": {
+            "type": "string",
+            "pattern": "^urn:itoh:a2ui:assistant:1$",
+            "title": "Catalogid",
+            "default": "urn:itoh:a2ui:assistant:1"
+          },
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/SurfaceNode"
+            },
+            "type": "array",
+            "title": "Components"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "surfaceId",
+          "components"
+        ],
+        "title": "SurfaceBody"
+      },
+      "SurfaceNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "component": {
+            "type": "string",
+            "enum": [
+              "Column",
+              "Message",
+              "Clarify",
+              "Knowledge",
+              "Draft",
+              "Sources",
+              "Plan",
+              "Candidate",
+              "Proposal",
+              "SlaOverview",
+              "TaskQueue",
+              "TicketList",
+              "AssetList",
+              "ApprovalList",
+              "Workload",
+              "Dispatch",
+              "AdminSummary"
+            ],
+            "title": "Component"
+          },
+          "children": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Children"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "component"
+        ],
+        "title": "SurfaceNode"
       }
     }
   },

@@ -1,4 +1,5 @@
 "use client";
+import { assetTypeLabel } from "../assets/asset-labels";
 import { MetricBars } from "./metric-bars";
 import { MetricArt } from "@/components/layout/metric-art";
 import Link from "next/link";
@@ -191,7 +192,7 @@ export function RealPersonalDashboard({ user }: { user: UserView }) {
                           "title" in item
                             ? item.title
                             : "asset_type" in item
-                              ? item.asset_type
+                              ? assetTypeLabel(item.asset_type)
                               : undefined
                         }
                         status={

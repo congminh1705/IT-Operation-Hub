@@ -37,7 +37,9 @@ from app.modules.knowledge.vector_retrieval import KnowledgeAnswer, generate_fro
 from app.modules.reports.tickets import ReportPeriodFilters
 from app.modules.tickets.assignment import MANAGEMENT, TicketCommandRejected
 
-from .report_facts import ReportFacts, read_report_facts
+from .business import business_card
+from .intents import intent_for
+from .report_facts import ReportFacts, read_report_facts, resolve_metric
 from .scoped_reads import lookup
 from .storage import (
     CHAT_RETENTION,
@@ -257,6 +259,7 @@ def report_result(
         message_id=turn.id,
         conversation_id=chat.id,
         content=report.explanation(turn.answer),
+        report=report,
         question=report.metric_id,
         citations=[
             Citation(
@@ -276,6 +279,32 @@ def project_turn(
     turn: ChatTurn,
     now: datetime | None = None,
 ) -> AssistantResult:
+    if turn.state == "business":
+        try:
+            data = business_card(db, actor, turn.references[0], now or turn.created_at)
+        except TicketCommandRejected as exc:
+            denied = exc.code == "FORBIDDEN"
+            return AssistantResult(
+                message_id=turn.id,
+                conversation_id=chat.id,
+                question=None if denied else turn.question,
+                content="Bạn không có quyền xem dữ liệu này."
+                if denied
+                else "Không tìm thấy danh mục này. Hãy chọn một danh mục trong thẻ SLA."
+                if exc.code == "UNKNOWN_CATEGORY"
+                else "Bạn muốn xem dữ liệu nào? Hãy nêu chủ đề, ví dụ công việc của tôi hoặc tổng quan SLA hiện tại.",
+                citations=[],
+                outcome="REFUSED" if denied else "NEEDS_INFORMATION",
+            )
+        return AssistantResult(
+            message_id=turn.id,
+            conversation_id=chat.id,
+            question=turn.question,
+            content=data.title,
+            business=data,
+            citations=[],
+            outcome="ANSWER",
+        )
     if turn.state in ("guide", "scope_refusal", "clarify"):
         return AssistantResult(
             message_id=turn.id,
@@ -462,6 +491,83 @@ def start_turn(
         > 1
     ):
         raise TicketCommandRejected(422, "INVALID_INPUT")
+    automatic = False
+    if (
+        body.report_filters is None
+        and body.lookup is None
+        and body.ticket_action is None
+        and chat.ticket_id is None
+    ):
+        last = db.scalar(
+            select(ChatTurn).where(
+                ChatTurn.conversation_id == chat.id,
+                ChatTurn.version == chat.version,
+                ChatTurn.created_at > now - CHAT_RETENTION,
+            )
+        )
+        previous = (
+            last.references[0]
+            if last and last.state == "business" and last.references
+            else []
+        )
+        args = intent_for(body.content, previous)
+        if args and args[0] == "resume":
+            topics = {
+                "tickets": {"tickets", "overdue"},
+                "sla": {"sla", "dispatch"},
+            }.get(str(args[1]), {str(args[1])})
+            history = db.scalars(
+                select(ChatTurn.references)
+                .where(
+                    ChatTurn.conversation_id == chat.id,
+                    ChatTurn.state == "business",
+                    ChatTurn.created_at > now - CHAT_RETENTION,
+                    ChatTurn.version > chat.version - 10,
+                )
+                .order_by(ChatTurn.version.desc())
+            )
+            args = next(
+                (refs[0] for refs in history if refs and refs[0][0] in topics),
+                ["clarify", ""],
+            )
+        if args and args[0] != "metric":
+            row = ChatTurn(
+                id=uuid4(),
+                conversation_id=chat.id,
+                request_key=key_hash,
+                request_hash=request_hash,
+                question=body.content,
+                state="business",
+                references=[args],
+                citations=[],
+                created_at=now,
+                version=chat.version + 1,
+                settings_version=0,
+            )
+            projected = project_turn(db, actor, chat, row, now)
+            if projected.outcome == "REFUSED":
+                row.state = "scope_refusal"
+                row.question = ""
+                row.answer = projected.content
+                row.references = []
+            chat.version += 1
+            db.add(row)
+            return TurnStart(row.id, chat.visibility, projected)
+        if actor.role in MANAGEMENT:
+            try:
+                automatic_metric = (
+                    str(args[1]) if args else resolve_metric(body.content)
+                )
+            except TicketCommandRejected:
+                pass
+            else:
+                automatic = True
+                body = body.model_copy(
+                    update={
+                        "content": automatic_metric,
+                        "report_filters": ReportPeriodFilters(),
+                    }
+                )
     if body.report_filters is not None:
         if chat.ticket_id is not None:
             raise TicketCommandRejected(422, "INVALID_REPORT_CONTEXT")
@@ -469,6 +575,7 @@ def start_turn(
         config = db.get_one(AssistantConfig, 1)
         use_model = (
             profile is not None
+            and not automatic
             and profile.synthetic_report_database
             and actor.id in profile.demo_accounts
             and config.enabled

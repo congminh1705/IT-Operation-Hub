@@ -270,7 +270,9 @@ def fill(
         db, actor, row.ticket_id, body.ticket_version, native_payload(rule, body), rule
     )
     row.ticket_version = body.ticket_version
-    row.payload = body.model_dump(mode="json", include={"text", "reason", "reason_code"})
+    row.payload = body.model_dump(
+        mode="json", include={"text", "reason", "reason_code"}
+    )
     row.expires_at = now + TTL
     row.digest = digest(row)
     return CommandResult(row.id, row.version)

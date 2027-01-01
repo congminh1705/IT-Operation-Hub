@@ -50,6 +50,15 @@ def test_allowlisted_report_facts_use_native_filters_and_access(
                 assert error.value.status == 403
             for question in questions:
                 facts = read_report_facts(db, account, question, filters, NOW)
+                expected_scope = {
+                    "MET22": "SHARED_PROVIDER_LEDGER",
+                    "MET16": "VISIBLE_TEAMS"
+                    if role == "IT_MANAGER"
+                    else "ORGANIZATION",
+                }
+                assert facts.scope == expected_scope.get(
+                    facts.metric_id, "ORGANIZATION"
+                )
                 response = client.get(facts.report_path)
                 assert response.status_code == 200, response.text
                 native = response.json()
@@ -81,7 +90,9 @@ def test_report_chat_preserves_unknowns_and_rechecks_history(
     result = response.json()
     assert response.headers["cache-control"] == "no-store"
     assert "No data" in result["content"]
-    assert '"estimated_cost_microusd": null' in result["content"]
+    assert result["report"]["facts"]["totals"]["estimated_cost_microusd"] is None
+    assert "{" not in result["content"]
+    assert result["report"]["report_path"] == result["citations"][0]["source_reference"]
     native = admin.get(result["citations"][0]["source_reference"])
     assert native.status_code == 200
     assert native.json()["totals"]["estimated_cost_microusd"] is None

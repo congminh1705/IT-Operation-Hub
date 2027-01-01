@@ -250,6 +250,13 @@ def test_technician_multi_team_populations_and_current_sla(database: Database) -
         selected,
     }
     assert not ids(beyond["unclaimed_tickets"])
+    for section in (
+        "assigned_tickets",
+        "assigned_tasks",
+        "sla_breached",
+        "sla_at_risk",
+    ):
+        assert result[section] == other_page[section] == beyond[section]
     assert ids(result["assigned_tickets"]) == {tickets["assigned"]["id"]}
     assert ids(result["sla_breached"]) == {tickets["assigned"]["id"]}
     assert ids(result["sla_at_risk"]) == {selected}

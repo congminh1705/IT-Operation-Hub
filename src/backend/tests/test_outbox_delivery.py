@@ -243,3 +243,25 @@ def test_health_distinguishes_broker_and_core_database(
     assert report["broker_ready"] is False
     assert report["pending"] == 1
     assert ready(Response()).status == "ok"
+
+
+def test_expired_attempt_cannot_reschedule_or_overwrite_recovery(
+    database: Database,
+) -> None:
+    from app.workers.delivery import Handler, record_failure
+
+    enqueue(database, uuid4(), 1)
+    (first,) = claim_due(database, (PURPOSE,), NOW)
+    expired = NOW + timedelta(minutes=2)
+    record_failure(database, first.delivery_id, 1, expired, "broker_unavailable")
+    (retry,) = claim_due(database, (PURPOSE,), expired)
+    assert retry.attempt == 2
+    record_failure(database, retry.delivery_id, 2, expired, "broker_unavailable")
+    later = expired + timedelta(minutes=1)
+    (recovered,) = claim_due(database, (PURPOSE,), later)
+    record_failure(database, first.delivery_id, 1, later, "broker_unavailable")
+    handlers: dict[str, Handler] = {PURPOSE: lambda db, event: {"ok": True}}
+    assert consume(database, recovered.delivery_id, 3, handlers, later) == {"ok": True}
+    with database.session() as db:
+        row = db.get_one(OutboxDelivery, recovered.delivery_id)
+        assert row.failure_code is None and row.delivered_at == later

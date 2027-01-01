@@ -45,12 +45,8 @@ export type NativePage<T> = {
   page: number;
   page_size: number;
 };
-export const assetLabels: Record<string, string> = {
-  "In Stock": "Trong kho",
-  "In Use": "Đang sử dụng",
-  "Under Repair": "Đang sửa chữa",
-  Retired: "Ngừng sử dụng",
-};
+import { assetLabels, assetTypeLabel } from "./asset-labels";
+export { assetLabels };
 export const assetTone: Record<string, string> = {
   "In Stock": "stock",
   "In Use": "assigned",
@@ -158,7 +154,7 @@ function NativeAssetList({ user, own }: { user: UserView; own: boolean }) {
                 {state.data.items.map((a) => (
                   <li key={a.id}>
                     <strong>{a.code}</strong>
-                    <span>{a.asset_type}</span>
+                    <span>{assetTypeLabel(a.asset_type)}</span>
                     <span>{a.serial ?? "—"}</span>
                     <span data-asset-state={assetTone[a.state]}>
                       {assetLabels[a.state] ?? a.state}
@@ -218,7 +214,7 @@ function NativeAssetDetail({
       <section className="automation-panel" aria-label="Hồ sơ tài sản">
         <h2>{asset.code}</h2>
         <p>
-          {asset.asset_type}
+          {assetTypeLabel(asset.asset_type)}
           {asset.serial ? ` · ${asset.serial}` : ""}
         </p>
         <p data-asset-state={assetTone[asset.state]}>
@@ -264,7 +260,7 @@ function NativeAssetDetail({
           <dl className="automation-facts">
             <div>
               <dt>Loại</dt>
-              <dd>{asset.asset_type}</dd>
+              <dd>{assetTypeLabel(asset.asset_type)}</dd>
             </div>
             <div>
               <dt>Ngày mua</dt>

@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, Text
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, String, Text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -39,6 +39,9 @@ class Ticket(Base):
     )
     sla_snapshot: Mapped[dict[str, dict[str, int]]] = mapped_column(JSONB)
     workflow_context: Mapped[dict[str, object] | None] = mapped_column(JSONB)
+
+
+Index("ix_ticket_order", Ticket.created_at.desc(), Ticket.id)
 
 
 class TicketComment(Base):

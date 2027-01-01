@@ -24,8 +24,8 @@ from app.modules.auth.service import AuthService
 from app.modules.organization.models import Department
 
 SHA = "a" * 40
-HEAD = "0048_assignment_refusal"
-PRIOR = "0047_task_actions"
+HEAD = "0049_ticket_order"
+PRIOR = "0048_assignment_refusal"
 
 
 def upgrade_prior(database: Database) -> None:
@@ -56,6 +56,9 @@ def test_prior_data_and_api_survive_upgrade(empty_database: Database) -> None:
     assert client.get("/api/v1/auth/csrf?purpose=login").status_code == 200
     receipt = migrate_release(empty_database.engine, SHA)
     assert receipt["before"] == PRIOR and receipt["after"] == HEAD
+    assert "ix_ticket_order" in {
+        idx["name"] for idx in inspect(empty_database.engine).get_indexes("ticket")
+    }
     assert client.get("/api/v1/auth/csrf?purpose=login").status_code == 200
     assert client.get("/api/v1/auth/me").status_code == 401
     with empty_database.session() as db:

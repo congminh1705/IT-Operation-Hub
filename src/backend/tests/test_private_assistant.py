@@ -299,6 +299,11 @@ def test_source_recheck_and_metered_assistant_replay(database: Database) -> None
     )
     assert first.status_code == 200, first.text
     assert first.json()["outcome"] == "ANSWER"
+    surface = first.json()["surface"]["createSurface"]
+    assert (
+        surface["surfaceId"] == f"{created.json()['id']}-{first.json()['message_id']}"
+    )
+    assert surface["components"][0]["children"] == ["Message", "Sources"]
     assert first.json()["citations"][0]["source_reference"] == path + "/versions/1"
     assert first.headers["cache-control"] == "no-store"
     replay = reader.post(
@@ -366,7 +371,8 @@ def test_source_recheck_and_metered_assistant_replay(database: Database) -> None
             "Mean active resolution (seconds): —" in report_response.json()["content"]
         )
         assert "Fabricated result" not in report_response.text
-        assert '"mean_active_seconds": null' in report_response.json()["content"]
+        assert report_response.json()["report"]["facts"]["mean_active_seconds"] is None
+        assert "{" not in report_response.json()["content"]
     assert report_calls == 2
 
     outage = command(

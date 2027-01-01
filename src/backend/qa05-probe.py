@@ -96,7 +96,7 @@ def snapshot():
     with db.engine.connect() as conn:
         assert (
             conn.exec_driver_sql("select version_num from alembic_version").scalar_one()
-            == "0048_assignment_refusal"
+            == "0049_ticket_order"
         )
         assert conn.exec_driver_sql(
             "select bool_and(sla_snapshot is not null) from ticket"

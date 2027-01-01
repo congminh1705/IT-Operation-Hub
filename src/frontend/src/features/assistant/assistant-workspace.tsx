@@ -1,4 +1,5 @@
 "use client";
+import { HostSurface } from "./assistant-surface";
 
 import { useState } from "react";
 import { useSession } from "@/features/auth/session";
@@ -69,7 +70,9 @@ export function AssistantWorkspace({
           className="assistant-proposal"
           aria-label="Chi tiết đề xuất ngoại lệ"
         >
-          <ApprovalProposal />
+          <HostSurface kind="Proposal">
+            <ApprovalProposal />
+          </HostSurface>
         </section>
       )}
       <div className="assistant-composition-grid">
@@ -84,10 +87,12 @@ export function AssistantWorkspace({
             aria-label="Hoạt động điều phối độc lập"
           >
             <h2>Hoạt động điều phối</h2>
-            <AutomationActivity
-              selectedScenario={scenario}
-              onScenarioChange={setScenario}
-            />
+            <HostSurface kind="Run">
+              <AutomationActivity
+                selectedScenario={scenario}
+                onScenarioChange={setScenario}
+              />
+            </HostSurface>
           </section>
         )}
       </div>

@@ -1,4 +1,5 @@
 from datetime import UTC, date, datetime, time, timedelta
+from itertools import batched
 from typing import Literal, Self
 from uuid import UUID
 from zoneinfo import ZoneInfo
@@ -142,30 +143,44 @@ def period_availability(
     db: Session, account_id: UUID, version: int, start: date, end: date
 ) -> list[DayAvailability]:
     """Read a workforce version over the inclusive local-day bounds."""
-    configs = {
-        row.local_date: row
-        for row in db.scalars(
-            select(CalendarDay)
-            .where(
-                CalendarDay.account_id == account_id,
-                CalendarDay.local_date.between(start, end),
-                CalendarDay.workforce_version <= version,
-            )
-            .order_by(CalendarDay.workforce_version)
-        )
-    }
+    return availability_by_account(db, {account_id: version}, start, end)[account_id]
+
+
+def availability_by_account(
+    db: Session, versions: dict[UUID, int], start: date, end: date
+) -> dict[UUID, list[DayAvailability]]:
+    """Load schedules and absences in batches, respecting each account's version."""
+    if not versions:
+        return {}
+    configs: dict[tuple[UUID, date], CalendarDay] = {}
+    blocked: dict[UUID, list[Interval]] = {key: [] for key in versions}
     lower, _ = day_bounds(start)
     _, upper = day_bounds(end)
-    blocked = [
-        Interval(starts_at=row.starts_at, ends_at=row.ends_at)
-        for row in db.scalars(
+    for ids in batched(versions, 1000):
+        for config in db.scalars(
+            select(CalendarDay)
+            .where(
+                CalendarDay.account_id.in_(ids),
+                CalendarDay.local_date.between(start, end),
+                CalendarDay.workforce_version <= max(versions[key] for key in ids),
+            )
+            .order_by(CalendarDay.workforce_version)
+        ):
+            if config.workforce_version <= versions[config.account_id]:
+                configs[config.account_id, config.local_date] = config
+        for absence in db.scalars(
             select(WorkforceAbsence).where(
-                WorkforceAbsence.account_id == account_id,
-                WorkforceAbsence.workforce_version <= version,
+                WorkforceAbsence.account_id.in_(ids),
                 WorkforceAbsence.starts_at < upper,
                 WorkforceAbsence.ends_at > lower,
             )
-        )
-    ]
+        ):
+            if absence.workforce_version <= versions[absence.account_id]:
+                blocked[absence.account_id].append(
+                    Interval(starts_at=absence.starts_at, ends_at=absence.ends_at)
+                )
     days = [start + index * ONE_DAY for index in range((end - start).days + 1)]
-    return [calculate_day(day, configs.get(day), blocked) for day in days]
+    return {
+        key: [calculate_day(day, configs.get((key, day)), blocked[key]) for day in days]
+        for key in versions
+    }

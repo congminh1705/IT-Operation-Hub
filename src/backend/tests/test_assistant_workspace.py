@@ -28,7 +28,18 @@ WORKSPACE = "/api/v1/assistant/workspace"
 
 
 @pytest.fixture
-def workspace_fixture(database: Database) -> tuple[TestClient, TestClient, TestClient, TestClient, TestClient, UUID, dict[str, str], dict[str, Any]]:
+def workspace_fixture(
+    database: Database,
+) -> tuple[
+    TestClient,
+    TestClient,
+    TestClient,
+    TestClient,
+    TestClient,
+    UUID,
+    dict[str, str],
+    dict[str, Any],
+]:
     category, _ = prepare_catalog(database)
     app = create_app(AuthService(database), SETTINGS)
     admin, requester, outsider, tech, manager = (
@@ -43,7 +54,19 @@ def workspace_fixture(database: Database) -> tuple[TestClient, TestClient, TestC
     return admin, requester, outsider, tech, manager, admin_id, ah, ticket
 
 
-def test_workspace_polling_is_scoped_and_independent_of_chat(database: Database, workspace_fixture: tuple[TestClient, TestClient, TestClient, TestClient, TestClient, UUID, dict[str, str], dict[str, Any]]) -> None:
+def test_workspace_polling_is_scoped_and_independent_of_chat(
+    database: Database,
+    workspace_fixture: tuple[
+        TestClient,
+        TestClient,
+        TestClient,
+        TestClient,
+        TestClient,
+        UUID,
+        dict[str, str],
+        dict[str, Any],
+    ],
+) -> None:
     admin, requester, outsider, tech, manager, admin_id, ah, ticket = workspace_fixture
     url = WORKSPACE + "/activity"
     empty = admin.get(url)
@@ -104,7 +127,19 @@ def test_workspace_polling_is_scoped_and_independent_of_chat(database: Database,
     assert manager.get(url).json()["runs"]["total"] == 0
 
 
-def test_run_detail_projects_native_effect_and_full_exception(database: Database, workspace_fixture: tuple[TestClient, TestClient, TestClient, TestClient, TestClient, UUID, dict[str, str], dict[str, Any]]) -> None:
+def test_run_detail_projects_native_effect_and_full_exception(
+    database: Database,
+    workspace_fixture: tuple[
+        TestClient,
+        TestClient,
+        TestClient,
+        TestClient,
+        TestClient,
+        UUID,
+        dict[str, str],
+        dict[str, Any],
+    ],
+) -> None:
     admin, requester, _, tech, manager, admin_id, _, ticket = workspace_fixture
     tid = UUID(ticket["id"])
     now = datetime.now(UTC).replace(second=0, microsecond=0)
@@ -202,9 +237,18 @@ def test_run_detail_projects_native_effect_and_full_exception(database: Database
         db.get_one(ExceptionProposal, proposal_id).decision_status = "Approved"
     detail = admin.get(url).json()
     exception = detail["exceptions"][0]
+    body = detail["surface"]["createSurface"]
+    assert body["surfaceId"] == detail["run"]["id"]
+    assert body["components"][1]["component"] == "Plan"
+    assert "proposal-" + exception["id"] in body["components"][0]["children"]
+    assert (
+        "candidate-" + exception["id"] in body["components"][0]["children"]
+    ) == bool(exception["after_assignee_name"] or exception["after_team_name"])
     assert exception["before"]["minutes"] == 30
     assert exception["after"]["minutes"] == 20
     assert exception["proposed_slots"]
+    assert exception["visible_open_tasks"] >= 0
+    assert exception["visible_remaining_minutes"] >= 0
     assert exception["decision_status"] == "Approved"
     assert exception["execution_status"] == "Pending"
     assert steps()["effect"] == "CURRENT"

@@ -50,20 +50,22 @@ const nextStates: Record<TaskStatus, TaskStatus[]> = {
 };
 type TaskCommand = TaskStatus | "progress" | "lock";
 
-function TaskCommands({
+export function TaskCommands({
+  initialTarget = "progress",
   task,
   user,
   refresh,
   expanded,
   onExpandedChange,
 }: {
+  initialTarget?: TaskCommand;
   expanded: boolean;
   onExpandedChange: (open: boolean) => void;
   task: TaskView;
   user: UserView;
   refresh: () => Promise<void>;
 }) {
-  const [target, setTarget] = useState<TaskCommand>("progress");
+  const [target, setTarget] = useState<TaskCommand>(initialTarget);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [unconfirmed, setUnconfirmed] = useState(false);

@@ -191,6 +191,24 @@ def ts_type(schema: dict, names: set[str]) -> str:
     raise ValueError(f"Unsupported TypeScript shape: {schema}")
 
 
+def declaration(prefix: str, schema: dict, names: set[str], indent: int) -> str:
+    """Match Prettier's 80-column wrapping without requiring Node in API CI."""
+    annotation = ts_type(schema, names)
+    line = f"{prefix} {annotation};"
+    union = next((k for k in ("enum", "oneOf", "anyOf") if k in schema), None)
+    if len(line) <= 80 or not union or "$ref" in schema:
+        return line
+    pad = " " * indent
+    body = pad + annotation
+    if len(body) + 1 > 80:
+        variants = (
+            json.dumps(item) if union == "enum" else ts_type(item, names)
+            for item in schema[union]
+        )
+        body = "\n".join(f"{pad}| {item}" for item in variants)
+    return f"{prefix}\n{body};"
+
+
 def generate(document: dict, selected: dict) -> str:
     schemas = document["components"]["schemas"]
     names: set[str] = set()
@@ -212,15 +230,10 @@ def generate(document: dict, selected: dict) -> str:
             lines = []
             for field, value in schema["properties"].items():
                 mark = "" if field in required else "?"
-                annotation = ts_type(value, names)
-                line = f"  {field}{mark}: {annotation};"
-                if len(line) > 80 and "enum" in value:
-                    members = "\n".join(f"    | {json.dumps(item)}" for item in value["enum"])
-                    line = f"  {field}{mark}:\n{members};"
-                lines.append(line)
+                lines.append(declaration(f"  {field}{mark}:", value, names, indent=4))
             blocks[name] = f"export interface {name} {{\n" + "\n".join(lines) + "\n}"
         else:
-            blocks[name] = f"export type {name} = {ts_type(schema, names)};"
+            blocks[name] = declaration(f"export type {name} =", schema, names, indent=2)
 
     op_lines = []
     for (path, method), operation_id in OPERATIONS.items():

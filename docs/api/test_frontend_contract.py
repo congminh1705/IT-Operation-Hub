@@ -7,7 +7,22 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from generate_frontend_contract import DRAFT, ROOT
+from generate_frontend_contract import DRAFT, ROOT, declaration
+
+
+class DeclarationTest(unittest.TestCase):
+    def test_union_wrapping(self) -> None:
+        prefix = "export type Example ="
+        variants = {"enum": ["a" * 32, "b" * 32]}
+        self.assertEqual(
+            declaration(prefix, variants, set(), indent=2),
+            prefix + '\n  "' + 'a' * 32 + '" | "' + 'b' * 32 + '";',
+        )
+        variants["enum"].append("c | d")
+        self.assertEqual(
+            declaration(prefix, variants, set(), indent=2),
+            prefix + '\n  | "' + 'a' * 32 + '"\n  | "' + 'b' * 32 + '"\n  | "c | d";',
+        )
 
 
 class RuntimeContractTest(unittest.TestCase):
