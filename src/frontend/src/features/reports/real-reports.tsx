@@ -3,6 +3,7 @@ import { Pagination } from "@/components/ui/pagination";
 import { CoordinationCore, DepartmentCity } from "./coordination-core";
 
 import { Icon } from "@/components/layout/icon";
+import { MetricBars } from "./metric-bars";
 import { MetricArt } from "@/components/layout/metric-art";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -103,7 +104,11 @@ export function RealReports({
   const filterPath = dashboard ? "/dashboard" : "/reports";
   const [resetVersion, setResetVersion] = useState(0);
   const requested = text(search, "metric");
-  const metric = Object.hasOwn(metricLabels, requested) ? requested : "MET01";
+  const metric =
+    Object.hasOwn(metricLabels, requested) &&
+    (requested !== "MET22" || user.role === "ADMIN")
+      ? requested
+      : "MET01";
   return (
     <div className="automation reports-view" data-dashboard={dashboard}>
       <section className="report-hero">
@@ -376,23 +381,30 @@ function NativeMetric({
               <p>
                 {data.today} → {data.through} · {data.timezone}
               </p>
-              <p>
-                Sắp hết: {data.expiring_total} · Đã hết: {data.expired_total} ·
-                Chưa biết: {data.unknown_total}
-              </p>
-              <nav className="automation-actions">
-                {["EXPIRING", "EXPIRED", "UNKNOWN"].map((bucket) => (
-                  <Link
-                    key={bucket}
-                    href={uiHref(
-                      { ...search, warranty_bucket: bucket },
-                      metric,
-                    )}
-                  >
-                    {bucket}
-                  </Link>
-                ))}
-              </nav>
+              <MetricBars
+                title="Thiết bị theo hạn bảo hành"
+                rows={[
+                  {
+                    label: "Sắp hết hạn",
+                    value: data.expiring_total,
+                    bucket: "EXPIRING",
+                  },
+                  {
+                    label: "Đã hết hạn",
+                    value: data.expired_total,
+                    bucket: "EXPIRED",
+                  },
+                  {
+                    label: "Chưa biết",
+                    value: data.unknown_total,
+                    bucket: "UNKNOWN",
+                  },
+                ].map(({ label, value, bucket }) => ({
+                  label,
+                  value,
+                  href: uiHref({ ...search, warranty_bucket: bucket }, metric),
+                }))}
+              />
             </>
           )}
           {"totals" in data && (
@@ -401,20 +413,42 @@ function NativeMetric({
               <Facts values={data.totals} />
             </>
           )}
-          {"counts" in data && <Facts values={data.counts} />}{" "}
+          {"counts" in data && (
+            <MetricBars
+              title="Phân bố theo trạng thái"
+              rows={Object.entries(data.counts).map(([key, value]) => ({
+                label: fieldLabels[key] ?? key,
+                value,
+              }))}
+            />
+          )}{" "}
           {"capacity" in data && data.capacity && (
             <Facts values={data.capacity} />
           )}{" "}
           {"approvals" in data && data.approvals && (
             <>
-              <p>
-                Bản nháp: {data.approvals.drafts} · Đang chờ hợp lệ:{" "}
-                {data.approvals.current_pending}
-              </p>
-              <h3>Quyết định</h3>
-              <Facts values={data.approvals.decisions} />
-              <h3>Kết quả thực thi</h3>
-              <Facts values={data.approvals.executions} />
+              <MetricBars
+                title="Đề xuất"
+                rows={[
+                  { label: "Bản nháp", value: data.approvals.drafts },
+                  {
+                    label: "Đang chờ hợp lệ",
+                    value: data.approvals.current_pending,
+                  },
+                ]}
+              />
+              <MetricBars
+                title="Quyết định"
+                rows={Object.entries(data.approvals.decisions).map(
+                  ([label, value]) => ({ label, value }),
+                )}
+              />
+              <MetricBars
+                title="Kết quả thực thi"
+                rows={Object.entries(data.approvals.executions).map(
+                  ([label, value]) => ({ label, value }),
+                )}
+              />
             </>
           )}
           {"assignments" in data && data.assignments && (
@@ -424,26 +458,23 @@ function NativeMetric({
             data.groups &&
             Object.entries(data.groups).map(([key, groups]) => (
               <section key={key}>
-                <h3>{key}</h3>
-                <ul>
-                  {(groups as { key: string; total: number }[]).map((g) => (
-                    <li key={g.key}>
-                      {g.key} · {g.total}
-                    </li>
-                  ))}
-                </ul>
+                <MetricBars
+                  title={fieldLabels[key] ?? key}
+                  rows={(groups as { key: string; total: number }[]).map(
+                    (g) => ({ label: g.key, value: g.total }),
+                  )}
+                />
               </section>
             ))}
           {"days" in data && data.days && data.days.length > 0 && (
-            <ul>
-              {data.days.map((day) => (
-                <li key={day.key}>
-                  <Link href={uiHref({ ...search, day: day.key }, metric)}>
-                    {day.key} · {day.total}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <MetricBars
+              title="Số lượng theo ngày"
+              rows={data.days.map((day) => ({
+                label: day.key,
+                value: day.total,
+                href: uiHref({ ...search, day: day.key }, metric),
+              }))}
+            />
           )}
           {"workload" in data && data.workload && data.workload.length > 0 && (
             <section>
@@ -709,6 +740,32 @@ export function RealReportExplanation({
 const queueMetrics = ["MET16", "MET18", "MET19", "MET20"] as const;
 const layers = { MET01: "Yêu cầu", MET16: "Nhiệm vụ", MET03: "SLA có nguy cơ" };
 
+function RoomValue({
+  user,
+  search,
+  metric,
+}: {
+  user: UserView;
+  search: WorkspaceSearch;
+  metric: string;
+}) {
+  const query = params(search, metric);
+  query.set("page_size", "1");
+  const endpoint = Number(metric.slice(3)) >= 16 ? "/coordination" : "";
+  const { state } = usePrivateRead<CoordinationReport | TicketMetricReport>(
+    user,
+    `/api/v1/reports${endpoint}?${query}` as TicketPath,
+  );
+  if (state.status === "success" || state.status === "empty")
+    return <b>{state.data.total.toLocaleString("vi-VN")}</b>;
+  const waiting = state.status === "pending" || state.status === "idle";
+  return (
+    <b aria-label={waiting ? "Đang tải" : "Chưa có số liệu"}>
+      {waiting ? "…" : "—"}
+    </b>
+  );
+}
+
 function Coordination({
   user,
   search,
@@ -736,9 +793,18 @@ function Coordination({
       ? result.state.data
       : null;
   const capacity = report?.capacity;
-  const destinations = groups?.items.length
-    ? groups.items
-    : [{ id: "", name: "Phạm vi hiện tại" }];
+  const destinations = text(search, "team_id")
+    ? [
+        {
+          id: text(search, "team_id"),
+          name:
+            groups?.items.find((g) => g.id === text(search, "team_id"))?.name ??
+            "Nhóm đã lọc",
+        },
+      ]
+    : groups?.items.length
+      ? groups.items
+      : [{ id: "", name: "Phạm vi hiện tại" }];
   return (
     <div className="report-columns ops-dashboard">
       <section className="coordination" aria-label="Không gian điều phối">
@@ -752,7 +818,7 @@ function Coordination({
           <p className="ops-guide">
             {departmentMode
               ? "Chọn một phòng để xem trạng thái và mở trang quản lý phòng ban."
-              : "Chọn chỉ số cho nhóm ở giữa. Chọn một trong bốn phòng xung quanh để xem báo cáo tương ứng."}
+              : "Ở giữa là số liệu của nhóm theo chỉ số đã chọn. Bốn phòng ngoài theo bộ lọc chung. Chọn phòng để xem chi tiết."}
           </p>
           <div className="ops-layers" aria-label="Lớp dữ liệu">
             {(Object.keys(layers) as (keyof typeof layers)[]).map((id) => (
@@ -791,11 +857,20 @@ function Coordination({
               )}
               {groups && (
                 <CoordinationCore
-                  key={layer + page}
+                  key={layer + page + text(search, "team_id")}
                   teams={destinations.map((group) => ({
                     id: group.id,
                     name: group.name,
                     detail: metricLabels[layer],
+                    value: (
+                      <RoomValue
+                        user={user}
+                        search={
+                          group.id ? { ...search, team_id: group.id } : search
+                        }
+                        metric={layer}
+                      />
+                    ),
                     href: uiHref(
                       group.id ? { ...search, team_id: group.id } : search,
                       layer,
@@ -805,11 +880,14 @@ function Coordination({
                     id,
                     name: ["Công việc", "Rủi ro", "Phê duyệt", "Thực thi"][i],
                     detail: metricLabels[id],
+                    value: (
+                      <RoomValue user={user} search={search} metric={id} />
+                    ),
                     href: uiHref(search, id),
                   }))}
                 />
               )}
-              {groups && groups.total > 4 && (
+              {groups && !text(search, "team_id") && groups.total > 4 && (
                 <Pagination
                   page={page}
                   total={groups.total}
@@ -832,18 +910,22 @@ function Coordination({
           refresh={result.refresh}
         />
         {capacity ? (
-          <dl>
-            {[
-              ["Công suất đã biết", capacity.known_capacity_minutes],
-              ["Đã phân bổ", capacity.allocated_minutes],
-              ["Còn trống", capacity.free_minutes],
-            ].map(([label, minutes]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{minutes === null ? "Chưa biết" : minutes + " phút"}</dd>
-              </div>
-            ))}
-          </dl>
+          <>
+            <MetricBars
+              title="Thời lượng (phút)"
+              rows={[
+                {
+                  label: "Công suất đã biết",
+                  value: capacity.known_capacity_minutes,
+                },
+                { label: "Đã phân bổ", value: capacity.allocated_minutes },
+                ...(capacity.free_minutes === null
+                  ? []
+                  : [{ label: "Còn trống", value: capacity.free_minutes }]),
+              ]}
+            />
+            {capacity.free_minutes === null && <p>Còn trống · Chưa biết</p>}
+          </>
         ) : (
           report && <p>Chưa có dữ liệu công suất.</p>
         )}

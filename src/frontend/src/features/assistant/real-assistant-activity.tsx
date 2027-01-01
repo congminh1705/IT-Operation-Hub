@@ -128,6 +128,18 @@ export function RealAssistantActivity({ user }: { user: UserView }) {
     user,
     `/api/v1/assistant/workspace/activity?page=${page}&page_size=10${user.role === "REQUESTER" && ticket ? `&ticket_id=${encodeURIComponent(ticket)}` : ""}`,
   );
+  if (result.state.status === "success" || result.state.status === "empty") {
+    const data = result.state.data;
+    if (
+      "ticket" in data !== (user.role === "REQUESTER") ||
+      "tasks" in data !== (user.role !== "REQUESTER") ||
+      "runs" in data !== manager ||
+      "approvals" in data !== manager
+    )
+      return (
+        <p role="alert">Không thể hiển thị hoạt động trong phạm vi hiện tại.</p>
+      );
+  }
   return (
     <section
       className="assistant-activity-pane"

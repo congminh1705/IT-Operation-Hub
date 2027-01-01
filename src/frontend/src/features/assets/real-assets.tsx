@@ -96,12 +96,14 @@ function NativeAssetList({ user, own }: { user: UserView; own: boolean }) {
                 : "Thiết bị hỗ trợ"}
           </h2>
           <div className="automation-actions">
-            <Link
-              className="ui-button"
-              href={`/assets?scope=${own ? "work" : "mine"}`}
-            >
-              {own ? "Danh mục được phép xem" : "Thiết bị của tôi"}
-            </Link>
+            {user.role !== "REQUESTER" && (
+              <Link
+                className="ui-button"
+                href={`/assets?scope=${own ? "work" : "mine"}`}
+              >
+                {own ? "Danh mục được phép xem" : "Thiết bị của tôi"}
+              </Link>
+            )}
             {manager && (
               <Button onClick={() => setCreate(!create)}>Thêm tài sản</Button>
             )}
